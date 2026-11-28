@@ -23,17 +23,29 @@ static std::mutex g_callbacks_mtx;
 // backslashes in it (".../MacOS\controller_base\images\..."), and on Linux it goes through ".." (".../linux64/../
 // controller_base/..."). GameMaker's file functions need a plain absolute path there (sprite_add fails on the
 // backslashes, and GMRT won't allow a path with ".."), so use '/' and resolve the path before allowing and returning it.
+// Games look glyphs up every frame, so resolved paths are kept, keyed by Steam's string; there is one per origin and
+// style at most. A path that doesn't resolve (a missing file) isn't kept, so it is tried again next time.
 static std::string steam_input_glyph_path(const char* p)
 {
 #if defined(_WIN32)
     return p;
 #else
-    std::string s(p);
+    static std::mutex mtx;
+    static std::unordered_map<std::string, std::string> resolved_paths;
+    std::string key(p);
+    {
+        std::lock_guard<std::mutex> lock(mtx);
+        auto it = resolved_paths.find(key);
+        if (it != resolved_paths.end())
+            return it->second;
+    }
+    std::string s = key;
     std::replace(s.begin(), s.end(), '\\', '/');
     char resolved[PATH_MAX];
-    if (realpath(s.c_str(), resolved) != nullptr)
-        return resolved;
-    return s;
+    if (realpath(s.c_str(), resolved) == nullptr)
+        return s;
+    std::lock_guard<std::mutex> lock(mtx);
+    return resolved_paths.emplace(std::move(key), resolved).first->second;
 #endif
 }
 
