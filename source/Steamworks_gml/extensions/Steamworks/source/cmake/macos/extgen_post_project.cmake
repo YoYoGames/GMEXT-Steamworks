@@ -30,14 +30,19 @@ set_target_properties(${PROJECT_NAME} PROPERTIES
   INSTALL_RPATH       "@loader_path;@executable_path"
 )
 
-# Runs before the copy in extgen_post_build.cmake, which is added later. install_name_tool invalidates the
-# linker's ad-hoc signature, so sign it again (GameMaker signs the dylib with the game when it is exported).
+# Runs before the copy in extgen_post_build.cmake, which is added later. install_name_tool -change does nothing,
+# and still succeeds, if the SDK's install name ever changes, so check the result and fail the build if the
+# dependency isn't through @rpath. install_name_tool invalidates the linker's ad-hoc signature, so sign it again
+# (GameMaker signs the dylib with the game when it is exported).
 add_custom_command(
   TARGET ${PROJECT_NAME} POST_BUILD
   COMMAND install_name_tool -change "@loader_path/libsteam_api.dylib" "@rpath/libsteam_api.dylib"
           "$<TARGET_FILE:${PROJECT_NAME}>"
+  COMMAND sh -c "otool -L \"$1\" | grep -q '[[:space:]]@rpath/libsteam_api.dylib ' || { echo \"error: $1 does not load libsteam_api.dylib through @rpath (#243)\" >&2; exit 1; }"
+          sh "$<TARGET_FILE:${PROJECT_NAME}>"
   COMMAND codesign --force --sign - "$<TARGET_FILE:${PROJECT_NAME}>"
   COMMENT "Loading libsteam_api.dylib through @rpath"
+  VERBATIM
 )
 
 message(STATUS "Including macOS sources")
