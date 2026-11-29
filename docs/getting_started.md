@@ -127,7 +127,7 @@ To test the overlay without uploading a build to Steam, build the game from the 
 
 ```sh
 cd "<Game>.app/Contents/Resources"
-DYLD_INSERT_LIBRARIES="$HOME/Library/Application Support/Steam/Steam.AppBundle/Steam/Contents/MacOS/gameoverlayrenderer.dylib" "../MacOS/<Game>"
+DYLD_INSERT_LIBRARIES="$HOME/Library/Application Support/Steam/Steam.AppBundle/Steam/Contents/MacOS/gameoverlayrenderer.dylib" "../MacOS/Mac_Runner"
 ```
 
-The above code starts the game from its `Resources` folder, where the runner looks for the game's files, with Steam's overlay library loaded into it. The output that the IDE would show is printed in Terminal instead. With **Debug** set to `Auto` the game exits straight away and Steam relaunches its own copy of the app, so the overlay never shows in the build you started. A build signed with the Hardened Runtime ignores the variable unless it allows DYLD environment variables - see "Building for macOS" above.
+The above code is for a VM build, whose executable is always `Mac_Runner`. For a YYC build, the executable has the game's name, so use `"../MacOS/<Game>"` instead. The code starts the game from its `Resources` folder, where the runner looks for the game's files, with Steam's overlay library loaded into it. The output that the IDE would show is printed in Terminal instead. With **Debug** set to `Auto` the game exits straight away and Steam relaunches its own copy of the app, so the overlay never shows in the build you started. A build signed with the Hardened Runtime ignores the variable unless it allows DYLD environment variables - see "Building for macOS" above.
