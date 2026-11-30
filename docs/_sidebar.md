@@ -4,6 +4,7 @@
 
  * ${page.getting_started}
  * ${page.extension_options}
+ * ${page.migration_guide}
 
 ### Modules
 

@@ -13,6 +13,8 @@ This extension will work on Windows, macOS and Linux.
 > Projects upgrading from an earlier (2.x) version will need to rewrite their Steamworks code, and
 > projects that need the old API should stay on the final 2.2.2 release. Check
 > [the documentation](../../wiki) for the current API.
+> The [migration guide](../../wiki/migration_guide) lists every 2.x function with its 3.x
+> replacement, and the behaviour changes to check when porting.
 
 SOURCE CODE: `source/Steamworks_gml/extensions/Steamworks/source/` (`spec.gmidl` API contract, hand-written
 native implementation in `src/`, CMake build files)
