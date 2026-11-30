@@ -107,7 +107,7 @@ Lobby chat is sent and received as buffers. A received message is read with ${fu
 | `steam_net_accept_p2p_session` and `steam_net_set_auto_accept_p2p_sessions` | ${function.steam_networking_messages_accept_session_with_user}, from the ${function.steam_networking_messages_set_callback_session_request} callback |
 | `steam_net_close_p2p_session` | ${function.steam_networking_messages_close_session_with_user} |
 
-2.x's `steam_net_messages_*` and `steam_net_sockets_*` functions map one for one; see their tables below. One more difference: 3.x keeps any received message that doesn't fit your buffer and returns it first next time, so no message is lost.
+2.x's `steam_net_messages_*` and `steam_net_sockets_*` functions map one for one; see their tables below. One more difference: 3.x keeps any received message that doesn't fit your buffer and returns it first next time, so no message is lost. A message bigger than your whole buffer stays held: ${function.steam_networking_messages_receive_message_on_channel} keeps returning `STEAM_NETWORKING_MESSAGES_RECEIVE_DOES_NOT_FIT` (-1), and ${function.steam_networking_messages_get_last_message_size} gives the size needed. The channel stays blocked until you pass a bigger buffer or call ${function.steam_networking_messages_discard_held_message}.
 
 ## Leaderboards use handles
 
@@ -153,24 +153,17 @@ steam_set_achievement("ACH_WIN_ONE_GAME");
 3.x:
 
 ```gml
-// Create event of a persistent controller
-games_played = 0;
-steam_userstats_set_callback_user_stats_received(function(_result)
-{
-    if (_result.result == SteamApiResult.Ok)
-    {
-        games_played = steam_userstats_get_stat_int("NumGames") ?? 0;
-    }
-});
-
 // When a game is won
-games_played += 1;
-steam_userstats_set_stat_int("NumGames", games_played);
+var _played = steam_userstats_get_stat_int("NumGames");
+if (!is_undefined(_played))
+{
+    steam_userstats_set_stat_int("NumGames", _played + 1);
+}
 steam_userstats_set_achievement("ACH_WIN_ONE_GAME");
 steam_userstats_store_stats();
 ```
 
-The above code reads the stat once Steam has delivered the user's stats, then sets the stat and the achievement and stores them. ${function.steam_userstats_get_stat_int} returns `undefined` if the stats haven't arrived yet or the stat doesn't exist, hence the `??`.
+The above code reads the stat when it changes it, then sets the stat and the achievement and stores them. ${function.steam_userstats_get_stat_int} returns `undefined` until Steam has delivered the user's stats, so the code skips the stat rather than overwrite the player's real value with a count that started from 0. ${function.steam_userstats_set_callback_user_stats_received} tells you when the stats have arrived.
 
 ## A lobby with chat
 
@@ -620,8 +613,8 @@ Every function of 2.2.3, grouped as in the 2.x documentation. Where a 3.x functi
 | `steam_net_messages_send` | ${function.steam_networking_messages_send_message_to_user} |  |
 | `steam_net_messages_register_callbacks` | ${function.steam_networking_messages_set_callback_session_request} | And the matching failed-session callback |
 | `steam_net_messages_unregister_callbacks` | ${function.steam_networking_messages_clear_callback_session_request} |  |
-| `steam_net_messages_get_last_size` | - | Removed: each received message carries its size |
-| `steam_net_messages_get_last_steam_id` | - | Removed: each received message carries its sender |
+| `steam_net_messages_get_last_size` | ${function.steam_networking_messages_get_last_message_size} | The size of the last message read with ${function.steam_networking_messages_receive_message_on_channel} |
+| `steam_net_messages_get_last_steam_id` | ${function.steam_networking_messages_get_last_message_steam_id} | The sender of the last message read with ${function.steam_networking_messages_receive_message_on_channel} |
 
 ## Networking Sockets
 
