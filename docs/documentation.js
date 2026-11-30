@@ -9,6 +9,7 @@
  * @desc These are the guides for the Steamworks extension:
  * @ref page.getting_started
  * @ref page.extension_options
+ * @ref page.migration_guide
  * @section_end
  *
  * @section Management
