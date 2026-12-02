@@ -102,12 +102,21 @@ static void steam_api_try_remove_appid_file(const std::filesystem::path& path)
     }
 }
 
+// Debug on "Enabled" always; on "Auto", only when the game was started from the IDE, so an IDE run can use Steam
+// without being relaunched through it while an exported build still is. GMRT doesn't tell extensions about IDE runs
+// yet, so there "Auto" behaves like an exported build.
 static bool steam_api_get_debug_mode()
 {
     const std::string debug_opt =
         gm::ExtUtils::GetExtensionOption("Steamworks", "debug");
 
-    return (debug_opt == "Enabled");
+    if (debug_opt == "Enabled")
+        return true;
+    if (gm::ExtUtils::IsRunningFromIDE()) {
+        TRACE("Debug: on Auto and running from the IDE, so treating this run as a debug run");
+        return true;
+    }
+    return false;
 }
 
 static void steam_api_clear_all_callbacks()
@@ -291,6 +300,12 @@ bool steam_api_init(uint32_t own_app_id)
     steam_set_initialized(true);
     steam_networking_sockets_register_status_callback();
     steam_ugc_allow_installed_items();
+
+    // The steamInput option: on "Auto", initialise Steam Input now rather than waiting for steam_input_init
+    if (gm::ExtUtils::GetExtensionOption("Steamworks", "steamInput") == "Auto") {
+        const bool input_ok = steam_input_init(false);
+        TRACE("Steam Input: initialised automatically (steamInput option is Auto): %s", input_ok ? "ok" : "failed");
+    }
     return true;
 }
 

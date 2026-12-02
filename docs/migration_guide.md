@@ -78,9 +78,13 @@ steam_userstats_store_stats();
 
 Call it after a batch of changes, for example at the end of a level, rather than after every change: Steam rate-limits stores.
 
-## The Debug option on `Auto` doesn't treat an IDE run as a debug run
+## The Debug option on `Auto` and IDE runs
 
-In 2.x, a game run from the IDE behaved as if **Debug** were `Enabled`, so it could use Steam without being launched through it. In 3.x, `Auto` relaunches the game through Steam if it wasn't launched by Steam, and the IDE run exits. Set **Debug** to `Enabled` while you work in the IDE, and back to `Auto` before you ship (see ${page.extension_options}). 3.1.0 brings back 2.x's behaviour.
+In 2.x, a game run from the IDE behaved as if **Debug** were `Enabled`, so it could use Steam without being launched through it. 3.0 dropped that: `Auto` relaunched the game through Steam, and the IDE run exited. From 3.1.0, `Auto` treats an IDE run as a debug run again on the classic runner. GMRT doesn't tell extensions about IDE runs yet, so there set **Debug** to `Enabled` while you work in the IDE, and back to `Auto` before you ship (see ${page.extension_options}).
+
+## Steam Input isn't initialised for you by default
+
+2.x's **Steam Input** option defaulted to `Auto`, which initialised Steam Input at start-up. 3.x has the same option from 3.1.0, but it defaults to `Manual`: call ${function.steam_input_init}, or set the option to `Auto`.
 
 ## File paths aren't resolved for you
 

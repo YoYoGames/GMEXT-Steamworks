@@ -11532,6 +11532,25 @@
     },
     {
       "$GMExtensionOption": "",
+      "%Name": "steamInput",
+      "defaultValue": "Manual",
+      "description": "Manual - call steam_input_init() yourself (the default);\nAuto - initialises Steam Input once the Steam API is initialised. With Steam Input on, Steam can take over controllers that GameMaker\u0027s gamepad_ functions would otherwise read.",
+      "displayName": "Steam Input",
+      "exportToINI": true,
+      "extensionId": null,
+      "guid": "4c5b82b3-12ab-48ef-a510-6722fcb9cb55",
+      "hidden": false,
+      "listItems": [
+        "Manual",
+        "Auto"
+      ],
+      "name": "steamInput",
+      "optType": 6,
+      "resourceType": "GMExtensionOption",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMExtensionOption": "",
       "%Name": "__extOptLabel",
       "defaultValue": "EXTRA OPTIONS:",
       "description": "",
