@@ -129,7 +129,7 @@ if(APPLE)
       RESULT_VARIABLE _STEAM_ID_RESULT
       ERROR_VARIABLE _STEAM_ID_ERROR)
     execute_process(COMMAND otool -D "${_STEAM_DYLIB_LINK}" OUTPUT_VARIABLE _STEAM_ID_NOW)
-    if(NOT _STEAM_ID_RESULT EQUAL 0 OR NOT _STEAM_ID_NOW MATCHES "\n@rpath/libsteam_api\.dylib")
+    if(NOT _STEAM_ID_RESULT EQUAL 0 OR NOT _STEAM_ID_NOW MATCHES "\n@rpath/libsteam_api\\.dylib")
       message(FATAL_ERROR
         "Couldn't give the link copy of libsteam_api.dylib the install name @rpath/libsteam_api.dylib (#243).\n"
         "  ${_STEAM_DYLIB_LINK}\n${_STEAM_ID_ERROR}${_STEAM_ID_NOW}")
