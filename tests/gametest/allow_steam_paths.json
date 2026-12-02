@@ -48,7 +48,7 @@
   },
   {
    "id": "find",
-   "src": "// A legacy item's file is already known (folder chunk); otherwise list the folder\nif (global.ugc_file == \"\") {\n  global.ugc_file = (global.ugc_folder == \"\") ? \"\" : file_find_first(global.ugc_folder + \"/*\", fa_none);\n  file_find_close();\n}\nshow_debug_message(\"allow_steam_paths: file \" + global.ugc_file);\nreturn global.ugc_file != \"\" ? 1 : 0;"
+   "src": "// A legacy item's file is already known (folder chunk). Otherwise list the folder, and if its top level has no\n// files (items often keep everything in subfolders), list each subfolder in turn and use the first file found there\nif (global.ugc_file == \"\" && global.ugc_folder != \"\") {\n  global.ugc_file = file_find_first(global.ugc_folder + \"/*\", fa_none);\n  file_find_close();\n  if (global.ugc_file == \"\") {\n    var subs = [];\n    var n = file_find_first(global.ugc_folder + \"/*\", fa_directory);\n    while (n != \"\") {\n      if (n != \".\" && n != \"..\" && directory_exists(global.ugc_folder + \"/\" + n)) array_push(subs, n);\n      n = file_find_next();\n    }\n    file_find_close();\n    for (var i = 0; i < array_length(subs) && global.ugc_file == \"\"; i++) {\n      var f = file_find_first(global.ugc_folder + \"/\" + subs[i] + \"/*\", fa_none);\n      file_find_close();\n      if (f != \"\") global.ugc_file = subs[i] + \"/\" + f;\n    }\n  }\n}\nshow_debug_message(\"allow_steam_paths: file \" + global.ugc_file);\nreturn global.ugc_file != \"\" ? 1 : 0;"
   },
   {
    "id": "file",
@@ -212,7 +212,7 @@
    "frame": 7202,
    "assert": {
     "id": "find",
-    "name": "a file in the item's folder is found (file_find_first, or a legacy item's own file)",
+    "name": "a file in the item's folder, or one of its subfolders, is found (file_find_first, or a legacy item's own file)",
     "expect": 1
    }
   },
