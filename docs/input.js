@@ -386,6 +386,8 @@
  *
  * This function must be called when starting use of the [ISteamInput](https://partner.steamgames.com/doc/api/ISteamInput) interface.
  *
+ * With the **Steam Input** extension option on `Auto`, the extension calls `steam_input_init(false)` for you as soon as the Steam API is initialised, so don't call it yourself. Once Steam Input is initialised, a further call does nothing and returns `true`, and its argument is ignored: the mode chosen by the first call stays. To change it, call ${function.steam_input_shutdown} first.
+ *
  * @param {Bool} explicitly_call_run_frame Set to `true` if you intend to call ${function.steam_input_run_frame} manually instead of having it called automatically.
  * @returns {Bool} 
  * @function_end

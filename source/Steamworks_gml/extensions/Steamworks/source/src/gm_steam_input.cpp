@@ -738,6 +738,13 @@ bool steam_input_init(bool explicitly_call_run_frame)
     ISteamInput* s = steam_input_iface();
     if (!s)
         return false;
+    // Already initialised, by an earlier call or by the steamInput option on Auto: Steam doesn't document what a
+    // second Init does, so don't call it again. The argument is ignored; the mode from the first call stays
+    if (g_input_initialized.load()) {
+        TRACE("Steam Input: already initialised, so this call does nothing (explicitly_call_run_frame = %d ignored)",
+              explicitly_call_run_frame ? 1 : 0);
+        return true;
+    }
     if (!s->Init(explicitly_call_run_frame))
         return false;
     g_input_initialized.store(true);
