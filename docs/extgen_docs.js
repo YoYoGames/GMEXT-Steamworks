@@ -2513,6 +2513,36 @@
  */
 
 /**
+ * @function_partial steam_input_trigger_simple_haptic_event
+ * @param {Real} input_handle
+ * @param {Enum.SteamInputHapticLocation} location
+ * @param {Real} intensity
+ * @param {Real} gain_db
+ * @param {Real} other_intensity
+ * @param {Real} other_gain_db
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_trigger_haptic_pulse_legacy
+ * @param {Real} input_handle
+ * @param {Enum.SteamInputControllerPad} pad
+ * @param {Real} duration_micro_sec
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_trigger_repeated_haptic_pulse_legacy
+ * @param {Real} input_handle
+ * @param {Enum.SteamInputControllerPad} pad
+ * @param {Real} duration_micro_sec
+ * @param {Real} off_micro_sec
+ * @param {Real} repeat
+ * @param {Real} flags
+ * @function_end
+ */
+
+/**
  * @function_partial steam_input_get_action_origin_from_xbox_origin
  * @param {Real} input_handle
  * @param {Enum.SteamInputXboxOrigin} origin
@@ -6399,6 +6429,25 @@
  * @member Xbox
  * @member Generic
  * @member Switch
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamInputHapticLocation
+ * @member Left
+ * @member Right
+ * @member Both
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamInputControllerPad
+ * @member Left
+ * @member Right
+ * @member Both
+ * @member GripLeft
+ * @member GripRight
+ * @member GripBoth
  * @enum_end
  */
 

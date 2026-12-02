@@ -4246,6 +4246,75 @@ GMEXPORT double __EXT_NATIVE__steam_input_trigger_vibration_extended(char* __arg
     return 0;
 }
 
+GMEXPORT double __EXT_NATIVE__steam_input_trigger_simple_haptic_event(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: input_handle, type: UInt64
+    std::uint64_t input_handle = gm::wire::codec::readValue<std::uint64_t>(__br);
+
+    // field: location, type: enum SteamInputHapticLocation
+    gm_enums::SteamInputHapticLocation location = gm::wire::codec::readValue<gm_enums::SteamInputHapticLocation>(__br);
+
+    // field: intensity, type: UInt32
+    std::uint32_t intensity = gm::wire::codec::readValue<std::uint32_t>(__br);
+
+    // field: gain_db, type: Int32
+    std::int32_t gain_db = gm::wire::codec::readValue<std::int32_t>(__br);
+
+    // field: other_intensity, type: UInt32
+    std::uint32_t other_intensity = gm::wire::codec::readValue<std::uint32_t>(__br);
+
+    // field: other_gain_db, type: Int32
+    std::int32_t other_gain_db = gm::wire::codec::readValue<std::int32_t>(__br);
+
+    steam_input_trigger_simple_haptic_event(input_handle, location, intensity, gain_db, other_intensity, other_gain_db);
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_input_trigger_haptic_pulse_legacy(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: input_handle, type: UInt64
+    std::uint64_t input_handle = gm::wire::codec::readValue<std::uint64_t>(__br);
+
+    // field: pad, type: enum SteamInputControllerPad
+    gm_enums::SteamInputControllerPad pad = gm::wire::codec::readValue<gm_enums::SteamInputControllerPad>(__br);
+
+    // field: duration_micro_sec, type: UInt32
+    std::uint32_t duration_micro_sec = gm::wire::codec::readValue<std::uint32_t>(__br);
+
+    steam_input_trigger_haptic_pulse_legacy(input_handle, pad, duration_micro_sec);
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_input_trigger_repeated_haptic_pulse_legacy(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: input_handle, type: UInt64
+    std::uint64_t input_handle = gm::wire::codec::readValue<std::uint64_t>(__br);
+
+    // field: pad, type: enum SteamInputControllerPad
+    gm_enums::SteamInputControllerPad pad = gm::wire::codec::readValue<gm_enums::SteamInputControllerPad>(__br);
+
+    // field: duration_micro_sec, type: UInt32
+    std::uint32_t duration_micro_sec = gm::wire::codec::readValue<std::uint32_t>(__br);
+
+    // field: off_micro_sec, type: UInt32
+    std::uint32_t off_micro_sec = gm::wire::codec::readValue<std::uint32_t>(__br);
+
+    // field: repeat, type: UInt32
+    std::uint32_t repeat = gm::wire::codec::readValue<std::uint32_t>(__br);
+
+    // field: flags, type: UInt32
+    std::uint32_t flags = gm::wire::codec::readValue<std::uint32_t>(__br);
+
+    steam_input_trigger_repeated_haptic_pulse_legacy(input_handle, pad, duration_micro_sec, off_micro_sec, repeat, flags);
+    return 0;
+}
+
 GMEXPORT double __EXT_NATIVE__steam_input_get_action_origin_from_xbox_origin(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length)
 {
     gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};

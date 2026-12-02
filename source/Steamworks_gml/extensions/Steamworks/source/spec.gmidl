@@ -3387,6 +3387,27 @@ enum SteamInputConfigurationEnable
     Switch = 8,
 }
 
+// From EControllerHapticLocation - used by steam_input_trigger_simple_haptic_event
+[global, bind = typed_gml]
+enum SteamInputHapticLocation
+{
+    Left = 1,
+    Right = 2,
+    Both = 3,
+}
+
+// From ESteamControllerPad - used by the legacy haptic pulse functions
+[global, bind = typed_gml]
+enum SteamInputControllerPad
+{
+    Left = 0,
+    Right = 1,
+    Both = 2,
+    GripLeft = 3,
+    GripRight = 4,
+    GripBoth = 5,
+}
+
 // From ESteamInputType - returned by steam_input_get_input_type_for_handle
 [global, bind = typed_gml]
 enum SteamInputType
@@ -4320,6 +4341,18 @@ function steam_input_trigger_vibration([type_hint=uint64] input_handle: gmval, l
 // TriggerVibrationExtended
 [global, bind = typed_gml]
 function steam_input_trigger_vibration_extended([type_hint=uint64] input_handle: gmval, left_speed: uint32, right_speed: uint32, left_trigger_speed: uint32, right_trigger_speed: uint32): unit;
+
+// TriggerSimpleHapticEvent
+[global, bind = typed_gml]
+function steam_input_trigger_simple_haptic_event([type_hint=uint64] input_handle: gmval, [type_hint=`SteamInputHapticLocation`] location: gmval, intensity: uint32, gain_db: int32, other_intensity: uint32, other_gain_db: int32): unit;
+
+// Legacy_TriggerHapticPulse
+[global, bind = typed_gml]
+function steam_input_trigger_haptic_pulse_legacy([type_hint=uint64] input_handle: gmval, [type_hint=`SteamInputControllerPad`] pad: gmval, duration_micro_sec: uint32): unit;
+
+// Legacy_TriggerRepeatedHapticPulse
+[global, bind = typed_gml]
+function steam_input_trigger_repeated_haptic_pulse_legacy([type_hint=uint64] input_handle: gmval, [type_hint=`SteamInputControllerPad`] pad: gmval, duration_micro_sec: uint32, off_micro_sec: uint32, repeat: uint32, flags: uint32): unit;
 
 // GetActionOriginFromXboxOrigin
 [global, bind = typed_gml, type_hint=`SteamInputActionOrigin`]

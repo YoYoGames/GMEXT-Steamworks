@@ -789,6 +789,23 @@ namespace gm_enums
         Switch = 8
     };
 
+    enum class SteamInputHapticLocation : std::int64_t
+    {
+        Left = 1,
+        Right = 2,
+        Both = 3
+    };
+
+    enum class SteamInputControllerPad : std::int64_t
+    {
+        Left = 0,
+        Right = 1,
+        Both = 2,
+        GripLeft = 3,
+        GripRight = 4,
+        GripBoth = 5
+    };
+
     enum class SteamInputType : std::int64_t
     {
         Unknown = 0,
@@ -7077,6 +7094,9 @@ bool steam_input_shutdown();
 void steam_input_stop_analog_action_momentum(std::uint64_t input_handle, std::uint64_t analog_action_handle);
 void steam_input_trigger_vibration(std::uint64_t input_handle, std::uint32_t left_speed, std::uint32_t right_speed);
 void steam_input_trigger_vibration_extended(std::uint64_t input_handle, std::uint32_t left_speed, std::uint32_t right_speed, std::uint32_t left_trigger_speed, std::uint32_t right_trigger_speed);
+void steam_input_trigger_simple_haptic_event(std::uint64_t input_handle, gm_enums::SteamInputHapticLocation location, std::uint32_t intensity, std::int32_t gain_db, std::uint32_t other_intensity, std::int32_t other_gain_db);
+void steam_input_trigger_haptic_pulse_legacy(std::uint64_t input_handle, gm_enums::SteamInputControllerPad pad, std::uint32_t duration_micro_sec);
+void steam_input_trigger_repeated_haptic_pulse_legacy(std::uint64_t input_handle, gm_enums::SteamInputControllerPad pad, std::uint32_t duration_micro_sec, std::uint32_t off_micro_sec, std::uint32_t repeat, std::uint32_t flags);
 gm_enums::SteamInputActionOrigin steam_input_get_action_origin_from_xbox_origin(std::uint64_t input_handle, gm_enums::SteamInputXboxOrigin origin);
 gm_enums::SteamInputActionOrigin steam_input_translate_action_origin(gm_enums::SteamInputType destination_input_type, gm_enums::SteamInputActionOrigin source_origin);
 std::optional<gm_structs::SteamInputDeviceBindingRevision> steam_input_get_device_binding_revision(std::uint64_t input_handle);

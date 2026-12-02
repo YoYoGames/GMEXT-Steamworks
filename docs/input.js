@@ -491,6 +491,53 @@
  */
 
 /**
+ * @function steam_input_trigger_simple_haptic_event
+ * @description > **Steamworks Function**: [ISteamInput::TriggerSimpleHapticEvent](https://partner.steamgames.com/doc/api/ISteamInput#TriggerSimpleHapticEvent)
+ *
+ * This function sends a short haptic pulse to the left, right or both haptic actuators of a controller that has them: the Steam Deck and the Steam Controller. Other controllers ignore it; use ${function.steam_input_trigger_vibration} for rumble on those.
+ *
+ * @param {Real} input_handle The handle of the controller to affect.
+ * @param {Enum.SteamInputHapticLocation} location Which actuator to pulse: `Left`, `Right` or `Both`.
+ * @param {Real} intensity The intensity of the pulse on the chosen side, from 0 to 255.
+ * @param {Real} gain_db The gain, in decibels, from -128 to 127. 0 leaves the intensity as it is.
+ * @param {Real} other_intensity The intensity on the other side, when `location` is `Both`, from 0 to 255.
+ * @param {Real} other_gain_db The gain on the other side, in decibels, from -128 to 127.
+ * @example
+ * ```gml
+ * steam_input_trigger_simple_haptic_event(controller, SteamInputHapticLocation.Both, 200, 0, 200, 0);
+ * ```
+ * The above code sends a click to both actuators of a Steam Deck or Steam Controller.
+ * @function_end
+ */
+
+/**
+ * @function steam_input_trigger_haptic_pulse_legacy
+ * @description > **Steamworks Function**: [ISteamInput::Legacy_TriggerHapticPulse](https://partner.steamgames.com/doc/api/ISteamInput#Legacy_TriggerHapticPulse)
+ *
+ * This function sends a single haptic pulse to one pad of a Steam Controller, using Steam's older haptics call. To approximate rumble, use ${function.steam_input_trigger_vibration} instead.
+ *
+ * @param {Real} input_handle The handle of the controller to affect.
+ * @param {Enum.SteamInputControllerPad} pad The pad or grip to pulse.
+ * @param {Real} duration_micro_sec How long the pulse lasts, in microseconds, up to 65535.
+ * @function_end
+ */
+
+/**
+ * @function steam_input_trigger_repeated_haptic_pulse_legacy
+ * @description > **Steamworks Function**: [ISteamInput::Legacy_TriggerRepeatedHapticPulse](https://partner.steamgames.com/doc/api/ISteamInput#Legacy_TriggerRepeatedHapticPulse)
+ *
+ * This function sends a repeated haptic pulse to one pad of a Steam Controller: on for `duration_micro_sec`, off for `off_micro_sec`, `repeat` times.
+ *
+ * @param {Real} input_handle The handle of the controller to affect.
+ * @param {Enum.SteamInputControllerPad} pad The pad or grip to pulse.
+ * @param {Real} duration_micro_sec How long each pulse lasts, in microseconds, up to 65535.
+ * @param {Real} off_micro_sec The gap between pulses, in microseconds, up to 65535.
+ * @param {Real} repeat How many times to pulse, up to 65535.
+ * @param {Real} flags Reserved by Steam; pass 0.
+ * @function_end
+ */
+
+/**
  * @function steam_input_get_action_origin_from_xbox_origin
  * @description > **Steamworks Function**: [ISteamInput::GetActionOriginFromXboxOrigin](https://partner.steamgames.com/doc/api/ISteamInput#GetActionOriginFromXboxOrigin)
  *
@@ -745,6 +792,33 @@
  * @member Xbox Xbox controllers.
  * @member Generic Generic controllers.
  * @member Switch Nintendo Switch controllers.
+ * @enum_end
+ */
+
+/**
+ * @enum SteamInputHapticLocation
+ * @description > **Steamworks Enum**: [EControllerHapticLocation](https://partner.steamgames.com/doc/api/ISteamInput#EControllerHapticLocation)
+ * 
+ * This enum holds the haptic actuators ${function.steam_input_trigger_simple_haptic_event} can pulse.
+ * 
+ * @member Left The left actuator.
+ * @member Right The right actuator.
+ * @member Both Both actuators.
+ * @enum_end
+ */
+
+/**
+ * @enum SteamInputControllerPad
+ * @description > **Steamworks Enum**: [ESteamControllerPad](https://partner.steamgames.com/doc/api/ISteamInput#ESteamControllerPad)
+ * 
+ * This enum holds the pads and grips of a Steam Controller that the legacy haptic pulse functions can target.
+ * 
+ * @member Left The left pad.
+ * @member Right The right pad.
+ * @member Both Both pads.
+ * @member GripLeft The left grip.
+ * @member GripRight The right grip.
+ * @member GripBoth Both grips.
  * @enum_end
  */
 

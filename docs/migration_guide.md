@@ -9,7 +9,7 @@ Version 3 of the extension is a rewrite. The functions are named after the Steam
 - the 2.x constants and where they went;
 - a table for every 2.x function, giving its 3.x replacement or saying it was removed or is coming back.
 
-[[Note: The tables cover all 346 functions of 2.2.3. 11 of them have no 3.x version yet and are marked **Returning in 3.1.0** or **Returning in 3.2.0**. If your game needs one of them, stay on 2.2.x until that release.]]
+[[Note: The tables cover all 346 functions of 2.2.3. 8 of them have no 3.x version yet and are marked **Returning in 3.1.0** or **Returning in 3.2.0**. If your game needs one of them, stay on 2.2.x until that release.]]
 
 If you're porting from 2.2.2 or earlier: 2.2.3 removed 13 `steam_net_sockets_*` functions for dedicated servers, fake IPs and relay tickets, which never worked. They aren't in 3.x either, and the tables don't list them. Dedicated servers aren't supported.
 
@@ -347,7 +347,10 @@ The above code finds the leaderboard once and keeps its handle, which the other 
 | `steam_input_sce_pad_trigger_effect_mode_*` | `SteamInputTriggerEffectMode` |
 | `steam_input_handle_all_controllers` | None: pass the controller handle |
 | `steam_input_configuration_enable_*` | `SteamInputConfigurationEnable` (from 3.1.0) |
-| `steam_input_controller_haptic_*`, `steam_input_steam_controller_pad_*`, `steam_input_action_event_*` | **Returning in 3.1.0** with the functions that use them |
+| `steam_input_controller_haptic_location_*` | `SteamInputHapticLocation` (from 3.1.0) |
+| `steam_input_controller_haptic_type_*` | None: no function in the Steamworks SDK 1.65 takes a haptic type |
+| `steam_input_steam_controller_pad_*` | `SteamInputControllerPad` (from 3.1.0) |
+| `steam_input_action_event_*` | **Returning in 3.1.0** with the functions that use them |
 | `steam_local_file_change_*`, `steam_local_file_path_type_*` | **Returning in 3.1.0** with the functions that use them |
 | `steam_net_connection_state_*` | `SteamNetworkingConnectionState` |
 | `steam_net_connection_end_*` | `SteamNetworkingConnectionEnd` |
@@ -718,10 +721,10 @@ Every function of 2.2.3, grouped as in the 2.x documentation. Where a 3.x functi
 | `steam_input_get_motion_data` | ${function.steam_input_get_motion_data} |  |
 | `steam_input_trigger_vibration` | ${function.steam_input_trigger_vibration} |  |
 | `steam_input_trigger_vibration_extended` | ${function.steam_input_trigger_vibration_extended} |  |
-| `steam_input_trigger_simple_haptic_event` | - | **Returning in 3.1.0** |
+| `steam_input_trigger_simple_haptic_event` | ${function.steam_input_trigger_simple_haptic_event} | From 3.1.0. The location is a `SteamInputHapticLocation` |
 | `steam_input_set_led_color` | ${function.steam_input_set_led_color} |  |
-| `steam_input_trigger_haptic_pulse_legacy` | - | **Returning in 3.1.0** |
-| `steam_input_trigger_repeated_haptic_pulse_legacy` | - | **Returning in 3.1.0** |
+| `steam_input_trigger_haptic_pulse_legacy` | ${function.steam_input_trigger_haptic_pulse_legacy} | From 3.1.0. The pad is a `SteamInputControllerPad` |
+| `steam_input_trigger_repeated_haptic_pulse_legacy` | ${function.steam_input_trigger_repeated_haptic_pulse_legacy} | From 3.1.0. The pad is a `SteamInputControllerPad` |
 | `steam_input_show_binding_panel` | ${function.steam_input_show_binding_panel} |  |
 | `steam_input_get_input_type_for_handle` | ${function.steam_input_get_input_type_for_handle} |  |
 | `steam_input_get_controller_for_gamepad_index` | ${function.steam_input_get_controller_for_gamepad_index} |  |

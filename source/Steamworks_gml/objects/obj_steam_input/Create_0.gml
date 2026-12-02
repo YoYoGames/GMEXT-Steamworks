@@ -2,6 +2,7 @@
 // Feather disable GM2017
 
 controllers = []
+select_was_down = {}
 
 /// @description Correctly pre-allocates an empty param struct that you can edit without allocating anything extra.
 ///
