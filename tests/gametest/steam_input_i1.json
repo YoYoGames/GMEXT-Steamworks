@@ -48,7 +48,7 @@
   },
   {
    "id": "new_data",
-   "src": "var v = steam_input_new_data_available();\nreturn is_bool(v) || is_numeric(v) ? 1 : 0;"
+   "src": "// The binding returns a Real: 1 or 0\nvar v = steam_input_new_data_available();\nreturn (v == 0 || v == 1) ? 1 : 0;"
   },
   {
    "id": "wait_for_data",
@@ -140,7 +140,7 @@
    "frame": 70,
    "assert": {
     "id": "new_data",
-    "name": "steam_input_new_data_available returns a boolean",
+    "name": "steam_input_new_data_available returns 0 or 1",
     "expect": 1
    }
   },
