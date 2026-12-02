@@ -246,6 +246,141 @@
  */
 
 /**
+ * @function steam_input_get_string_for_digital_action_name
+ * @description > **Steamworks Function**: [ISteamInput::GetStringForDigitalActionName](https://partner.steamgames.com/doc/api/ISteamInput#GetStringForDigitalActionName)
+ *
+ * This function returns the localised name (in Steam's language) of a digital action, as the player sees it in the binding panel. It returns `undefined` if Steam isn't initialised. For a handle Steam doesn't know, it returns an empty string.
+ *
+ * [[Note: Action handles only resolve once a controller and a configuration for it are loaded. See ${function.steam_input_get_digital_action_handle}.]]
+ *
+ * @param {Real} digital_action_handle The handle of the digital action, from ${function.steam_input_get_digital_action_handle}.
+ * @returns {String}
+ * @function_end
+ */
+
+/**
+ * @function steam_input_get_string_for_analog_action_name
+ * @description > **Steamworks Function**: [ISteamInput::GetStringForAnalogActionName](https://partner.steamgames.com/doc/api/ISteamInput#GetStringForAnalogActionName)
+ *
+ * This function returns the localised name (in Steam's language) of an analog action, as the player sees it in the binding panel. It returns `undefined` if Steam isn't initialised. For a handle Steam doesn't know, it returns an empty string.
+ *
+ * @param {Real} analog_action_handle The handle of the analog action, from ${function.steam_input_get_analog_action_handle}.
+ * @returns {String}
+ * @function_end
+ */
+
+/**
+ * @function steam_input_get_glyph_for_action_origin_legacy
+ * @description > **Steamworks Function**: [ISteamInput::GetGlyphForActionOrigin_Legacy](https://partner.steamgames.com/doc/api/ISteamInput#GetGlyphForActionOrigin_Legacy)
+ *
+ * This function returns the path to an older, Big Picture Mode-style PNG glyph for an action origin, or `undefined` if there is none. For current glyphs, use ${function.steam_input_get_glyph_png_for_action_origin} or ${function.steam_input_get_glyph_svg_for_action_origin}.
+ *
+ * The path is a file in the Steam client's install folder. The extension adds it to the runner's file whitelist, read-only, so `sprite_add` and the `file_*` functions can open it. On macOS and Linux it's returned as a plain absolute path.
+ *
+ * @param {Enum.SteamInputActionOrigin} origin The action origin to get the glyph for.
+ * @returns {String}
+ * @example
+ * ```gml
+ * var _path = steam_input_get_glyph_for_action_origin_legacy(SteamInputActionOrigin.XBoxOne_A);
+ * if (!is_undefined(_path))
+ * {
+ *     glyph_sprite = sprite_add(_path, 1, false, false, 0, 0);
+ * }
+ * ```
+ * The above code loads the legacy glyph for the Xbox One A button as a sprite.
+ * @function_end
+ */
+
+/**
+ * @function steam_input_get_string_for_xbox_origin
+ * @description > **Steamworks Function**: [ISteamInput::GetStringForXboxOrigin](https://partner.steamgames.com/doc/api/ISteamInput#GetStringForXboxOrigin)
+ *
+ * This function returns the localised name (in Steam's language) of an Xbox controller origin, such as "A Button", or `undefined` if Steam isn't initialised. It's for games that read Xbox controllers directly rather than through Steam Input actions.
+ *
+ * @param {Enum.SteamInputXboxOrigin} origin The Xbox controller origin to get the name of.
+ * @returns {String}
+ * @function_end
+ */
+
+/**
+ * @function steam_input_get_glyph_for_xbox_origin
+ * @description > **Steamworks Function**: [ISteamInput::GetGlyphForXboxOrigin](https://partner.steamgames.com/doc/api/ISteamInput#GetGlyphForXboxOrigin)
+ *
+ * This function returns the path to the on-screen glyph for an Xbox controller origin, or `undefined` if there is none. To show glyphs that follow the player's own controller and bindings, translate the origin with ${function.steam_input_get_action_origin_from_xbox_origin} and use ${function.steam_input_get_glyph_png_for_action_origin} instead.
+ *
+ * The path is a file in the Steam client's install folder. The extension adds it to the runner's file whitelist, read-only, so `sprite_add` and the `file_*` functions can open it. On macOS and Linux it's returned as a plain absolute path.
+ *
+ * @param {Enum.SteamInputXboxOrigin} origin The Xbox controller origin to get the glyph for.
+ * @returns {String}
+ * @example
+ * ```gml
+ * var _name = steam_input_get_string_for_xbox_origin(SteamInputXboxOrigin.A);
+ * var _path = steam_input_get_glyph_for_xbox_origin(SteamInputXboxOrigin.A);
+ * if (!is_undefined(_path))
+ * {
+ *     a_sprite = sprite_add(_path, 1, false, false, 0, 0);
+ * }
+ * ```
+ * The above code shows the A button's name and glyph, for a game that reads Xbox controllers directly.
+ * @function_end
+ */
+
+/**
+ * @function steam_input_set_input_action_manifest_file_path
+ * @description > **Steamworks Function**: [ISteamInput::SetInputActionManifestFilePath](https://partner.steamgames.com/doc/api/ISteamInput#SetInputActionManifestFilePath)
+ *
+ * This function tells Steam where the game's Input Action Manifest file is: the file that lists the game's in-game actions and the official configurations it bundles. It's for games that ship their Steam Input configurations in the game's own files instead of on the Steam Workshop. Call it after ${function.steam_input_init}.
+ *
+ * The path must be absolute. For a file in the game's included files, use `working_directory + "my_manifest.vdf"`. The function returns `true` if Steam accepted the file. If it returns `false`, ${function.steam_api_last_error} says why.
+ *
+ * @param {String} path The absolute path of the Input Action Manifest file.
+ * @returns {Boolean}
+ * @function_end
+ */
+
+/**
+ * @function steam_input_get_session_input_configuration_settings
+ * @description > **Steamworks Function**: [ISteamInput::GetSessionInputConfigurationSettings](https://partner.steamgames.com/doc/api/ISteamInput#GetSessionInputConfigurationSettings)
+ *
+ * This function returns which kinds of controller Steam Input is turned on for in this session, as a bitmask of ${constant.SteamInputConfigurationEnable} values. These come from the game's Steam Input settings on the Steamworks partner site, which the player can override, so they may not match the game's defaults.
+ *
+ * Use it to decide whether to read a controller through Steam Input or through GameMaker's `gamepad_*` functions.
+ *
+ * @returns {Enum.SteamInputConfigurationEnable}
+ * @example
+ * ```gml
+ * var _enabled = steam_input_get_session_input_configuration_settings();
+ * use_steam_input_for_playstation = (_enabled & SteamInputConfigurationEnable.Playstation) != 0;
+ * ```
+ * The above code checks whether Steam Input is turned on for PlayStation controllers.
+ * @function_end
+ */
+
+/**
+ * @function steam_input_wait_for_data
+ * @description > **Steamworks Function**: [ISteamInput::BWaitForData](https://partner.steamgames.com/doc/api/ISteamInput#BWaitForData)
+ *
+ * This function waits until Steam has new controller data, and returns `true` if it arrived before the timeout or `false` if it didn't. Steam meant it for games that read input on a thread of their own. A GameMaker game reads input in its events, so ${function.steam_input_new_data_available} is usually the better fit.
+ *
+ * [[Warning: It blocks the game while it waits, so the game freezes for up to `timeout_ms` milliseconds, or until data arrives if `wait_forever` is `true`. Don't call it with `wait_forever` set to `true` from a normal event.]]
+ *
+ * @param {Boolean} wait_forever Whether to wait with no time limit.
+ * @param {Real} timeout_ms The longest time to wait, in milliseconds, when `wait_forever` is `false`.
+ * @returns {Boolean}
+ * @function_end
+ */
+
+/**
+ * @function steam_input_new_data_available
+ * @description > **Steamworks Function**: [ISteamInput::BNewDataAvailable](https://partner.steamgames.com/doc/api/ISteamInput#BNewDataAvailable)
+ *
+ * This function returns `true` if Steam has received new controller data since the action data was last read with ${function.steam_input_get_digital_action_data} or ${function.steam_input_get_analog_action_data}. The data is only updated by ${function.steam_input_run_frame} or ${function.steam_api_run_callbacks}, so call one of those first.
+ *
+ * @returns {Boolean}
+ * @function_end
+ */
+
+/**
  * @function steam_input_init
  * @description > **Steamworks Function**: [ISteamInput::Init](https://partner.steamgames.com/doc/api/ISteamInput#Init)
  *
@@ -596,6 +731,20 @@
  * @member Dark White detail/borders on a black background.
  * @member NeutralColorABXY ABXY Buttons will match the base style colour instead of their normal associated colour.
  * @member SolidABXY ABXY Buttons will have a solid fill.
+ * @enum_end
+ */
+
+/**
+ * @enum SteamInputConfigurationEnable
+ * @description > **Steamworks Enum**: [ESteamInputConfigurationEnableType](https://partner.steamgames.com/doc/api/ISteamInput#ESteamInputConfigurationEnableType)
+ * 
+ * This enum holds the kinds of controller that Steam Input can be turned on for. ${function.steam_input_get_session_input_configuration_settings} returns a bitmask of these values.
+ * 
+ * @member None Steam Input isn't turned on for any kind of controller.
+ * @member Playstation PlayStation controllers.
+ * @member Xbox Xbox controllers.
+ * @member Generic Generic controllers.
+ * @member Switch Nintendo Switch controllers.
  * @enum_end
  */
 

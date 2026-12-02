@@ -9,7 +9,7 @@ Version 3 of the extension is a rewrite. The functions are named after the Steam
 - the 2.x constants and where they went;
 - a table for every 2.x function, giving its 3.x replacement or saying it was removed or is coming back.
 
-[[Note: The tables cover all 346 functions of 2.2.3. 20 of them have no 3.x version yet and are marked **Returning in 3.1.0** or **Returning in 3.2.0**. If your game needs one of them, stay on 2.2.x until that release.]]
+[[Note: The tables cover all 346 functions of 2.2.3. 11 of them have no 3.x version yet and are marked **Returning in 3.1.0** or **Returning in 3.2.0**. If your game needs one of them, stay on 2.2.x until that release.]]
 
 If you're porting from 2.2.2 or earlier: 2.2.3 removed 13 `steam_net_sockets_*` functions for dedicated servers, fake IPs and relay tickets, which never worked. They aren't in 3.x either, and the tables don't list them. Dedicated servers aren't supported.
 
@@ -346,7 +346,8 @@ The above code finds the leaderboard once and keeps its handle, which the other 
 | `steam_input_led_flag_*` | `SteamInputControllerLEDFlag` |
 | `steam_input_sce_pad_trigger_effect_mode_*` | `SteamInputTriggerEffectMode` |
 | `steam_input_handle_all_controllers` | None: pass the controller handle |
-| `steam_input_controller_haptic_*`, `steam_input_steam_controller_pad_*`, `steam_input_configuration_enable_*`, `steam_input_action_event_*` | **Returning in 3.1.0** with the functions that use them |
+| `steam_input_configuration_enable_*` | `SteamInputConfigurationEnable` (from 3.1.0) |
+| `steam_input_controller_haptic_*`, `steam_input_steam_controller_pad_*`, `steam_input_action_event_*` | **Returning in 3.1.0** with the functions that use them |
 | `steam_local_file_change_*`, `steam_local_file_path_type_*` | **Returning in 3.1.0** with the functions that use them |
 | `steam_net_connection_state_*` | `SteamNetworkingConnectionState` |
 | `steam_net_connection_end_*` | `SteamNetworkingConnectionEnd` |
@@ -687,10 +688,10 @@ Every function of 2.2.3, grouped as in the 2.x documentation. Where a 3.x functi
 |---|---|---|
 | `steam_input_init` | ${function.steam_input_init} |  |
 | `steam_input_shutdown` | ${function.steam_input_shutdown} |  |
-| `steam_input_set_input_action_manifest_file_path` | - | **Returning in 3.1.0** |
+| `steam_input_set_input_action_manifest_file_path` | ${function.steam_input_set_input_action_manifest_file_path} | From 3.1.0. The path must be absolute |
 | `steam_input_run_frame` | ${function.steam_input_run_frame} |  |
-| `steam_input_wait_for_data` | - | **Returning in 3.1.0** |
-| `steam_input_new_data_available` | - | **Returning in 3.1.0** |
+| `steam_input_wait_for_data` | ${function.steam_input_wait_for_data} | From 3.1.0. It blocks the game while it waits |
+| `steam_input_new_data_available` | ${function.steam_input_new_data_available} | From 3.1.0 |
 | `steam_input_get_connected_controllers` | ${function.steam_input_get_connected_controllers} |  |
 | `steam_input_enable_device_callbacks` | - | **Returning in 3.1.0** |
 | `steam_input_enable_action_event_callbacks` | - | **Returning in 3.1.0** |
@@ -704,15 +705,15 @@ Every function of 2.2.3, grouped as in the 2.x documentation. Where a 3.x functi
 | `steam_input_get_digital_action_handle` | ${function.steam_input_get_digital_action_handle} |  |
 | `steam_input_get_digital_action_data` | ${function.steam_input_get_digital_action_data} |  |
 | `steam_input_get_digital_action_origins` | ${function.steam_input_get_digital_action_origins} |  |
-| `steam_input_get_string_for_digital_action_name` | - | **Returning in 3.1.0** |
+| `steam_input_get_string_for_digital_action_name` | ${function.steam_input_get_string_for_digital_action_name} | From 3.1.0 |
 | `steam_input_get_analog_action_handle` | ${function.steam_input_get_analog_action_handle} |  |
 | `steam_input_get_analog_action_data` | ${function.steam_input_get_analog_action_data} |  |
 | `steam_input_get_analog_action_origins` | ${function.steam_input_get_analog_action_origins} |  |
 | `steam_input_get_glyph_png_for_action_origin` | ${function.steam_input_get_glyph_png_for_action_origin} |  |
 | `steam_input_get_glyph_svg_for_action_origin` | ${function.steam_input_get_glyph_svg_for_action_origin} |  |
-| `steam_input_get_glyph_for_action_origin_legacy` | - | **Returning in 3.1.0** |
+| `steam_input_get_glyph_for_action_origin_legacy` | ${function.steam_input_get_glyph_for_action_origin_legacy} | From 3.1.0 |
 | `steam_input_get_string_for_action_origin` | ${function.steam_input_get_string_for_action_origin} |  |
-| `steam_input_get_string_for_analog_action_name` | - | **Returning in 3.1.0** |
+| `steam_input_get_string_for_analog_action_name` | ${function.steam_input_get_string_for_analog_action_name} | From 3.1.0 |
 | `steam_input_stop_analog_action_momentum` | ${function.steam_input_stop_analog_action_momentum} |  |
 | `steam_input_get_motion_data` | ${function.steam_input_get_motion_data} |  |
 | `steam_input_trigger_vibration` | ${function.steam_input_trigger_vibration} |  |
@@ -725,13 +726,13 @@ Every function of 2.2.3, grouped as in the 2.x documentation. Where a 3.x functi
 | `steam_input_get_input_type_for_handle` | ${function.steam_input_get_input_type_for_handle} |  |
 | `steam_input_get_controller_for_gamepad_index` | ${function.steam_input_get_controller_for_gamepad_index} |  |
 | `steam_input_get_gamepad_index_for_controller` | ${function.steam_input_get_gamepad_index_for_controller} |  |
-| `steam_input_get_string_for_xbox_origin` | - | **Returning in 3.1.0** |
-| `steam_input_get_glyph_for_xbox_origin` | - | **Returning in 3.1.0** |
+| `steam_input_get_string_for_xbox_origin` | ${function.steam_input_get_string_for_xbox_origin} | From 3.1.0 |
+| `steam_input_get_glyph_for_xbox_origin` | ${function.steam_input_get_glyph_for_xbox_origin} | From 3.1.0 |
 | `steam_input_get_action_origin_from_xbox_origin` | ${function.steam_input_get_action_origin_from_xbox_origin} |  |
 | `steam_input_translate_action_origin` | ${function.steam_input_translate_action_origin} |  |
 | `steam_input_get_device_binding_revision` | ${function.steam_input_get_device_binding_revision} |  |
 | `steam_input_get_remote_play_session_id` | ${function.steam_input_get_remote_play_session_id} |  |
-| `steam_input_get_session_input_configuration_settings` | - | **Returning in 3.1.0** |
+| `steam_input_get_session_input_configuration_settings` | ${function.steam_input_get_session_input_configuration_settings} | From 3.1.0. Returns a bitmask of `SteamInputConfigurationEnable` |
 | `steam_input_set_dualsense_trigger_effect` | ${function.steam_input_set_dualsense_trigger_effect} |  |
 
 ## Utilities

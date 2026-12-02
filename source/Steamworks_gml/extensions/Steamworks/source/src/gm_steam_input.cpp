@@ -443,6 +443,133 @@ std::optional<std::string> steam_input_get_string_for_action_origin(gm_enums::St
     return p ? std::optional<std::string>(p) : std::nullopt;
 }
 
+std::optional<std::string> steam_input_get_string_for_digital_action_name(std::uint64_t digital_action_handle)
+{
+    STEAM_GUARD_RET(std::nullopt);
+
+    ISteamInput* s = steam_input_iface();
+    if (!s)
+        return std::nullopt;
+
+    const char* p = s->GetStringForDigitalActionName((InputDigitalActionHandle_t)digital_action_handle);
+    return p ? std::optional<std::string>(p) : std::nullopt;
+}
+
+std::optional<std::string> steam_input_get_string_for_analog_action_name(std::uint64_t analog_action_handle)
+{
+    STEAM_GUARD_RET(std::nullopt);
+
+    ISteamInput* s = steam_input_iface();
+    if (!s)
+        return std::nullopt;
+
+    const char* p = s->GetStringForAnalogActionName((InputAnalogActionHandle_t)analog_action_handle);
+    return p ? std::optional<std::string>(p) : std::nullopt;
+}
+
+std::optional<std::string> steam_input_get_glyph_for_action_origin_legacy(gm_enums::SteamInputActionOrigin origin)
+{
+    STEAM_GUARD_RET(std::nullopt);
+
+    ISteamInput* s = steam_input_iface();
+    if (!s)
+        return std::nullopt;
+
+    const char* p = s->GetGlyphForActionOrigin_Legacy((EInputActionOrigin)(int)origin);
+    if (!p || !*p)
+        return std::nullopt;
+    // A file in the Steam install, outside the sandbox, as for the PNG and SVG glyphs
+    std::string path = steam_input_glyph_path(p);
+    gm::files::AllowFile(path.c_str(), gm::files::Access::Read);
+    return path;
+}
+
+std::optional<std::string> steam_input_get_string_for_xbox_origin(gm_enums::SteamInputXboxOrigin origin)
+{
+    STEAM_GUARD_RET(std::nullopt);
+
+    ISteamInput* s = steam_input_iface();
+    if (!s)
+        return std::nullopt;
+
+    const char* p = s->GetStringForXboxOrigin((EXboxOrigin)(int)origin);
+    return p ? std::optional<std::string>(p) : std::nullopt;
+}
+
+std::optional<std::string> steam_input_get_glyph_for_xbox_origin(gm_enums::SteamInputXboxOrigin origin)
+{
+    STEAM_GUARD_RET(std::nullopt);
+
+    ISteamInput* s = steam_input_iface();
+    if (!s)
+        return std::nullopt;
+
+    const char* p = s->GetGlyphForXboxOrigin((EXboxOrigin)(int)origin);
+    if (!p || !*p)
+        return std::nullopt;
+    std::string path = steam_input_glyph_path(p);
+    gm::files::AllowFile(path.c_str(), gm::files::Access::Read);
+    return path;
+}
+
+bool steam_input_set_input_action_manifest_file_path(std::string_view path)
+{
+    STEAM_GUARD_RET(false);
+
+    ISteamInput* s = steam_input_iface();
+    if (!s)
+        return false;
+
+    std::string p(path);
+    if (p.empty())
+    {
+        steam_set_last_error("steam_input_set_input_action_manifest_file_path: the path is empty.");
+        return false;
+    }
+    if (!s->SetInputActionManifestFilePath(p.c_str()))
+    {
+        steam_set_last_error("steam_input_set_input_action_manifest_file_path: Steam didn't accept '" + p
+                             + "' (it needs the absolute path of an existing action manifest file).");
+        return false;
+    }
+    steam_clear_last_error();
+    return true;
+}
+
+gm_enums::SteamInputConfigurationEnable steam_input_get_session_input_configuration_settings()
+{
+    STEAM_GUARD_RET(gm_enums::SteamInputConfigurationEnable::None);
+
+    ISteamInput* s = steam_input_iface();
+    if (!s)
+        return gm_enums::SteamInputConfigurationEnable::None;
+
+    // A bitmask of ESteamInputConfigurationEnableType values
+    return static_cast<gm_enums::SteamInputConfigurationEnable>((int)s->GetSessionInputConfigurationSettings());
+}
+
+bool steam_input_wait_for_data(bool wait_forever, std::uint32_t timeout_ms)
+{
+    STEAM_GUARD_RET(false);
+
+    ISteamInput* s = steam_input_iface();
+    if (!s)
+        return false;
+
+    return s->BWaitForData(wait_forever, (uint32)timeout_ms);
+}
+
+bool steam_input_new_data_available()
+{
+    STEAM_GUARD_RET(false);
+
+    ISteamInput* s = steam_input_iface();
+    if (!s)
+        return false;
+
+    return s->BNewDataAvailable();
+}
+
 bool steam_input_init(bool explicitly_call_run_frame)
 {
     STEAM_GUARD_RET(false);
