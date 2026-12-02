@@ -594,10 +594,102 @@
  * @event callback
  * @desc > **Steamworks Callback**: N / A
  *
- * Called once for every controller that connects, with its input handle.
+ * Called once for every controller that connects, with its input handle, during ${function.steam_api_run_callbacks} (or ${function.steam_input_run_frame}). ${function.steam_input_init} turns Steam's device events on, and Steam then queues this for each controller that is already connected. The queued events go to whichever callback is set when they're delivered, so set it before ${function.steam_input_init}, or in the same step, to hear about those controllers. You don't need to call ${function.steam_input_run_frame} for it.
  *
  * @member {Struct.SteamInputDeviceEvent} result The details of the connected controller.
  * @event_end
+ * @function_end
+ */
+
+/**
+ * @function steam_input_set_callback_configuration_loaded
+ * @description > **Steamworks Callback**: [SteamInputConfigurationLoaded_t](https://partner.steamgames.com/doc/api/ISteamInput#SteamInputConfigurationLoaded_t)
+ *
+ * This function sets the function to be called when Steam loads a controller configuration for the game: once for each Steam Input controller, and again each time the game gets focus. It's called during ${function.steam_api_run_callbacks} (or ${function.steam_input_run_frame}). Call ${function.steam_input_clear_callback_configuration_loaded} to stop it.
+ *
+ * @param {Function} callback The function to call.
+ *
+ * @event callback
+ * @desc > **Steamworks Callback**: [SteamInputConfigurationLoaded_t](https://partner.steamgames.com/doc/api/ISteamInput#SteamInputConfigurationLoaded_t)
+ *
+ * Called with the controller and the configuration's details, including whether it uses Steam Input actions, gamepad bindings, or both.
+ *
+ * @member {Struct.SteamInputConfigurationLoaded} result The event's details.
+ * @event_end
+ * @function_end
+ */
+
+/**
+ * @function steam_input_clear_callback_configuration_loaded
+ * @description > **Steamworks Function**: N / A
+ *
+ * This function clears the callback function previously set using ${function.steam_input_set_callback_configuration_loaded}.
+ *
+ * @function_end
+ */
+
+/**
+ * @function steam_input_set_callback_gamepad_slot_change
+ * @description > **Steamworks Callback**: [SteamInputGamepadSlotChange_t](https://partner.steamgames.com/doc/api/ISteamInput#SteamInputGamepadSlotChange_t)
+ *
+ * This function sets the function to be called when a controller that emulates a gamepad (XInput or DirectInput) is given a gamepad slot: on its first input, and when the player reorders controllers in the Steam overlay. On macOS and Linux the slots are shared by every running game. It's called during ${function.steam_api_run_callbacks} (or ${function.steam_input_run_frame}). Call ${function.steam_input_clear_callback_gamepad_slot_change} to stop it.
+ *
+ * @param {Function} callback The function to call.
+ *
+ * @event callback
+ * @desc > **Steamworks Callback**: [SteamInputGamepadSlotChange_t](https://partner.steamgames.com/doc/api/ISteamInput#SteamInputGamepadSlotChange_t)
+ *
+ * Called with the controller, its type, and its old and new gamepad slots (-1 when it doesn't use gamepad bindings).
+ *
+ * @member {Struct.SteamInputGamepadSlotChange} result The event's details.
+ * @event_end
+ * @function_end
+ */
+
+/**
+ * @function steam_input_clear_callback_gamepad_slot_change
+ * @description > **Steamworks Function**: N / A
+ *
+ * This function clears the callback function previously set using ${function.steam_input_set_callback_gamepad_slot_change}.
+ *
+ * @function_end
+ */
+
+/**
+ * @function steam_input_set_callback_action_event
+ * @description > **Steamworks Function**: [ISteamInput::EnableActionEventCallbacks](https://partner.steamgames.com/doc/api/ISteamInput#EnableActionEventCallbacks)
+ *
+ * This function sets the function to be called each time the state of a digital or analog action changes, instead of polling ${function.steam_input_get_digital_action_data} and ${function.steam_input_get_analog_action_data}. Steam calls it directly during ${function.steam_api_run_callbacks} (or ${function.steam_input_run_frame}), for lower latency than its other callbacks. Steam Input must be initialised (${function.steam_input_init}); a callback set before that takes effect when it is. Call ${function.steam_input_clear_callback_action_event} to stop it.
+ *
+ * @param {Function} callback The function to call.
+ *
+ * @event callback
+ * @desc > **Steamworks Callback**: [SteamInputActionEvent_t](https://partner.steamgames.com/doc/api/ISteamInput#SteamInputActionEvent_t)
+ *
+ * Called with the controller, the action's handle and its new state. `event_type` says whether it's a digital action (`state`, `active`) or an analog one (`mode`, `x`, `y`, `active`).
+ *
+ * @member {Struct.SteamInputActionEvent} result The event's details.
+ * @event_end
+ * @example
+ * ```gml
+ * steam_input_set_callback_action_event(function(_e)
+ * {
+ *     if (_e.event_type == SteamInputActionEventType.DigitalAction && _e.action_handle == jump_action && _e.state)
+ *     {
+ *         player_jump(_e.controller_handle);
+ *     }
+ * });
+ * ```
+ * The above code makes a player jump as soon as the jump action is pressed, without polling it each step.
+ * @function_end
+ */
+
+/**
+ * @function steam_input_clear_callback_action_event
+ * @description > **Steamworks Function**: [ISteamInput::EnableActionEventCallbacks](https://partner.steamgames.com/doc/api/ISteamInput#EnableActionEventCallbacks)
+ *
+ * This function clears the callback function previously set using ${function.steam_input_set_callback_action_event}, and tells Steam to stop sending action events.
+ *
  * @function_end
  */
 
@@ -713,6 +805,64 @@
  *
  * @member {Real} controller_handle The controller handle.
  * @struct_end
+ */
+
+/**
+ * @struct SteamInputConfigurationLoaded
+ * @description > **Steamworks Struct**: [SteamInputConfigurationLoaded_t](https://partner.steamgames.com/doc/api/ISteamInput#SteamInputConfigurationLoaded_t)
+ *
+ * This struct is passed to the callback set with ${function.steam_input_set_callback_configuration_loaded}.
+ *
+ * @member {Real} app_id The app ID of the game.
+ * @member {Real} controller_handle The handle of the controller the configuration is for.
+ * @member {Real} mapping_creator The Steam ID of the configuration's author. It can be someone other than the player, for an unmodified community or official configuration.
+ * @member {Real} major_revision The binding revision from the game's In-Game Actions file, as ${function.steam_input_get_device_binding_revision} returns.
+ * @member {Real} minor_revision The minor binding revision.
+ * @member {Boolean} uses_steam_input_api Whether the configuration has any analog or digital actions.
+ * @member {Boolean} uses_gamepad_api Whether the configuration has any XInput bindings.
+ * @struct_end
+ */
+
+/**
+ * @struct SteamInputGamepadSlotChange
+ * @description > **Steamworks Struct**: [SteamInputGamepadSlotChange_t](https://partner.steamgames.com/doc/api/ISteamInput#SteamInputGamepadSlotChange_t)
+ *
+ * This struct is passed to the callback set with ${function.steam_input_set_callback_gamepad_slot_change}.
+ *
+ * @member {Real} app_id The app ID of the game.
+ * @member {Real} controller_handle The handle of the controller.
+ * @member {Enum.SteamInputType} device_type The type of controller, so the game can change its glyph set without another call.
+ * @member {Real} old_gamepad_slot The controller's previous gamepad slot, or -1 if it didn't use gamepad bindings.
+ * @member {Real} new_gamepad_slot The controller's new gamepad slot, or -1 if it doesn't use gamepad bindings.
+ * @struct_end
+ */
+
+/**
+ * @struct SteamInputActionEvent
+ * @description > **Steamworks Struct**: [SteamInputActionEvent_t](https://partner.steamgames.com/doc/api/ISteamInput#SteamInputActionEvent_t)
+ *
+ * This struct is passed to the callback set with ${function.steam_input_set_callback_action_event}.
+ *
+ * @member {Real} controller_handle The handle of the controller.
+ * @member {Enum.SteamInputActionEventType} event_type Whether this is a digital or an analog action.
+ * @member {Real} action_handle The handle of the digital or analog action.
+ * @member {Boolean} state Digital actions: whether the action is pressed.
+ * @member {Enum.SteamInputControllerSourceMode} mode Analog actions: the type of data, as set in the action set.
+ * @member {Real} x Analog actions: the x value.
+ * @member {Real} y Analog actions: the y value.
+ * @member {Boolean} active Whether the action is available in the active action set.
+ * @struct_end
+ */
+
+/**
+ * @enum SteamInputActionEventType
+ * @description > **Steamworks Enum**: [ESteamInputActionEventType](https://partner.steamgames.com/doc/api/ISteamInput#ESteamInputActionEventType)
+ * 
+ * This enum holds the kinds of action event ${function.steam_input_set_callback_action_event} reports.
+ * 
+ * @member DigitalAction A digital action changed state.
+ * @member AnalogAction An analog action changed.
+ * @enum_end
  */
 
 // CONSTANTS

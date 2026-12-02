@@ -34,6 +34,8 @@ inline bool steam_guard_failed();
 
 // Set last error message (overwrite).
 void steam_set_last_error(std::string_view msg);
+// Forgets that Steam Input was initialised; called when the Steam API shuts down (gm_steam_input.cpp)
+void steam_input_reset_state();
 
 void steam_clear_last_error();
 

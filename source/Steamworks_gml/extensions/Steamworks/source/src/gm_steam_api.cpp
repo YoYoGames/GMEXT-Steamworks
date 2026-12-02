@@ -127,6 +127,10 @@ static void steam_api_clear_all_callbacks()
     // input
     steam_input_clear_callback_device_connected();
     steam_input_clear_callback_device_disconnected();
+    steam_input_clear_callback_configuration_loaded();
+    steam_input_clear_callback_gamepad_slot_change();
+    steam_input_clear_callback_action_event();
+    steam_input_reset_state();
 
     // inventory
     steam_inventory_clear_callback_result_ready();

@@ -4411,6 +4411,57 @@ GMEXPORT double __EXT_NATIVE__steam_input_clear_callback_device_disconnected()
     return 0;
 }
 
+GMEXPORT double __EXT_NATIVE__steam_input_set_callback_configuration_loaded(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: callback, type: Function
+    gm::wire::GMFunction callback = gm::wire::codec::readFunction(__br, &__dispatch_queue);
+
+    steam_input_set_callback_configuration_loaded(callback);
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_input_clear_callback_configuration_loaded()
+{
+    steam_input_clear_callback_configuration_loaded();
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_input_set_callback_gamepad_slot_change(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: callback, type: Function
+    gm::wire::GMFunction callback = gm::wire::codec::readFunction(__br, &__dispatch_queue);
+
+    steam_input_set_callback_gamepad_slot_change(callback);
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_input_clear_callback_gamepad_slot_change()
+{
+    steam_input_clear_callback_gamepad_slot_change();
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_input_set_callback_action_event(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: callback, type: Function
+    gm::wire::GMFunction callback = gm::wire::codec::readFunction(__br, &__dispatch_queue);
+
+    steam_input_set_callback_action_event(callback);
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_input_clear_callback_action_event()
+{
+    steam_input_clear_callback_action_event();
+    return 0;
+}
+
 GMEXPORT double __EXT_NATIVE__steam_userstats_get_stat_int(char* stat_name, char* __ret_buffer, double __ret_buffer_length)
 {
     auto&& __result = steam_userstats_get_stat_int(stat_name);
