@@ -870,6 +870,55 @@ void steam_input_trigger_vibration_extended(
     s->TriggerVibrationExtended((InputHandle_t)input_handle, l, r, lt, rt);
 }
 
+static inline std::int8_t clamp_gain_db(std::int32_t v)
+{
+    return (std::int8_t)(v < -128 ? -128 : (v > 127 ? 127 : v));
+}
+
+void steam_input_trigger_simple_haptic_event(std::uint64_t input_handle, gm_enums::SteamInputHapticLocation location,
+                                             std::uint32_t intensity, std::int32_t gain_db,
+                                             std::uint32_t other_intensity, std::int32_t other_gain_db)
+{
+    STEAM_GUARD();
+
+    ISteamInput* s = steam_input_iface();
+    if (!s)
+        return;
+
+    s->TriggerSimpleHapticEvent((InputHandle_t)input_handle, (EControllerHapticLocation)(int)location,
+                                (uint8)clamp_u32(intensity, 0, 255), (char)clamp_gain_db(gain_db),
+                                (uint8)clamp_u32(other_intensity, 0, 255), (char)clamp_gain_db(other_gain_db));
+}
+
+void steam_input_trigger_haptic_pulse_legacy(std::uint64_t input_handle, gm_enums::SteamInputControllerPad pad,
+                                             std::uint32_t duration_micro_sec)
+{
+    STEAM_GUARD();
+
+    ISteamInput* s = steam_input_iface();
+    if (!s)
+        return;
+
+    s->Legacy_TriggerHapticPulse((InputHandle_t)input_handle, (ESteamControllerPad)(int)pad,
+                                 (unsigned short)clamp_u32(duration_micro_sec, 0, 65535));
+}
+
+void steam_input_trigger_repeated_haptic_pulse_legacy(std::uint64_t input_handle, gm_enums::SteamInputControllerPad pad,
+                                                      std::uint32_t duration_micro_sec, std::uint32_t off_micro_sec,
+                                                      std::uint32_t repeat, std::uint32_t flags)
+{
+    STEAM_GUARD();
+
+    ISteamInput* s = steam_input_iface();
+    if (!s)
+        return;
+
+    s->Legacy_TriggerRepeatedHapticPulse((InputHandle_t)input_handle, (ESteamControllerPad)(int)pad,
+                                         (unsigned short)clamp_u32(duration_micro_sec, 0, 65535),
+                                         (unsigned short)clamp_u32(off_micro_sec, 0, 65535),
+                                         (unsigned short)clamp_u32(repeat, 0, 65535), (unsigned int)flags);
+}
+
 gm_enums::SteamInputActionOrigin steam_input_get_action_origin_from_xbox_origin(std::uint64_t input_handle, gm_enums::SteamInputXboxOrigin origin)
 {
     STEAM_GUARD_RET((gm_enums::SteamInputActionOrigin)0);

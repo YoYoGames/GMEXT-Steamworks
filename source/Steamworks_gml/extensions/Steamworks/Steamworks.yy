@@ -6379,6 +6379,60 @@
         },
         {
           "$GMExtensionFunction": "",
+          "%Name": "__steam_input_trigger_simple_haptic_event",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\r\n@param {Real} _arg_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_trigger_simple_haptic_event",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_input_trigger_simple_haptic_event",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_input_trigger_haptic_pulse_legacy",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\r\n@param {Real} _arg_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_trigger_haptic_pulse_legacy",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_input_trigger_haptic_pulse_legacy",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_input_trigger_repeated_haptic_pulse_legacy",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\r\n@param {Real} _arg_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_trigger_repeated_haptic_pulse_legacy",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_input_trigger_repeated_haptic_pulse_legacy",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
           "%Name": "__steam_input_get_action_origin_from_xbox_origin",
           "argCount": 4,
           "args": [
