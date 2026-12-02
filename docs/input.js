@@ -594,7 +594,7 @@
  * @event callback
  * @desc > **Steamworks Callback**: N / A
  *
- * Called once for every controller that connects, with its input handle, during ${function.steam_api_run_callbacks} (or ${function.steam_input_run_frame}). ${function.steam_input_init} turns Steam's device events on, and Steam then sends this for each controller that is already connected; so does setting the callback after ${function.steam_input_init}. You don't need to call ${function.steam_input_run_frame} for it.
+ * Called once for every controller that connects, with its input handle, during ${function.steam_api_run_callbacks} (or ${function.steam_input_run_frame}). ${function.steam_input_init} turns Steam's device events on, and Steam then queues this for each controller that is already connected. The queued events go to whichever callback is set when they're delivered, so set it before ${function.steam_input_init}, or in the same step, to hear about those controllers. You don't need to call ${function.steam_input_run_frame} for it.
  *
  * @member {Struct.SteamInputDeviceEvent} result The details of the connected controller.
  * @event_end

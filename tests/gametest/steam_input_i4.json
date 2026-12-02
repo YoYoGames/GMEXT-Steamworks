@@ -1,7 +1,7 @@
 {
  "version": 1,
  "seed": 1,
- "total_frames": 300,
+ "total_frames": 330,
  "fps": 60,
  "pacing": "realtime",
  "stop_on_error": false,
@@ -23,14 +23,6 @@
    "src": "// No controller on the runner, and steam_api_run_callbacks has run every step since: one connected event per\n// connected controller, without calling steam_input_run_frame\nglobal.i4_n = array_length(steam_input_get_connected_controllers());\nshow_debug_message(\"gametest: steam_input_i4 controllers \" + string(global.i4_n) + \", connected events \" + string(gametest_event_count(\"connected\")));\nreturn (gametest_event_count(\"connected\") == global.i4_n) ? 1 : 0;"
   },
   {
-   "id": "set_after_init",
-   "src": "// Setting the connected callback after init asks Steam to send connected events again\nsteam_input_set_callback_device_connected(gametest_event_counter(\"connected_again\"));\nreturn 1;"
-  },
-  {
-   "id": "still_none",
-   "src": "var n = array_length(steam_input_get_connected_controllers());\nshow_debug_message(\"gametest: steam_input_i4 replayed connected events \" + string(gametest_event_count(\"connected_again\")));\nreturn (gametest_event_count(\"connected_again\") == n) ? 1 : 0;"
-  },
-  {
    "id": "clear",
    "src": "steam_input_clear_callback_device_connected();\nsteam_input_clear_callback_device_disconnected();\nsteam_input_clear_callback_configuration_loaded();\nsteam_input_clear_callback_gamepad_slot_change();\nsteam_input_clear_callback_action_event();\nreturn 1;"
   },
@@ -39,8 +31,16 @@
    "src": "// Steam keeps running callbacks after the clears without calling into a cleared function\nreturn steam_api_is_initialized() ? 1 : 0;"
   },
   {
+   "id": "api_restart",
+   "src": "// Steam Input is still initialised and an action callback is set. Shut the Steam API down without\n// steam_input_shutdown, start it again, and set the callback: steam_api_shutdown must have cleared the Steam Input\n// callbacks and forgotten that Steam Input was initialised, so this doesn't call into Steam Input before\n// steam_input_init\nsteam_input_set_callback_action_event(gametest_event_counter(\"action_before_restart\"));\nsteam_api_shutdown();\nif (!steam_api_init(480)) return 0;\nsteam_input_set_callback_action_event(gametest_event_counter(\"action_after_restart\"));\nreturn 1;"
+  },
+  {
+   "id": "input_again",
+   "src": "return steam_input_init(false) ? 1 : 0;"
+  },
+  {
    "id": "shutdown",
-   "src": "return steam_input_shutdown() ? 1 : 0;"
+   "src": "steam_input_clear_callback_action_event();\nreturn steam_input_shutdown() ? 1 : 0;"
   }
  ],
  "timeline": [
@@ -77,22 +77,6 @@
    }
   },
   {
-   "frame": 121,
-   "assert": {
-    "id": "set_after_init",
-    "name": "the connected callback can be set again after steam_input_init",
-    "expect": 1
-   }
-  },
-  {
-   "frame": 180,
-   "assert": {
-    "id": "still_none",
-    "name": "setting it again after init replays one event per controller (none on the runner)",
-    "expect": 1
-   }
-  },
-  {
    "frame": 181,
    "assert": {
     "id": "clear",
@@ -110,6 +94,22 @@
   },
   {
    "frame": 241,
+   "assert": {
+    "id": "api_restart",
+    "name": "steam_api_shutdown then steam_api_init, with Steam Input left initialised, then setting the action callback",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 270,
+   "assert": {
+    "id": "input_again",
+    "name": "steam_input_init succeeds again after the API restart",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 300,
    "assert": {
     "id": "shutdown",
     "name": "steam_input_shutdown succeeds",

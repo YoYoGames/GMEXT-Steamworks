@@ -126,6 +126,11 @@ void SteamInput_Callbacks::OnGamepadSlotChange(SteamInputGamepadSlotChange_t* p)
 
 static SteamInput_Callbacks g_steam_input_callbacks;
 
+void steam_input_reset_state()
+{
+    g_input_initialized.store(false);
+}
+
 // Steam calls this directly (not through the callback queue), during steam_api_run_callbacks or steam_input_run_frame
 static void steam_input_action_event_trampoline(SteamInputActionEvent_t* e)
 {
@@ -214,14 +219,8 @@ void steam_input_clear_callback_action_event()
 void steam_input_set_callback_device_connected( const gm::wire::GMFunction& callback)
 {
     steam_clear_last_error();
-    {
-        std::lock_guard<std::mutex> lock(g_callbacks_mtx);
-        g_cb_input_device_connected = callback;
-    }
-    // Set after steam_input_init: enabling again makes Steam send a connected event for each controller that is
-    // already connected, as it did when steam_input_init enabled them
-    if (g_input_initialized.load() && steam_api_is_initialized() && SteamInput())
-        SteamInput()->EnableDeviceCallbacks();
+    std::lock_guard<std::mutex> lock(g_callbacks_mtx);
+    g_cb_input_device_connected = callback;
 }
 
 void steam_input_clear_callback_device_connected()
