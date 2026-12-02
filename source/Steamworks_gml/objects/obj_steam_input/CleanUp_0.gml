@@ -1,2 +1,6 @@
-
+steam_input_clear_callback_device_connected();
+steam_input_clear_callback_device_disconnected();
+steam_input_clear_callback_configuration_loaded();
+steam_input_clear_callback_gamepad_slot_change();
+steam_input_clear_callback_action_event();
 steam_input_shutdown()

@@ -6577,6 +6577,105 @@
         },
         {
           "$GMExtensionFunction": "",
+          "%Name": "__steam_input_set_callback_configuration_loaded",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\r\n@param {Real} _arg_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_set_callback_configuration_loaded",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_input_set_callback_configuration_loaded",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_input_clear_callback_configuration_loaded",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_clear_callback_configuration_loaded",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_input_clear_callback_configuration_loaded",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_input_set_callback_gamepad_slot_change",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\r\n@param {Real} _arg_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_set_callback_gamepad_slot_change",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_input_set_callback_gamepad_slot_change",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_input_clear_callback_gamepad_slot_change",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_clear_callback_gamepad_slot_change",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_input_clear_callback_gamepad_slot_change",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_input_set_callback_action_event",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\r\n@param {Real} _arg_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_set_callback_action_event",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_input_set_callback_action_event",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_input_clear_callback_action_event",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_clear_callback_action_event",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_input_clear_callback_action_event",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
           "%Name": "__steam_userstats_get_stat_int",
           "argCount": 3,
           "args": [

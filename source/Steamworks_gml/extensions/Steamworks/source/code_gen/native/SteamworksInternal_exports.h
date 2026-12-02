@@ -381,6 +381,12 @@ GMEXPORT double __EXT_NATIVE__steam_input_set_callback_device_connected(char* __
 GMEXPORT double __EXT_NATIVE__steam_input_clear_callback_device_connected();
 GMEXPORT double __EXT_NATIVE__steam_input_set_callback_device_disconnected(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_input_clear_callback_device_disconnected();
+GMEXPORT double __EXT_NATIVE__steam_input_set_callback_configuration_loaded(char* __arg_buffer, double __arg_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_input_clear_callback_configuration_loaded();
+GMEXPORT double __EXT_NATIVE__steam_input_set_callback_gamepad_slot_change(char* __arg_buffer, double __arg_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_input_clear_callback_gamepad_slot_change();
+GMEXPORT double __EXT_NATIVE__steam_input_set_callback_action_event(char* __arg_buffer, double __arg_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_input_clear_callback_action_event();
 GMEXPORT double __EXT_NATIVE__steam_userstats_get_stat_int(char* stat_name, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_userstats_get_stat_float(char* stat_name, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_userstats_set_stat_int(char* stat_name, double data);

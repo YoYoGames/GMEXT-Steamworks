@@ -3408,6 +3408,14 @@ enum SteamInputControllerPad
     GripBoth = 5,
 }
 
+// From ESteamInputActionEventType - the kind of SteamInputActionEvent
+[global, bind = typed_gml]
+enum SteamInputActionEventType
+{
+    DigitalAction = 0,
+    AnalogAction = 1,
+}
+
 // From ESteamInputType - returned by steam_input_get_input_type_for_handle
 [global, bind = typed_gml]
 enum SteamInputType
@@ -4388,6 +4396,97 @@ class `[[SteamInputDeviceEvent]]` prototype Object
     [field, type_hint=uint64]
     property controller_handle : gmval { get; set; }
 }
+
+// SteamInputConfigurationLoaded_t
+class `[[SteamInputConfigurationLoaded]]` prototype Object
+{
+    [field]
+    property app_id : uint32 { get; set; }
+
+    [field, type_hint=uint64]
+    property controller_handle : gmval { get; set; }
+
+    [field, type_hint=uint64]
+    property mapping_creator : gmval { get; set; } // Steam ID of the configuration's author
+
+    [field]
+    property major_revision : uint32 { get; set; }
+
+    [field]
+    property minor_revision : uint32 { get; set; }
+
+    [field]
+    property uses_steam_input_api : bool { get; set; }
+
+    [field]
+    property uses_gamepad_api : bool { get; set; }
+}
+
+// SteamInputGamepadSlotChange_t
+class `[[SteamInputGamepadSlotChange]]` prototype Object
+{
+    [field]
+    property app_id : uint32 { get; set; }
+
+    [field, type_hint=uint64]
+    property controller_handle : gmval { get; set; }
+
+    [field, type_hint=`SteamInputType`]
+    property device_type : gmval { get; set; }
+
+    [field]
+    property old_gamepad_slot : int32 { get; set; } // -1 if the controller doesn't use gamepad bindings
+
+    [field]
+    property new_gamepad_slot : int32 { get; set; }
+}
+
+// SteamInputActionEvent_t
+class `[[SteamInputActionEvent]]` prototype Object
+{
+    [field, type_hint=uint64]
+    property controller_handle : gmval { get; set; }
+
+    [field, type_hint=`SteamInputActionEventType`]
+    property event_type : gmval { get; set; }
+
+    [field, type_hint=uint64]
+    property action_handle : gmval { get; set; } // the digital or analog action's handle
+
+    [field]
+    property state : bool { get; set; } // digital actions: bState
+
+    [field, type_hint=`SteamInputControllerSourceMode`]
+    property mode : gmval { get; set; } // analog actions: eMode
+
+    [field]
+    property x : float { get; set; } // analog actions
+
+    [field]
+    property y : float { get; set; } // analog actions
+
+    [field]
+    property active : bool { get; set; } // bActive
+}
+
+[global, bind = typed_gml]
+function steam_input_set_callback_configuration_loaded(callback:func): unit;
+
+[global, bind = typed_gml]
+function steam_input_clear_callback_configuration_loaded(): unit;
+
+[global, bind = typed_gml]
+function steam_input_set_callback_gamepad_slot_change(callback:func): unit;
+
+[global, bind = typed_gml]
+function steam_input_clear_callback_gamepad_slot_change(): unit;
+
+// EnableActionEventCallbacks
+[global, bind = typed_gml]
+function steam_input_set_callback_action_event(callback:func): unit;
+
+[global, bind = typed_gml]
+function steam_input_clear_callback_action_event(): unit;
 
 } // end group SteamInput
 

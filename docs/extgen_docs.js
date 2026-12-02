@@ -2595,6 +2595,39 @@
  */
 
 /**
+ * @function_partial steam_input_set_callback_configuration_loaded
+ * @param {Function} callback
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_clear_callback_configuration_loaded
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_set_callback_gamepad_slot_change
+ * @param {Function} callback
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_clear_callback_gamepad_slot_change
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_set_callback_action_event
+ * @param {Function} callback
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_clear_callback_action_event
+ * @function_end
+ */
+
+/**
  * @function_partial steam_userstats_get_stat_int
  * @param {String} stat_name
  * @returns {Real}
@@ -5179,6 +5212,41 @@
  */
 
 /**
+ * @struct_partial SteamInputConfigurationLoaded
+ * @member {Real} app_id
+ * @member {Real} controller_handle
+ * @member {Real} mapping_creator
+ * @member {Real} major_revision
+ * @member {Real} minor_revision
+ * @member {Bool} uses_steam_input_api
+ * @member {Bool} uses_gamepad_api
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamInputGamepadSlotChange
+ * @member {Real} app_id
+ * @member {Real} controller_handle
+ * @member {Enum.SteamInputType} device_type
+ * @member {Real} old_gamepad_slot
+ * @member {Real} new_gamepad_slot
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamInputActionEvent
+ * @member {Real} controller_handle
+ * @member {Enum.SteamInputActionEventType} event_type
+ * @member {Real} action_handle
+ * @member {Bool} state
+ * @member {Enum.SteamInputControllerSourceMode} mode
+ * @member {Real} x
+ * @member {Real} y
+ * @member {Bool} active
+ * @struct_end
+ */
+
+/**
  * @struct_partial SteamUserStatsAchievementAndUnlockTime
  * @member {Bool} achieved
  * @member {Real} unlock_time
@@ -6448,6 +6516,13 @@
  * @member GripLeft
  * @member GripRight
  * @member GripBoth
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamInputActionEventType
+ * @member DigitalAction
+ * @member AnalogAction
  * @enum_end
  */
 

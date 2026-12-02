@@ -66,6 +66,20 @@ steam_input_set_callback_device_disconnected(function(ev) {
     show_debug_message($"DISCONNECTED: {ev.controller_handle}");
 });
 
+steam_input_set_callback_configuration_loaded(function(ev) {
+    show_debug_message($"CONFIGURATION LOADED: {ev.controller_handle}, revision {ev.major_revision}.{ev.minor_revision}, actions {ev.uses_steam_input_api}, gamepad {ev.uses_gamepad_api}");
+});
+
+steam_input_set_callback_gamepad_slot_change(function(ev) {
+    show_debug_message($"GAMEPAD SLOT: {ev.controller_handle} moved from slot {ev.old_gamepad_slot} to {ev.new_gamepad_slot}");
+});
+
+// Action events: Steam calls this when an action changes, so the game doesn't have to poll every action each step
+steam_input_set_callback_action_event(function(ev) {
+    if (ev.event_type == SteamInputActionEventType.DigitalAction)
+        show_debug_message($"ACTION: {ev.controller_handle} digital {ev.action_handle} pressed = {ev.state}");
+});
+
 steam_input_init(true);
 
 input_setup_done = false

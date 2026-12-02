@@ -1,0 +1,120 @@
+{
+ "version": 1,
+ "seed": 1,
+ "total_frames": 300,
+ "fps": 60,
+ "pacing": "realtime",
+ "stop_on_error": false,
+ "chunks": [
+  {
+   "id": "init",
+   "src": "return steam_api_is_initialized() ? 1 : 0;"
+  },
+  {
+   "id": "set_before_init",
+   "src": "// Callbacks set before steam_input_init: the action event one takes effect at init. A chunk can't define a function\n// literal, so each callback is a gametest_event_counter\nsteam_input_set_callback_device_connected(gametest_event_counter(\"connected\"));\nsteam_input_set_callback_device_disconnected(gametest_event_counter(\"disconnected\"));\nsteam_input_set_callback_configuration_loaded(gametest_event_counter(\"configuration_loaded\"));\nsteam_input_set_callback_gamepad_slot_change(gametest_event_counter(\"gamepad_slot_change\"));\nsteam_input_set_callback_action_event(gametest_event_counter(\"action_event\"));\nreturn 1;"
+  },
+  {
+   "id": "input_init",
+   "src": "return steam_input_init(false) ? 1 : 0;"
+  },
+  {
+   "id": "no_devices",
+   "src": "// No controller on the runner, and steam_api_run_callbacks has run every step since: one connected event per\n// connected controller, without calling steam_input_run_frame\nglobal.i4_n = array_length(steam_input_get_connected_controllers());\nshow_debug_message(\"gametest: steam_input_i4 controllers \" + string(global.i4_n) + \", connected events \" + string(gametest_event_count(\"connected\")));\nreturn (gametest_event_count(\"connected\") == global.i4_n) ? 1 : 0;"
+  },
+  {
+   "id": "set_after_init",
+   "src": "// Setting the connected callback after init asks Steam to send connected events again\nsteam_input_set_callback_device_connected(gametest_event_counter(\"connected_again\"));\nreturn 1;"
+  },
+  {
+   "id": "still_none",
+   "src": "var n = array_length(steam_input_get_connected_controllers());\nshow_debug_message(\"gametest: steam_input_i4 replayed connected events \" + string(gametest_event_count(\"connected_again\")));\nreturn (gametest_event_count(\"connected_again\") == n) ? 1 : 0;"
+  },
+  {
+   "id": "clear",
+   "src": "steam_input_clear_callback_device_connected();\nsteam_input_clear_callback_device_disconnected();\nsteam_input_clear_callback_configuration_loaded();\nsteam_input_clear_callback_gamepad_slot_change();\nsteam_input_clear_callback_action_event();\nreturn 1;"
+  },
+  {
+   "id": "after_clear",
+   "src": "// Steam keeps running callbacks after the clears without calling into a cleared function\nreturn steam_api_is_initialized() ? 1 : 0;"
+  },
+  {
+   "id": "shutdown",
+   "src": "return steam_input_shutdown() ? 1 : 0;"
+  }
+ ],
+ "timeline": [
+  {
+   "frame": 30,
+   "assert": {
+    "id": "init",
+    "name": "Steam is initialised (tier 3: needs a signed-in Steam client)",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 31,
+   "assert": {
+    "id": "set_before_init",
+    "name": "the five Steam Input callbacks can be set before steam_input_init",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 32,
+   "assert": {
+    "id": "input_init",
+    "name": "steam_input_init succeeds (and turns on device and action events)",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 120,
+   "assert": {
+    "id": "no_devices",
+    "name": "one connected event per connected controller (none on the runner)",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 121,
+   "assert": {
+    "id": "set_after_init",
+    "name": "the connected callback can be set again after steam_input_init",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 180,
+   "assert": {
+    "id": "still_none",
+    "name": "setting it again after init replays one event per controller (none on the runner)",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 181,
+   "assert": {
+    "id": "clear",
+    "name": "the five callbacks can be cleared",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 240,
+   "assert": {
+    "id": "after_clear",
+    "name": "the game keeps running after the callbacks are cleared",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 241,
+   "assert": {
+    "id": "shutdown",
+    "name": "steam_input_shutdown succeeds",
+    "expect": 1
+   }
+  }
+ ]
+}
