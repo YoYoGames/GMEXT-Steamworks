@@ -1,0 +1,156 @@
+{
+ "version": 1,
+ "seed": 1,
+ "total_frames": 180,
+ "fps": 60,
+ "pacing": "realtime",
+ "stop_on_error": false,
+ "chunks": [
+  {
+   "id": "init",
+   "src": "return steam_api_is_initialized() ? 1 : 0;"
+  },
+  {
+   "id": "input_init",
+   "src": "return steam_input_init(false) ? 1 : 0;"
+  },
+  {
+   "id": "xbox_string",
+   "src": "// Extension enums aren't available in a chunk: 0 = SteamInputXboxOrigin.A\nvar s = steam_input_get_string_for_xbox_origin(0);\nshow_debug_message(\"gametest: steam_input_i1 xbox A string \" + string(s));\nreturn (is_string(s) && s != \"\") ? 1 : 0;"
+  },
+  {
+   "id": "xbox_glyph",
+   "src": "// 0 = SteamInputXboxOrigin.A\nglobal.i1_xglyph = steam_input_get_glyph_for_xbox_origin(0);\nshow_debug_message(\"gametest: steam_input_i1 xbox A glyph \" + string(global.i1_xglyph));\nreturn (is_string(global.i1_xglyph) && file_exists(global.i1_xglyph)) ? 1 : 0;"
+  },
+  {
+   "id": "xbox_glyph_sprite",
+   "src": "if (!is_string(global.i1_xglyph)) return 0;\nvar s = sprite_add(global.i1_xglyph, 1, false, false, 0, 0);\nvar ok = sprite_exists(s);\nif (ok) sprite_delete(s);\nreturn ok ? 1 : 0;"
+  },
+  {
+   "id": "legacy_glyph",
+   "src": "// 114 = SteamInputActionOrigin.XBoxOne_A\nglobal.i1_lglyph = steam_input_get_glyph_for_action_origin_legacy(114);\nshow_debug_message(\"gametest: steam_input_i1 legacy glyph \" + string(global.i1_lglyph));\nreturn (is_string(global.i1_lglyph) && file_exists(global.i1_lglyph)) ? 1 : 0;"
+  },
+  {
+   "id": "legacy_glyph_sprite",
+   "src": "if (!is_string(global.i1_lglyph)) return 0;\nvar s = sprite_add(global.i1_lglyph, 1, false, false, 0, 0);\nvar ok = sprite_exists(s);\nif (ok) sprite_delete(s);\nreturn ok ? 1 : 0;"
+  },
+  {
+   "id": "manifest_empty",
+   "src": "var r = steam_input_set_input_action_manifest_file_path(\"\");\nreturn (!r && string_pos(\"empty\", steam_api_last_error()) > 0) ? 1 : 0;"
+  },
+  {
+   "id": "manifest_file",
+   "src": "// A minimal action manifest: one action set with a button and a stick action\nvar m = \"\\\"Action Manifest\\\"\\n{\\n\\t\\\"configurations\\\"\\n\\t{\\n\\t}\\n\\t\\\"actions\\\"\\n\\t{\\n\\t\\t\\\"InGameControls\\\"\\n\\t\\t{\\n\\t\\t\\t\\\"title\\\"\\t\\\"#Set_Ingame\\\"\\n\\t\\t\\t\\\"StickPadGyro\\\"\\n\\t\\t\\t{\\n\\t\\t\\t\\t\\\"Move\\\"\\n\\t\\t\\t\\t{\\n\\t\\t\\t\\t\\t\\\"title\\\"\\t\\\"#Action_Move\\\"\\n\\t\\t\\t\\t\\t\\\"input_mode\\\"\\t\\\"joystick_move\\\"\\n\\t\\t\\t\\t}\\n\\t\\t\\t}\\n\\t\\t\\t\\\"Button\\\"\\n\\t\\t\\t{\\n\\t\\t\\t\\t\\\"Jump\\\"\\t\\\"#Action_Jump\\\"\\n\\t\\t\\t}\\n\\t\\t}\\n\\t}\\n\\t\\\"localization\\\"\\n\\t{\\n\\t\\t\\\"english\\\"\\n\\t\\t{\\n\\t\\t\\t\\\"Set_Ingame\\\"\\t\\\"In-Game Controls\\\"\\n\\t\\t\\t\\\"Action_Move\\\"\\t\\\"Move\\\"\\n\\t\\t\\t\\\"Action_Jump\\\"\\t\\\"Jump\\\"\\n\\t\\t}\\n\\t}\\n}\\n\";\nvar b = buffer_create(string_byte_length(m), buffer_fixed, 1);\nbuffer_write(b, buffer_text, m);\nvar path = game_save_id + \"steam_input_i1_actions.vdf\";\nbuffer_save(b, path);\nbuffer_delete(b);\nvar r = steam_input_set_input_action_manifest_file_path(path);\nshow_debug_message(\"gametest: steam_input_i1 manifest \" + path + \" -> \" + string(r));\nreturn r ? 1 : 0;"
+  },
+  {
+   "id": "session",
+   "src": "var v = steam_input_get_session_input_configuration_settings();\nshow_debug_message(\"gametest: steam_input_i1 session settings \" + string(v));\nreturn (is_numeric(v) && v >= 0 && v <= 65535) ? 1 : 0;"
+  },
+  {
+   "id": "new_data",
+   "src": "var v = steam_input_new_data_available();\nreturn is_bool(v) || is_numeric(v) ? 1 : 0;"
+  },
+  {
+   "id": "wait_for_data",
+   "src": "// A short timeout must return; never wait forever on the game thread\nvar t = get_timer();\nvar v = steam_input_wait_for_data(false, 20);\nvar ms = (get_timer() - t) / 1000;\nshow_debug_message(\"gametest: steam_input_i1 wait_for_data -> \" + string(v) + \" in \" + string(ms) + \" ms\");\nreturn (ms < 1000) ? 1 : 0;"
+  }
+ ],
+ "timeline": [
+  {
+   "frame": 60,
+   "assert": {
+    "id": "init",
+    "name": "Steam is initialised (tier 3: needs a signed-in Steam client)",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 61,
+   "assert": {
+    "id": "input_init",
+    "name": "steam_input_init succeeds",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 62,
+   "assert": {
+    "id": "xbox_string",
+    "name": "steam_input_get_string_for_xbox_origin gives a name for the A button",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 63,
+   "assert": {
+    "id": "xbox_glyph",
+    "name": "the Xbox glyph path Steam returns exists for file_exists",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 64,
+   "assert": {
+    "id": "xbox_glyph_sprite",
+    "name": "sprite_add loads the Xbox glyph from Steam's folder",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 65,
+   "assert": {
+    "id": "legacy_glyph",
+    "name": "the legacy glyph path Steam returns exists for file_exists",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 66,
+   "assert": {
+    "id": "legacy_glyph_sprite",
+    "name": "sprite_add loads the legacy glyph from Steam's folder",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 67,
+   "assert": {
+    "id": "manifest_empty",
+    "name": "an empty manifest path returns false and says why",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 68,
+   "assert": {
+    "id": "manifest_file",
+    "name": "Steam accepts the absolute path of an action manifest file",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 69,
+   "assert": {
+    "id": "session",
+    "name": "steam_input_get_session_input_configuration_settings returns a 16-bit mask",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 70,
+   "assert": {
+    "id": "new_data",
+    "name": "steam_input_new_data_available returns a boolean",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 71,
+   "assert": {
+    "id": "wait_for_data",
+    "name": "steam_input_wait_for_data(false, 20) returns within its timeout",
+    "expect": 1
+   }
+  }
+ ]
+}

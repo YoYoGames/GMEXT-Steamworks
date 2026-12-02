@@ -352,6 +352,15 @@ GMEXPORT double __EXT_NATIVE__steam_input_get_gamepad_index_for_controller(char*
 GMEXPORT double __EXT_NATIVE__steam_input_get_input_type_for_handle(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_input_get_motion_data(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_input_get_string_for_action_origin(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_input_get_string_for_digital_action_name(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_input_get_string_for_analog_action_name(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_input_get_glyph_for_action_origin_legacy(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_input_get_string_for_xbox_origin(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_input_get_glyph_for_xbox_origin(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_input_set_input_action_manifest_file_path(char* path);
+GMEXPORT double __EXT_NATIVE__steam_input_get_session_input_configuration_settings(char* __ret_buffer, double __ret_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_input_wait_for_data(double wait_forever, double timeout_ms);
+GMEXPORT double __EXT_NATIVE__steam_input_new_data_available();
 GMEXPORT double __EXT_NATIVE__steam_input_init(double explicitly_call_run_frame);
 GMEXPORT double __EXT_NATIVE__steam_input_run_frame();
 GMEXPORT double __EXT_NATIVE__steam_input_set_dualsense_trigger_effect(char* __arg_buffer, double __arg_buffer_length);

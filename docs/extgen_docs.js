@@ -2383,6 +2383,68 @@
  */
 
 /**
+ * @function_partial steam_input_get_string_for_digital_action_name
+ * @param {Real} digital_action_handle
+ * @returns {String}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_get_string_for_analog_action_name
+ * @param {Real} analog_action_handle
+ * @returns {String}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_get_glyph_for_action_origin_legacy
+ * @param {Enum.SteamInputActionOrigin} origin
+ * @returns {String}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_get_string_for_xbox_origin
+ * @param {Enum.SteamInputXboxOrigin} origin
+ * @returns {String}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_get_glyph_for_xbox_origin
+ * @param {Enum.SteamInputXboxOrigin} origin
+ * @returns {String}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_set_input_action_manifest_file_path
+ * @param {String} path
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_get_session_input_configuration_settings
+ * @returns {Enum.SteamInputConfigurationEnable}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_wait_for_data
+ * @param {Bool} wait_forever
+ * @param {Real} timeout_ms
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_new_data_available
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
  * @function_partial steam_input_init
  * @param {Bool} explicitly_call_run_frame
  * @returns {Bool}
@@ -6327,6 +6389,16 @@
  * @member Dark
  * @member NeutralColorABXY
  * @member SolidABXY
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamInputConfigurationEnable
+ * @member None
+ * @member Playstation
+ * @member Xbox
+ * @member Generic
+ * @member Switch
  * @enum_end
  */
 

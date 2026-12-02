@@ -780,6 +780,15 @@ namespace gm_enums
         SolidABXY = 32
     };
 
+    enum class SteamInputConfigurationEnable : std::int64_t
+    {
+        None = 0,
+        Playstation = 1,
+        Xbox = 2,
+        Generic = 4,
+        Switch = 8
+    };
+
     enum class SteamInputType : std::int64_t
     {
         Unknown = 0,
@@ -7050,6 +7059,15 @@ std::int32_t steam_input_get_gamepad_index_for_controller(std::uint64_t input_ha
 gm_enums::SteamInputType steam_input_get_input_type_for_handle(std::uint64_t input_handle);
 gm_structs::SteamInputMotionData steam_input_get_motion_data(std::uint64_t input_handle);
 std::optional<std::string> steam_input_get_string_for_action_origin(gm_enums::SteamInputActionOrigin origin);
+std::optional<std::string> steam_input_get_string_for_digital_action_name(std::uint64_t digital_action_handle);
+std::optional<std::string> steam_input_get_string_for_analog_action_name(std::uint64_t analog_action_handle);
+std::optional<std::string> steam_input_get_glyph_for_action_origin_legacy(gm_enums::SteamInputActionOrigin origin);
+std::optional<std::string> steam_input_get_string_for_xbox_origin(gm_enums::SteamInputXboxOrigin origin);
+std::optional<std::string> steam_input_get_glyph_for_xbox_origin(gm_enums::SteamInputXboxOrigin origin);
+bool steam_input_set_input_action_manifest_file_path(std::string_view path);
+gm_enums::SteamInputConfigurationEnable steam_input_get_session_input_configuration_settings();
+bool steam_input_wait_for_data(bool wait_forever, std::uint32_t timeout_ms);
+bool steam_input_new_data_available();
 bool steam_input_init(bool explicitly_call_run_frame);
 void steam_input_run_frame();
 bool steam_input_set_dualsense_trigger_effect(std::uint64_t input_handle, const gm_structs::SteamInputTriggerEffectParam& param);
