@@ -82,9 +82,9 @@ Call it after a batch of changes, for example at the end of a level, rather than
 
 In 2.x, a game run from the IDE behaved as if **Debug** were `Enabled`, so it could use Steam without being launched through it. 3.0 dropped that: `Auto` relaunched the game through Steam, and the IDE run exited. From 3.1.0, `Auto` treats an IDE run as a debug run again on the classic runner. GMRT doesn't tell extensions about IDE runs yet, so there set **Debug** to `Enabled` while you work in the IDE, and back to `Auto` before you ship (see ${page.extension_options}).
 
-## Steam Input is initialised for you again
+## Steam Input isn't initialised for you by default
 
-2.x's **Steam Input** option defaulted to `Auto`, which initialised Steam Input at start-up. 3.0 had no such option, so Steam Input only started when the game called ${function.steam_input_init}. From 3.1.0 the option is back and defaults to `Auto`, as in 2.x. While Steam Input is on, Steam can take over controllers that GameMaker's `gamepad_*` functions would otherwise read; set it to `Manual` to keep 3.0's behaviour.
+2.x's **Steam Input** option defaulted to `Auto`, which initialised Steam Input at start-up. 3.x has the same option from 3.1.0, but it defaults to `Manual`: call ${function.steam_input_init}, or set the option to `Auto`.
 
 ## File paths aren't resolved for you
 
