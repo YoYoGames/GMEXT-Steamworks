@@ -89,12 +89,11 @@ if (!steam_input_set_input_action_manifest_file_path(working_directory + "steam_
     show_debug_message($"Steam didn't accept the action manifest: {steam_api_last_error()}");
 
 input_setup_done = false
+spriteMap = {}; // glyph sprites by file path, so each is loaded once
 function input_setup()
 {
 	if(input_setup_done)
 		return;
-	
-	input_setup_done = true
 	
 	action_sets = {
 		ship_controls: steam_input_get_action_set_handle( "ship_controls" ),
@@ -122,7 +121,9 @@ function input_setup()
 		analog_controls: steam_input_get_analog_action_handle( "analog_controls" )
 	};
 
-	spriteMap = {};
+	// The handles are 0 until Steam has loaded the configuration, so keep trying until they resolve
+	input_setup_done = (action_sets.menu_controls != 0);
+
 	function button_sprite_exists(path) {
 		if (!variable_struct_exists(spriteMap, path)) {
 			var _spr = sprite_add(path, 1, false, false, 0, 0);
