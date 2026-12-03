@@ -329,7 +329,7 @@
  * @function steam_input_set_input_action_manifest_file_path
  * @description > **Steamworks Function**: [ISteamInput::SetInputActionManifestFilePath](https://partner.steamgames.com/doc/api/ISteamInput#SetInputActionManifestFilePath)
  *
- * This function tells Steam where the game's Input Action Manifest file is: the file that lists the game's in-game actions and the official configurations it bundles. It's for games that ship their Steam Input configurations in the game's own files instead of on the Steam Workshop. Call it after ${function.steam_input_init}.
+ * This function tells Steam where the game's Input Action Manifest file is: the file that lists the game's in-game actions and the official configurations it bundles. It's for games that have no official configuration published on the Steamworks partner site, or that ship their Steam Input configurations in the game's own files. Call it after ${function.steam_input_init}.
  *
  * The path must be absolute. For a file in the game's included files, use `working_directory + "my_manifest.vdf"`. The function returns `true` if Steam accepted the file. If it returns `false`, ${function.steam_api_last_error} says why.
  *
