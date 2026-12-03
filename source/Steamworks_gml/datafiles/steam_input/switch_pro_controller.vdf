@@ -1,0 +1,385 @@
+"controller_mappings"
+{
+	"version"		"3"
+	"revision"		"1"
+	"title"		"#title"
+	"description"		"#description"
+	"controller_type"		"controller_switch_pro"
+	"major_revision"		"0"
+	"minor_revision"		"0"
+	"actions"
+	{
+		"ship_controls"
+		{
+			"title"		"#ShipControls"
+			"legacy_set"		"0"
+			"StickPadGyro"
+			{
+				"analog_controls"
+				{
+					"title"		"#AnalogControls"
+					"input_mode"		"joystick_move"
+				}
+			}
+			"Button"
+			{
+				"turn_left"		"#turn_left"
+				"turn_right"		"#turn_right"
+				"forward_thrust"		"#forward_thrust"
+				"backward_thrust"		"#backward_thrust"
+				"fire_lasers"		"#fire_lasers"
+				"pause_menu"		"#pause_menu"
+			}
+			"Layers"
+			{
+				"thrust_action_layer"		"#ThrustLayer"
+			}
+		}
+		"menu_controls"
+		{
+			"title"		"#MenuControls"
+			"legacy_set"		"0"
+			"Button"
+			{
+				"menu_up"		"#menu_up"
+				"menu_down"		"#menu_down"
+				"menu_left"		"#menu_left"
+				"menu_right"		"#menu_right"
+				"menu_select"		"#menu_select"
+				"menu_cancel"		"#menu_cancel"
+			}
+		}
+	}
+	"action_layers"
+	{
+		"thrust_action_layer"
+		{
+			"title"		"#ThrustLayer"
+			"legacy_set"		"1"
+			"set_layer"		"1"
+			"parent_set_name"		"ship_controls"
+		}
+	}
+	"localization"
+	{
+		"english"
+		{
+			"title"		"GMEXT-Steamworks demo"
+			"description"		"Steam Input actions for the GMEXT-Steamworks demo project."
+			"ShipControls"		"Ship Controls"
+			"MenuControls"		"Menu Controls"
+			"ThrustLayer"		"Thrust Layer"
+			"AnalogControls"		"Analog Controls"
+			"turn_left"		"Turn Left"
+			"turn_right"		"Turn Right"
+			"forward_thrust"		"Forward Thrust"
+			"backward_thrust"		"Backward Thrust"
+			"fire_lasers"		"Fire Lasers"
+			"pause_menu"		"Pause Menu"
+			"menu_up"		"Menu Up"
+			"menu_down"		"Menu Down"
+			"menu_left"		"Menu Left"
+			"menu_right"		"Menu Right"
+			"menu_select"		"Menu Select"
+			"menu_cancel"		"Menu Cancel"
+		}
+	}
+	"group"
+	{
+		"id"		"0"
+		"mode"		"joystick_move"
+		"inputs"
+		{
+		}
+		"gameactions"
+		{
+			"ship_controls"		"analog_controls"
+		}
+	}
+	"group"
+	{
+		"id"		"1"
+		"mode"		"dpad"
+		"inputs"
+		{
+			"dpad_north"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+						"bindings"
+						{
+							"binding"		"game_action ship_controls forward_thrust"
+						}
+					}
+				}
+			}
+			"dpad_south"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+						"bindings"
+						{
+							"binding"		"game_action ship_controls backward_thrust"
+						}
+					}
+				}
+			}
+			"dpad_west"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+						"bindings"
+						{
+							"binding"		"game_action ship_controls turn_left"
+						}
+					}
+				}
+			}
+			"dpad_east"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+						"bindings"
+						{
+							"binding"		"game_action ship_controls turn_right"
+						}
+					}
+				}
+			}
+		}
+	}
+	"group"
+	{
+		"id"		"2"
+		"mode"		"four_buttons"
+		"inputs"
+		{
+			"button_a"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+						"bindings"
+						{
+							"binding"		"game_action ship_controls fire_lasers"
+						}
+					}
+				}
+			}
+		}
+	}
+	"group"
+	{
+		"id"		"3"
+		"mode"		"trigger"
+		"inputs"
+		{
+			"edge"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+						"bindings"
+						{
+							"binding"		"game_action ship_controls fire_lasers"
+						}
+					}
+				}
+			}
+		}
+	}
+	"group"
+	{
+		"id"		"4"
+		"mode"		"switches"
+		"inputs"
+		{
+			"button_escape"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+						"bindings"
+						{
+							"binding"		"game_action ship_controls pause_menu"
+						}
+					}
+				}
+			}
+		}
+	}
+	"group"
+	{
+		"id"		"5"
+		"mode"		"dpad"
+		"inputs"
+		{
+			"dpad_north"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+						"bindings"
+						{
+							"binding"		"game_action menu_controls menu_up"
+						}
+					}
+				}
+			}
+			"dpad_south"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+						"bindings"
+						{
+							"binding"		"game_action menu_controls menu_down"
+						}
+					}
+				}
+			}
+			"dpad_west"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+						"bindings"
+						{
+							"binding"		"game_action menu_controls menu_left"
+						}
+					}
+				}
+			}
+			"dpad_east"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+						"bindings"
+						{
+							"binding"		"game_action menu_controls menu_right"
+						}
+					}
+				}
+			}
+		}
+	}
+	"group"
+	{
+		"id"		"6"
+		"mode"		"four_buttons"
+		"inputs"
+		{
+			"button_a"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+						"bindings"
+						{
+							"binding"		"game_action menu_controls menu_select"
+						}
+					}
+				}
+			}
+			"button_b"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+						"bindings"
+						{
+							"binding"		"game_action menu_controls menu_cancel"
+						}
+					}
+				}
+			}
+		}
+	}
+	"group"
+	{
+		"id"		"7"
+		"mode"		"switches"
+		"inputs"
+		{
+			"button_escape"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+						"bindings"
+						{
+							"binding"		"game_action menu_controls menu_cancel"
+						}
+					}
+				}
+			}
+		}
+	}
+	"group"
+	{
+		"id"		"8"
+		"mode"		"switches"
+		"inputs"
+		{
+		}
+		"settings"
+		{
+			"layer"		"1"
+		}
+	}
+	"preset"
+	{
+		"id"		"0"
+		"name"		"ship_controls"
+		"group_source_bindings"
+		{
+			"0"		"joystick active"
+			"1"		"dpad active"
+			"2"		"button_diamond active"
+			"3"		"right_trigger active"
+			"4"		"switch active"
+		}
+	}
+	"preset"
+	{
+		"id"		"1"
+		"name"		"menu_controls"
+		"group_source_bindings"
+		{
+			"5"		"dpad active"
+			"6"		"button_diamond active"
+			"7"		"switch active"
+		}
+	}
+	"preset"
+	{
+		"id"		"2"
+		"name"		"thrust_action_layer"
+		"group_source_bindings"
+		{
+			"8"		"switch active"
+		}
+	}
+	"settings"
+	{
+	}
+}

@@ -82,11 +82,17 @@ steam_input_set_callback_action_event(function(ev) {
 
 steam_input_init(true);
 
+// Give Steam the game's Steam Input actions. A game without an official configuration published on the Steamworks
+// partner site has to do this, or Steam has no actions for the player's controller. The manifest and the configurations
+// it lists are in the included files (datafiles/steam_input), and the path must be absolute.
+if (!steam_input_set_input_action_manifest_file_path(working_directory + "steam_input/steam_input_manifest.vdf"))
+    show_debug_message($"Steam didn't accept the action manifest: {steam_api_last_error()}");
+
 input_setup_done = false
 function input_setup()
 {
 	if(input_setup_done)
-		return
+		return;
 	
 	input_setup_done = true
 	
