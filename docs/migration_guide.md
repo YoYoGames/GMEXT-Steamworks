@@ -695,7 +695,7 @@ Every function of 2.2.3, grouped as in the 2.x documentation. Where a 3.x functi
 |---|---|---|
 | `steam_input_init` | ${function.steam_input_init} |  |
 | `steam_input_shutdown` | ${function.steam_input_shutdown} |  |
-| `steam_input_set_input_action_manifest_file_path` | ${function.steam_input_set_input_action_manifest_file_path} | From 3.1.0. The path must be absolute |
+| `steam_input_set_input_action_manifest_file_path` | ${function.steam_input_set_input_action_manifest_file_path} | From 3.1.0. The path must be absolute. A game without an official configuration on the Steamworks partner site needs it, or Steam has no actions for its controllers |
 | `steam_input_run_frame` | ${function.steam_input_run_frame} |  |
 | `steam_input_wait_for_data` | ${function.steam_input_wait_for_data} | From 3.1.0. It blocks the game while it waits |
 | `steam_input_new_data_available` | ${function.steam_input_new_data_available} | From 3.1.0 |
