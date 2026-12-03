@@ -46,6 +46,12 @@
   "IncludedFiles":[
     {"$GMIncludedFile":"","%Name":"basic_items.json","CopyToMask":-1,"filePath":"datafiles","name":"basic_items.json","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"GMEXT-Steamworks.html","CopyToMask":0,"filePath":"datafiles","name":"GMEXT-Steamworks.html","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
+    {"$GMIncludedFile":"","%Name":"ps4_controller.vdf","CopyToMask":-1,"filePath":"datafiles/steam_input","name":"ps4_controller.vdf","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
+    {"$GMIncludedFile":"","%Name":"ps5_controller.vdf","CopyToMask":-1,"filePath":"datafiles/steam_input","name":"ps5_controller.vdf","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
+    {"$GMIncludedFile":"","%Name":"steam_deck.vdf","CopyToMask":-1,"filePath":"datafiles/steam_input","name":"steam_deck.vdf","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
+    {"$GMIncludedFile":"","%Name":"steam_input_manifest.vdf","CopyToMask":-1,"filePath":"datafiles/steam_input","name":"steam_input_manifest.vdf","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
+    {"$GMIncludedFile":"","%Name":"switch_pro_controller.vdf","CopyToMask":-1,"filePath":"datafiles/steam_input","name":"switch_pro_controller.vdf","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
+    {"$GMIncludedFile":"","%Name":"xbox_controller.vdf","CopyToMask":-1,"filePath":"datafiles/steam_input","name":"xbox_controller.vdf","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
   ],
   "isEcma":false,
   "LibraryEmitters":[],
