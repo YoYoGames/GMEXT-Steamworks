@@ -7,7 +7,12 @@
 # The check job has no environment and no secrets. It ties the file to that build or release and puts its SHA-256 in the
 # job summary, so the reviewer who approves the sign job sees what will be signed first. The sign job (the reusable
 # sign-windows-dll.yml) runs in the release environment, refuses any other file, and uploads the signed DLL as an
-# artifact for one day. Commit it to the release PR as "Build: sign Steamworks.dll", giving both SHA-256s and this run.
+# artifact for one day, under the DLL's own file name. Commit it to the release PR as "Build: sign Steamworks.dll", giving
+# both SHA-256s and this run.
+#
+# Tier 3 (trusted.yml) builds its own DLL from source and never loads the committed one. So the signed DLL is tested by
+# hand: the release's Windows tier 4 run uses the committed signed DLL, and the release PR records that run and the
+# output of `signtool verify /pa` on that DLL.
 name: sign-windows
 run-name: sign-windows pr-${{ inputs.pr }} ${{ inputs.sha }}
 

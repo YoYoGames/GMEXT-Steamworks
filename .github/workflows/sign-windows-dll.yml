@@ -118,6 +118,11 @@ jobs:
           $p = Start-Process msiexec.exe -ArgumentList @('/i', "`"$msi`"", '/quiet', '/qn') -Wait -PassThru
           if ($p.ExitCode -ne 0) { Write-Error "The KeyLocker installer exited with $($p.ExitCode)" }
           'C:\Program Files\DigiCert\DigiCert Keylocker Tools' | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          # smctl signs PE files by running signtool.exe from PATH, and the Windows SDK's bin folder isn't on it
+          $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" | Sort-Object FullName | Select-Object -Last 1
+          if (-not $signtool) { Write-Error 'signtool.exe not found in the Windows SDK' }
+          Split-Path $signtool.FullName | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          Write-Host "signtool: $($signtool.FullName)"
           Write-Host "KeyLocker tools installed (installer signed by $($sig.SignerCertificate.GetNameInfo('SimpleName', $false)))"
 
       - name: Sign
@@ -143,6 +148,7 @@ jobs:
           Run 'List keypairs' { smctl.exe keypair ls }
           Run 'Check the KSP' { certutil.exe -csp 'DigiCert Signing Manager KSP' -key -user }
           Run 'Sync the certificate' { smctl.exe windows certsync }
+          if (-not (Get-Command signtool.exe -ErrorAction SilentlyContinue)) { Write-Error 'signtool.exe is not on PATH for smctl' }
           $file = Join-Path $env:RUNNER_TEMP 'sign\Signed.dll'
           Copy-Item (Join-Path $env:RUNNER_TEMP 'sign\input.dll') $file
           $out = smctl.exe sign "--keypair-alias=$env:SM_KEYPAIR_ALIAS" --input $file 2>&1
@@ -156,9 +162,7 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $file = Join-Path $env:RUNNER_TEMP 'sign\Signed.dll'
-          $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" | Sort-Object FullName | Select-Object -Last 1
-          if (-not $signtool) { Write-Error 'signtool.exe not found' }
-          & $signtool.FullName verify /pa /v $file
+          signtool.exe verify /pa /v $file
           if ($LASTEXITCODE -ne 0) { Write-Error 'signtool verify /pa failed' }
           $sig = Get-AuthenticodeSignature $file
           if ($sig.Status -ne 'Valid') { Write-Error "The signature is $($sig.Status)" }
@@ -167,6 +171,10 @@ jobs:
           if (-not $sig.TimeStamperCertificate) { Write-Error 'The signature has no timestamp' }
           $hash = (Get-FileHash -Algorithm SHA256 $file).Hash.ToLowerInvariant()
           "signed_sha256=$hash" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          # The artifact holds the DLL under its own name, so it can be dropped straight into place
+          $out = Join-Path $env:RUNNER_TEMP 'sign\out'
+          New-Item -ItemType Directory -Force $out | Out-Null
+          Copy-Item $file (Join-Path $out (Split-Path -Leaf $env:DLL_PATH))
           Write-Host "Signed by $name ($($sig.SignerCertificate.Thumbprint)), timestamped by $($sig.TimeStamperCertificate.GetNameInfo('SimpleName', $false)); SHA-256 $hash"
 
       - name: Check that signing changed nothing but the signature
@@ -197,7 +205,7 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ${{ inputs.artifact_name }}
-          path: ${{ runner.temp }}/sign/Signed.dll
+          path: ${{ runner.temp }}/sign/out/
           if-no-files-found: error
           # A signed build that is never released shouldn't stay downloadable from a public repository
           retention-days: 1
