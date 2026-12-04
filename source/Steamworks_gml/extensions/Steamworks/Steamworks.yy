@@ -2626,6 +2626,87 @@
         },
         {
           "$GMExtensionFunction": "",
+          "%Name": "steam_user_get_available_voice_size",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_user_get_available_voice_size",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_user_get_available_voice_size",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_user_get_voice_into",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\r\n@param {Real} _arg_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_user_get_voice_into",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_user_get_voice_into",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_user_get_voice_last_written",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_user_get_voice_last_written",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_user_get_voice_last_written",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_user_decompress_voice_into",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\r\n@param {Real} _arg_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_user_decompress_voice_into",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_user_decompress_voice_into",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_user_decompress_voice_last_written",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_user_decompress_voice_last_written",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_user_decompress_voice_last_written",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
           "%Name": "__steam_user_request_encrypted_app_ticket",
           "argCount": 2,
           "args": [

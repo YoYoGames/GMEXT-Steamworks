@@ -6,6 +6,7 @@
 #include "GMSteamworks.h"
 
 #include "steam_async_common.h"
+#include "voice_io.h"
 #include <steam/steam_api.h>
 #include <steam/isteamuser.h>
 
@@ -22,6 +23,9 @@
 using namespace gm::wire;
 using namespace gm_structs;
 using namespace gm_enums;
+
+static_assert(steam_voice::kOk == k_EVoiceResultOK && steam_voice::kBufferTooSmall == k_EVoiceResultBufferTooSmall,
+              "voice_io.h's EVoiceResult values must match the Steam SDK's");
 
 static inline ISteamUser* steam_user_iface()
 {
@@ -175,6 +179,24 @@ void steam_user_cancel_auth_ticket(std::uint32_t h_auth_ticket)
     u->CancelAuthTicket((HAuthTicket)h_auth_ticket);
 }
 
+// DecompressVoice straight into dest: no allocation or copy, for games that decode every incoming packet. Shared by
+// steam_user_decompress_voice and steam_user_decompress_voice_into.
+static int steam_user_decompress_voice_direct(ISteamUser* u, gm::wire::GMBuffer compressed, gm::wire::GMBuffer dest,
+                                              std::uint32_t desired_sample_rate, std::optional<std::uint32_t> buffer_offset,
+                                              std::optional<std::uint32_t> buffer_count, std::uint32_t* written)
+{
+    const char* error = nullptr;
+    const int vr = steam_voice::decompress_voice_into(
+        compressed.data(), compressed.length(), buffer_offset, buffer_count, dest.data(), dest.length(),
+        [u, desired_sample_rate](const void* in, std::uint32_t in_size, void* out, std::uint32_t capacity, std::uint32_t* n) {
+            return (int)u->DecompressVoice(in, (uint32)in_size, out, (uint32)capacity, (uint32*)n, (uint32)desired_sample_rate);
+        },
+        written, &error);
+    if (error)
+        steam_set_last_error(std::string("DecompressVoice: ") + error);
+    return vr;
+}
+
 SteamUserDecompressVoiceResult steam_user_decompress_voice(
     gm::wire::GMBuffer compressed,
     gm::wire::GMBuffer dest,
@@ -191,79 +213,36 @@ SteamUserDecompressVoiceResult steam_user_decompress_voice(
     ISteamUser* u = steam_user_iface();
     if (!u) return out;
 
-    std::uint32_t offset = buffer_offset.value_or(0);
-
-    if (dest.length() == 0)
-    {
-        steam_set_last_error("DecompressVoice: dest buffer must have length > 0.");
-        out.result = SteamApiVoiceResult::BufferTooSmall;
-        return out;
-    }
-
-    if (static_cast<std::uint64_t>(offset) >= compressed.length())
-    {
-        steam_set_last_error("DecompressVoice: buffer_offset exceeds buffer length.");
-        out.result = SteamApiVoiceResult::BufferTooSmall;
-        return out;
-    }
-
-    std::uint32_t actual_count;
-    if (buffer_count.has_value()) {
-        actual_count = buffer_count.value();
-    } else {
-        std::uint64_t remaining = compressed.length() - static_cast<std::uint64_t>(offset);
-        actual_count = static_cast<std::uint32_t>(std::min(remaining, static_cast<std::uint64_t>(INT_MAX)));
-    }
-
-    if (actual_count == 0)
-    {
-        steam_set_last_error("DecompressVoice: buffer_count must be > 0.");
-        out.result = SteamApiVoiceResult::BufferTooSmall;
-        return out;
-    }
-
-    if ((std::uint64_t)offset + (std::uint64_t)actual_count > (std::uint64_t)compressed.length())
-    {
-        steam_set_last_error("DecompressVoice: buffer_offset + buffer_count exceeds buffer length.");
-        out.result = SteamApiVoiceResult::BufferTooSmall;
-        return out;
-    }
-
-    auto r = compressed.getReader();
-    r.skip((size_t)offset);
-    const void* in_data = r.data();
-
-    std::vector<std::uint8_t> out_buf((size_t)dest.length());
-    uint32 written = 0;
-
-    EVoiceResult vr = u->DecompressVoice(
-        in_data,
-        (uint32)actual_count,
-        out_buf.data(),
-        (uint32)out_buf.size(),
-        &written,
-        (uint32)desired_sample_rate
-    );
-
-    out.result = (SteamApiVoiceResult)(int)vr;
+    // On BufferTooSmall from Steam, written is the size dest needs
+    std::uint32_t written = 0;
+    out.result = (SteamApiVoiceResult)steam_user_decompress_voice_direct(u, compressed, dest, desired_sample_rate,
+                                                                         buffer_offset, buffer_count, &written);
     out.written_bytes = written;
-
-    // Only the OK result yields valid audio; on BufferTooSmall the SDK sets `written` to the
-    // required size (not decoded data), so writing it would copy garbage.
-    if (vr == k_EVoiceResultOK && written > 0)
-    {
-        if ((std::uint64_t)written > dest.length())
-        {
-            steam_set_last_error("DecompressVoice: destination buffer too small for decompressed audio.");
-        }
-        else
-        {
-            auto w = dest.getWriter();
-            w.writeBytes((const char*)out_buf.data(), (int)written);
-        }
-    }
-
     return out;
+}
+
+static std::uint32_t g_su_decompress_voice_last_written = 0;
+
+std::int32_t steam_user_decompress_voice_into(
+    gm::wire::GMBuffer compressed,
+    gm::wire::GMBuffer dest,
+    std::uint32_t desired_sample_rate,
+    std::optional<std::uint32_t> buffer_offset,
+    std::optional<std::uint32_t> buffer_count)
+{
+    g_su_decompress_voice_last_written = 0;
+    STEAM_GUARD_RET((std::int32_t)SteamApiVoiceResult::NotInitialized);
+
+    ISteamUser* u = steam_user_iface();
+    if (!u) return (std::int32_t)SteamApiVoiceResult::NotInitialized;
+
+    return (std::int32_t)steam_user_decompress_voice_direct(u, compressed, dest, desired_sample_rate, buffer_offset,
+                                                             buffer_count, &g_su_decompress_voice_last_written);
+}
+
+std::uint32_t steam_user_decompress_voice_last_written()
+{
+    return g_su_decompress_voice_last_written;
 }
 
 void steam_user_end_auth_session(std::uint64_t steam_id)
@@ -620,12 +599,10 @@ SteamUserGetVoiceResult steam_user_get_voice(
         return out;
     }
 
-    std::vector<std::uint8_t> comp;
-    std::vector<std::uint8_t> uncomp;
-
     uint32 writtenComp = 0;
     uint32 writtenUncomp = 0;
 
+    // Steam writes straight into the game's buffers: no allocation or copy per call
     void* pComp = nullptr;
     uint32 capComp = 0;
 
@@ -640,9 +617,8 @@ SteamUserGetVoiceResult steam_user_get_voice(
             out.result = SteamApiVoiceResult::BufferTooSmall;
             return out;
         }
-        comp.resize((size_t)dest_compressed.length());
-        pComp = comp.data();
-        capComp = (uint32)dest_compressed.length();
+        pComp = dest_compressed.data();
+        capComp = steam_voice::clamp_size(dest_compressed.length());
     }
 
     if (want_uncompressed)
@@ -653,9 +629,8 @@ SteamUserGetVoiceResult steam_user_get_voice(
             out.result = SteamApiVoiceResult::BufferTooSmall;
             return out;
         }
-        uncomp.resize((size_t)dest_uncompressed.length());
-        pUncomp = uncomp.data();
-        capUncomp = (uint32)dest_uncompressed.length();
+        pUncomp = dest_uncompressed.data();
+        capUncomp = steam_voice::clamp_size(dest_uncompressed.length());
     }
 
     EVoiceResult vr = u->GetVoice(
@@ -673,22 +648,49 @@ SteamUserGetVoiceResult steam_user_get_voice(
     out.result = (SteamApiVoiceResult)(int)vr;
     out.written_compressed = writtenComp;
     out.written_uncompressed = writtenUncomp;
-
-    if (want_compressed && writtenComp > 0)
-    {
-        const uint32 n = std::min<uint32>(writtenComp, (uint32)comp.size());
-        auto w = dest_compressed.getWriter();
-        w.writeBytes((const char*)comp.data(), (int)n);
-    }
-
-    if (want_uncompressed && writtenUncomp > 0)
-    {
-        const uint32 n = std::min<uint32>(writtenUncomp, (uint32)uncomp.size());
-        auto w = dest_uncompressed.getWriter();
-        w.writeBytes((const char*)uncomp.data(), (int)n);
-    }
-
     return out;
+}
+
+std::uint32_t steam_user_get_available_voice_size()
+{
+    STEAM_GUARD_RET(0);
+
+    ISteamUser* u = steam_user_iface();
+    if (!u) return 0;
+
+    uint32 cbCompressed = 0;
+    if (u->GetAvailableVoice(&cbCompressed) != k_EVoiceResultOK)
+        return 0;
+    return cbCompressed;
+}
+
+static std::uint32_t g_su_get_voice_last_written = 0;
+
+// GetVoice for compressed voice only (the uncompressed output is deprecated), straight into out_data from
+// buffer_offset. The size written is read with steam_user_get_voice_last_written.
+std::int32_t steam_user_get_voice_into(gm::wire::GMBuffer out_data, std::optional<std::uint32_t> buffer_offset)
+{
+    g_su_get_voice_last_written = 0;
+    STEAM_GUARD_RET((std::int32_t)SteamApiVoiceResult::NotInitialized);
+
+    ISteamUser* u = steam_user_iface();
+    if (!u) return (std::int32_t)SteamApiVoiceResult::NotInitialized;
+
+    const char* error = nullptr;
+    const int vr = steam_voice::get_voice_into(
+        out_data.data(), out_data.length(), buffer_offset,
+        [u](void* out, std::uint32_t capacity, std::uint32_t* n) {
+            return (int)u->GetVoice(true, out, (uint32)capacity, (uint32*)n);
+        },
+        &g_su_get_voice_last_written, &error);
+    if (error)
+        steam_set_last_error(std::string("GetVoice: ") + error);
+    return (std::int32_t)vr;
+}
+
+std::uint32_t steam_user_get_voice_last_written()
+{
+    return g_su_get_voice_last_written;
 }
 
 
