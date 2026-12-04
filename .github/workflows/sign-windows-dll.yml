@@ -1,0 +1,231 @@
+# Signs one Windows DLL from a commit of the calling repository with the YoYoGames code-signing certificate
+# (DigiCert KeyLocker), and uploads the signed file as an artifact.
+#
+# Reusable, and written to be shared by every extension repo with a Windows DLL: it knows nothing about Steamworks. The
+# caller decides which file may be signed and why it trusts it, in a job of its own with no secrets, and passes the
+# file's SHA-256 here. This job refuses anything else.
+#
+# The job runs in the caller's `release` environment, so it waits for a required reviewer and only runs from main. The
+# KeyLocker secrets are environment secrets of `release`: SM_HOST, SM_API_KEY, SM_CLIENT_CERT_FILE_B64,
+# SM_CLIENT_CERT_PASSWORD and SM_KEYPAIR_ALIAS. It checks out nothing and runs no code from the repository: it fetches
+# the one file through the API.
+name: sign-windows-dll
+
+on:
+  workflow_call:
+    inputs:
+      sha:
+        description: The commit to read the DLL from (full 40-character SHA)
+        required: true
+        type: string
+      path:
+        description: The DLL's path in the repository
+        required: true
+        type: string
+      expected_sha256:
+        description: The SHA-256 the caller checked; the file is refused if it differs
+        required: true
+        type: string
+      artifact_name:
+        description: Name of the artifact the signed DLL is uploaded as
+        required: true
+        type: string
+      signer_name:
+        description: The signing certificate's subject name that the signature must have
+        required: false
+        type: string
+        default: YOYO GAMES LIMITED
+    outputs:
+      signed_sha256:
+        description: SHA-256 of the signed DLL
+        value: ${{ jobs.sign.outputs.signed_sha256 }}
+
+permissions:
+  contents: read
+
+jobs:
+  sign:
+    runs-on: windows-2022
+    environment: release
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      signed_sha256: ${{ steps.verify.outputs.signed_sha256 }}
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      SHA: ${{ inputs.sha }}
+      DLL_PATH: ${{ inputs.path }}
+      EXPECTED_SHA256: ${{ inputs.expected_sha256 }}
+      ARTIFACT_NAME: ${{ inputs.artifact_name }}
+      SIGNER_NAME: ${{ inputs.signer_name }}
+    steps:
+      - name: Check the inputs
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:GITHUB_REF -ne 'refs/heads/main') { Write-Error 'Signing only runs from main' }
+          if ($env:SHA -notmatch '^[0-9a-f]{40}$') { Write-Error 'sha must be a full 40-character commit SHA' }
+          if ($env:EXPECTED_SHA256 -notmatch '^[0-9a-f]{64}$') { Write-Error 'expected_sha256 must be 64 lowercase hex digits' }
+          if ($env:DLL_PATH -notmatch '^[A-Za-z0-9_./-]+\.dll$' -or $env:DLL_PATH -match '(^|/)\.\.?(/|$)') { Write-Error 'path must be a plain relative path to a .dll' }
+          if ($env:ARTIFACT_NAME -notmatch '^[A-Za-z0-9_.-]+$') { Write-Error 'artifact_name may only use letters, digits, _ . and -' }
+
+      - name: Fetch the DLL and check it is the file the caller checked
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dir = Join-Path $env:RUNNER_TEMP 'sign'
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          $in = Join-Path $dir 'input.dll'
+          # The raw media type returns the whole file whatever its size; the JSON form leaves content empty over 1 MB
+          Invoke-WebRequest -UseBasicParsing -OutFile $in `
+            -Headers @{ Authorization = "Bearer $env:GH_TOKEN"; Accept = 'application/vnd.github.raw' } `
+            -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/contents/$($env:DLL_PATH)?ref=$env:SHA"
+          $hash = (Get-FileHash -Algorithm SHA256 $in).Hash.ToLowerInvariant()
+          if ($hash -ne $env:EXPECTED_SHA256) { Write-Error "The file at $env:SHA is $hash, not the $env:EXPECTED_SHA256 that was checked" }
+          Write-Host "$env:DLL_PATH at $env:SHA is $hash"
+
+      - name: Check it is an unsigned x64 DLL
+        shell: python
+        run: |
+          import os, struct, sys
+          d = open(os.path.join(os.environ['RUNNER_TEMP'], 'sign', 'input.dll'), 'rb').read()
+          if d[:2] != b'MZ': sys.exit('Not a PE file')
+          pe = struct.unpack_from('<I', d, 0x3c)[0]
+          if d[pe:pe + 4] != b'PE\0\0': sys.exit('Not a PE file')
+          if struct.unpack_from('<H', d, pe + 4)[0] != 0x8664: sys.exit('Not an x64 image')
+          if struct.unpack_from('<H', d, pe + 24)[0] != 0x20b: sys.exit('Not PE32+')
+          va, size = struct.unpack_from('<II', d, pe + 24 + 112 + 4 * 8)
+          if size: sys.exit('The DLL is already signed; it is not signed twice')
+          print('PE32+ x64, no certificate table')
+
+      - name: Install DigiCert KeyLocker tools
+        env:
+          SM_API_KEY: ${{ secrets.SM_API_KEY }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $msi = Join-Path $env:RUNNER_TEMP 'Keylockertools-windows-x64.msi'
+          Invoke-WebRequest -UseBasicParsing -OutFile $msi -Headers @{ 'x-api-key' = $env:SM_API_KEY } `
+            -Uri 'https://one.digicert.com/signingmanager/api-ui/v1/releases/Keylockertools-windows-x64.msi/download'
+          # Only run an installer that DigiCert signed
+          $sig = Get-AuthenticodeSignature $msi
+          if ($sig.Status -ne 'Valid') { Write-Error "The KeyLocker installer's signature is $($sig.Status)" }
+          if ($sig.SignerCertificate.GetNameInfo('SimpleName', $false) -notmatch '^DigiCert') {
+            Write-Error "The KeyLocker installer is signed by $($sig.SignerCertificate.Subject), not DigiCert"
+          }
+          $p = Start-Process msiexec.exe -ArgumentList @('/i', "`"$msi`"", '/quiet', '/qn') -Wait -PassThru
+          if ($p.ExitCode -ne 0) { Write-Error "The KeyLocker installer exited with $($p.ExitCode)" }
+          'C:\Program Files\DigiCert\DigiCert Keylocker Tools' | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          # smctl signs PE files by running signtool.exe from PATH, and the Windows SDK's bin folder isn't on it
+          $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" | Sort-Object FullName | Select-Object -Last 1
+          if (-not $signtool) { Write-Error 'signtool.exe not found in the Windows SDK' }
+          Split-Path $signtool.FullName | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          Write-Host "signtool: $($signtool.FullName)"
+          Write-Host "KeyLocker tools installed (installer signed by $($sig.SignerCertificate.GetNameInfo('SimpleName', $false)))"
+
+      - name: Sign
+        env:
+          SM_HOST: ${{ secrets.SM_HOST }}
+          SM_API_KEY: ${{ secrets.SM_API_KEY }}
+          SM_CLIENT_CERT_PASSWORD: ${{ secrets.SM_CLIENT_CERT_PASSWORD }}
+          SM_CLIENT_CERT_FILE_B64: ${{ secrets.SM_CLIENT_CERT_FILE_B64 }}
+          SM_KEYPAIR_ALIAS: ${{ secrets.SM_KEYPAIR_ALIAS }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          # The client certificate goes to a file only for this step, and is never printed; the cleanup step removes it
+          $env:SM_CLIENT_CERT_FILE = Join-Path $env:RUNNER_TEMP 'sm_client.p12'
+          [IO.File]::WriteAllBytes($env:SM_CLIENT_CERT_FILE, [Convert]::FromBase64String($env:SM_CLIENT_CERT_FILE_B64))
+          Remove-Item Env:SM_CLIENT_CERT_FILE_B64
+          function Run($what, [scriptblock]$cmd) {
+            # Their output names the keypair and certificate; it isn't needed in a public log
+            $out = & $cmd 2>&1
+            if ($LASTEXITCODE -ne 0) { Write-Error "$what failed with exit code $LASTEXITCODE" }
+            Write-Host "${what}: done"
+          }
+          Run 'Register the KeyLocker KSP' { smksp_registrar.exe list }
+          Run 'List keypairs' { smctl.exe keypair ls }
+          Run 'Check the KSP' { certutil.exe -csp 'DigiCert Signing Manager KSP' -key -user }
+          Run 'Sync the certificate' { smctl.exe windows certsync }
+          if (-not (Get-Command signtool.exe -ErrorAction SilentlyContinue)) { Write-Error 'signtool.exe is not on PATH for smctl' }
+          $file = Join-Path $env:RUNNER_TEMP 'sign\Signed.dll'
+          Copy-Item (Join-Path $env:RUNNER_TEMP 'sign\input.dll') $file
+          $out = smctl.exe sign "--keypair-alias=$env:SM_KEYPAIR_ALIAS" --input $file 2>&1
+          $code = $LASTEXITCODE
+          # smctl's message says whether it signed; no secret is in it
+          $out | ForEach-Object { Write-Host $_ }
+          if ($code -ne 0) { Write-Error "smctl sign failed with exit code $code" }
+
+      - name: Verify the signature
+        id: verify
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $file = Join-Path $env:RUNNER_TEMP 'sign\Signed.dll'
+          signtool.exe verify /pa /v $file
+          if ($LASTEXITCODE -ne 0) { Write-Error 'signtool verify /pa failed' }
+          $sig = Get-AuthenticodeSignature $file
+          if ($sig.Status -ne 'Valid') { Write-Error "The signature is $($sig.Status)" }
+          $name = $sig.SignerCertificate.GetNameInfo('SimpleName', $false)
+          if ($name -ne $env:SIGNER_NAME) { Write-Error "Signed by $name, not $env:SIGNER_NAME" }
+          if (-not $sig.TimeStamperCertificate) { Write-Error 'The signature has no timestamp' }
+          $hash = (Get-FileHash -Algorithm SHA256 $file).Hash.ToLowerInvariant()
+          "signed_sha256=$hash" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          # The artifact holds the DLL under its own name, so it can be dropped straight into place
+          $out = Join-Path $env:RUNNER_TEMP 'sign\out'
+          New-Item -ItemType Directory -Force $out | Out-Null
+          Copy-Item $file (Join-Path $out (Split-Path -Leaf $env:DLL_PATH))
+          Write-Host "Signed by $name ($($sig.SignerCertificate.Thumbprint)), timestamped by $($sig.TimeStamperCertificate.GetNameInfo('SimpleName', $false)); SHA-256 $hash"
+
+      - name: Check that signing changed nothing but the signature
+        shell: python
+        run: |
+          import os, struct, sys
+          base = os.path.join(os.environ['RUNNER_TEMP'], 'sign')
+          a = open(os.path.join(base, 'input.dll'), 'rb').read()
+          b = open(os.path.join(base, 'Signed.dll'), 'rb').read()
+          pe = struct.unpack_from('<I', b, 0x3c)[0]
+          checksum = pe + 24 + 64                  # OptionalHeader.CheckSum
+          secdir = pe + 24 + 112 + 4 * 8           # the certificate table's entry in the data directories
+          va, size = struct.unpack_from('<II', b, secdir)
+          if not size or va + size != len(b): sys.exit('The certificate table is not at the end of the signed file')
+          stripped = bytearray(b[:va])
+          # Authenticode pads the file to a multiple of 8 before it appends the table
+          pad = len(stripped) - len(a)
+          if not 0 <= pad < 8 or any(stripped[len(a):]): sys.exit(f'Unexpected bytes between the image and the certificate table ({pad})')
+          stripped = stripped[:len(a)]
+          orig = bytearray(a)
+          for buf in (stripped, orig):
+              buf[checksum:checksum + 4] = b'\0' * 4
+              buf[secdir:secdir + 8] = b'\0' * 8
+          if stripped != orig: sys.exit('Signing changed more than the checksum and the certificate table')
+          print(f'Only the signature changed ({size} bytes of certificate table, {pad} bytes of padding)')
+
+      - name: Upload the signed DLL
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ${{ inputs.artifact_name }}
+          path: ${{ runner.temp }}/sign/out/
+          if-no-files-found: error
+          # A signed build that is never released shouldn't stay downloadable from a public repository
+          retention-days: 1
+
+      - name: Summary
+        env:
+          SIGNED_SHA256: ${{ steps.verify.outputs.signed_sha256 }}
+        run: |
+          @(
+            '### Signed'
+            ''
+            "| | |"
+            "|---|---|"
+            "| File | ``$env:DLL_PATH`` at ``$env:SHA`` |"
+            "| Input SHA-256 | ``$env:EXPECTED_SHA256`` |"
+            "| Signed SHA-256 | ``$env:SIGNED_SHA256`` |"
+            "| Signer | $env:SIGNER_NAME |"
+            "| Artifact | ``$env:ARTIFACT_NAME`` (kept 1 day) |"
+          ) | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Encoding utf8 -Append
+
+      - name: Remove the client certificate
+        if: always()
+        run: Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path $env:RUNNER_TEMP 'sm_client.p12')

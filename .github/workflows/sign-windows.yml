@@ -1,0 +1,181 @@
+# Signs the Windows DLL of a release pull request with the YoYoGames code-signing certificate.
+#
+# Dispatched on main with the release PR's number and head SHA, and one of:
+#   build_run    the trusted.yml run whose Windows artifact the PR's Build: commit used unchanged (3.x)
+#   same_as_tag  a published release whose DLL the file must equal (2.x, where the binary isn't rebuilt)
+#
+# The check job has no environment and no secrets. It ties the file to that build or release and puts its SHA-256 in the
+# job summary, so the reviewer who approves the sign job sees what will be signed first. The sign job (the reusable
+# sign-windows-dll.yml) runs in the release environment, refuses any other file, and uploads the signed DLL as an
+# artifact for one day, under the DLL's own file name. Commit it to the release PR as "Build: sign Steamworks.dll", giving
+# both SHA-256s and this run.
+#
+# Tier 3 (trusted.yml) builds its own DLL from source and never loads the committed one. So the signed DLL is tested by
+# hand: the release's Windows tier 4 run uses the committed signed DLL, and the release PR records that run and the
+# output of `signtool verify /pa` on that DLL.
+name: sign-windows
+run-name: sign-windows pr-${{ inputs.pr }} ${{ inputs.sha }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: The release pull request's number
+        required: true
+        type: string
+      sha:
+        description: The release pull request's head SHA
+        required: true
+        type: string
+      build_run:
+        description: The trusted.yml run whose Windows artifact the Build commit used (3.x)
+        required: false
+        type: string
+      same_as_tag:
+        description: A published release whose DLL the file must equal (2.x)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main' && github.repository == 'YoYoGames/GMEXT-Steamworks'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read        # the trusted.yml run and its artifact
+      pull-requests: read
+    outputs:
+      path: ${{ steps.check.outputs.path }}
+      sha256: ${{ steps.check.outputs.sha256 }}
+      artifact_name: ${{ steps.check.outputs.artifact_name }}
+    steps:
+      - name: Check the pull request and tie its DLL to a trusted build
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
+          PR: ${{ inputs.pr }}
+          SHA: ${{ inputs.sha }}
+          BUILD_RUN: ${{ inputs.build_run }}
+          TAG: ${{ inputs.same_as_tag }}
+        run: |
+          set -euo pipefail
+          fail() { echo "::error::$*"; exit 1; }
+          [[ "$PR" =~ ^[0-9]+$ ]] || fail 'pr must be a pull request number'
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || fail 'sha must be the full 40-character head SHA'
+          if [[ -n "$BUILD_RUN" && -n "$TAG" ]] || [[ -z "$BUILD_RUN" && -z "$TAG" ]]; then fail 'Give exactly one of build_run and same_as_tag'; fi
+          [[ -z "$BUILD_RUN" || "$BUILD_RUN" =~ ^[0-9]+$ ]] || fail 'build_run must be a run ID'
+          [[ -z "$TAG" || "$TAG" =~ ^[0-9A-Za-z._-]+$ ]] || fail 'same_as_tag must be a tag name'
+
+          # The pull request: a same-repository release PR into main or a release branch, at the SHA given
+          pr=$(gh api "repos/$R/pulls/$PR")
+          [[ "$(jq -r .state <<<"$pr")" == open ]] || fail "#$PR isn't open"
+          [[ "$(jq -r .head.repo.full_name <<<"$pr")" == "$R" ]] || fail 'Only pull requests from this repository are signed'
+          head=$(jq -r .head.sha <<<"$pr")
+          [[ "$head" == "$SHA" ]] || fail "#$PR's head is now $head, not the SHA given"
+          base=$(jq -r .base.ref <<<"$pr")
+          [[ "$base" =~ ^(main|release/[0-9]+\.[0-9]+|release/2\.2\.x)$ ]] || fail "#$PR's base, $base, isn't main or a release branch"
+
+          # The DLL: exactly one of the 3.x and 2.x paths exists at the SHA
+          path=''
+          for p in source/Steamworks_gml/extensions/Steamworks/Steamworks.dll source/Steamworks_gml/extensions/steamworks/Steamworks_x64.dll; do
+            if gh api "repos/$R/contents/$p?ref=$SHA" --jq .sha >/dev/null 2>&1; then
+              [[ -z "$path" ]] || fail 'Both the 3.x and the 2.x DLL exist at this SHA'
+              path=$p
+            fi
+          done
+          [[ -n "$path" ]] || fail 'No Windows DLL at this SHA'
+          work=$(mktemp -d)
+          gh api -H 'Accept: application/vnd.github.raw' "repos/$R/contents/$path?ref=$SHA" > "$work/file.dll"
+          sha256=$(sha256sum "$work/file.dll" | cut -d' ' -f1)
+          python3 -I - "$work/file.dll" <<'PY'
+          import struct, sys
+          d = open(sys.argv[1], 'rb').read()
+          if d[:2] != b'MZ': sys.exit('::error::Not a PE file')
+          pe = struct.unpack_from('<I', d, 0x3c)[0]
+          if d[pe:pe + 4] != b'PE\0\0': sys.exit('::error::Not a PE file')
+          if struct.unpack_from('<H', d, pe + 4)[0] != 0x8664: sys.exit('::error::Not an x64 image')
+          if struct.unpack_from('<H', d, pe + 24)[0] != 0x20b: sys.exit('::error::Not PE32+')
+          if struct.unpack_from('<II', d, pe + 24 + 112 + 4 * 8)[1]: sys.exit('::error::The DLL is already signed')
+          PY
+
+          if [[ -n "$BUILD_RUN" ]]; then
+            # A trusted.yml run of the commit the Build: commit sits on. Every trusted.yml run is recorded against main,
+            # whatever it was dispatched for, so its pr and sha come from its run-name, which its own checks enforce
+            run=$(gh api "repos/$R/actions/runs/$BUILD_RUN")
+            [[ "$(jq -r .path <<<"$run")" == .github/workflows/trusted.yml ]] || fail "Run $BUILD_RUN isn't trusted.yml"
+            [[ "$(jq -r .repository.full_name <<<"$run")" == "$R" ]] || fail "Run $BUILD_RUN isn't in $R"
+            [[ "$(jq -r .head_branch <<<"$run")" == main ]] || fail "Run $BUILD_RUN isn't on main"
+            [[ "$(jq -r .conclusion <<<"$run")" == success ]] || fail "Run $BUILD_RUN didn't succeed"
+            event=$(jq -r .event <<<"$run")
+            title=$(jq -r .display_title <<<"$run")
+            [[ "$title" =~ ^trusted\ (pr-([0-9]+)|main)\ ([0-9a-f]{40})$ ]] || fail "Run $BUILD_RUN's name, \"$title\", doesn't give its pr and sha"
+            run_pr=${BASH_REMATCH[2]}; run_sha=${BASH_REMATCH[3]}
+            run_label=${BASH_REMATCH[1]}
+            if [[ "$base" == main ]]; then
+              # A release PR into main (a hotfix): a build of main
+              [[ -z "$run_pr" ]] || fail "Run $BUILD_RUN built #$run_pr, not main"
+              [[ "$event" =~ ^(push|schedule|workflow_dispatch)$ ]] || fail "Run $BUILD_RUN was a $event run"
+              artifact=Steamworks-windows-main
+            else
+              # A release PR into an integration branch: a dispatch for that branch's merge PR into main
+              merge_pr=$(gh api "repos/$R/pulls?state=open&base=main&head=${R%%/*}:$base" --jq '[.[].number] | if length == 1 then .[0] else empty end')
+              [[ -n "$merge_pr" ]] || fail "No single open pull request from $base into main"
+              [[ "$event" == workflow_dispatch && "$run_pr" == "$merge_pr" ]] || fail "Run $BUILD_RUN isn't a dispatch for #$merge_pr, $base's merge PR"
+              artifact=Steamworks-windows-pr-$merge_pr
+            fi
+            base_sha=$(gh api "repos/$R/git/ref/heads/$base" --jq .object.sha)
+            merge_base=$(gh api "repos/$R/compare/$base_sha...$SHA" --jq .merge_base_commit.sha)
+            [[ "$run_sha" == "$merge_base" ]] || fail "Run $BUILD_RUN built $run_sha, but the release PR sits on $merge_base"
+            id=$(gh api "repos/$R/actions/runs/$BUILD_RUN/artifacts" --jq "[.artifacts[] | select(.name == \"$artifact\" and (.expired | not)) | .id] | if length == 1 then .[0] else empty end")
+            [[ -n "$id" ]] || fail "Run $BUILD_RUN has no artifact named $artifact"
+            gh api "repos/$R/actions/artifacts/$id/zip" > "$work/artifact.zip"
+            unzip -q -d "$work/artifact" "$work/artifact.zip"
+            [[ -f "$work/artifact/Steamworks.dll" ]] || fail "$artifact has no Steamworks.dll"
+            built=$(sha256sum "$work/artifact/Steamworks.dll" | cut -d' ' -f1)
+            [[ "$built" == "$sha256" ]] || fail "The DLL at $SHA is $sha256, but run $BUILD_RUN built $built"
+            matched="trusted.yml run [$BUILD_RUN](${GITHUB_SERVER_URL}/$R/actions/runs/$BUILD_RUN) (\`$run_label\` at \`$run_sha\`), artifact \`$artifact\`"
+            artifact_name="Steamworks-windows-signed-pr-$PR"
+          else
+            # A published release: the same blob as its DLL
+            rel=$(gh api "repos/$R/releases/tags/$TAG") || fail "No release for tag $TAG"
+            [[ "$(jq -r .draft <<<"$rel")" == false && "$(jq -r .published_at <<<"$rel")" != null ]] || fail "$TAG's release isn't published"
+            tag_blob=$(gh api "repos/$R/contents/$path?ref=$TAG" --jq .sha) || fail "$TAG has no $path"
+            blob=$(gh api "repos/$R/contents/$path?ref=$SHA" --jq .sha)
+            [[ "$blob" == "$tag_blob" ]] || fail "The DLL at $SHA isn't $TAG's"
+            matched="release [$TAG]($(jq -r .html_url <<<"$rel")), the same blob (\`${blob:0:7}\`)"
+            artifact_name="Steamworks-windows-signed-pr-$PR"
+          fi
+
+          {
+            echo "path=$path"
+            echo "sha256=$sha256"
+            echo "artifact_name=$artifact_name"
+          } >> "$GITHUB_OUTPUT"
+          {
+            echo '### To be signed'
+            echo
+            echo 'Check this before approving the `sign` job.'
+            echo
+            echo '| | |'
+            echo '|---|---|'
+            echo "| Pull request | #$PR into \`$base\`, head \`$SHA\` |"
+            echo "| File | \`$path\` |"
+            echo "| SHA-256 | \`$sha256\` |"
+            echo "| Matches | $matched |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  sign:
+    needs: check
+    uses: ./.github/workflows/sign-windows-dll.yml
+    permissions:
+      contents: read
+    with:
+      sha: ${{ inputs.sha }}
+      path: ${{ needs.check.outputs.path }}
+      expected_sha256: ${{ needs.check.outputs.sha256 }}
+      artifact_name: ${{ needs.check.outputs.artifact_name }}
