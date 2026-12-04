@@ -329,9 +329,11 @@
  * @function steam_input_set_input_action_manifest_file_path
  * @description > **Steamworks Function**: [ISteamInput::SetInputActionManifestFilePath](https://partner.steamgames.com/doc/api/ISteamInput#SetInputActionManifestFilePath)
  *
- * This function tells Steam where the game's Input Action Manifest file is: the file that lists the game's in-game actions and the official configurations it bundles. It's for games that ship their Steam Input configurations in the game's own files instead of on the Steam Workshop. Call it after ${function.steam_input_init}.
+ * This function tells Steam where the game's Input Action Manifest file is: the file that lists the game's in-game actions and the official configurations it bundles. It's for games that have no official configuration published on the Steamworks partner site, or that ship their Steam Input configurations in the game's own files. Call it after ${function.steam_input_init}.
  *
  * The path must be absolute. For a file in the game's included files, use `working_directory + "my_manifest.vdf"`. The function returns `true` if Steam accepted the file. If it returns `false`, ${function.steam_api_last_error} says why.
+ *
+ * [[Note: Steam Input only works with in-game actions: either an official configuration published for the game on the Steamworks partner site, or an action manifest given with this function. Without them, Steam loads a configuration with no actions for each controller, and ${function.steam_input_set_callback_configuration_loaded} reports `uses_steam_input_api` as `false`. Action handles then don't resolve, the action-name functions return empty strings, action data never changes, no action events arrive, and DualSense trigger effects set with ${function.steam_input_set_dualsense_trigger_effect} aren't felt. This includes testing with the Spacewar app ID (480) on a desktop, which has no configuration for most controllers. Add the manifest and the configuration files it lists to the game's included files, and call this function once Steam Input is initialised: right after ${function.steam_input_init}, or at the start of the game when the **Steam Input** extension option is on `Auto`.]]
  *
  * @param {String} path The absolute path of the Input Action Manifest file.
  * @returns {Boolean}
@@ -387,6 +389,8 @@
  * This function must be called when starting use of the [ISteamInput](https://partner.steamgames.com/doc/api/ISteamInput) interface.
  *
  * With the **Steam Input** extension option on `Auto`, the extension calls `steam_input_init(false)` for you as soon as the Steam API is initialised, so don't call it yourself. Once Steam Input is initialised, a further call does nothing and returns `true`, and its argument is ignored: the mode chosen by the first call stays. To change it, call ${function.steam_input_shutdown} first.
+ *
+ * [[Note: If the game doesn't have an official configuration published on the Steamworks partner site, Steam has no in-game actions for the player's controller until the game gives it an action manifest. See ${function.steam_input_set_input_action_manifest_file_path}.]]
  *
  * @param {Bool} explicitly_call_run_frame Set to `true` if you intend to call ${function.steam_input_run_frame} manually instead of having it called automatically.
  * @returns {Bool} 
