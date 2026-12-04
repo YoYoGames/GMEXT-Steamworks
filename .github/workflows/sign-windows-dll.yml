@@ -139,9 +139,14 @@ jobs:
           [IO.File]::WriteAllBytes($env:SM_CLIENT_CERT_FILE, [Convert]::FromBase64String($env:SM_CLIENT_CERT_FILE_B64))
           Remove-Item Env:SM_CLIENT_CERT_FILE_B64
           function Run($what, [scriptblock]$cmd) {
-            # Their output names the keypair and certificate; it isn't needed in a public log
+            # On success their output (the keypair and certificate) isn't needed in a public log. On failure it says why,
+            # for example an authentication error; GitHub masks the secrets' values in it
             $out = & $cmd 2>&1
-            if ($LASTEXITCODE -ne 0) { Write-Error "$what failed with exit code $LASTEXITCODE" }
+            $code = $LASTEXITCODE
+            if ($code -ne 0) {
+              $out | ForEach-Object { Write-Host $_ }
+              Write-Error "$what failed with exit code $code"
+            }
             Write-Host "${what}: done"
           }
           Run 'Register the KeyLocker KSP' { smksp_registrar.exe list }
