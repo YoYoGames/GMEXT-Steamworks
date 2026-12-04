@@ -6,6 +6,10 @@
 # file on main, and GitHub only accepts a workflow for that list once the file is on main, so it lands first. The
 # builds, tier 2 and tier 3 jobs follow.
 name: trusted
+# The run's name gives what it built, so sign-windows.yml can tie a signed DLL to this run's artifact: the PR and the
+# reviewed SHA for a PR dispatch (windows-build refuses a run whose PR head isn't that SHA), and main's commit otherwise
+# (windows-build refuses a sha without a pr)
+run-name: ${{ inputs.pr && format('trusted pr-{0} {1}', inputs.pr, inputs.sha) || format('trusted main {0}', github.sha) }}
 
 on:
   workflow_dispatch:
