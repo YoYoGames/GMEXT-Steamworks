@@ -246,10 +246,151 @@
  */
 
 /**
+ * @function steam_input_get_string_for_digital_action_name
+ * @description > **Steamworks Function**: [ISteamInput::GetStringForDigitalActionName](https://partner.steamgames.com/doc/api/ISteamInput#GetStringForDigitalActionName)
+ *
+ * This function returns the localised name (in Steam's language) of a digital action, as the player sees it in the binding panel. It returns `undefined` if Steam isn't initialised. For a handle Steam doesn't know, it returns an empty string.
+ *
+ * [[Note: Action handles only resolve once a controller and a configuration for it are loaded. See ${function.steam_input_get_digital_action_handle}.]]
+ *
+ * @param {Real} digital_action_handle The handle of the digital action, from ${function.steam_input_get_digital_action_handle}.
+ * @returns {String}
+ * @function_end
+ */
+
+/**
+ * @function steam_input_get_string_for_analog_action_name
+ * @description > **Steamworks Function**: [ISteamInput::GetStringForAnalogActionName](https://partner.steamgames.com/doc/api/ISteamInput#GetStringForAnalogActionName)
+ *
+ * This function returns the localised name (in Steam's language) of an analog action, as the player sees it in the binding panel. It returns `undefined` if Steam isn't initialised. For a handle Steam doesn't know, it returns an empty string.
+ *
+ * @param {Real} analog_action_handle The handle of the analog action, from ${function.steam_input_get_analog_action_handle}.
+ * @returns {String}
+ * @function_end
+ */
+
+/**
+ * @function steam_input_get_glyph_for_action_origin_legacy
+ * @description > **Steamworks Function**: [ISteamInput::GetGlyphForActionOrigin_Legacy](https://partner.steamgames.com/doc/api/ISteamInput#GetGlyphForActionOrigin_Legacy)
+ *
+ * This function returns the path to an older, Big Picture Mode-style PNG glyph for an action origin, or `undefined` if there is none. For current glyphs, use ${function.steam_input_get_glyph_png_for_action_origin} or ${function.steam_input_get_glyph_svg_for_action_origin}.
+ *
+ * The path is a file in the Steam client's install folder. The extension adds it to the runner's file whitelist, read-only, so `sprite_add` and the `file_*` functions can open it. On macOS and Linux it's returned as a plain absolute path.
+ *
+ * @param {Enum.SteamInputActionOrigin} origin The action origin to get the glyph for.
+ * @returns {String}
+ * @example
+ * ```gml
+ * var _path = steam_input_get_glyph_for_action_origin_legacy(SteamInputActionOrigin.XBoxOne_A);
+ * if (!is_undefined(_path))
+ * {
+ *     glyph_sprite = sprite_add(_path, 1, false, false, 0, 0);
+ * }
+ * ```
+ * The above code loads the legacy glyph for the Xbox One A button as a sprite.
+ * @function_end
+ */
+
+/**
+ * @function steam_input_get_string_for_xbox_origin
+ * @description > **Steamworks Function**: [ISteamInput::GetStringForXboxOrigin](https://partner.steamgames.com/doc/api/ISteamInput#GetStringForXboxOrigin)
+ *
+ * This function returns the localised name (in Steam's language) of an Xbox controller origin, such as "A Button", or `undefined` if Steam isn't initialised. It's for games that read Xbox controllers directly rather than through Steam Input actions.
+ *
+ * @param {Enum.SteamInputXboxOrigin} origin The Xbox controller origin to get the name of.
+ * @returns {String}
+ * @function_end
+ */
+
+/**
+ * @function steam_input_get_glyph_for_xbox_origin
+ * @description > **Steamworks Function**: [ISteamInput::GetGlyphForXboxOrigin](https://partner.steamgames.com/doc/api/ISteamInput#GetGlyphForXboxOrigin)
+ *
+ * This function returns the path to the on-screen glyph for an Xbox controller origin, or `undefined` if there is none. To show glyphs that follow the player's own controller and bindings, translate the origin with ${function.steam_input_get_action_origin_from_xbox_origin} and use ${function.steam_input_get_glyph_png_for_action_origin} instead.
+ *
+ * The path is a file in the Steam client's install folder. The extension adds it to the runner's file whitelist, read-only, so `sprite_add` and the `file_*` functions can open it. On macOS and Linux it's returned as a plain absolute path.
+ *
+ * @param {Enum.SteamInputXboxOrigin} origin The Xbox controller origin to get the glyph for.
+ * @returns {String}
+ * @example
+ * ```gml
+ * var _name = steam_input_get_string_for_xbox_origin(SteamInputXboxOrigin.A);
+ * var _path = steam_input_get_glyph_for_xbox_origin(SteamInputXboxOrigin.A);
+ * if (!is_undefined(_path))
+ * {
+ *     a_sprite = sprite_add(_path, 1, false, false, 0, 0);
+ * }
+ * ```
+ * The above code shows the A button's name and glyph, for a game that reads Xbox controllers directly.
+ * @function_end
+ */
+
+/**
+ * @function steam_input_set_input_action_manifest_file_path
+ * @description > **Steamworks Function**: [ISteamInput::SetInputActionManifestFilePath](https://partner.steamgames.com/doc/api/ISteamInput#SetInputActionManifestFilePath)
+ *
+ * This function tells Steam where the game's Input Action Manifest file is: the file that lists the game's in-game actions and the official configurations it bundles. It's for games that have no official configuration published on the Steamworks partner site, or that ship their Steam Input configurations in the game's own files. Call it after ${function.steam_input_init}.
+ *
+ * The path must be absolute. For a file in the game's included files, use `working_directory + "my_manifest.vdf"`. The function returns `true` if Steam accepted the file. If it returns `false`, ${function.steam_api_last_error} says why.
+ *
+ * [[Note: Steam Input only works with in-game actions: either an official configuration published for the game on the Steamworks partner site, or an action manifest given with this function. Without them, Steam loads a configuration with no actions for each controller, and ${function.steam_input_set_callback_configuration_loaded} reports `uses_steam_input_api` as `false`. Action handles then don't resolve, the action-name functions return empty strings, action data never changes, no action events arrive, and DualSense trigger effects set with ${function.steam_input_set_dualsense_trigger_effect} aren't felt. This includes testing with the Spacewar app ID (480) on a desktop, which has no configuration for most controllers. Add the manifest and the configuration files it lists to the game's included files, and call this function once Steam Input is initialised: right after ${function.steam_input_init}, or at the start of the game when the **Steam Input** extension option is on `Auto`.]]
+ *
+ * @param {String} path The absolute path of the Input Action Manifest file.
+ * @returns {Boolean}
+ * @function_end
+ */
+
+/**
+ * @function steam_input_get_session_input_configuration_settings
+ * @description > **Steamworks Function**: [ISteamInput::GetSessionInputConfigurationSettings](https://partner.steamgames.com/doc/api/ISteamInput#GetSessionInputConfigurationSettings)
+ *
+ * This function returns which kinds of controller Steam Input is turned on for in this session, as a bitmask of ${constant.SteamInputConfigurationEnable} values. These come from the game's Steam Input settings on the Steamworks partner site, which the player can override, so they may not match the game's defaults.
+ *
+ * Use it to decide whether to read a controller through Steam Input or through GameMaker's `gamepad_*` functions.
+ *
+ * @returns {Enum.SteamInputConfigurationEnable}
+ * @example
+ * ```gml
+ * var _enabled = steam_input_get_session_input_configuration_settings();
+ * use_steam_input_for_playstation = (_enabled & SteamInputConfigurationEnable.Playstation) != 0;
+ * ```
+ * The above code checks whether Steam Input is turned on for PlayStation controllers.
+ * @function_end
+ */
+
+/**
+ * @function steam_input_wait_for_data
+ * @description > **Steamworks Function**: [ISteamInput::BWaitForData](https://partner.steamgames.com/doc/api/ISteamInput#BWaitForData)
+ *
+ * This function waits until Steam has new controller data, and returns `true` if it arrived before the timeout or `false` if it didn't. Steam meant it for games that read input on a thread of their own. A GameMaker game reads input in its events, so ${function.steam_input_new_data_available} is usually the better fit.
+ *
+ * [[Warning: It blocks the game while it waits, so the game freezes for up to `timeout_ms` milliseconds, or until data arrives if `wait_forever` is `true`. Don't call it with `wait_forever` set to `true` from a normal event.]]
+ *
+ * @param {Boolean} wait_forever Whether to wait with no time limit.
+ * @param {Real} timeout_ms The longest time to wait, in milliseconds, when `wait_forever` is `false`.
+ * @returns {Boolean}
+ * @function_end
+ */
+
+/**
+ * @function steam_input_new_data_available
+ * @description > **Steamworks Function**: [ISteamInput::BNewDataAvailable](https://partner.steamgames.com/doc/api/ISteamInput#BNewDataAvailable)
+ *
+ * This function returns `true` if Steam has received new controller data since the action data was last read with ${function.steam_input_get_digital_action_data} or ${function.steam_input_get_analog_action_data}. The data is only updated by ${function.steam_input_run_frame} or ${function.steam_api_run_callbacks}, so call one of those first.
+ *
+ * @returns {Boolean}
+ * @function_end
+ */
+
+/**
  * @function steam_input_init
  * @description > **Steamworks Function**: [ISteamInput::Init](https://partner.steamgames.com/doc/api/ISteamInput#Init)
  *
  * This function must be called when starting use of the [ISteamInput](https://partner.steamgames.com/doc/api/ISteamInput) interface.
+ *
+ * With the **Steam Input** extension option on `Auto`, the extension calls `steam_input_init(false)` for you as soon as the Steam API is initialised, so don't call it yourself. Once Steam Input is initialised, a further call does nothing and returns `true`, and its argument is ignored: the mode chosen by the first call stays. To change it, call ${function.steam_input_shutdown} first.
+ *
+ * [[Note: If the game doesn't have an official configuration published on the Steamworks partner site, Steam has no in-game actions for the player's controller until the game gives it an action manifest. See ${function.steam_input_set_input_action_manifest_file_path}.]]
  *
  * @param {Bool} explicitly_call_run_frame Set to `true` if you intend to call ${function.steam_input_run_frame} manually instead of having it called automatically.
  * @returns {Bool} 
@@ -356,6 +497,53 @@
  */
 
 /**
+ * @function steam_input_trigger_simple_haptic_event
+ * @description > **Steamworks Function**: [ISteamInput::TriggerSimpleHapticEvent](https://partner.steamgames.com/doc/api/ISteamInput#TriggerSimpleHapticEvent)
+ *
+ * This function sends a short haptic pulse to the left, right or both haptic actuators of a controller that has them: the Steam Deck and the Steam Controller. Other controllers ignore it; use ${function.steam_input_trigger_vibration} for rumble on those.
+ *
+ * @param {Real} input_handle The handle of the controller to affect.
+ * @param {Enum.SteamInputHapticLocation} location Which actuator to pulse: `Left`, `Right` or `Both`.
+ * @param {Real} intensity The intensity of the pulse on the chosen side, from 0 to 255.
+ * @param {Real} gain_db The gain, in decibels, from -128 to 127. 0 leaves the intensity as it is.
+ * @param {Real} other_intensity The intensity on the other side, when `location` is `Both`, from 0 to 255.
+ * @param {Real} other_gain_db The gain on the other side, in decibels, from -128 to 127.
+ * @example
+ * ```gml
+ * steam_input_trigger_simple_haptic_event(controller, SteamInputHapticLocation.Both, 200, 0, 200, 0);
+ * ```
+ * The above code sends a click to both actuators of a Steam Deck or Steam Controller.
+ * @function_end
+ */
+
+/**
+ * @function steam_input_trigger_haptic_pulse_legacy
+ * @description > **Steamworks Function**: [ISteamInput::Legacy_TriggerHapticPulse](https://partner.steamgames.com/doc/api/ISteamInput#Legacy_TriggerHapticPulse)
+ *
+ * This function sends a single haptic pulse to one pad of a Steam Controller, using Steam's older haptics call. To approximate rumble, use ${function.steam_input_trigger_vibration} instead.
+ *
+ * @param {Real} input_handle The handle of the controller to affect.
+ * @param {Enum.SteamInputControllerPad} pad The pad or grip to pulse.
+ * @param {Real} duration_micro_sec How long the pulse lasts, in microseconds, up to 65535.
+ * @function_end
+ */
+
+/**
+ * @function steam_input_trigger_repeated_haptic_pulse_legacy
+ * @description > **Steamworks Function**: [ISteamInput::Legacy_TriggerRepeatedHapticPulse](https://partner.steamgames.com/doc/api/ISteamInput#Legacy_TriggerRepeatedHapticPulse)
+ *
+ * This function sends a repeated haptic pulse to one pad of a Steam Controller: on for `duration_micro_sec`, off for `off_micro_sec`, `repeat` times.
+ *
+ * @param {Real} input_handle The handle of the controller to affect.
+ * @param {Enum.SteamInputControllerPad} pad The pad or grip to pulse.
+ * @param {Real} duration_micro_sec How long each pulse lasts, in microseconds, up to 65535.
+ * @param {Real} off_micro_sec The gap between pulses, in microseconds, up to 65535.
+ * @param {Real} repeat How many times to pulse, up to 65535.
+ * @param {Real} flags Reserved by Steam; pass 0.
+ * @function_end
+ */
+
+/**
  * @function steam_input_get_action_origin_from_xbox_origin
  * @description > **Steamworks Function**: [ISteamInput::GetActionOriginFromXboxOrigin](https://partner.steamgames.com/doc/api/ISteamInput#GetActionOriginFromXboxOrigin)
  *
@@ -412,10 +600,102 @@
  * @event callback
  * @desc > **Steamworks Callback**: N / A
  *
- * Called once for every controller that connects, with its input handle.
+ * Called once for every controller that connects, with its input handle, during ${function.steam_api_run_callbacks} (or ${function.steam_input_run_frame}). ${function.steam_input_init} turns Steam's device events on, and Steam then queues this for each controller that is already connected. The queued events go to whichever callback is set when they're delivered, so set it before ${function.steam_input_init}, or in the same step, to hear about those controllers. You don't need to call ${function.steam_input_run_frame} for it.
  *
  * @member {Struct.SteamInputDeviceEvent} result The details of the connected controller.
  * @event_end
+ * @function_end
+ */
+
+/**
+ * @function steam_input_set_callback_configuration_loaded
+ * @description > **Steamworks Callback**: [SteamInputConfigurationLoaded_t](https://partner.steamgames.com/doc/api/ISteamInput#SteamInputConfigurationLoaded_t)
+ *
+ * This function sets the function to be called when Steam loads a controller configuration for the game: once for each Steam Input controller, and again each time the game gets focus. It's called during ${function.steam_api_run_callbacks} (or ${function.steam_input_run_frame}). Call ${function.steam_input_clear_callback_configuration_loaded} to stop it.
+ *
+ * @param {Function} callback The function to call.
+ *
+ * @event callback
+ * @desc > **Steamworks Callback**: [SteamInputConfigurationLoaded_t](https://partner.steamgames.com/doc/api/ISteamInput#SteamInputConfigurationLoaded_t)
+ *
+ * Called with the controller and the configuration's details, including whether it uses Steam Input actions, gamepad bindings, or both.
+ *
+ * @member {Struct.SteamInputConfigurationLoaded} result The event's details.
+ * @event_end
+ * @function_end
+ */
+
+/**
+ * @function steam_input_clear_callback_configuration_loaded
+ * @description > **Steamworks Function**: N / A
+ *
+ * This function clears the callback function previously set using ${function.steam_input_set_callback_configuration_loaded}.
+ *
+ * @function_end
+ */
+
+/**
+ * @function steam_input_set_callback_gamepad_slot_change
+ * @description > **Steamworks Callback**: [SteamInputGamepadSlotChange_t](https://partner.steamgames.com/doc/api/ISteamInput#SteamInputGamepadSlotChange_t)
+ *
+ * This function sets the function to be called when a controller that emulates a gamepad (XInput or DirectInput) is given a gamepad slot: on its first input, and when the player reorders controllers in the Steam overlay. On macOS and Linux the slots are shared by every running game. It's called during ${function.steam_api_run_callbacks} (or ${function.steam_input_run_frame}). Call ${function.steam_input_clear_callback_gamepad_slot_change} to stop it.
+ *
+ * @param {Function} callback The function to call.
+ *
+ * @event callback
+ * @desc > **Steamworks Callback**: [SteamInputGamepadSlotChange_t](https://partner.steamgames.com/doc/api/ISteamInput#SteamInputGamepadSlotChange_t)
+ *
+ * Called with the controller, its type, and its old and new gamepad slots (-1 when it doesn't use gamepad bindings).
+ *
+ * @member {Struct.SteamInputGamepadSlotChange} result The event's details.
+ * @event_end
+ * @function_end
+ */
+
+/**
+ * @function steam_input_clear_callback_gamepad_slot_change
+ * @description > **Steamworks Function**: N / A
+ *
+ * This function clears the callback function previously set using ${function.steam_input_set_callback_gamepad_slot_change}.
+ *
+ * @function_end
+ */
+
+/**
+ * @function steam_input_set_callback_action_event
+ * @description > **Steamworks Function**: [ISteamInput::EnableActionEventCallbacks](https://partner.steamgames.com/doc/api/ISteamInput#EnableActionEventCallbacks)
+ *
+ * This function sets the function to be called each time the state of a digital or analog action changes, instead of polling ${function.steam_input_get_digital_action_data} and ${function.steam_input_get_analog_action_data}. Steam calls it directly during ${function.steam_api_run_callbacks} (or ${function.steam_input_run_frame}), for lower latency than its other callbacks. Steam Input must be initialised (${function.steam_input_init}); a callback set before that takes effect when it is. Call ${function.steam_input_clear_callback_action_event} to stop it.
+ *
+ * @param {Function} callback The function to call.
+ *
+ * @event callback
+ * @desc > **Steamworks Callback**: [SteamInputActionEvent_t](https://partner.steamgames.com/doc/api/ISteamInput#SteamInputActionEvent_t)
+ *
+ * Called with the controller, the action's handle and its new state. `event_type` says whether it's a digital action (`state`, `active`) or an analog one (`mode`, `x`, `y`, `active`).
+ *
+ * @member {Struct.SteamInputActionEvent} result The event's details.
+ * @event_end
+ * @example
+ * ```gml
+ * steam_input_set_callback_action_event(function(_e)
+ * {
+ *     if (_e.event_type == SteamInputActionEventType.DigitalAction && _e.action_handle == jump_action && _e.state)
+ *     {
+ *         player_jump(_e.controller_handle);
+ *     }
+ * });
+ * ```
+ * The above code makes a player jump as soon as the jump action is pressed, without polling it each step.
+ * @function_end
+ */
+
+/**
+ * @function steam_input_clear_callback_action_event
+ * @description > **Steamworks Function**: [ISteamInput::EnableActionEventCallbacks](https://partner.steamgames.com/doc/api/ISteamInput#EnableActionEventCallbacks)
+ *
+ * This function clears the callback function previously set using ${function.steam_input_set_callback_action_event}, and tells Steam to stop sending action events.
+ *
  * @function_end
  */
 
@@ -533,6 +813,64 @@
  * @struct_end
  */
 
+/**
+ * @struct SteamInputConfigurationLoaded
+ * @description > **Steamworks Struct**: [SteamInputConfigurationLoaded_t](https://partner.steamgames.com/doc/api/ISteamInput#SteamInputConfigurationLoaded_t)
+ *
+ * This struct is passed to the callback set with ${function.steam_input_set_callback_configuration_loaded}.
+ *
+ * @member {Real} app_id The app ID of the game.
+ * @member {Real} controller_handle The handle of the controller the configuration is for.
+ * @member {Real} mapping_creator The Steam ID of the configuration's author. It can be someone other than the player, for an unmodified community or official configuration.
+ * @member {Real} major_revision The binding revision from the game's In-Game Actions file, as ${function.steam_input_get_device_binding_revision} returns.
+ * @member {Real} minor_revision The minor binding revision.
+ * @member {Boolean} uses_steam_input_api Whether the configuration has any analog or digital actions.
+ * @member {Boolean} uses_gamepad_api Whether the configuration has any XInput bindings.
+ * @struct_end
+ */
+
+/**
+ * @struct SteamInputGamepadSlotChange
+ * @description > **Steamworks Struct**: [SteamInputGamepadSlotChange_t](https://partner.steamgames.com/doc/api/ISteamInput#SteamInputGamepadSlotChange_t)
+ *
+ * This struct is passed to the callback set with ${function.steam_input_set_callback_gamepad_slot_change}.
+ *
+ * @member {Real} app_id The app ID of the game.
+ * @member {Real} controller_handle The handle of the controller.
+ * @member {Enum.SteamInputType} device_type The type of controller, so the game can change its glyph set without another call.
+ * @member {Real} old_gamepad_slot The controller's previous gamepad slot, or -1 if it didn't use gamepad bindings.
+ * @member {Real} new_gamepad_slot The controller's new gamepad slot, or -1 if it doesn't use gamepad bindings.
+ * @struct_end
+ */
+
+/**
+ * @struct SteamInputActionEvent
+ * @description > **Steamworks Struct**: [SteamInputActionEvent_t](https://partner.steamgames.com/doc/api/ISteamInput#SteamInputActionEvent_t)
+ *
+ * This struct is passed to the callback set with ${function.steam_input_set_callback_action_event}.
+ *
+ * @member {Real} controller_handle The handle of the controller.
+ * @member {Enum.SteamInputActionEventType} event_type Whether this is a digital or an analog action.
+ * @member {Real} action_handle The handle of the digital or analog action.
+ * @member {Boolean} state Digital actions: whether the action is pressed.
+ * @member {Enum.SteamInputControllerSourceMode} mode Analog actions: the type of data, as set in the action set.
+ * @member {Real} x Analog actions: the x value.
+ * @member {Real} y Analog actions: the y value.
+ * @member {Boolean} active Whether the action is available in the active action set.
+ * @struct_end
+ */
+
+/**
+ * @enum SteamInputActionEventType
+ * @description > **Steamworks Enum**: [ESteamInputActionEventType](https://partner.steamgames.com/doc/api/ISteamInput#ESteamInputActionEventType)
+ * 
+ * This enum holds the kinds of action event ${function.steam_input_set_callback_action_event} reports.
+ * 
+ * @member DigitalAction A digital action changed state.
+ * @member AnalogAction An analog action changed.
+ * @enum_end
+ */
+
 // CONSTANTS
 
 /**
@@ -596,6 +934,47 @@
  * @member Dark White detail/borders on a black background.
  * @member NeutralColorABXY ABXY Buttons will match the base style colour instead of their normal associated colour.
  * @member SolidABXY ABXY Buttons will have a solid fill.
+ * @enum_end
+ */
+
+/**
+ * @enum SteamInputConfigurationEnable
+ * @description > **Steamworks Enum**: [ESteamInputConfigurationEnableType](https://partner.steamgames.com/doc/api/ISteamInput#ESteamInputConfigurationEnableType)
+ * 
+ * This enum holds the kinds of controller that Steam Input can be turned on for. ${function.steam_input_get_session_input_configuration_settings} returns a bitmask of these values.
+ * 
+ * @member None Steam Input isn't turned on for any kind of controller.
+ * @member Playstation PlayStation controllers.
+ * @member Xbox Xbox controllers.
+ * @member Generic Generic controllers.
+ * @member Switch Nintendo Switch controllers.
+ * @enum_end
+ */
+
+/**
+ * @enum SteamInputHapticLocation
+ * @description > **Steamworks Enum**: [EControllerHapticLocation](https://partner.steamgames.com/doc/api/ISteamInput#EControllerHapticLocation)
+ * 
+ * This enum holds the haptic actuators ${function.steam_input_trigger_simple_haptic_event} can pulse.
+ * 
+ * @member Left The left actuator.
+ * @member Right The right actuator.
+ * @member Both Both actuators.
+ * @enum_end
+ */
+
+/**
+ * @enum SteamInputControllerPad
+ * @description > **Steamworks Enum**: [ESteamControllerPad](https://partner.steamgames.com/doc/api/ISteamInput#ESteamControllerPad)
+ * 
+ * This enum holds the pads and grips of a Steam Controller that the legacy haptic pulse functions can target.
+ * 
+ * @member Left The left pad.
+ * @member Right The right pad.
+ * @member Both Both pads.
+ * @member GripLeft The left grip.
+ * @member GripRight The right grip.
+ * @member GripBoth Both grips.
  * @enum_end
  */
 

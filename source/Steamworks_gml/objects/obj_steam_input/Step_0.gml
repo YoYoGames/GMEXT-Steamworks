@@ -10,6 +10,18 @@ if(array_length(controllers))
 for(var i = 0; i < array_length(controllers); i++)
 {
     steam_input_activate_action_set(controllers[i], action_sets.menu_controls);
+
+    // -- haptics example: a short click when MenuSelect is pressed. A simple haptic event works on the Steam Deck and
+    // the Steam Controller; the legacy pulse is the older Steam Controller call
+    var _sel = steam_input_get_digital_action_data(controllers[i], digital_actions.menu_select);
+    var _down = is_struct(_sel) && _sel.state;
+    var _key = string(controllers[i]);
+    if (_down && !(select_was_down[$ _key] ?? false))
+    {
+        steam_input_trigger_simple_haptic_event(controllers[i], SteamInputHapticLocation.Both, 200, 0, 200, 0);
+        steam_input_trigger_haptic_pulse_legacy(controllers[i], SteamInputControllerPad.Right, 2000);
+    }
+    select_was_down[$ _key] = _down;
 	var contype = steam_input_get_input_type_for_handle(controllers[i]);
 	if (contype == SteamInputType.PS5Controller)
     {

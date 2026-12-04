@@ -1,0 +1,118 @@
+"Action Manifest"
+{
+	"configurations"
+	{
+		"controller_xboxone"
+		{
+			"0"
+			{
+				"path"		"xbox_controller.vdf"
+			}
+		}
+		"controller_ps4"
+		{
+			"0"
+			{
+				"path"		"ps4_controller.vdf"
+			}
+		}
+		"controller_ps5"
+		{
+			"0"
+			{
+				"path"		"ps5_controller.vdf"
+			}
+		}
+		"controller_switch_pro"
+		{
+			"0"
+			{
+				"path"		"switch_pro_controller.vdf"
+			}
+		}
+		"controller_neptune"
+		{
+			"0"
+			{
+				"path"		"steam_deck.vdf"
+			}
+		}
+	}
+	"actions"
+	{
+		"ship_controls"
+		{
+			"title"		"#ShipControls"
+			"legacy_set"		"0"
+			"StickPadGyro"
+			{
+				"analog_controls"
+				{
+					"title"		"#AnalogControls"
+					"input_mode"		"joystick_move"
+				}
+			}
+			"Button"
+			{
+				"turn_left"		"#turn_left"
+				"turn_right"		"#turn_right"
+				"forward_thrust"		"#forward_thrust"
+				"backward_thrust"		"#backward_thrust"
+				"fire_lasers"		"#fire_lasers"
+				"pause_menu"		"#pause_menu"
+			}
+			"Layers"
+			{
+				"thrust_action_layer"		"#ThrustLayer"
+			}
+		}
+		"menu_controls"
+		{
+			"title"		"#MenuControls"
+			"legacy_set"		"0"
+			"Button"
+			{
+				"menu_up"		"#menu_up"
+				"menu_down"		"#menu_down"
+				"menu_left"		"#menu_left"
+				"menu_right"		"#menu_right"
+				"menu_select"		"#menu_select"
+				"menu_cancel"		"#menu_cancel"
+			}
+		}
+	}
+	"action_layers"
+	{
+		"thrust_action_layer"
+		{
+			"title"		"#ThrustLayer"
+			"legacy_set"		"1"
+			"set_layer"		"1"
+			"parent_set_name"		"ship_controls"
+		}
+	}
+	"localization"
+	{
+		"english"
+		{
+			"title"		"GMEXT-Steamworks demo"
+			"description"		"Steam Input actions for the GMEXT-Steamworks demo project."
+			"ShipControls"		"Ship Controls"
+			"MenuControls"		"Menu Controls"
+			"ThrustLayer"		"Thrust Layer"
+			"AnalogControls"		"Analog Controls"
+			"turn_left"		"Turn Left"
+			"turn_right"		"Turn Right"
+			"forward_thrust"		"Forward Thrust"
+			"backward_thrust"		"Backward Thrust"
+			"fire_lasers"		"Fire Lasers"
+			"pause_menu"		"Pause Menu"
+			"menu_up"		"Menu Up"
+			"menu_down"		"Menu Down"
+			"menu_left"		"Menu Left"
+			"menu_right"		"Menu Right"
+			"menu_select"		"Menu Select"
+			"menu_cancel"		"Menu Cancel"
+		}
+	}
+}

@@ -202,7 +202,7 @@ namespace gm::details {
         void (*unused_95)(); // extOptGetReal
 
         // utilities (part 2)
-        void (*unused_96)(); // isRunningFromIDE
+        bool (*IsRunningFromIDE)(); // true when the game was started from the IDE
         void (*unused_97)(); // YYArrayGetLength
         void (*unused_98)(); // extGetVersion
     };
@@ -316,6 +316,13 @@ namespace gm {
         }
 #endif
 
+        // Whether the game was started from the IDE (a Run or Debug from GameMaker), as opposed to an exported build.
+        // The classic runner reports this; GMRT doesn't pass it to extensions yet, so there it is always false.
+        static bool IsRunningFromIDE()
+        {
+            return s_isRunningFromIDE ? s_isRunningFromIDE() : false;
+        }
+
         static void SetInitializationCallback(InitCallbackFn fn) { s_initCallback = fn; }
 
         static void Init(const gm::details::GMS2RunnerInterface& runner)
@@ -325,6 +332,7 @@ namespace gm {
             s_addFileToBundleWhitelist = runner.AddFileToBundleWhitelist;
             s_addDirectoryToSaveWhitelist = runner.AddDirectoryToSaveWhitelist;
             s_addFileToSaveWhitelist = runner.AddFileToSaveWhitelist;
+            s_isRunningFromIDE = runner.IsRunningFromIDE;
 
             // Run the single registered hook once.
             gm::RunInitHookOnce();
@@ -367,6 +375,8 @@ namespace gm {
         inline static AllowPathFn s_allowPath = nullptr;
 
         inline static GetExtensionOptionFn s_getExtensionOption = nullptr;
+        // Classic runner only (YYRunnerInterface::isRunningFromIDE).
+        inline static bool (*s_isRunningFromIDE)() = nullptr;
 #if defined(TARGET_APPLE_MOBILE)
         inline static GetExtensionVersionFn s_getExtensionVersion = nullptr;
 #endif

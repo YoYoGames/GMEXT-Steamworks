@@ -4023,6 +4023,109 @@ GMEXPORT double __EXT_NATIVE__steam_input_get_string_for_action_origin(char* __a
     return 0;
 }
 
+GMEXPORT double __EXT_NATIVE__steam_input_get_string_for_digital_action_name(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: digital_action_handle, type: UInt64
+    std::uint64_t digital_action_handle = gm::wire::codec::readValue<std::uint64_t>(__br);
+
+    auto&& __result = steam_input_get_string_for_digital_action_name(digital_action_handle);
+    gm::byteio::BufferWriter __bw{__ret_buffer, static_cast<size_t>(__ret_buffer_length)};
+
+    // return: __result, type: optional<String>
+    gm::wire::codec::writeValue(__bw, __result);
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_input_get_string_for_analog_action_name(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: analog_action_handle, type: UInt64
+    std::uint64_t analog_action_handle = gm::wire::codec::readValue<std::uint64_t>(__br);
+
+    auto&& __result = steam_input_get_string_for_analog_action_name(analog_action_handle);
+    gm::byteio::BufferWriter __bw{__ret_buffer, static_cast<size_t>(__ret_buffer_length)};
+
+    // return: __result, type: optional<String>
+    gm::wire::codec::writeValue(__bw, __result);
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_input_get_glyph_for_action_origin_legacy(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: origin, type: enum SteamInputActionOrigin
+    gm_enums::SteamInputActionOrigin origin = gm::wire::codec::readValue<gm_enums::SteamInputActionOrigin>(__br);
+
+    auto&& __result = steam_input_get_glyph_for_action_origin_legacy(origin);
+    gm::byteio::BufferWriter __bw{__ret_buffer, static_cast<size_t>(__ret_buffer_length)};
+
+    // return: __result, type: optional<String>
+    gm::wire::codec::writeValue(__bw, __result);
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_input_get_string_for_xbox_origin(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: origin, type: enum SteamInputXboxOrigin
+    gm_enums::SteamInputXboxOrigin origin = gm::wire::codec::readValue<gm_enums::SteamInputXboxOrigin>(__br);
+
+    auto&& __result = steam_input_get_string_for_xbox_origin(origin);
+    gm::byteio::BufferWriter __bw{__ret_buffer, static_cast<size_t>(__ret_buffer_length)};
+
+    // return: __result, type: optional<String>
+    gm::wire::codec::writeValue(__bw, __result);
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_input_get_glyph_for_xbox_origin(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: origin, type: enum SteamInputXboxOrigin
+    gm_enums::SteamInputXboxOrigin origin = gm::wire::codec::readValue<gm_enums::SteamInputXboxOrigin>(__br);
+
+    auto&& __result = steam_input_get_glyph_for_xbox_origin(origin);
+    gm::byteio::BufferWriter __bw{__ret_buffer, static_cast<size_t>(__ret_buffer_length)};
+
+    // return: __result, type: optional<String>
+    gm::wire::codec::writeValue(__bw, __result);
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_input_set_input_action_manifest_file_path(char* path)
+{
+    auto&& __result = steam_input_set_input_action_manifest_file_path(path);
+    return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_input_get_session_input_configuration_settings(char* __ret_buffer, double __ret_buffer_length)
+{
+    auto&& __result = steam_input_get_session_input_configuration_settings();
+    gm::byteio::BufferWriter __bw{__ret_buffer, static_cast<size_t>(__ret_buffer_length)};
+
+    // return: __result, type: enum SteamInputConfigurationEnable
+    gm::wire::codec::writeValue(__bw, __result);
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_input_wait_for_data(double wait_forever, double timeout_ms)
+{
+    auto&& __result = steam_input_wait_for_data(static_cast<bool>(wait_forever), static_cast<std::uint32_t>(timeout_ms));
+    return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_input_new_data_available()
+{
+    auto&& __result = steam_input_new_data_available();
+    return static_cast<double>(__result);
+}
+
 GMEXPORT double __EXT_NATIVE__steam_input_init(double explicitly_call_run_frame)
 {
     auto&& __result = steam_input_init(static_cast<bool>(explicitly_call_run_frame));
@@ -4143,6 +4246,75 @@ GMEXPORT double __EXT_NATIVE__steam_input_trigger_vibration_extended(char* __arg
     return 0;
 }
 
+GMEXPORT double __EXT_NATIVE__steam_input_trigger_simple_haptic_event(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: input_handle, type: UInt64
+    std::uint64_t input_handle = gm::wire::codec::readValue<std::uint64_t>(__br);
+
+    // field: location, type: enum SteamInputHapticLocation
+    gm_enums::SteamInputHapticLocation location = gm::wire::codec::readValue<gm_enums::SteamInputHapticLocation>(__br);
+
+    // field: intensity, type: UInt32
+    std::uint32_t intensity = gm::wire::codec::readValue<std::uint32_t>(__br);
+
+    // field: gain_db, type: Int32
+    std::int32_t gain_db = gm::wire::codec::readValue<std::int32_t>(__br);
+
+    // field: other_intensity, type: UInt32
+    std::uint32_t other_intensity = gm::wire::codec::readValue<std::uint32_t>(__br);
+
+    // field: other_gain_db, type: Int32
+    std::int32_t other_gain_db = gm::wire::codec::readValue<std::int32_t>(__br);
+
+    steam_input_trigger_simple_haptic_event(input_handle, location, intensity, gain_db, other_intensity, other_gain_db);
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_input_trigger_haptic_pulse_legacy(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: input_handle, type: UInt64
+    std::uint64_t input_handle = gm::wire::codec::readValue<std::uint64_t>(__br);
+
+    // field: pad, type: enum SteamInputControllerPad
+    gm_enums::SteamInputControllerPad pad = gm::wire::codec::readValue<gm_enums::SteamInputControllerPad>(__br);
+
+    // field: duration_micro_sec, type: UInt32
+    std::uint32_t duration_micro_sec = gm::wire::codec::readValue<std::uint32_t>(__br);
+
+    steam_input_trigger_haptic_pulse_legacy(input_handle, pad, duration_micro_sec);
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_input_trigger_repeated_haptic_pulse_legacy(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: input_handle, type: UInt64
+    std::uint64_t input_handle = gm::wire::codec::readValue<std::uint64_t>(__br);
+
+    // field: pad, type: enum SteamInputControllerPad
+    gm_enums::SteamInputControllerPad pad = gm::wire::codec::readValue<gm_enums::SteamInputControllerPad>(__br);
+
+    // field: duration_micro_sec, type: UInt32
+    std::uint32_t duration_micro_sec = gm::wire::codec::readValue<std::uint32_t>(__br);
+
+    // field: off_micro_sec, type: UInt32
+    std::uint32_t off_micro_sec = gm::wire::codec::readValue<std::uint32_t>(__br);
+
+    // field: repeat, type: UInt32
+    std::uint32_t repeat = gm::wire::codec::readValue<std::uint32_t>(__br);
+
+    // field: flags, type: UInt32
+    std::uint32_t flags = gm::wire::codec::readValue<std::uint32_t>(__br);
+
+    steam_input_trigger_repeated_haptic_pulse_legacy(input_handle, pad, duration_micro_sec, off_micro_sec, repeat, flags);
+    return 0;
+}
+
 GMEXPORT double __EXT_NATIVE__steam_input_get_action_origin_from_xbox_origin(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length)
 {
     gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
@@ -4236,6 +4408,57 @@ GMEXPORT double __EXT_NATIVE__steam_input_set_callback_device_disconnected(char*
 GMEXPORT double __EXT_NATIVE__steam_input_clear_callback_device_disconnected()
 {
     steam_input_clear_callback_device_disconnected();
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_input_set_callback_configuration_loaded(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: callback, type: Function
+    gm::wire::GMFunction callback = gm::wire::codec::readFunction(__br, &__dispatch_queue);
+
+    steam_input_set_callback_configuration_loaded(callback);
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_input_clear_callback_configuration_loaded()
+{
+    steam_input_clear_callback_configuration_loaded();
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_input_set_callback_gamepad_slot_change(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: callback, type: Function
+    gm::wire::GMFunction callback = gm::wire::codec::readFunction(__br, &__dispatch_queue);
+
+    steam_input_set_callback_gamepad_slot_change(callback);
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_input_clear_callback_gamepad_slot_change()
+{
+    steam_input_clear_callback_gamepad_slot_change();
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_input_set_callback_action_event(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: callback, type: Function
+    gm::wire::GMFunction callback = gm::wire::codec::readFunction(__br, &__dispatch_queue);
+
+    steam_input_set_callback_action_event(callback);
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_input_clear_callback_action_event()
+{
+    steam_input_clear_callback_action_event();
     return 0;
 }
 

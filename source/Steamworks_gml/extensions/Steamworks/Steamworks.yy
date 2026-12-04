@@ -6056,6 +6056,174 @@
         },
         {
           "$GMExtensionFunction": "",
+          "%Name": "__steam_input_get_string_for_digital_action_name",
+          "argCount": 4,
+          "args": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\r\n@param {Real} _arg_buffer_length\r\n@param {Pointer} _ret_buffer\r\n@param {Real} _ret_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_get_string_for_digital_action_name",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_input_get_string_for_digital_action_name",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_input_get_string_for_analog_action_name",
+          "argCount": 4,
+          "args": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\r\n@param {Real} _arg_buffer_length\r\n@param {Pointer} _ret_buffer\r\n@param {Real} _ret_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_get_string_for_analog_action_name",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_input_get_string_for_analog_action_name",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_input_get_glyph_for_action_origin_legacy",
+          "argCount": 4,
+          "args": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\r\n@param {Real} _arg_buffer_length\r\n@param {Pointer} _ret_buffer\r\n@param {Real} _ret_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_get_glyph_for_action_origin_legacy",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_input_get_glyph_for_action_origin_legacy",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_input_get_string_for_xbox_origin",
+          "argCount": 4,
+          "args": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\r\n@param {Real} _arg_buffer_length\r\n@param {Pointer} _ret_buffer\r\n@param {Real} _ret_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_get_string_for_xbox_origin",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_input_get_string_for_xbox_origin",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_input_get_glyph_for_xbox_origin",
+          "argCount": 4,
+          "args": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\r\n@param {Real} _arg_buffer_length\r\n@param {Pointer} _ret_buffer\r\n@param {Real} _ret_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_get_glyph_for_xbox_origin",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_input_get_glyph_for_xbox_origin",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_input_set_input_action_manifest_file_path",
+          "argCount": 1,
+          "args": [
+            1
+          ],
+          "documentation": "@param {String} path\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_set_input_action_manifest_file_path",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_input_set_input_action_manifest_file_path",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_input_get_session_input_configuration_settings",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _ret_buffer\r\n@param {Real} _ret_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_get_session_input_configuration_settings",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_input_get_session_input_configuration_settings",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_input_wait_for_data",
+          "argCount": 2,
+          "args": [
+            2,
+            2
+          ],
+          "documentation": "@param {Real} wait_forever\r\n@param {Real} timeout_ms\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_wait_for_data",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_input_wait_for_data",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_input_new_data_available",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_new_data_available",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_input_new_data_available",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
           "%Name": "steam_input_init",
           "argCount": 1,
           "args": [
@@ -6211,6 +6379,60 @@
         },
         {
           "$GMExtensionFunction": "",
+          "%Name": "__steam_input_trigger_simple_haptic_event",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\r\n@param {Real} _arg_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_trigger_simple_haptic_event",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_input_trigger_simple_haptic_event",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_input_trigger_haptic_pulse_legacy",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\r\n@param {Real} _arg_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_trigger_haptic_pulse_legacy",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_input_trigger_haptic_pulse_legacy",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_input_trigger_repeated_haptic_pulse_legacy",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\r\n@param {Real} _arg_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_trigger_repeated_haptic_pulse_legacy",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_input_trigger_repeated_haptic_pulse_legacy",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
           "%Name": "__steam_input_get_action_origin_from_xbox_origin",
           "argCount": 4,
           "args": [
@@ -6349,6 +6571,105 @@
           "hidden": false,
           "kind": 4,
           "name": "steam_input_clear_callback_device_disconnected",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_input_set_callback_configuration_loaded",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\r\n@param {Real} _arg_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_set_callback_configuration_loaded",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_input_set_callback_configuration_loaded",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_input_clear_callback_configuration_loaded",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_clear_callback_configuration_loaded",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_input_clear_callback_configuration_loaded",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_input_set_callback_gamepad_slot_change",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\r\n@param {Real} _arg_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_set_callback_gamepad_slot_change",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_input_set_callback_gamepad_slot_change",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_input_clear_callback_gamepad_slot_change",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_clear_callback_gamepad_slot_change",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_input_clear_callback_gamepad_slot_change",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_input_set_callback_action_event",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\r\n@param {Real} _arg_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_set_callback_action_event",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_input_set_callback_action_event",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_input_clear_callback_action_event",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_clear_callback_action_event",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_input_clear_callback_action_event",
           "resourceType": "GMExtensionFunction",
           "resourceVersion": "2.0",
           "returnType": 2
@@ -11205,6 +11526,25 @@
         "Enabled"
       ],
       "name": "debug",
+      "optType": 6,
+      "resourceType": "GMExtensionOption",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMExtensionOption": "",
+      "%Name": "steamInput",
+      "defaultValue": "Manual",
+      "description": "Manual - call steam_input_init() yourself (the default);\nAuto - initialises Steam Input once the Steam API is initialised. With Steam Input on, Steam can take over controllers that GameMaker\u0027s gamepad_ functions would otherwise read.",
+      "displayName": "Steam Input",
+      "exportToINI": true,
+      "extensionId": null,
+      "guid": "4c5b82b3-12ab-48ef-a510-6722fcb9cb55",
+      "hidden": false,
+      "listItems": [
+        "Manual",
+        "Auto"
+      ],
+      "name": "steamInput",
       "optType": 6,
       "resourceType": "GMExtensionOption",
       "resourceVersion": "2.0"

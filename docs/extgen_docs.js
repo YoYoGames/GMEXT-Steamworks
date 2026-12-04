@@ -2383,6 +2383,68 @@
  */
 
 /**
+ * @function_partial steam_input_get_string_for_digital_action_name
+ * @param {Real} digital_action_handle
+ * @returns {String}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_get_string_for_analog_action_name
+ * @param {Real} analog_action_handle
+ * @returns {String}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_get_glyph_for_action_origin_legacy
+ * @param {Enum.SteamInputActionOrigin} origin
+ * @returns {String}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_get_string_for_xbox_origin
+ * @param {Enum.SteamInputXboxOrigin} origin
+ * @returns {String}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_get_glyph_for_xbox_origin
+ * @param {Enum.SteamInputXboxOrigin} origin
+ * @returns {String}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_set_input_action_manifest_file_path
+ * @param {String} path
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_get_session_input_configuration_settings
+ * @returns {Enum.SteamInputConfigurationEnable}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_wait_for_data
+ * @param {Bool} wait_forever
+ * @param {Real} timeout_ms
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_new_data_available
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
  * @function_partial steam_input_init
  * @param {Bool} explicitly_call_run_frame
  * @returns {Bool}
@@ -2451,6 +2513,36 @@
  */
 
 /**
+ * @function_partial steam_input_trigger_simple_haptic_event
+ * @param {Real} input_handle
+ * @param {Enum.SteamInputHapticLocation} location
+ * @param {Real} intensity
+ * @param {Real} gain_db
+ * @param {Real} other_intensity
+ * @param {Real} other_gain_db
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_trigger_haptic_pulse_legacy
+ * @param {Real} input_handle
+ * @param {Enum.SteamInputControllerPad} pad
+ * @param {Real} duration_micro_sec
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_trigger_repeated_haptic_pulse_legacy
+ * @param {Real} input_handle
+ * @param {Enum.SteamInputControllerPad} pad
+ * @param {Real} duration_micro_sec
+ * @param {Real} off_micro_sec
+ * @param {Real} repeat
+ * @param {Real} flags
+ * @function_end
+ */
+
+/**
  * @function_partial steam_input_get_action_origin_from_xbox_origin
  * @param {Real} input_handle
  * @param {Enum.SteamInputXboxOrigin} origin
@@ -2499,6 +2591,39 @@
 
 /**
  * @function_partial steam_input_clear_callback_device_disconnected
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_set_callback_configuration_loaded
+ * @param {Function} callback
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_clear_callback_configuration_loaded
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_set_callback_gamepad_slot_change
+ * @param {Function} callback
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_clear_callback_gamepad_slot_change
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_set_callback_action_event
+ * @param {Function} callback
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_clear_callback_action_event
  * @function_end
  */
 
@@ -5087,6 +5212,41 @@
  */
 
 /**
+ * @struct_partial SteamInputConfigurationLoaded
+ * @member {Real} app_id
+ * @member {Real} controller_handle
+ * @member {Real} mapping_creator
+ * @member {Real} major_revision
+ * @member {Real} minor_revision
+ * @member {Bool} uses_steam_input_api
+ * @member {Bool} uses_gamepad_api
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamInputGamepadSlotChange
+ * @member {Real} app_id
+ * @member {Real} controller_handle
+ * @member {Enum.SteamInputType} device_type
+ * @member {Real} old_gamepad_slot
+ * @member {Real} new_gamepad_slot
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamInputActionEvent
+ * @member {Real} controller_handle
+ * @member {Enum.SteamInputActionEventType} event_type
+ * @member {Real} action_handle
+ * @member {Bool} state
+ * @member {Enum.SteamInputControllerSourceMode} mode
+ * @member {Real} x
+ * @member {Real} y
+ * @member {Bool} active
+ * @struct_end
+ */
+
+/**
  * @struct_partial SteamUserStatsAchievementAndUnlockTime
  * @member {Bool} achieved
  * @member {Real} unlock_time
@@ -6327,6 +6487,42 @@
  * @member Dark
  * @member NeutralColorABXY
  * @member SolidABXY
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamInputConfigurationEnable
+ * @member None
+ * @member Playstation
+ * @member Xbox
+ * @member Generic
+ * @member Switch
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamInputHapticLocation
+ * @member Left
+ * @member Right
+ * @member Both
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamInputControllerPad
+ * @member Left
+ * @member Right
+ * @member Both
+ * @member GripLeft
+ * @member GripRight
+ * @member GripBoth
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamInputActionEventType
+ * @member DigitalAction
+ * @member AnalogAction
  * @enum_end
  */
 
