@@ -1577,6 +1577,64 @@ GMEXPORT double __EXT_NATIVE__steam_user_get_voice(char* __arg_buffer, double __
     return 0;
 }
 
+GMEXPORT double __EXT_NATIVE__steam_user_get_available_voice_size()
+{
+    auto&& __result = steam_user_get_available_voice_size();
+    return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_user_get_voice_into(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: out_data, type: Buffer
+    gm::wire::GMBuffer out_data = __buffer_queue.front();
+    __buffer_queue.pop();
+
+    // field: buffer_offset, type: optional<UInt32>
+    std::optional<std::uint32_t> buffer_offset = gm::wire::codec::readOptional<std::uint32_t>(__br);
+
+    auto&& __result = steam_user_get_voice_into(out_data, buffer_offset);
+    return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_user_get_voice_last_written()
+{
+    auto&& __result = steam_user_get_voice_last_written();
+    return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_user_decompress_voice_into(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: compressed, type: Buffer
+    gm::wire::GMBuffer compressed = __buffer_queue.front();
+    __buffer_queue.pop();
+
+    // field: dest, type: Buffer
+    gm::wire::GMBuffer dest = __buffer_queue.front();
+    __buffer_queue.pop();
+
+    // field: desired_sample_rate, type: UInt32
+    std::uint32_t desired_sample_rate = gm::wire::codec::readValue<std::uint32_t>(__br);
+
+    // field: buffer_offset, type: optional<UInt32>
+    std::optional<std::uint32_t> buffer_offset = gm::wire::codec::readOptional<std::uint32_t>(__br);
+
+    // field: buffer_count, type: optional<UInt32>
+    std::optional<std::uint32_t> buffer_count = gm::wire::codec::readOptional<std::uint32_t>(__br);
+
+    auto&& __result = steam_user_decompress_voice_into(compressed, dest, desired_sample_rate, buffer_offset, buffer_count);
+    return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_user_decompress_voice_last_written()
+{
+    auto&& __result = steam_user_decompress_voice_last_written();
+    return static_cast<double>(__result);
+}
+
 GMEXPORT double __EXT_NATIVE__steam_user_request_encrypted_app_ticket(char* __arg_buffer, double __arg_buffer_length)
 {
     gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};

@@ -1587,6 +1587,37 @@ function steam_user_get_voice(
     desired_sample_rate: uint32
 ): gmval;
 
+// GetAvailableVoice without allocating: the size in bytes of the compressed voice steam_user_get_voice_into can read
+// now, or 0 when there is none, when not recording, or on an error.
+[global, bind = typed_gml]
+function steam_user_get_available_voice_size(): uint32;
+
+// GetVoice without allocating, for games that read voice every frame: reads the compressed voice into out buffer at an
+// offset. Returns a SteamApiVoiceResult. The size written is read with steam_user_get_voice_last_written.
+[global, bind = typed_gml]
+function steam_user_get_voice_into(
+    [type_hint=buffer] out_data: gmval,
+    [type_hint=`uint32?`] buffer_offset: gmval
+): int32;
+
+[global, bind = typed_gml]
+function steam_user_get_voice_last_written(): uint32;
+
+// DecompressVoice without allocating: decodes the compressed voice in the buffer range into the start of dest. Returns a
+// SteamApiVoiceResult. The size written, or on BufferTooSmall the size dest needs, is read with
+// steam_user_decompress_voice_last_written.
+[global, bind = typed_gml]
+function steam_user_decompress_voice_into(
+    [type_hint=buffer] compressed: gmval,
+    [type_hint=buffer] dest: gmval,
+    desired_sample_rate: uint32,
+    [type_hint=`uint32?`] buffer_offset: gmval,
+    [type_hint=`uint32?`] buffer_count: gmval
+): int32;
+
+[global, bind = typed_gml]
+function steam_user_decompress_voice_last_written(): uint32;
+
 
 
 // RequestEncryptedAppTicket (async SteamAPICall_t)

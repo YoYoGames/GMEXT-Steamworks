@@ -142,6 +142,8 @@
  * 
  * It is recommended that you start with a 20KiB buffer and then reallocate as necessary.
  * 
+ * [[Note: This function returns a new struct on every call. To decode every incoming packet without creating garbage, use ${function.steam_user_decompress_voice_into} instead.]]
+ * 
  * See [Steam Voice](https://partner.steamgames.com/doc/features/voice) for more information.
  *
  * @param {Buffer} compressed The compressed data received from ${function.steam_user_get_voice}.
@@ -275,6 +277,8 @@
  * 
  * Most applications will only use compressed data and should ignore the other parameters, which exist primarily for backwards compatibility. See ${function.steam_user_get_voice} for further explanation of "uncompressed" data.
  * 
+ * [[Note: This function returns a new struct on every call. To check every frame without creating garbage, use ${function.steam_user_get_available_voice_size} instead.]]
+ * 
  * See [Steam Voice](https://partner.steamgames.com/doc/features/voice) for more information.
  *
  * @returns {Struct.SteamUserAvailableVoice} 
@@ -295,6 +299,8 @@
  * 
  * [[Note: "Uncompressed" audio is a deprecated feature and should not be used by most applications. It is raw single-channel 16-bit PCM wave data which may have been run through preprocessing filters and/or had silence removed, so the uncompressed audio could have a shorter duration than you expect. There may be no data at all during long periods of silence. Also, fetching uncompressed audio will cause ${function.steam_user_get_voice} to discard any leftover compressed audio, so you must fetch both types at once. Finally, ${function.steam_user_get_available_voice} is not precisely accurate when the uncompressed size is requested. So if you really need to use uncompressed audio, you should call ${function.steam_user_get_voice} GetVoice frequently with two very large (20KiB+) output buffers instead of trying to allocate perfectly-sized buffers. Most applications should ignore all of these details and leave the "uncompressed" parameters as 0.]]
  * 
+ * [[Note: This function returns a new struct on every call. Since it's called every frame while recording, use ${function.steam_user_get_voice_into} instead to read voice without creating garbage.]]
+ * 
  * See [Steam Voice](https://partner.steamgames.com/doc/features/voice) for more information.
  *
  * @param {Bool} want_compressed This should always be `true`.
@@ -303,6 +309,124 @@
  * @param {Buffer} dest_uncompressed Deprecated.
  * @param {Real} desired_sample_rate Deprecated.
  * @returns {Struct.SteamUserGetVoiceResult} 
+ * @function_end
+ */
+
+/**
+ * @function steam_user_get_available_voice_size
+ * @description > **Steamworks Function**: [ISteamUser::GetAvailableVoice](https://partner.steamgames.com/doc/api/ISteamUser#GetAvailableVoice)
+ *
+ * This function returns the size, in bytes, of the compressed voice data that ${function.steam_user_get_voice_into} can read now. Unlike ${function.steam_user_get_available_voice}, it creates no struct, so it suits games that check every frame.
+ *
+ * It returns 0 when there is no voice data, when not recording, or on an error (see ${function.steam_api_last_error}). Use the result of ${function.steam_user_get_voice_into} to tell these apart.
+ *
+ * Calling this isn't required: a buffer of 8 kilobytes or more holds what ${function.steam_user_get_voice_into} returns each frame. Use it to grow the buffer before reading, if you need to.
+ *
+ * See [Steam Voice](https://partner.steamgames.com/doc/features/voice) for more information.
+ *
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function steam_user_get_voice_into
+ * @description > **Steamworks Function**: [ISteamUser::GetVoice](https://partner.steamgames.com/doc/api/ISteamUser#GetVoice)
+ *
+ * This function reads captured compressed audio data from the microphone buffer and writes it into a buffer at the given offset. Unlike ${function.steam_user_get_voice}, it creates no struct, so it suits games that read voice every frame: call it once per frame while recording.
+ *
+ * The function returns a `SteamApiVoiceResult`:
+ *
+ * * `SteamApiVoiceResult.Ok` - Voice data was written. Its size in bytes is returned by ${function.steam_user_get_voice_last_written}.
+ * * `SteamApiVoiceResult.NoData` - No voice data is waiting. Nothing is written.
+ * * `SteamApiVoiceResult.NotRecording` - Recording has stopped and all of it has been read (see ${function.steam_user_stop_voice_recording}).
+ * * `SteamApiVoiceResult.BufferTooSmall` - The data doesn't fit in the buffer from `buffer_offset`. Use ${function.steam_user_get_available_voice_size} to find out how much room is needed.
+ * * `SteamApiVoiceResult.NotInitialized` - The Steam API isn't initialised (see ${function.steam_api_last_error}).
+ *
+ * The compressed data can be sent by your game and decoded into raw audio using ${function.steam_user_decompress_voice_into} on the other side. It's in an arbitrary format and is not meant to be played directly.
+ *
+ * [[Note: This function only reads compressed data. Steam has deprecated the uncompressed output; use ${function.steam_user_decompress_voice_into} to get raw audio.]]
+ *
+ * See [Steam Voice](https://partner.steamgames.com/doc/features/voice) for more information.
+ *
+ * @param {Buffer} out_data The buffer that receives the compressed voice data. 8 kilobytes or larger is recommended.
+ * @param {Real} [buffer_offset] The offset into the buffer, in bytes, at which to write the data. Defaults to 0.
+ * @returns {Enum.SteamApiVoiceResult}
+ *
+ * @example
+ * ```gml
+ * /// Step Event
+ * if (steam_user_get_voice_into(voice_buffer) == SteamApiVoiceResult.Ok)
+ * {
+ *     var _size = steam_user_get_voice_last_written();
+ *     steam_networking_messages_send_message_to_user(friend_id, voice_buffer, SteamNetworkingSendFlags.UnreliableNoNagle, 1, 0, _size);
+ * }
+ * ```
+ * The above code reads the voice recorded since the last frame into the start of `voice_buffer` and sends it to a friend on channel 1.
+ * @function_end
+ */
+
+/**
+ * @function steam_user_get_voice_last_written
+ * @description > **Steamworks Function**: N / A
+ *
+ * This function returns the size, in bytes, of the voice data the last call to ${function.steam_user_get_voice_into} wrote, or 0 if it wrote nothing.
+ *
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function steam_user_decompress_voice_into
+ * @description > **Steamworks Function**: [ISteamUser::DecompressVoice](https://partner.steamgames.com/doc/api/ISteamUser#DecompressVoice)
+ *
+ * This function decodes compressed voice data returned by ${function.steam_user_get_voice_into} (or ${function.steam_user_get_voice}) and writes the raw audio to the start of the `dest` buffer. Unlike ${function.steam_user_decompress_voice}, it creates no struct, so it suits games that decode every packet they receive.
+ *
+ * The output data is raw single-channel 16-bit PCM audio. The decoder supports any sample rate from 11025 to 48000. See ${function.steam_user_get_voice_optimal_sample_rate} for more information.
+ *
+ * The function returns a `SteamApiVoiceResult`:
+ *
+ * * `SteamApiVoiceResult.Ok` - The audio was written. Its size in bytes is returned by ${function.steam_user_decompress_voice_last_written}.
+ * * `SteamApiVoiceResult.BufferTooSmall` - The audio doesn't fit in `dest`, and nothing is written: ${function.steam_user_decompress_voice_last_written} returns the size needed, so resize `dest` and call again. Also returned, with ${function.steam_api_last_error} set, when `dest` is empty or the range given by `buffer_offset` and `buffer_count` isn't inside `compressed`.
+ * * Any other value - The data couldn't be decoded (for example `SteamApiVoiceResult.DataCorrupted`) or the Steam API isn't initialised.
+ *
+ * It is recommended that you start with a 20KiB buffer and then reallocate as necessary.
+ *
+ * See [Steam Voice](https://partner.steamgames.com/doc/features/voice) for more information.
+ *
+ * @param {Buffer} compressed The buffer holding the compressed data.
+ * @param {Buffer} dest The buffer where the raw audio data will be written, from its start.
+ * @param {Real} desired_sample_rate The sample rate of the audio. This can be from 11025 to 48000. Use the rate that works best for your audio playback, or ${function.steam_user_get_voice_optimal_sample_rate} for the native sample rate of the Steam voice decoder.
+ * @param {Real} [buffer_offset] The offset of the compressed data in `compressed`, in bytes. Defaults to 0.
+ * @param {Real} [buffer_count] The size of the compressed data, in bytes. Defaults to the buffer size minus the offset.
+ * @returns {Enum.SteamApiVoiceResult}
+ *
+ * @example
+ * ```gml
+ * /// Step Event
+ * var _size = steam_networking_messages_receive_message_on_channel(1, receive_buffer);
+ * while (_size > 0)
+ * {
+ *     if (steam_user_decompress_voice_into(receive_buffer, pcm_buffer, sample_rate, 0, _size) == SteamApiVoiceResult.Ok)
+ *     {
+ *         var _pcm_size = steam_user_decompress_voice_last_written();
+ *         var _chunk = buffer_create(_pcm_size, buffer_fixed, 1);
+ *         buffer_copy(pcm_buffer, 0, _pcm_size, _chunk, 0);
+ *         audio_queue_sound(queue, _chunk, 0, _pcm_size);
+ *     }
+ *     _size = steam_networking_messages_receive_message_on_channel(1, receive_buffer);
+ * }
+ * ```
+ * The above code receives every voice packet waiting on channel 1, decodes each into `pcm_buffer`, and queues a copy of the audio for playback. An audio queue reads from the buffer until the audio has played, so each chunk gets its own buffer, to be deleted in the Async - Audio Playback event. None of this creates garbage for the garbage collector.
+ * @function_end
+ */
+
+/**
+ * @function steam_user_decompress_voice_last_written
+ * @description > **Steamworks Function**: N / A
+ *
+ * This function returns the size, in bytes, of the audio the last call to ${function.steam_user_decompress_voice_into} wrote. When that call returned `SteamApiVoiceResult.BufferTooSmall` because the audio didn't fit, it returns the size `dest` needs instead. Otherwise it returns 0.
+ *
+ * @returns {Real}
  * @function_end
  */
 
