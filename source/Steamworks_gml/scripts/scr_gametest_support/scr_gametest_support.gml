@@ -39,3 +39,22 @@ function gametest_event_count(_name)
 		return 0;
 	return global.gametest_event_counts[$ _name] ?? 0;
 }
+
+/// For callbacks whose payload a spec inspects: gametest_payload_recorder("name") keeps the last payload in
+/// global.gametest_payloads[$ name], which gametest_payload("name") reads (undefined until the first call).
+function gametest_payload_recorder(_name)
+{
+	return method({ name: _name }, function(_payload)
+	{
+		if (!variable_global_exists("gametest_payloads"))
+			global.gametest_payloads = {};
+		global.gametest_payloads[$ name] = _payload;
+	});
+}
+
+function gametest_payload(_name)
+{
+	if (!variable_global_exists("gametest_payloads"))
+		return undefined;
+	return global.gametest_payloads[$ _name];
+}

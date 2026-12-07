@@ -4497,7 +4497,7 @@ function __SteamId_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamId();
+    var _inst = new SteamId();
     with (_inst)
     {
         // field: id64, type: UInt64
@@ -4587,7 +4587,7 @@ function __SteamFriendsGetFollowerCountResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsGetFollowerCountResult();
+    var _inst = new SteamFriendsGetFollowerCountResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -4644,7 +4644,7 @@ function __SteamFriendsIsFollowingResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsIsFollowingResult();
+    var _inst = new SteamFriendsIsFollowingResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -4707,7 +4707,7 @@ function __SteamFriendsEnumerateFollowingListResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsEnumerateFollowingListResult();
+    var _inst = new SteamFriendsEnumerateFollowingListResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -4773,7 +4773,7 @@ function __SteamFriendsRequestClanOfficerListResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsRequestClanOfficerListResult();
+    var _inst = new SteamFriendsRequestClanOfficerListResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -4824,7 +4824,7 @@ function __SteamFriendsDownloadClanActivityCountsResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsDownloadClanActivityCountsResult();
+    var _inst = new SteamFriendsDownloadClanActivityCountsResult();
     with (_inst)
     {
         // field: result, type: Bool
@@ -4878,7 +4878,7 @@ function __SteamFriendsAvatarImageLoaded_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsAvatarImageLoaded();
+    var _inst = new SteamFriendsAvatarImageLoaded();
     with (_inst)
     {
         // field: steam_id_64, type: UInt64
@@ -4937,7 +4937,7 @@ function __SteamFriendsClanActivityCounts_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsClanActivityCounts();
+    var _inst = new SteamFriendsClanActivityCounts();
     with (_inst)
     {
         // field: online, type: Int32
@@ -4995,7 +4995,7 @@ function __SteamFriendsClanChatMessage_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsClanChatMessage();
+    var _inst = new SteamFriendsClanChatMessage();
     with (_inst)
     {
         // field: text, type: String
@@ -5060,7 +5060,7 @@ function __SteamFriendsFriendGamePlayed_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsFriendGamePlayed();
+    var _inst = new SteamFriendsFriendGamePlayed();
     with (_inst)
     {
         // field: game_id, type: UInt64
@@ -5128,7 +5128,7 @@ function __SteamFriendsFriendMessage_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsFriendMessage();
+    var _inst = new SteamFriendsFriendMessage();
     with (_inst)
     {
         // field: entry_type, type: enum SteamFriendsChatEntryType
@@ -5186,7 +5186,7 @@ function __SteamFriendsPersonaStateChange_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsPersonaStateChange();
+    var _inst = new SteamFriendsPersonaStateChange();
     with (_inst)
     {
         // field: steam_id, type: UInt64
@@ -5239,7 +5239,7 @@ function __SteamFriendsGameOverlayActivated_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsGameOverlayActivated();
+    var _inst = new SteamFriendsGameOverlayActivated();
     with (_inst)
     {
         // field: active, type: Bool
@@ -5292,7 +5292,7 @@ function __SteamFriendsGameRichPresenceJoinRequested_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsGameRichPresenceJoinRequested();
+    var _inst = new SteamFriendsGameRichPresenceJoinRequested();
     with (_inst)
     {
         // field: steam_id_friend, type: UInt64
@@ -5342,7 +5342,7 @@ function __SteamFriendsGameLobbyJoinRequested_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsGameLobbyJoinRequested();
+    var _inst = new SteamFriendsGameLobbyJoinRequested();
     with (_inst)
     {
         // field: steam_id_friend, type: UInt64
@@ -5391,7 +5391,7 @@ function __SteamFriendsFriendRichPresenceUpdate_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsFriendRichPresenceUpdate();
+    var _inst = new SteamFriendsFriendRichPresenceUpdate();
     with (_inst)
     {
         // field: steam_id_friend, type: UInt64
@@ -5442,7 +5442,7 @@ function __SteamFriendsGameServerChangeRequested_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsGameServerChangeRequested();
+    var _inst = new SteamFriendsGameServerChangeRequested();
     with (_inst)
     {
         // field: server, type: String
@@ -5503,7 +5503,7 @@ function __SteamAppsFileDetailsResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamAppsFileDetailsResult();
+    var _inst = new SteamAppsFileDetailsResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -5564,7 +5564,7 @@ function __SteamAppsDlcData_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamAppsDlcData();
+    var _inst = new SteamAppsDlcData();
     with (_inst)
     {
         // field: app_id, type: UInt32
@@ -5617,7 +5617,7 @@ function __SteamAppsIsTimedTrialResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamAppsIsTimedTrialResult();
+    var _inst = new SteamAppsIsTimedTrialResult();
     with (_inst)
     {
         // field: seconds_allowed, type: UInt32
@@ -5670,7 +5670,7 @@ function __SteamAppsNumBetas_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamAppsNumBetas();
+    var _inst = new SteamAppsNumBetas();
     with (_inst)
     {
         // field: total, type: Int32
@@ -5737,7 +5737,7 @@ function __SteamAppsBetaInfo_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamAppsBetaInfo();
+    var _inst = new SteamAppsBetaInfo();
     with (_inst)
     {
         // field: flags, type: enum SteamAppsBetaBranchFlags
@@ -5797,7 +5797,7 @@ function __SteamAppsDlcDownloadProgress_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamAppsDlcDownloadProgress();
+    var _inst = new SteamAppsDlcDownloadProgress();
     with (_inst)
     {
         // field: bytes_downloaded, type: UInt64
@@ -5842,7 +5842,7 @@ function __SteamAppsDlcInstalled_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamAppsDlcInstalled();
+    var _inst = new SteamAppsDlcInstalled();
     with (_inst)
     {
         // field: app_id, type: UInt32
@@ -5889,7 +5889,7 @@ function __SteamScreenshotsScreenshotReady_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamScreenshotsScreenshotReady();
+    var _inst = new SteamScreenshotsScreenshotReady();
     with (_inst)
     {
         // field: screenshot_handle, type: UInt32
@@ -5940,7 +5940,7 @@ function __SteamUserStoreAuthUrlResponse_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStoreAuthUrlResponse();
+    var _inst = new SteamUserStoreAuthUrlResponse();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -5987,7 +5987,7 @@ function __SteamUserEncryptedAppTicketResponse_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserEncryptedAppTicketResponse();
+    var _inst = new SteamUserEncryptedAppTicketResponse();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -6060,7 +6060,7 @@ function __SteamUserDurationControl_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserDurationControl();
+    var _inst = new SteamUserDurationControl();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -6145,7 +6145,7 @@ function __SteamUserMarketEligibilityResponse_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserMarketEligibilityResponse();
+    var _inst = new SteamUserMarketEligibilityResponse();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -6206,7 +6206,7 @@ function __SteamUserAuthSessionTicket_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserAuthSessionTicket();
+    var _inst = new SteamUserAuthSessionTicket();
     with (_inst)
     {
         // field: auth_ticket_handle, type: UInt32
@@ -6256,7 +6256,7 @@ function __SteamUserGetAuthSessionTicketResponse_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserGetAuthSessionTicketResponse();
+    var _inst = new SteamUserGetAuthSessionTicketResponse();
     with (_inst)
     {
         // field: auth_ticket_handle, type: UInt32
@@ -6310,7 +6310,7 @@ function __SteamUserAvailableVoice_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserAvailableVoice();
+    var _inst = new SteamUserAvailableVoice();
     with (_inst)
     {
         // field: result, type: enum SteamApiVoiceResult
@@ -6367,7 +6367,7 @@ function __SteamUserGetVoiceResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserGetVoiceResult();
+    var _inst = new SteamUserGetVoiceResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiVoiceResult
@@ -6420,7 +6420,7 @@ function __SteamUserDecompressVoiceResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserDecompressVoiceResult();
+    var _inst = new SteamUserDecompressVoiceResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiVoiceResult
@@ -6474,7 +6474,7 @@ function __SteamUserGetTicketForWebApiResponse_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserGetTicketForWebApiResponse();
+    var _inst = new SteamUserGetTicketForWebApiResponse();
     with (_inst)
     {
         // field: auth_ticket_handle, type: UInt32
@@ -6531,7 +6531,7 @@ function __SteamUserValidateAuthTicketResponse_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserValidateAuthTicketResponse();
+    var _inst = new SteamUserValidateAuthTicketResponse();
     with (_inst)
     {
         // field: steam_id, type: UInt64
@@ -6580,7 +6580,7 @@ function __SteamUserSteamServersDisconnected_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserSteamServersDisconnected();
+    var _inst = new SteamUserSteamServersDisconnected();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -6627,7 +6627,7 @@ function __SteamUserSteamServerConnectFailure_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserSteamServerConnectFailure();
+    var _inst = new SteamUserSteamServerConnectFailure();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -6689,7 +6689,7 @@ function __SteamUserClientGameServerDeny_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserClientGameServerDeny();
+    var _inst = new SteamUserClientGameServerDeny();
     with (_inst)
     {
         // field: app_id, type: UInt32
@@ -6751,7 +6751,7 @@ function __SteamUserMicroTxnAuthorizationResponse_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserMicroTxnAuthorizationResponse();
+    var _inst = new SteamUserMicroTxnAuthorizationResponse();
     with (_inst)
     {
         // field: app_id, type: UInt32
@@ -6800,7 +6800,7 @@ function __SteamUtilsCheckFileSignatureResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUtilsCheckFileSignatureResult();
+    var _inst = new SteamUtilsCheckFileSignatureResult();
     with (_inst)
     {
         // field: result, type: enum SteamUtilsCheckFileSignature
@@ -6842,7 +6842,7 @@ function __SteamUtilsLowBatteryPower_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUtilsLowBatteryPower();
+    var _inst = new SteamUtilsLowBatteryPower();
     with (_inst)
     {
         // field: minutes_battery_left, type: UInt32
@@ -6892,7 +6892,7 @@ function __SteamUtilsSteamApiCallCompleted_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUtilsSteamApiCallCompleted();
+    var _inst = new SteamUtilsSteamApiCallCompleted();
     with (_inst)
     {
         // field: async_call, type: UInt64
@@ -6944,7 +6944,7 @@ function __SteamUtilsImageSize_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUtilsImageSize();
+    var _inst = new SteamUtilsImageSize();
     with (_inst)
     {
         // field: width, type: UInt32
@@ -6994,7 +6994,7 @@ function __SteamUtilsFilterTextResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUtilsFilterTextResult();
+    var _inst = new SteamUtilsFilterTextResult();
     with (_inst)
     {
         // field: characters_filtered, type: Int32
@@ -7044,7 +7044,7 @@ function __SteamUtilsGamepadTextInputDismissed_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUtilsGamepadTextInputDismissed();
+    var _inst = new SteamUtilsGamepadTextInputDismissed();
     with (_inst)
     {
         // field: submitted, type: Bool
@@ -7094,7 +7094,7 @@ function __SteamUtilsWarningMessage_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUtilsWarningMessage();
+    var _inst = new SteamUtilsWarningMessage();
     with (_inst)
     {
         // field: severity, type: Int32
@@ -7144,7 +7144,7 @@ function __SteamUgcItemDownloadInfo_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcItemDownloadInfo();
+    var _inst = new SteamUgcItemDownloadInfo();
     with (_inst)
     {
         // field: bytes_downloaded, type: UInt64
@@ -7198,7 +7198,7 @@ function __SteamUgcItemInstallInfo_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcItemInstallInfo();
+    var _inst = new SteamUgcItemInstallInfo();
     with (_inst)
     {
         // field: size_on_disk, type: UInt64
@@ -7256,7 +7256,7 @@ function __SteamUgcItemUpdateProgress_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcItemUpdateProgress();
+    var _inst = new SteamUgcItemUpdateProgress();
     with (_inst)
     {
         // field: status, type: enum SteamUgcItemUpdateStatus
@@ -7416,7 +7416,7 @@ function __SteamUgcQueryResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcQueryResult();
+    var _inst = new SteamUgcQueryResult();
     with (_inst)
     {
         // field: published_file_id, type: UInt64
@@ -7552,7 +7552,7 @@ function __SteamUgcAdditionalPreview_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcAdditionalPreview();
+    var _inst = new SteamUgcAdditionalPreview();
     with (_inst)
     {
         // field: url_or_video_id, type: String
@@ -7608,7 +7608,7 @@ function __SteamUgcKeyValueTag_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcKeyValueTag();
+    var _inst = new SteamUgcKeyValueTag();
     with (_inst)
     {
         // field: key, type: String
@@ -7659,7 +7659,7 @@ function __SteamUgcItemInstalled_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcItemInstalled();
+    var _inst = new SteamUgcItemInstalled();
     with (_inst)
     {
         // field: app_id, type: UInt32
@@ -7704,7 +7704,7 @@ function __SteamUgcUserSubscribedItemsListChanged_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcUserSubscribedItemsListChanged();
+    var _inst = new SteamUgcUserSubscribedItemsListChanged();
     with (_inst)
     {
         // field: app_id, type: UInt32
@@ -7763,7 +7763,7 @@ function __SteamUgcQueryCompleted_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcQueryCompleted();
+    var _inst = new SteamUgcQueryCompleted();
     with (_inst)
     {
         // field: query_handle, type: UInt64
@@ -7826,7 +7826,7 @@ function __SteamUgcCreateItemResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcCreateItemResult();
+    var _inst = new SteamUgcCreateItemResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -7879,7 +7879,7 @@ function __SteamUgcSubmitItemUpdateResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcSubmitItemUpdateResult();
+    var _inst = new SteamUgcSubmitItemUpdateResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -7929,7 +7929,7 @@ function __SteamUgcSubscribeItemResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcSubscribeItemResult();
+    var _inst = new SteamUgcSubscribeItemResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -7979,7 +7979,7 @@ function __SteamUgcUnsubscribeItemResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcUnsubscribeItemResult();
+    var _inst = new SteamUgcUnsubscribeItemResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -8033,7 +8033,7 @@ function __SteamUgcFavoriteItemsListChanged_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcFavoriteItemsListChanged();
+    var _inst = new SteamUgcFavoriteItemsListChanged();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -8090,7 +8090,7 @@ function __SteamUgcSetUserItemVoteResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcSetUserItemVoteResult();
+    var _inst = new SteamUgcSetUserItemVoteResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -8155,7 +8155,7 @@ function __SteamUgcGetUserItemVoteResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcGetUserItemVoteResult();
+    var _inst = new SteamUgcGetUserItemVoteResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -8215,7 +8215,7 @@ function __SteamUgcSupportedGameVersionData_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcSupportedGameVersionData();
+    var _inst = new SteamUgcSupportedGameVersionData();
     with (_inst)
     {
         // field: game_branch_min, type: String
@@ -8267,7 +8267,7 @@ function __SteamUgcDeleteItemResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcDeleteItemResult();
+    var _inst = new SteamUgcDeleteItemResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -8321,7 +8321,7 @@ function __SteamUgcAddAppDependencyResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcAddAppDependencyResult();
+    var _inst = new SteamUgcAddAppDependencyResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -8378,7 +8378,7 @@ function __SteamUgcRemoveAppDependencyResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcRemoveAppDependencyResult();
+    var _inst = new SteamUgcRemoveAppDependencyResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -8435,7 +8435,7 @@ function __SteamUgcAddUGCDependencyResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcAddUGCDependencyResult();
+    var _inst = new SteamUgcAddUGCDependencyResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -8492,7 +8492,7 @@ function __SteamUgcRemoveUGCDependencyResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcRemoveUGCDependencyResult();
+    var _inst = new SteamUgcRemoveUGCDependencyResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -8563,7 +8563,7 @@ function __SteamUgcGetAppDependenciesResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcGetAppDependenciesResult();
+    var _inst = new SteamUgcGetAppDependenciesResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -8623,7 +8623,7 @@ function __SteamUgcStartPlaytimeTrackingResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcStartPlaytimeTrackingResult();
+    var _inst = new SteamUgcStartPlaytimeTrackingResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -8666,7 +8666,7 @@ function __SteamUgcStopPlaytimeTrackingResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcStopPlaytimeTrackingResult();
+    var _inst = new SteamUgcStopPlaytimeTrackingResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -8717,7 +8717,7 @@ function __SteamUgcDownloadItemResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcDownloadItemResult();
+    var _inst = new SteamUgcDownloadItemResult();
     with (_inst)
     {
         // field: app_id, type: UInt32
@@ -8786,7 +8786,7 @@ function __SteamUgcWorkshopEULAStatusResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcWorkshopEULAStatusResult();
+    var _inst = new SteamUgcWorkshopEULAStatusResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -8856,7 +8856,7 @@ function __SteamInputAnalogActionData_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputAnalogActionData();
+    var _inst = new SteamInputAnalogActionData();
     with (_inst)
     {
         // field: mode, type: enum SteamInputControllerSourceMode
@@ -8911,7 +8911,7 @@ function __SteamInputDigitalActionData_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputDigitalActionData();
+    var _inst = new SteamInputDigitalActionData();
     with (_inst)
     {
         // field: state, type: Bool
@@ -8992,7 +8992,7 @@ function __SteamInputMotionData_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputMotionData();
+    var _inst = new SteamInputMotionData();
     with (_inst)
     {
         // field: rot_quat_x, type: Float32
@@ -9068,7 +9068,7 @@ function __SteamInputActionOrigins_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputActionOrigins();
+    var _inst = new SteamInputActionOrigins();
     with (_inst)
     {
         // field: origins, type: enum SteamInputActionOrigin[]
@@ -9119,7 +9119,7 @@ function __SteamInputDeviceBindingRevision_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputDeviceBindingRevision();
+    var _inst = new SteamInputDeviceBindingRevision();
     with (_inst)
     {
         // field: major, type: Int32
@@ -9168,7 +9168,7 @@ function __SteamInputTriggerEffectFeedbackParam_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputTriggerEffectFeedbackParam();
+    var _inst = new SteamInputTriggerEffectFeedbackParam();
     with (_inst)
     {
         // field: position, type: UInt8
@@ -9221,7 +9221,7 @@ function __SteamInputTriggerEffectWeaponParam_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputTriggerEffectWeaponParam();
+    var _inst = new SteamInputTriggerEffectWeaponParam();
     with (_inst)
     {
         // field: start_position, type: UInt8
@@ -9277,7 +9277,7 @@ function __SteamInputTriggerEffectVibrationParam_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputTriggerEffectVibrationParam();
+    var _inst = new SteamInputTriggerEffectVibrationParam();
     with (_inst)
     {
         // field: position, type: UInt8
@@ -9329,7 +9329,7 @@ function __SteamInputTriggerEffectMultiplePositionFeedbackParam_decode(_buffer, 
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputTriggerEffectMultiplePositionFeedbackParam();
+    var _inst = new SteamInputTriggerEffectMultiplePositionFeedbackParam();
     with (_inst)
     {
         // field: strength, type: UInt8[10]
@@ -9387,7 +9387,7 @@ function __SteamInputTriggerEffectSlopeFeedbackParam_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputTriggerEffectSlopeFeedbackParam();
+    var _inst = new SteamInputTriggerEffectSlopeFeedbackParam();
     with (_inst)
     {
         // field: start_position, type: UInt8
@@ -9446,7 +9446,7 @@ function __SteamInputTriggerEffectMultiplePositionVibrationParam_decode(_buffer,
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputTriggerEffectMultiplePositionVibrationParam();
+    var _inst = new SteamInputTriggerEffectMultiplePositionVibrationParam();
     with (_inst)
     {
         // field: frequency, type: UInt8
@@ -9495,7 +9495,7 @@ function __SteamInputDeviceEvent_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputDeviceEvent();
+    var _inst = new SteamInputDeviceEvent();
     with (_inst)
     {
         // field: controller_handle, type: UInt64
@@ -9561,7 +9561,7 @@ function __SteamInputConfigurationLoaded_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputConfigurationLoaded();
+    var _inst = new SteamInputConfigurationLoaded();
     with (_inst)
     {
         // field: app_id, type: UInt32
@@ -9638,7 +9638,7 @@ function __SteamInputGamepadSlotChange_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputGamepadSlotChange();
+    var _inst = new SteamInputGamepadSlotChange();
     with (_inst)
     {
         // field: app_id, type: UInt32
@@ -9722,7 +9722,7 @@ function __SteamInputActionEvent_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputActionEvent();
+    var _inst = new SteamInputActionEvent();
     with (_inst)
     {
         // field: controller_handle, type: UInt64
@@ -9789,7 +9789,7 @@ function __SteamUserStatsAchievementAndUnlockTime_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsAchievementAndUnlockTime();
+    var _inst = new SteamUserStatsAchievementAndUnlockTime();
     with (_inst)
     {
         // field: achieved, type: Bool
@@ -9847,7 +9847,7 @@ function __SteamUserStatsMostAchievedAchievementInfo_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsMostAchievedAchievementInfo();
+    var _inst = new SteamUserStatsMostAchievedAchievementInfo();
     with (_inst)
     {
         // field: name, type: String
@@ -9921,7 +9921,7 @@ function __SteamUserStatsDownloadedLeaderboardEntry_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsDownloadedLeaderboardEntry();
+    var _inst = new SteamUserStatsDownloadedLeaderboardEntry();
     with (_inst)
     {
         // field: steam_id_user, type: UInt64
@@ -9989,7 +9989,7 @@ function __SteamUserStatsLeaderboardFindResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsLeaderboardFindResult();
+    var _inst = new SteamUserStatsLeaderboardFindResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -10050,7 +10050,7 @@ function __SteamUserStatsScoresDownloadedResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsScoresDownloadedResult();
+    var _inst = new SteamUserStatsScoresDownloadedResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -10126,7 +10126,7 @@ function __SteamUserStatsScoreUploadedResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsScoreUploadedResult();
+    var _inst = new SteamUserStatsScoreUploadedResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -10195,7 +10195,7 @@ function __SteamUserStatsNumberOfCurrentPlayersResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsNumberOfCurrentPlayersResult();
+    var _inst = new SteamUserStatsNumberOfCurrentPlayersResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -10248,7 +10248,7 @@ function __SteamUserStatsGlobalAchievementPercentagesReadyResult_decode(_buffer,
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsGlobalAchievementPercentagesReadyResult();
+    var _inst = new SteamUserStatsGlobalAchievementPercentagesReadyResult();
     with (_inst)
     {
         // field: game_id, type: UInt64
@@ -10298,7 +10298,7 @@ function __SteamUserStatsGlobalStatsReceivedResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsGlobalStatsReceivedResult();
+    var _inst = new SteamUserStatsGlobalStatsReceivedResult();
     with (_inst)
     {
         // field: game_id, type: UInt64
@@ -10348,7 +10348,7 @@ function __SteamUserStatsAttachLeaderboardUgcResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsAttachLeaderboardUgcResult();
+    var _inst = new SteamUserStatsAttachLeaderboardUgcResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -10406,7 +10406,7 @@ function __SteamUserStatsAchievementIconFetched_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsAchievementIconFetched();
+    var _inst = new SteamUserStatsAchievementIconFetched();
     with (_inst)
     {
         // field: game_id, type: UInt64
@@ -10458,7 +10458,7 @@ function __SteamUserStatsUnloaded_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsUnloaded();
+    var _inst = new SteamUserStatsUnloaded();
     with (_inst)
     {
         // field: steam_id_user, type: UInt64
@@ -10509,7 +10509,7 @@ function __SteamUserStatsUserStatsReceived_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsUserStatsReceived();
+    var _inst = new SteamUserStatsUserStatsReceived();
     with (_inst)
     {
         // field: game_id, type: UInt64
@@ -10562,7 +10562,7 @@ function __SteamUserStatsUserStatsStored_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsUserStatsStored();
+    var _inst = new SteamUserStatsUserStatsStored();
     with (_inst)
     {
         // field: game_id, type: UInt64
@@ -10624,7 +10624,7 @@ function __SteamUserStatsUserAchievementStored_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsUserAchievementStored();
+    var _inst = new SteamUserStatsUserAchievementStored();
     with (_inst)
     {
         // field: game_id, type: UInt64
@@ -10683,7 +10683,7 @@ function __SteamUserStatsIntMinMax_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsIntMinMax();
+    var _inst = new SteamUserStatsIntMinMax();
     with (_inst)
     {
         // field: min, type: Int32
@@ -10732,7 +10732,7 @@ function __SteamUserStatsFloatMinMax_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsFloatMinMax();
+    var _inst = new SteamUserStatsFloatMinMax();
     with (_inst)
     {
         // field: min, type: Float64
@@ -10778,7 +10778,7 @@ function __SteamMusicPlaybackStatusHasChanged_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamMusicPlaybackStatusHasChanged();
+    var _inst = new SteamMusicPlaybackStatusHasChanged();
     with (_inst)
     {
         // field: playback_status, type: enum SteamMusicPlaybackStatus
@@ -10820,7 +10820,7 @@ function __SteamMusicVolumeHasChanged_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamMusicVolumeHasChanged();
+    var _inst = new SteamMusicVolumeHasChanged();
     with (_inst)
     {
         // field: volume, type: Float32
@@ -10884,7 +10884,7 @@ function __SteamTimelineGamePhaseRecordingExists_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamTimelineGamePhaseRecordingExists();
+    var _inst = new SteamTimelineGamePhaseRecordingExists();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -10951,7 +10951,7 @@ function __SteamTimelineEventRecordingExists_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamTimelineEventRecordingExists();
+    var _inst = new SteamTimelineEventRecordingExists();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -11003,7 +11003,7 @@ function __SteamInventoryItemDefQuantity_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInventoryItemDefQuantity();
+    var _inst = new SteamInventoryItemDefQuantity();
     with (_inst)
     {
         // field: itemdef_id, type: UInt32
@@ -11052,7 +11052,7 @@ function __SteamInventoryItemInstanceQuantity_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInventoryItemInstanceQuantity();
+    var _inst = new SteamInventoryItemInstanceQuantity();
     with (_inst)
     {
         // field: item_instance_id, type: UInt64
@@ -11105,7 +11105,7 @@ function __SteamInventoryItemWithPrice_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInventoryItemWithPrice();
+    var _inst = new SteamInventoryItemWithPrice();
     with (_inst)
     {
         // field: itemdef_id, type: UInt32
@@ -11166,7 +11166,7 @@ function __SteamInventoryItemDetails_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInventoryItemDetails();
+    var _inst = new SteamInventoryItemDetails();
     with (_inst)
     {
         // field: item_instance_id, type: UInt64
@@ -11222,7 +11222,7 @@ function __SteamInventoryDeserializeResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInventoryDeserializeResult();
+    var _inst = new SteamInventoryDeserializeResult();
     with (_inst)
     {
         // field: result_handle, type: Int32
@@ -11271,7 +11271,7 @@ function __SteamInventoryItemPrice_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInventoryItemPrice();
+    var _inst = new SteamInventoryItemPrice();
     with (_inst)
     {
         // field: current_price, type: UInt64
@@ -11321,7 +11321,7 @@ function __SteamInventoryResultReady_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInventoryResultReady();
+    var _inst = new SteamInventoryResultReady();
     with (_inst)
     {
         // field: result_handle, type: Int32
@@ -11366,7 +11366,7 @@ function __SteamInventoryFullUpdate_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInventoryFullUpdate();
+    var _inst = new SteamInventoryFullUpdate();
     with (_inst)
     {
         // field: result_handle, type: Int32
@@ -11417,7 +11417,7 @@ function __SteamInventoryStartPurchaseResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInventoryStartPurchaseResult();
+    var _inst = new SteamInventoryStartPurchaseResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -11474,7 +11474,7 @@ function __SteamInventoryEligiblePromoItemDefIdsResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInventoryEligiblePromoItemDefIdsResult();
+    var _inst = new SteamInventoryEligiblePromoItemDefIdsResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -11528,7 +11528,7 @@ function __SteamInventoryRequestPricesResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInventoryRequestPricesResult();
+    var _inst = new SteamInventoryRequestPricesResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -11579,7 +11579,7 @@ function __SteamRemoteStorageFileNameAndSize_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamRemoteStorageFileNameAndSize();
+    var _inst = new SteamRemoteStorageFileNameAndSize();
     with (_inst)
     {
         // field: file_name, type: String
@@ -11629,7 +11629,7 @@ function __SteamRemoteStorageQuota_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamRemoteStorageQuota();
+    var _inst = new SteamRemoteStorageQuota();
     with (_inst)
     {
         // field: total_bytes, type: UInt64
@@ -11691,7 +11691,7 @@ function __SteamRemoteStorageUgcDetails_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamRemoteStorageUgcDetails();
+    var _inst = new SteamRemoteStorageUgcDetails();
     with (_inst)
     {
         // field: ugc_handle, type: UInt64
@@ -11756,7 +11756,7 @@ function __SteamRemoteStorageFileShareResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamRemoteStorageFileShareResult();
+    var _inst = new SteamRemoteStorageFileShareResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -11806,7 +11806,7 @@ function __SteamRemoteStorageFileWriteAsyncResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamRemoteStorageFileWriteAsyncResult();
+    var _inst = new SteamRemoteStorageFileWriteAsyncResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -11870,7 +11870,7 @@ function __SteamRemoteStorageDownloadUgcResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamRemoteStorageDownloadUgcResult();
+    var _inst = new SteamRemoteStorageDownloadUgcResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -11932,7 +11932,7 @@ function __SteamRemoteStoragePublishedFileSubscribed_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamRemoteStoragePublishedFileSubscribed();
+    var _inst = new SteamRemoteStoragePublishedFileSubscribed();
     with (_inst)
     {
         // field: app_id, type: UInt32
@@ -11981,7 +11981,7 @@ function __SteamRemoteStoragePublishedFileUnsubscribed_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamRemoteStoragePublishedFileUnsubscribed();
+    var _inst = new SteamRemoteStoragePublishedFileUnsubscribed();
     with (_inst)
     {
         // field: app_id, type: UInt32
@@ -12031,7 +12031,7 @@ function __SteamMatchmakingLobbyCreated_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamMatchmakingLobbyCreated();
+    var _inst = new SteamMatchmakingLobbyCreated();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -12094,7 +12094,7 @@ function __SteamMatchmakingLobbyEnter_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamMatchmakingLobbyEnter();
+    var _inst = new SteamMatchmakingLobbyEnter();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -12153,7 +12153,7 @@ function __SteamMatchmakingLobbyMatchList_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamMatchmakingLobbyMatchList();
+    var _inst = new SteamMatchmakingLobbyMatchList();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -12206,7 +12206,7 @@ function __SteamMatchmakingLobbyDataUpdate_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamMatchmakingLobbyDataUpdate();
+    var _inst = new SteamMatchmakingLobbyDataUpdate();
     with (_inst)
     {
         // field: lobby_id, type: UInt64
@@ -12267,7 +12267,7 @@ function __SteamMatchmakingLobbyChatUpdate_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamMatchmakingLobbyChatUpdate();
+    var _inst = new SteamMatchmakingLobbyChatUpdate();
     with (_inst)
     {
         // field: lobby_id, type: UInt64
@@ -12331,7 +12331,7 @@ function __SteamMatchmakingLobbyChatMsg_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamMatchmakingLobbyChatMsg();
+    var _inst = new SteamMatchmakingLobbyChatMsg();
     with (_inst)
     {
         // field: lobby_id, type: UInt64
@@ -12394,7 +12394,7 @@ function __SteamMatchmakingLobbyGameCreated_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamMatchmakingLobbyGameCreated();
+    var _inst = new SteamMatchmakingLobbyGameCreated();
     with (_inst)
     {
         // field: lobby_id, type: UInt64
@@ -12454,7 +12454,7 @@ function __SteamMatchmakingLobbyInvite_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamMatchmakingLobbyInvite();
+    var _inst = new SteamMatchmakingLobbyInvite();
     with (_inst)
     {
         // field: inviter_id, type: UInt64
@@ -12509,7 +12509,7 @@ function __SteamMatchmakingLobbyDataEntry_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamMatchmakingLobbyDataEntry();
+    var _inst = new SteamMatchmakingLobbyDataEntry();
     with (_inst)
     {
         // field: key, type: String
@@ -12565,7 +12565,7 @@ function __SteamMatchmakingLobbyChatEntry_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamMatchmakingLobbyChatEntry();
+    var _inst = new SteamMatchmakingLobbyChatEntry();
     with (_inst)
     {
         // field: bytes, type: UInt32
@@ -12621,7 +12621,7 @@ function __SteamMatchmakingLobbyGameServer_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamMatchmakingLobbyGameServer();
+    var _inst = new SteamMatchmakingLobbyGameServer();
     with (_inst)
     {
         // field: ip, type: UInt32
@@ -12689,7 +12689,7 @@ function __SteamMatchmakingFavoriteGame_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamMatchmakingFavoriteGame();
+    var _inst = new SteamMatchmakingFavoriteGame();
     with (_inst)
     {
         // field: app_id, type: UInt32
@@ -12746,7 +12746,7 @@ function __SteamNetworkingMessagesSessionRequest_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamNetworkingMessagesSessionRequest();
+    var _inst = new SteamNetworkingMessagesSessionRequest();
     with (_inst)
     {
         // field: steam_id_remote, type: UInt64
@@ -12798,7 +12798,7 @@ function __SteamNetworkingMessagesSessionFailed_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamNetworkingMessagesSessionFailed();
+    var _inst = new SteamNetworkingMessagesSessionFailed();
     with (_inst)
     {
         // field: steam_id_remote, type: UInt64
@@ -12880,7 +12880,7 @@ function __SteamNetworkingMessage_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamNetworkingMessage();
+    var _inst = new SteamNetworkingMessage();
     with (_inst)
     {
         // field: offset, type: UInt32
@@ -12980,7 +12980,7 @@ function __SteamNetworkingSocketsConnectionInfo_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamNetworkingSocketsConnectionInfo();
+    var _inst = new SteamNetworkingSocketsConnectionInfo();
     with (_inst)
     {
         // field: user_data, type: UInt64
@@ -13051,7 +13051,7 @@ function __SteamPartiesBeaconLocation_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamPartiesBeaconLocation();
+    var _inst = new SteamPartiesBeaconLocation();
     with (_inst)
     {
         // field: location_id, type: UInt64
@@ -13101,7 +13101,7 @@ function __SteamPartiesCreateBeaconResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamPartiesCreateBeaconResult();
+    var _inst = new SteamPartiesCreateBeaconResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -13160,7 +13160,7 @@ function __SteamPartiesJoinPartyResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamPartiesJoinPartyResult();
+    var _inst = new SteamPartiesJoinPartyResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -13213,7 +13213,7 @@ function __SteamPartiesChangeNumOpenSlotsResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamPartiesChangeNumOpenSlotsResult();
+    var _inst = new SteamPartiesChangeNumOpenSlotsResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -13259,7 +13259,7 @@ function __SteamPartiesReservationNotification_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamPartiesReservationNotification();
+    var _inst = new SteamPartiesReservationNotification();
     with (_inst)
     {
         // field: beacon_id, type: UInt64
@@ -13318,7 +13318,7 @@ function __SteamPartiesBeaconDetails_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamPartiesBeaconDetails();
+    var _inst = new SteamPartiesBeaconDetails();
     with (_inst)
     {
         // field: beacon_owner_steam_id, type: UInt64
@@ -13438,7 +13438,7 @@ function __SteamInputTriggerEffectCommandData_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputTriggerEffectCommandData();
+    var _inst = new SteamInputTriggerEffectCommandData();
     with (_inst)
     {
         // field: feedback_param, type: optional<struct SteamInputTriggerEffectFeedbackParam>
@@ -13546,7 +13546,7 @@ function __SteamNetworkingSocketsStatusChanged_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamNetworkingSocketsStatusChanged();
+    var _inst = new SteamNetworkingSocketsStatusChanged();
     with (_inst)
     {
         // field: conn, type: UInt32
@@ -13599,7 +13599,7 @@ function __SteamInputTriggerEffectCommand_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputTriggerEffectCommand();
+    var _inst = new SteamInputTriggerEffectCommand();
     with (_inst)
     {
         // field: mode, type: enum SteamInputTriggerEffectMode
@@ -13652,7 +13652,7 @@ function __SteamInputTriggerEffectParam_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputTriggerEffectParam();
+    var _inst = new SteamInputTriggerEffectParam();
     with (_inst)
     {
         // field: trigger_mask, type: UInt8
