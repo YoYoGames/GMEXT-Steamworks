@@ -4295,7 +4295,25 @@
  * @param {Enum.SteamNetworkingSendFlags} send_flags
  * @param {Real} [buffer_offset]
  * @param {Real} [buffer_count]
+ * @param {Real} [lane]
  * @returns {Array[Struct.SteamNetworkingSendResult]}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_sockets_configure_connection_lanes
+ * @param {Real} conn
+ * @param {Array[Real]} priorities
+ * @param {Array[Real]} [weights]
+ * @returns {Enum.SteamApiResult}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_sockets_get_connection_real_time_status
+ * @param {Real} conn
+ * @param {Real} [lane_count]
+ * @returns {Struct.SteamNetworkingRealTimeStatus}
  * @function_end
  */
 
@@ -5703,6 +5721,7 @@
  * @member {Real} usec_time_received
  * @member {Real} message_number
  * @member {Real} conn_user_data
+ * @member {Real} lane
  * @struct_end
  */
 
@@ -5732,6 +5751,15 @@
  * @member {Real} conn
  * @member {Enum.SteamApiResult} result
  * @member {Real} message_number
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamNetworkingRealTimeLaneStatus
+ * @member {Real} pending_unreliable
+ * @member {Real} pending_reliable
+ * @member {Real} sent_unacked_reliable
+ * @member {Real} queue_time_usec
  * @struct_end
  */
 
@@ -5796,6 +5824,25 @@
  * @member {Real} conn
  * @member {Enum.SteamNetworkingConnectionState} old_state
  * @member {Struct.SteamNetworkingSocketsConnectionInfo} info
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamNetworkingRealTimeStatus
+ * @member {Enum.SteamNetworkingConnectionState} state
+ * @member {Real} ping
+ * @member {Real} connection_quality_local
+ * @member {Real} connection_quality_remote
+ * @member {Real} out_packets_per_sec
+ * @member {Real} out_bytes_per_sec
+ * @member {Real} in_packets_per_sec
+ * @member {Real} in_bytes_per_sec
+ * @member {Real} send_rate_bytes_per_sec
+ * @member {Real} pending_unreliable
+ * @member {Real} pending_reliable
+ * @member {Real} sent_unacked_reliable
+ * @member {Real} queue_time_usec
+ * @member {Array[Struct.SteamNetworkingRealTimeLaneStatus]} lanes
  * @struct_end
  */
 

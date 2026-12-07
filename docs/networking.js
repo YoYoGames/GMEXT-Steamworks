@@ -385,6 +385,7 @@
  * @param {Enum.SteamNetworkingSendFlags} send_flags The send flags that determine the delivery guarantees, buffering behaviour, etc., for the message.
  * @param {Real} [buffer_offset] The offset into the buffer, in bytes. Defaults to 0.
  * @param {Real} [buffer_count] The number of bytes to send. Defaults to the buffer size minus the offset.
+ * @param {Real} [lane] The lane to send the message on, set up with ${function.steam_networking_sockets_configure_connection_lanes}. Defaults to 0. A lane the connection doesn't have fails with `SteamApiResult.InvalidParam`.
  * @returns {Array[Struct.SteamNetworkingSendResult]}
  *
  * @example
@@ -399,6 +400,57 @@
  * }
  * ```
  * The above code sends the first `state_size` bytes of a buffer to every connection in the `clients` array and reports any connection the message couldn't be sent to.
+ * @function_end
+ */
+
+/**
+ * @function steam_networking_sockets_configure_connection_lanes
+ * @description > **Steamworks Function**: [ISteamNetworkingSockets::ConfigureConnectionLanes](https://partner.steamgames.com/doc/api/ISteamNetworkingSockets#ConfigureConnectionLanes)
+ *
+ * This function sets up lanes on a connection, so that some messages can go ahead of others. Each lane has a priority: messages on a lane with a lower priority value are sent before messages on lanes with higher values. Lanes with the same priority share the bandwidth in proportion to their weights.
+ *
+ * A connection has one lane, lane 0, until this function is called. Send on a lane with the `lane` argument of ${function.steam_networking_sockets_send_messages}; a received ${struct.SteamNetworkingMessage} says which lane it came on.
+ *
+ * Reliable messages on the same lane are received in the order they were sent. There's no guarantee of order between lanes. Lanes are set up by each end for the messages it sends.
+ *
+ * [[Note: Keep to a few lanes. Messages on lanes other than 0 cost a little more on the wire, so use lane 0 for the most common messages. You can add lanes later, but not take them away.]]
+ *
+ * @param {Real} conn The connection to set up the lanes of.
+ * @param {Array[Real]} priorities The priority of each lane, from lane 0. The number of lanes is the length of this array (1 to 255).
+ * @param {Array[Real]} [weights] The weight of each lane, from 1 to 65535, one per lane. Omit it to share bandwidth equally between lanes of the same priority.
+ * @returns {Enum.SteamApiResult} `SteamApiResult.InvalidParam` for a bad number of lanes or weights, or fewer lanes than before
+ *
+ * @example
+ * ```gml
+ * // Lane 0 for game state, sent first; lanes 1 and 2 share the rest 4:1
+ * steam_networking_sockets_configure_connection_lanes(conn, [0, 10, 10], [1, 4, 1]);
+ * steam_networking_sockets_send_messages([conn], chat_buffer, SteamNetworkingSendFlags.Reliable, 0, chat_size, 2);
+ * ```
+ * The above code sets up three lanes on a connection and sends a chat message on the third.
+ * @function_end
+ */
+
+/**
+ * @function steam_networking_sockets_get_connection_real_time_status
+ * @description > **Steamworks Function**: [ISteamNetworkingSockets::GetConnectionRealTimeStatus](https://partner.steamgames.com/doc/api/ISteamNetworkingSockets#GetConnectionRealTimeStatus)
+ *
+ * This function returns the real-time state of a connection: its ping, quality, send and receive rates, and how much data is waiting to be sent. Pass `lane_count` to also get the queue of each of the first `lane_count` lanes.
+ *
+ * It returns `undefined` if the connection is invalid or closed, or if `lane_count` is more than the lanes the connection has; ${function.steam_api_last_error} says which.
+ *
+ * @param {Real} conn The connection to get the status of.
+ * @param {Real} [lane_count] The number of lanes to get the queues of, from lane 0. Defaults to 0.
+ * @returns {Struct.SteamNetworkingRealTimeStatus}
+ *
+ * @example
+ * ```gml
+ * var _status = steam_networking_sockets_get_connection_real_time_status(conn);
+ * if (_status != undefined)
+ * {
+ *     draw_text(10, 10, $"Ping: {_status.ping} ms, quality: {_status.connection_quality_local * 100}%");
+ * }
+ * ```
+ * The above code draws a connection's ping and the share of packets that arrive.
  * @function_end
  */
 
@@ -629,6 +681,7 @@
  * @member {Real} usec_time_received Local timestamp when the message was received.
  * @member {Real} conn The connection the message was received on, or, for outgoing messages, the connection to send it to.
  * @member {Real} conn_user_data Arbitrary user data that you can use when sending messages using ${function.steam_networking_sockets_send_message_to_connection}.
+ * @member {Real} lane The lane the message was sent on (see ${function.steam_networking_sockets_configure_connection_lanes}). Always 0 for Networking Messages.
  * @struct_end
  */
 
@@ -658,6 +711,42 @@
  * @member {Real} conn The connection handle.
  * @member {Enum.SteamNetworkingConnectionState} old_state The prevoius state. (current state is in `info.state`)
  * @member {Struct.SteamNetworkingSocketsConnectionInfo} info Full connection info.
+ * @struct_end
+ */
+
+/**
+ * @struct SteamNetworkingRealTimeStatus
+ * @description > **Steamworks Struct**: [SteamNetConnectionRealTimeStatus_t](https://partner.steamgames.com/doc/api/steamnetworkingtypes#SteamNetConnectionRealTimeStatus_t)
+ *
+ * This struct holds the real-time state of a connection, returned by ${function.steam_networking_sockets_get_connection_real_time_status}.
+ *
+ * @member {Enum.SteamNetworkingConnectionState} state The state of the connection.
+ * @member {Real} ping The current ping, in milliseconds.
+ * @member {Real} connection_quality_local The share of packets from the other end that arrived, from 0 to 1, or a negative value if not known.
+ * @member {Real} connection_quality_remote The share of packets to the other end that arrived, as the other end reports it, from 0 to 1, or a negative value if not known.
+ * @member {Real} out_packets_per_sec The current rate of packets sent.
+ * @member {Real} out_bytes_per_sec The current rate of bytes sent.
+ * @member {Real} in_packets_per_sec The current rate of packets received.
+ * @member {Real} in_bytes_per_sec The current rate of bytes received.
+ * @member {Real} send_rate_bytes_per_sec The estimated rate the connection can send at, in bytes per second.
+ * @member {Real} pending_unreliable The bytes of unreliable messages waiting to be sent.
+ * @member {Real} pending_reliable The bytes of reliable messages waiting to be sent.
+ * @member {Real} sent_unacked_reliable The bytes of reliable messages sent but not yet acknowledged, which may need to be sent again.
+ * @member {Real} queue_time_usec About how long a message sent now would wait before being sent, in microseconds. With more than one lane, use each lane's value instead.
+ * @member {Array[Struct.SteamNetworkingRealTimeLaneStatus]} lanes The queues of the lanes asked for, from lane 0.
+ * @struct_end
+ */
+
+/**
+ * @struct SteamNetworkingRealTimeLaneStatus
+ * @description > **Steamworks Struct**: [SteamNetConnectionRealTimeLaneStatus_t](https://partner.steamgames.com/doc/api/steamnetworkingtypes#SteamNetConnectionRealTimeLaneStatus_t)
+ *
+ * This struct holds the queue of one lane of a connection, in ${struct.SteamNetworkingRealTimeStatus}.
+ *
+ * @member {Real} pending_unreliable The bytes of unreliable messages waiting to be sent on this lane.
+ * @member {Real} pending_reliable The bytes of reliable messages waiting to be sent on this lane.
+ * @member {Real} sent_unacked_reliable The bytes of reliable messages sent on this lane but not yet acknowledged.
+ * @member {Real} queue_time_usec About how long a message sent on this lane now would wait before being sent, in microseconds.
  * @struct_end
  */
 
