@@ -756,7 +756,7 @@
  *
  * @member {Real} conn The connection the message was sent on.
  * @member {Enum.SteamApiResult} result `SteamApiResult.OK` if the message was sent, otherwise why it wasn't (see [SendMessageToConnection](https://partner.steamgames.com/doc/api/ISteamNetworkingSockets#SendMessageToConnection) for the possible results).
- * @member {Real} message_number The number given to the message if it was sent, 0 if it wasn't.
+ * @member {Real} message_number The number given to the message if it was sent, 0 if it wasn't. Each lane of a connection numbers its messages separately.
  * @struct_end
  */
 
