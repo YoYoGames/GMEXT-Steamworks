@@ -7,6 +7,7 @@
 #include <steam/steamnetworkingtypes.h>
 
 #include <climits>
+#include <cstring>
 #include <cstdint>
 #include <string>
 #include <string_view>
@@ -161,7 +162,7 @@ void steam_networking_sockets_clear_callback_connection_status_changed()
     if (u) u->SetGlobalCallback_SteamNetConnectionStatusChanged(nullptr);
 }
 
-std::uint32_t steam_networking_sockets_create_listen_socket_ip(std::uint32_t port)
+std::uint32_t steam_networking_sockets_create_listen_socket_ip(std::uint32_t port, std::optional<std::string_view> address)
 {
     STEAM_GUARD_RET(0);
 
@@ -175,6 +176,15 @@ std::uint32_t steam_networking_sockets_create_listen_socket_ip(std::uint32_t por
 
     SteamNetworkingIPAddr addr;
     addr.Clear();
+    if (address.has_value() && !address->empty()) {
+        // An address without a port: ParseString takes IPv4 ("192.168.1.10") and IPv6 ("::1") alike
+        std::string a(*address);
+        if (!addr.ParseString(a.c_str())) {
+            steam_set_last_error("steam_networking_sockets_create_listen_socket_ip: failed to parse address \"" + a
+                                 + "\" (expected an IPv4 or IPv6 address without a port).");
+            return 0;
+        }
+    }
     addr.m_port = (uint16)port;
 
     HSteamListenSocket h = s->CreateListenSocketIP(addr, 0, nullptr);
@@ -294,6 +304,40 @@ std::string steam_networking_sockets_get_connection_name(std::uint32_t conn)
     return ok ? std::string(buf) : "";
 }
 
+// The bytes of data a send uses: from buffer_offset (default 0), buffer_count of them (default the rest, up to INT_MAX).
+// k_EResultOK, or k_EResultInvalidParam with the last error set.
+static EResult sn_send_range(const char* fn, gm::wire::GMBuffer& data, std::optional<std::uint32_t> buffer_offset,
+                             std::optional<std::uint32_t> buffer_count, const void*& out_data, std::uint32_t& out_count)
+{
+    std::uint32_t offset = buffer_offset.value_or(0);
+
+    if (static_cast<std::uint64_t>(offset) >= data.length()) {
+        steam_set_last_error(std::string(fn) + ": buffer_offset exceeds buffer length.");
+        return k_EResultInvalidParam;
+    }
+
+    std::uint32_t actual_count;
+    if (buffer_count.has_value()) {
+        actual_count = buffer_count.value();
+    } else {
+        std::uint64_t remaining = data.length() - static_cast<std::uint64_t>(offset);
+        actual_count = static_cast<std::uint32_t>(std::min(remaining, static_cast<std::uint64_t>(INT_MAX)));
+    }
+
+    if (actual_count == 0) return k_EResultInvalidParam;
+
+    if ((std::uint64_t)offset + (std::uint64_t)actual_count > (std::uint64_t)data.length()) {
+        steam_set_last_error(std::string(fn) + ": buffer_offset + buffer_count exceeds buffer length.");
+        return k_EResultInvalidParam;
+    }
+
+    auto reader = data.getReader();
+    reader.skip((size_t)offset);
+    out_data = reader.data();
+    out_count = actual_count;
+    return k_EResultOK;
+}
+
 gm_enums::SteamApiResult steam_networking_sockets_send_message_to_connection(std::uint32_t conn,
                                                                  gm::wire::GMBuffer data,
                                                                  gm_enums::SteamNetworkingSendFlags send_flags,
@@ -305,37 +349,98 @@ gm_enums::SteamApiResult steam_networking_sockets_send_message_to_connection(std
     ISteamNetworkingSockets* s = steam_networking_sockets_iface();
     if (!s) return static_cast<gm_enums::SteamApiResult>((int)k_EResultFail);
 
-    std::uint32_t offset = buffer_offset.value_or(0);
-
-    if (static_cast<std::uint64_t>(offset) >= data.length()) {
-        steam_set_last_error("SendMessageToConnection: buffer_offset exceeds buffer length.");
-        return static_cast<gm_enums::SteamApiResult>((int)k_EResultInvalidParam);
-    }
-
-    std::uint32_t actual_count;
-    if (buffer_count.has_value()) {
-        actual_count = buffer_count.value();
-    } else {
-        std::uint64_t remaining = data.length() - static_cast<std::uint64_t>(offset);
-        actual_count = static_cast<std::uint32_t>(std::min(remaining, static_cast<std::uint64_t>(INT_MAX)));
-    }
-
-    if (actual_count == 0) return static_cast<gm_enums::SteamApiResult>((int)k_EResultInvalidParam);
-
-    if ((std::uint64_t)offset + (std::uint64_t)actual_count > (std::uint64_t)data.length()) {
-        steam_set_last_error("SendMessageToConnection: buffer_offset + buffer_count exceeds buffer length.");
-        return static_cast<gm_enums::SteamApiResult>((int)k_EResultInvalidParam);
-    }
-
-    auto reader = data.getReader();
-    reader.skip((size_t)offset);
-    const void* msg_data = reader.data();
+    const void* msg_data = nullptr;
+    std::uint32_t actual_count = 0;
+    EResult range = sn_send_range("SendMessageToConnection", data, buffer_offset, buffer_count, msg_data, actual_count);
+    if (range != k_EResultOK) return static_cast<gm_enums::SteamApiResult>((int)range);
 
     return static_cast<gm_enums::SteamApiResult>((int)s->SendMessageToConnection((HSteamNetConnection)conn,
                                                     msg_data,
                                                     (uint32)actual_count,
                                                     (int)send_flags,
                                                     nullptr));
+}
+
+std::vector<gm_structs::SteamNetworkingSendResult> steam_networking_sockets_send_messages(const std::vector<std::uint32_t>& conns,
+                                                                                          gm::wire::GMBuffer data,
+                                                                                          gm_enums::SteamNetworkingSendFlags send_flags,
+                                                                                          std::optional<std::uint32_t> buffer_offset,
+                                                                                          std::optional<std::uint32_t> buffer_count)
+{
+    constexpr const char* fn = "steam_networking_sockets_send_messages";
+    std::vector<gm_structs::SteamNetworkingSendResult> out;
+    STEAM_GUARD_RET(out);
+
+    ISteamNetworkingSockets* s = steam_networking_sockets_iface();
+    if (!s) return out;
+
+    ISteamNetworkingUtils* u = SteamNetworkingUtils();
+    if (!u) {
+        steam_set_last_error(std::string(fn) + ": SteamNetworkingUtils() returned NULL.");
+        return out;
+    }
+
+    if (conns.empty()) return out;
+
+    constexpr std::size_t kMaxSendCount = 65536;
+    if (conns.size() > kMaxSendCount) {
+        steam_set_last_error(std::string(fn) + ": more connections than the sanity limit (65536).");
+        return out;
+    }
+
+    const void* msg_data = nullptr;
+    std::uint32_t msg_size = 0;
+    EResult range = sn_send_range(fn, data, buffer_offset, buffer_count, msg_data, msg_size);
+
+    out.reserve(conns.size());
+    if (range != k_EResultOK) {
+        for (std::uint32_t conn : conns)
+            out.push_back({ conn, static_cast<gm_enums::SteamApiResult>((int)range), 0 });
+        return out;
+    }
+
+    // Each message owns a copy of the bytes: Steam frees a message when it has sent it, and with bDeleteFailedMessages
+    // SendMessages takes ownership of every message passed, whatever their results
+    const int n = (int)conns.size();
+    std::vector<SteamNetworkingMessage_t*> msgs(n, nullptr);
+    for (int i = 0; i < n; ++i) {
+        SteamNetworkingMessage_t* m = u->AllocateMessage((int)msg_size);
+        if (!m) {
+            for (int j = 0; j < i; ++j) msgs[j]->Release();
+            steam_set_last_error(std::string(fn) + ": AllocateMessage failed.");
+            for (std::uint32_t conn : conns)
+                out.push_back({ conn, static_cast<gm_enums::SteamApiResult>((int)k_EResultFail), 0 });
+            return out;
+        }
+        std::memcpy(m->m_pData, msg_data, msg_size);
+        m->m_conn = (HSteamNetConnection)conns[i];
+        m->m_nFlags = (int)send_flags;
+        msgs[i] = m;
+    }
+
+    // Each result is the message number (> 0), a negated EResult, or 0 when the message wasn't attempted because an
+    // earlier one to the same connection failed (a connection given twice)
+    std::vector<int64> results(n, 0);
+    s->SendMessages(n, msgs.data(), results.data(), /*bDeleteFailedMessages=*/true);
+
+    for (int i = 0; i < n; ++i) {
+        gm_structs::SteamNetworkingSendResult r{};
+        r.conn = conns[i];
+        r.message_number = 0;
+        if (results[i] > 0) {
+            r.result = static_cast<gm_enums::SteamApiResult>((int)k_EResultOK);
+            r.message_number = (std::uint64_t)results[i];
+        } else if (results[i] < 0) {
+            r.result = static_cast<gm_enums::SteamApiResult>((int)-results[i]);
+        } else {
+            EResult earlier = k_EResultFail;
+            for (int j = i - 1; j >= 0; --j)
+                if (conns[j] == conns[i] && results[j] < 0) { earlier = (EResult)-results[j]; break; }
+            r.result = static_cast<gm_enums::SteamApiResult>((int)earlier);
+        }
+        out.push_back(r);
+    }
+    return out;
 }
 
 gm_enums::SteamApiResult steam_networking_sockets_flush_messages_on_connection(std::uint32_t conn)
@@ -459,6 +564,36 @@ std::uint32_t steam_networking_sockets_connect_p2p(std::uint64_t steam_id_remote
     if (c == k_HSteamNetConnection_Invalid)
         steam_set_last_error("steam_networking_sockets_connect_p2p: ConnectP2P failed.");
     return (std::uint32_t)c;
+}
+
+std::optional<gm_structs::SteamNetworkingIdentity> steam_networking_sockets_get_identity()
+{
+    STEAM_GUARD_RET(std::nullopt);
+
+    ISteamNetworkingSockets* s = steam_networking_sockets_iface();
+    if (!s) return std::nullopt;
+
+    ::SteamNetworkingIdentity id;
+    id.Clear();
+    if (!s->GetIdentity(&id) || id.IsInvalid()) {
+        steam_set_last_error("steam_networking_sockets_get_identity: the identity isn't known yet (GetIdentity failed).");
+        return std::nullopt;
+    }
+
+    gm_structs::SteamNetworkingIdentity out{};
+    switch (id.m_eType) {
+    case k_ESteamNetworkingIdentityType_SteamID:       out.identity_type = gm_enums::SteamNetworkingIdentityType::SteamId; break;
+    case k_ESteamNetworkingIdentityType_IPAddress:     out.identity_type = gm_enums::SteamNetworkingIdentityType::IpAddress; break;
+    case k_ESteamNetworkingIdentityType_GenericString: out.identity_type = gm_enums::SteamNetworkingIdentityType::GenericString; break;
+    case k_ESteamNetworkingIdentityType_GenericBytes:  out.identity_type = gm_enums::SteamNetworkingIdentityType::GenericBytes; break;
+    default:                                           out.identity_type = gm_enums::SteamNetworkingIdentityType::Invalid; break;
+    }
+    out.steam_id = (std::uint64_t)id.GetSteamID64();
+
+    char buf[::SteamNetworkingIdentity::k_cchMaxString] = {};
+    id.ToString(buf, sizeof(buf));
+    out.identity_string = buf;
+    return out;
 }
 
 std::string steam_networking_sockets_get_listen_socket_address(std::uint32_t listen_socket)
