@@ -1,0 +1,163 @@
+{
+ "version": 1,
+ "seed": 1,
+ "total_frames": 200,
+ "fps": 60,
+ "stop_on_error": false,
+ "chunks": [
+  {
+   "id": "init",
+   "src": "if (!steam_api_is_initialized()) show_debug_message(\"gametest: Steam not initialised: \" + string(steam_api_last_error()));\nreturn steam_api_is_initialized() ? 1 : 0;"
+  },
+  {
+   "id": "caller",
+   "src": "// A decoder that assigns _inst without var leaves _inst on the calling scope (#266)\nvar r = steam_user_get_available_voice();\nshow_debug_message(\"gametest: caller has _inst: \" + string(struct_exists(self, \"_inst\")));\nreturn (is_struct(r) && !struct_exists(self, \"_inst\")) ? 1 : 0;"
+  },
+  {
+   "id": "connect",
+   "src": "steam_networking_sockets_set_callback_connection_status_changed(gametest_payload_recorder(\"status\"));\nglobal.li_listen = steam_networking_sockets_create_listen_socket_ip(27902);\nglobal.li_conn = steam_networking_sockets_connect_by_ip_address(\"127.0.0.1\", 27902);\nreturn (global.li_listen != 0 && global.li_conn != 0) ? 1 : 0;"
+  },
+  {
+   "id": "pump",
+   "src": "// Status callbacks are delivered by steam_networking_sockets_run_callbacks, as the demo's socket objects do every step\nsteam_networking_sockets_run_callbacks();\nreturn 1;"
+  },
+  {
+   "id": "nested",
+   "src": "// SteamNetworkingSocketsStatusChanged holds a nested struct (info): its decoder must not add an _inst field (#266)\nvar p = gametest_payload(\"status\");\nshow_debug_message(\"gametest: status payload: \" + string(p));\nif (!is_struct(p)) return -1;\nreturn (is_struct(p.info) && !struct_exists(p, \"_inst\")) ? 1 : 0;"
+  },
+  {
+   "id": "cleanup",
+   "src": "steam_networking_sockets_close_connection(global.li_conn, 0, \"\", false);\nsteam_networking_sockets_close_listen_socket(global.li_listen);\nsteam_networking_sockets_clear_callback_connection_status_changed();\nreturn 1;"
+  }
+ ],
+ "timeline": [
+  {
+   "frame": 60,
+   "assert": {
+    "id": "init",
+    "name": "Steam is initialised (tier 3: needs a signed-in Steam client)",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 61,
+   "assert": {
+    "id": "caller",
+    "name": "a struct-returning call leaves no _inst on the calling scope",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 62,
+   "assert": {
+    "id": "connect",
+    "name": "a listen socket and a connection to it over 127.0.0.1 are created",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 70,
+   "assert": {
+    "id": "pump",
+    "name": "sockets callbacks pumped",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 80,
+   "assert": {
+    "id": "pump",
+    "name": "sockets callbacks pumped",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 90,
+   "assert": {
+    "id": "pump",
+    "name": "sockets callbacks pumped",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 100,
+   "assert": {
+    "id": "pump",
+    "name": "sockets callbacks pumped",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 110,
+   "assert": {
+    "id": "pump",
+    "name": "sockets callbacks pumped",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 120,
+   "assert": {
+    "id": "pump",
+    "name": "sockets callbacks pumped",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 130,
+   "assert": {
+    "id": "pump",
+    "name": "sockets callbacks pumped",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 140,
+   "assert": {
+    "id": "pump",
+    "name": "sockets callbacks pumped",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 150,
+   "assert": {
+    "id": "pump",
+    "name": "sockets callbacks pumped",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 160,
+   "assert": {
+    "id": "pump",
+    "name": "sockets callbacks pumped",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 170,
+   "assert": {
+    "id": "pump",
+    "name": "sockets callbacks pumped",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 185,
+   "assert": {
+    "id": "nested",
+    "name": "the connection status payload has its nested info struct and no _inst field",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 186,
+   "assert": {
+    "id": "cleanup",
+    "name": "connection, listen socket and callback cleaned up",
+    "expect": 1
+   }
+  }
+ ]
+}
