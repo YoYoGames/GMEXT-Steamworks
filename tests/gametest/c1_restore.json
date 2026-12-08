@@ -1,8 +1,9 @@
 {
  "version": 1,
  "seed": 1,
- "total_frames": 250,
+ "total_frames": 420,
  "fps": 60,
+ "pacing": "realtime",
  "stop_on_error": false,
  "chunks": [
   {
@@ -92,7 +93,7 @@
    }
   },
   {
-   "frame": 240,
+   "frame": 400,
    "assert": {
     "id": "limit",
     "name": "the lobby's member limit is 4, and set to 3 it reads back as 3",
@@ -100,7 +101,7 @@
    }
   },
   {
-   "frame": 241,
+   "frame": 401,
    "assert": {
     "id": "limit_bad",
     "name": "a lobby that doesn't exist has limit 0",
@@ -108,7 +109,7 @@
    }
   },
   {
-   "frame": 242,
+   "frame": 402,
    "assert": {
     "id": "cleanup",
     "name": "lobby left",
