@@ -13,6 +13,12 @@ if (net_listen > 0)
     net_listen = -1;
 }
 
+if (net_listen_ip > 0)
+{
+    steam_networking_sockets_close_listen_socket(net_listen_ip);
+    net_listen_ip = -1;
+}
+
 if (is_undefined(net_buffer) == false)
 {
     buffer_delete(net_buffer);

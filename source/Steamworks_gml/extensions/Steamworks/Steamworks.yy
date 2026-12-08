@@ -10606,17 +10606,18 @@
         },
         {
           "$GMExtensionFunction": "",
-          "%Name": "steam_networking_sockets_create_listen_socket_ip",
-          "argCount": 1,
+          "%Name": "__steam_networking_sockets_create_listen_socket_ip",
+          "argCount": 2,
           "args": [
+            1,
             2
           ],
-          "documentation": "@param {Real} port\r\n@returns {Real}",
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
           "externalName": "__EXT_NATIVE__steam_networking_sockets_create_listen_socket_ip",
           "help": "",
-          "hidden": false,
+          "hidden": true,
           "kind": 4,
-          "name": "steam_networking_sockets_create_listen_socket_ip",
+          "name": "__steam_networking_sockets_create_listen_socket_ip",
           "resourceType": "GMExtensionFunction",
           "resourceVersion": "2.0",
           "returnType": 2
@@ -10787,6 +10788,66 @@
         },
         {
           "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_sockets_send_messages",
+          "argCount": 4,
+          "args": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_sockets_send_messages",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_sockets_send_messages",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_sockets_configure_connection_lanes",
+          "argCount": 4,
+          "args": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_sockets_configure_connection_lanes",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_sockets_configure_connection_lanes",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_sockets_get_connection_real_time_status",
+          "argCount": 4,
+          "args": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_sockets_get_connection_real_time_status",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_sockets_get_connection_real_time_status",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
           "%Name": "__steam_networking_sockets_flush_messages_on_connection",
           "argCount": 3,
           "args": [
@@ -10925,6 +10986,60 @@
           "hidden": true,
           "kind": 4,
           "name": "__steam_networking_sockets_connect_p2p",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_sockets_init_authentication",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_sockets_init_authentication",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_sockets_init_authentication",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_sockets_get_authentication_status",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_sockets_get_authentication_status",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_sockets_get_authentication_status",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_sockets_get_identity",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_sockets_get_identity",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_sockets_get_identity",
           "resourceType": "GMExtensionFunction",
           "resourceVersion": "2.0",
           "returnType": 2

@@ -1,0 +1,191 @@
+{
+ "version": 1,
+ "seed": 1,
+ "total_frames": 130,
+ "fps": 60,
+ "stop_on_error": false,
+ "chunks": [
+  {
+   "id": "init",
+   "src": "if (!steam_api_is_initialized()) show_debug_message(\"gametest: Steam not initialised: \" + string(steam_api_last_error()));\nreturn steam_api_is_initialized() ? 1 : 0;"
+  },
+  {
+   "id": "setup",
+   "src": "// A pair over the loopback network, so the connection has real queues and a ping\nvar p = steam_networking_sockets_create_socket_pair(true);\nglobal.l_a = p[0]; global.l_b = p[1];\nglobal.l_send = buffer_create(60, buffer_fixed, 1);\nglobal.l_recv = buffer_create(100, buffer_fixed, 1);\nglobal.l_got = [];\nreturn array_length(p);"
+  },
+  {
+   "id": "lanes",
+   "src": "// Extension enums aren't available in a chunk: 1 = SteamApiResult.OK\nreturn steam_networking_sockets_configure_connection_lanes(global.l_a, [0, 0], [1, 1]);"
+  },
+  {
+   "id": "lanes_bad",
+   "src": "// Extension enums aren't available in a chunk: 8 = SteamApiResult.InvalidParam\nvar w = steam_networking_sockets_configure_connection_lanes(global.l_a, [0, 0], [1]);\nvar z = steam_networking_sockets_configure_connection_lanes(global.l_a, [0, 0], [1, 0]);\nvar fewer = steam_networking_sockets_configure_connection_lanes(global.l_a, [0]);\nshow_debug_message(\"gametest: bad lanes: \" + string([w, z, fewer]));\nreturn (w == 8 && z == 8 && fewer == 8) ? 1 : 0;"
+  },
+  {
+   "id": "send",
+   "src": "// Extension enums aren't available in a chunk: 8 = SteamNetworkingSendFlags.Reliable\n// Lane 1: 60 bytes then 10 bytes; lane 0: 60 bytes between them. The receive buffer holds 100 bytes, so the\n// first receive can't take all three and the hold-back queue keeps the rest\nvar ok = 1;\nbuffer_poke(global.l_send, 0, buffer_u8, 1);\nvar r1 = steam_networking_sockets_send_messages([global.l_a], global.l_send, 8, 0, 60, 1);\nbuffer_poke(global.l_send, 0, buffer_u8, 2);\nvar r2 = steam_networking_sockets_send_messages([global.l_a], global.l_send, 8, 0, 60, 0);\nbuffer_poke(global.l_send, 0, buffer_u8, 3);\nvar r3 = steam_networking_sockets_send_messages([global.l_a], global.l_send, 8, 0, 10, 1);\nshow_debug_message(\"gametest: lane sends: \" + string([r1, r2, r3]));\nreturn (r1[0].result == 1 && r2[0].result == 1 && r3[0].result == 1) ? 1 : 0;"
+  },
+  {
+   "id": "lane_bad",
+   "src": "// Extension enums aren't available in a chunk: 8 = SteamNetworkingSendFlags.Reliable and SteamApiResult.InvalidParam\nvar r = steam_networking_sockets_send_messages([global.l_a], global.l_send, 8, 0, 10, 5);\nreturn (r[0].result == 8 && r[0].message_number == 0) ? 1 : 0;"
+  },
+  {
+   "id": "recv",
+   "src": "var m = steam_networking_sockets_receive_messages_on_connection(global.l_b, global.l_recv, 10);\nfor (var i = 0; i < array_length(m); i++) array_push(global.l_got, [m[i].lane, buffer_peek(global.l_recv, m[i].offset, buffer_u8), m[i].size]);\nreturn 1;"
+  },
+  {
+   "id": "order",
+   "src": "// Reliable messages on the same lane arrive in the order sent, through the hold-back queue too\nshow_debug_message(\"gametest: received [lane, first byte, size]: \" + string(global.l_got));\nvar lane1 = [];\nvar lane0 = 0;\nfor (var i = 0; i < array_length(global.l_got); i++) {\n    var g = global.l_got[i];\n    if (g[0] == 1) array_push(lane1, g[1]);\n    else if (g[0] == 0 && g[1] == 2 && g[2] == 60) lane0++;\n}\nreturn (array_length(global.l_got) == 3 && lane0 == 1 && array_length(lane1) == 2 && lane1[0] == 1 && lane1[1] == 3) ? 1 : 0;"
+  },
+  {
+   "id": "status",
+   "src": "// Extension enums aren't available in a chunk: 3 = SteamNetworkingConnectionState.Connected\nvar st = steam_networking_sockets_get_connection_real_time_status(global.l_a, 2);\nshow_debug_message(\"gametest: status: \" + string(st));\nif (!is_struct(st)) return -1;\nreturn (st.state == 3 && array_length(st.lanes) == 2 && is_numeric(st.ping) && is_numeric(st.connection_quality_local) && is_numeric(st.lanes[1].queue_time_usec)) ? 1 : 0;"
+  },
+  {
+   "id": "status_no_lanes",
+   "src": "var st = steam_networking_sockets_get_connection_real_time_status(global.l_a);\nreturn (is_struct(st) && array_length(st.lanes) == 0) ? 1 : 0;"
+  },
+  {
+   "id": "status_bad",
+   "src": "// More lanes than the connection has, and a connection that doesn't exist\nvar more = steam_networking_sockets_get_connection_real_time_status(global.l_a, 3);\nvar none = steam_networking_sockets_get_connection_real_time_status(999999);\nreturn (is_undefined(more) && is_undefined(none)) ? 1 : 0;"
+  },
+  {
+   "id": "limits",
+   "src": "// Extension enums aren't available in a chunk: 8 = SteamNetworkingSendFlags.Reliable and SteamApiResult.InvalidParam\n// The limits checked before Steam is called: a lane above 65535, no priorities, more than 255, lane_count above 255\nvar big = steam_networking_sockets_send_messages([global.l_a], global.l_send, 8, 0, 10, 65536);\nvar none = steam_networking_sockets_configure_connection_lanes(global.l_a, []);\nvar many = array_create(256, 0);\nvar too_many = steam_networking_sockets_configure_connection_lanes(global.l_a, many);\nvar lc = steam_networking_sockets_get_connection_real_time_status(global.l_a, 256);\nvar lc_err = steam_api_last_error();\nshow_debug_message(\"gametest: limits: \" + string([big[0].result, none, too_many, lc, lc_err]));\nreturn (big[0].result == 8 && none == 8 && too_many == 8 && is_undefined(lc) && string_pos(\"255 or less\", lc_err) > 0) ? 1 : 0;"
+  },
+  {
+   "id": "cleanup",
+   "src": "steam_networking_sockets_close_connection(global.l_a, 0, \"\", false);\nsteam_networking_sockets_close_connection(global.l_b, 0, \"\", false);\nbuffer_delete(global.l_send);\nbuffer_delete(global.l_recv);\nreturn 1;"
+  }
+ ],
+ "timeline": [
+  {
+   "frame": 60,
+   "assert": {
+    "id": "init",
+    "name": "Steam is initialised (tier 3: needs a signed-in Steam client)",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 61,
+   "assert": {
+    "id": "setup",
+    "name": "a socket pair over the loopback network is created",
+    "expect": 2
+   }
+  },
+  {
+   "frame": 62,
+   "assert": {
+    "id": "lanes",
+    "name": "two lanes are configured with weights",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 63,
+   "assert": {
+    "id": "lanes_bad",
+    "name": "lanes with the wrong number of weights, a zero weight, or fewer lanes fail with InvalidParam",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 64,
+   "assert": {
+    "id": "send",
+    "name": "messages are sent on lanes 1, 0 and 1",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 65,
+   "assert": {
+    "id": "lane_bad",
+    "name": "a lane that isn't configured fails with InvalidParam",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 80,
+   "assert": {
+    "id": "recv",
+    "name": "messages received",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 90,
+   "assert": {
+    "id": "recv",
+    "name": "messages received",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 100,
+   "assert": {
+    "id": "recv",
+    "name": "messages received",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 110,
+   "assert": {
+    "id": "recv",
+    "name": "messages received",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 115,
+   "assert": {
+    "id": "order",
+    "name": "all three arrive with their lanes, lane 1's in the order sent",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 116,
+   "assert": {
+    "id": "status",
+    "name": "the real-time status has the state and both lanes",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 117,
+   "assert": {
+    "id": "status_no_lanes",
+    "name": "without lane_count, the status has no lanes",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 118,
+   "assert": {
+    "id": "status_bad",
+    "name": "more lanes than configured, or a bad connection, give undefined",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 119,
+   "assert": {
+    "id": "limits",
+    "name": "a lane above 65535, no priorities, 256 priorities and lane_count 256 are refused",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 120,
+   "assert": {
+    "id": "cleanup",
+    "name": "connections and buffers cleaned up",
+    "expect": 1
+   }
+  }
+ ]
+}
