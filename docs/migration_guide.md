@@ -9,7 +9,7 @@ Version 3 of the extension is a rewrite. The functions are named after the Steam
 - the 2.x constants and where they went;
 - a table for every 2.x function, giving its 3.x replacement or saying it was removed or is coming back.
 
-[[Note: The tables cover all 346 functions of 2.2.3. 4 of them have no 3.x version yet and are marked **Returning in 3.1.0** or **Returning in 3.2.0**. If your game needs one of them, stay on 2.2.x until that release.]]
+[[Note: The tables cover all 346 functions of 2.2.3. Each one has a 3.x version or is marked as removed.]]
 
 If you're porting from 2.2.2 or earlier: 2.2.3 removed 13 `steam_net_sockets_*` functions for dedicated servers, fake IPs and relay tickets, which never worked. They aren't in 3.x either, and the tables don't list them. Dedicated servers aren't supported.
 
@@ -360,7 +360,7 @@ The above code finds the leaderboard once and keeps its handle, which the other 
 | `steam_net_connection_end_*` | `SteamNetworkingConnectionEnd` |
 | `steam_net_send_flag_*` | `SteamNetworkingSendFlags` |
 | `steam_net_identity_type_*` | `SteamNetworkingIdentityType` |
-| `steam_net_availability_*` | **Returning in 3.2.0** with Networking Sockets authentication |
+| `steam_net_availability_*` | `SteamNetworkingAvailability` (from 3.1.0) |
 | `steam_net_packet_type_*`, `steam_net_version` | None: they belonged to the old P2P API (see [P2P networking](#p2p-networking)) |
 | `steam_net_fake_ip_*` | None |
 
@@ -644,16 +644,16 @@ Every function of 2.2.3, grouped as in the 2.x documentation. Where a 3.x functi
 | `steam_net_sockets_set_connection_poll_group` | ${function.steam_networking_sockets_set_connection_poll_group} |  |
 | `steam_net_sockets_recv_messages_on_poll_group` | ${function.steam_networking_sockets_receive_messages_on_poll_group} |  |
 | `steam_net_sockets_get_connection_info` | ${function.steam_networking_sockets_get_connection_info} |  |
-| `steam_net_sockets_get_connection_real_time_status` | - | **Returning in 3.1.0** |
+| `steam_net_sockets_get_connection_real_time_status` | ${function.steam_networking_sockets_get_connection_real_time_status} (from 3.1.0) | Returns `undefined` on failure instead of the result code, and the lanes' queues when you pass `lane_count` |
 | `steam_net_sockets_get_detailed_connection_status` | ${function.steam_networking_sockets_get_detailed_connection_status} |  |
 | `steam_net_sockets_set_connection_user_data` | ${function.steam_networking_sockets_set_connection_user_data} |  |
 | `steam_net_sockets_get_connection_user_data` | ${function.steam_networking_sockets_get_connection_user_data} |  |
 | `steam_net_sockets_set_connection_name` | ${function.steam_networking_sockets_set_connection_name} |  |
 | `steam_net_sockets_get_connection_name` | ${function.steam_networking_sockets_get_connection_name} |  |
-| `steam_net_sockets_configure_connection_lanes` | - | **Returning in 3.1.0** |
+| `steam_net_sockets_configure_connection_lanes` | ${function.steam_networking_sockets_configure_connection_lanes} (from 3.1.0) | Takes arrays of priorities and weights instead of a lane count and two buffers. Send on a lane with the `lane` argument of ${function.steam_networking_sockets_send_messages} |
 | `steam_net_sockets_get_listen_socket_address` | ${function.steam_networking_sockets_get_listen_socket_address} |  |
-| `steam_net_sockets_init_authentication` | - | **Returning in 3.2.0** |
-| `steam_net_sockets_get_authentication_status` | - | **Returning in 3.2.0** |
+| `steam_net_sockets_init_authentication` | ${function.steam_networking_sockets_init_authentication} (from 3.1.0) |  |
+| `steam_net_sockets_get_authentication_status` | ${function.steam_networking_sockets_get_authentication_status} (from 3.1.0) | Returns a struct with the `availability` and Steam's `debug_message` |
 | `steam_net_sockets_close_listen_socket` | ${function.steam_networking_sockets_close_listen_socket} |  |
 
 ## Inventory

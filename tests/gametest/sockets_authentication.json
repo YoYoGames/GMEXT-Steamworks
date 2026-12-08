@@ -1,0 +1,72 @@
+{
+ "version": 1,
+ "seed": 1,
+ "total_frames": 680,
+ "fps": 60,
+ "pacing": "realtime",
+ "stop_on_error": false,
+ "chunks": [
+  {
+   "id": "init",
+   "src": "if (!steam_api_is_initialized()) show_debug_message(\"gametest: Steam not initialised: \" + string(steam_api_last_error()));\nreturn steam_api_is_initialized() ? 1 : 0;"
+  },
+  {
+   "id": "before",
+   "src": "// Extension enums aren't available in a chunk: the SteamNetworkingAvailability values are [-102, -101, -100, -10, 1, 2, 3, 100]\nvar st = steam_networking_sockets_get_authentication_status();\nshow_debug_message(\"gametest: status before init: \" + string(st));\nreturn (is_struct(st) && array_contains([-102, -101, -100, -10, 1, 2, 3, 100], st.availability) && is_string(st.debug_message)) ? 1 : 0;"
+  },
+  {
+   "id": "init_auth",
+   "src": "var a = steam_networking_sockets_init_authentication();\nshow_debug_message(\"gametest: steam_networking_sockets_init_authentication: \" + string(a));\nreturn array_contains([-102, -101, -100, -10, 1, 2, 3, 100], a) ? 1 : 0;"
+  },
+  {
+   "id": "current",
+   "src": "// 100 = SteamNetworkingAvailability.Current\nvar st = steam_networking_sockets_get_authentication_status();\nshow_debug_message(\"gametest: status after init: \" + string(st));\nreturn (st.availability == 100 && is_string(st.debug_message)) ? 1 : 0;"
+  },
+  {
+   "id": "again",
+   "src": "// Calling it again once ready is harmless, and reports Current\nreturn steam_networking_sockets_init_authentication() == 100 ? 1 : 0;"
+  }
+ ],
+ "timeline": [
+  {
+   "frame": 60,
+   "assert": {
+    "id": "init",
+    "name": "Steam is initialised (tier 3: needs a signed-in Steam client)",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 61,
+   "assert": {
+    "id": "before",
+    "name": "the status is a known availability with a debug message",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 62,
+   "assert": {
+    "id": "init_auth",
+    "name": "steam_networking_sockets_init_authentication returns a known availability",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 660,
+   "assert": {
+    "id": "current",
+    "name": "within 10 seconds the status is Current",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 661,
+   "assert": {
+    "id": "again",
+    "name": "steam_networking_sockets_init_authentication again returns Current",
+    "expect": 1
+   }
+  }
+ ]
+}

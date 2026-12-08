@@ -1484,6 +1484,22 @@ function steam_user_decompress_voice(
 function steam_user_end_auth_session([type_hint=uint64] steam_id: gmval): unit;
 
 
+// Whether a networking resource, such as the certificates for authenticated connections, is ready
+// (ESteamNetworkingAvailability). Negative values are problems
+[global, bind = typed_gml]
+enum SteamNetworkingAvailability : int32
+{
+    CannotTry = -102,
+    Failed = -101,
+    Previously = -100,
+    Retrying = -10,
+    Unknown = 0,
+    NeverTried = 1,
+    Waiting = 2,
+    Attempting = 3,
+    Current = 100,
+}
+
 [global, bind = typed_gml]
 enum SteamNetworkingIdentityType
 {
@@ -6236,6 +6252,10 @@ class `[[SteamNetworkingMessage]]` prototype Object
 
     [field, type_hint=uint64]
     property conn_user_data : gmval { get; set; }
+
+    // The lane the message was sent on (Networking Sockets; 0 for Networking Messages)
+    [field]
+    property lane : uint32 { get; set; }
 }
 
 [global, bind = typed_gml]
@@ -6423,6 +6443,15 @@ class `[[SteamNetworkingSocketsConnectionInfo]]` prototype Object
     [field] property addr_remote : string { get; set; }
 }
 
+// Whether this machine is ready for authenticated connections (steam_networking_sockets_get_authentication_status)
+[global]
+class `[[SteamNetworkingAuthenticationStatus]]` prototype Object
+{
+    [field, type_hint=`SteamNetworkingAvailability`] property availability : gmval { get; set; }
+    // What Steam is doing or what went wrong, in English. For debugging only
+    [field] property debug_message : string { get; set; }
+}
+
 // An identity on the network (steam_networking_sockets_get_identity)
 [global]
 class `[[SteamNetworkingIdentity]]` prototype Object
@@ -6442,6 +6471,37 @@ class `[[SteamNetworkingSendResult]]` prototype Object
     [field, type_hint=`SteamApiResult`] property result : gmval { get; set; }
     // The message number given to the message when result is OK, 0 otherwise
     [field, type_hint=uint64] property message_number : gmval { get; set; }
+}
+
+// The queue of one lane of a connection (SteamNetConnectionRealTimeLaneStatus_t)
+[global]
+class `[[SteamNetworkingRealTimeLaneStatus]]` prototype Object
+{
+    [field] property pending_unreliable : int32 { get; set; }
+    [field] property pending_reliable : int32 { get; set; }
+    [field] property sent_unacked_reliable : int32 { get; set; }
+    [field, type_hint=int64] property queue_time_usec : gmval { get; set; }
+}
+
+// The real-time state of a connection (SteamNetConnectionRealTimeStatus_t)
+[global]
+class `[[SteamNetworkingRealTimeStatus]]` prototype Object
+{
+    [field, type_hint=`SteamNetworkingConnectionState`] property state : gmval { get; set; }
+    [field] property ping : int32 { get; set; }
+    [field] property connection_quality_local : float { get; set; }
+    [field] property connection_quality_remote : float { get; set; }
+    [field] property out_packets_per_sec : float { get; set; }
+    [field] property out_bytes_per_sec : float { get; set; }
+    [field] property in_packets_per_sec : float { get; set; }
+    [field] property in_bytes_per_sec : float { get; set; }
+    [field] property send_rate_bytes_per_sec : int32 { get; set; }
+    [field] property pending_unreliable : int32 { get; set; }
+    [field] property pending_reliable : int32 { get; set; }
+    [field] property sent_unacked_reliable : int32 { get; set; }
+    [field, type_hint=int64] property queue_time_usec : gmval { get; set; }
+    // One entry per lane asked for, from lane 0
+    [field, type_hint=`SteamNetworkingRealTimeLaneStatus[]`] property lanes : gmval { get; set; }
 }
 
 [global]
@@ -6507,7 +6567,26 @@ function steam_networking_sockets_send_messages(
     [type_hint=buffer] data: gmval,
     [type_hint=`SteamNetworkingSendFlags`] send_flags: gmval,
     [type_hint=`uint32?`] buffer_offset: gmval,
-    [type_hint=`uint32?`] buffer_count: gmval
+    [type_hint=`uint32?`] buffer_count: gmval,
+    // The lane to send on (steam_networking_sockets_configure_connection_lanes). Defaults to 0
+    [type_hint=`uint32?`] lane: gmval
+): gmval;
+
+// Set up lanes on a connection (ISteamNetworkingSockets::ConfigureConnectionLanes): one lane per priority.
+// Weights share bandwidth between lanes of the same priority; omit them to share it equally.
+[global, bind = typed_gml, type_hint=`SteamApiResult`]
+function steam_networking_sockets_configure_connection_lanes(
+    conn: uint32,
+    [type_hint=`int32[]`] priorities: gmval,
+    [type_hint=`uint32[]?`] weights: gmval
+): gmval;
+
+// Ping, quality, rates and queues of a connection (ISteamNetworkingSockets::GetConnectionRealTimeStatus),
+// with the queues of its first lane_count lanes. undefined if the connection is invalid or closed
+[global, bind = typed_gml, type_hint=`SteamNetworkingRealTimeStatus?`]
+function steam_networking_sockets_get_connection_real_time_status(
+    conn: uint32,
+    [type_hint=`uint32?`] lane_count: gmval
 ): gmval;
 
 [global, bind = typed_gml, type_hint=`SteamApiResult`]
@@ -6541,6 +6620,15 @@ function steam_networking_sockets_connect_p2p(
     [type_hint=uint64] steam_id_remote: gmval,
     remote_virtual_port: int32
 ): uint32;
+
+// Get ready for authenticated connections (ISteamNetworkingSockets::InitAuthentication): fetch the certificates
+// connections by IP address and P2P need. Returns the status now; it changes to Current when ready
+[global, bind = typed_gml, type_hint=`SteamNetworkingAvailability`]
+function steam_networking_sockets_init_authentication(): gmval;
+
+// Whether this machine is ready for authenticated connections (ISteamNetworkingSockets::GetAuthenticationStatus)
+[global, bind = typed_gml, type_hint=`SteamNetworkingAuthenticationStatus`]
+function steam_networking_sockets_get_authentication_status(): gmval;
 
 // This machine's identity (ISteamNetworkingSockets::GetIdentity); undefined until Steam knows it
 [global, bind = typed_gml, type_hint=`SteamNetworkingIdentity?`]
