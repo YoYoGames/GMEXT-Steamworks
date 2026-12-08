@@ -243,7 +243,7 @@
  *
  * Note that incoming connection attempts are reported through the callback set with ${function.steam_networking_sockets_set_callback_connection_status_changed}.
  *
- * By default the socket listens on all local addresses. Pass `address` to listen on one of them only, for example `"127.0.0.1"` for connections from this machine, or a LAN address. The address is an IPv4 or IPv6 address without a port. If it can't be parsed, the function returns 0 and ${function.steam_api_last_error} says why.
+ * By default the socket listens on all local addresses. Pass `address` to listen on one of them only, for example `"127.0.0.1"` for connections from this machine, or a LAN address. The address is an IPv4 or IPv6 address without a port. If it can't be parsed, or it has a port (such as `"127.0.0.1:1234"`), the function returns 0 and ${function.steam_api_last_error} says why.
  *
  * @param {Real} port The local port to bind the listen socket to.
  * @param {String} [address] The local IPv4 or IPv6 address to bind to, without a port. Omit it, or pass `""`, to listen on all local addresses.
@@ -376,7 +376,7 @@
  *
  * This function sends the same message to each of several connections in one call, for example a game state update to every player connected to a host.
  *
- * It returns one ${struct.SteamNetworkingSendResult} per connection, in the order of `conns`. A message that is sent gets a message number, which is the `message_number` of the ${struct.SteamNetworkingMessage} the other end receives. A connection that fails, for example one that is closed, doesn't stop the message going to the others.
+ * It returns one ${struct.SteamNetworkingSendResult} per connection, in the order of `conns`. A message that is sent gets a message number, which is the `message_number` of the ${struct.SteamNetworkingMessage} the other end receives. A connection that fails, for example one that is closed, doesn't stop the message going to the others. A connection can be given more than once, and gets the message once for each time; once a send to it fails, the later ones to it aren't attempted and get the same result.
  *
  * If `buffer_offset` and `buffer_count` are outside the buffer, nothing is sent, and every result is `SteamApiResult.InvalidParam`.
  *
