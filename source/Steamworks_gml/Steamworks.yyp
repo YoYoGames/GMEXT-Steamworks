@@ -187,7 +187,6 @@
     {"id":{"name":"ExtensionCore_api","path":"scripts/ExtensionCore_api/ExtensionCore_api.yy",},},
     {"id":{"name":"scr_gametest_support","path":"scripts/scr_gametest_support/scr_gametest_support.yy",},},
     {"id":{"name":"Steamworks_API","path":"scripts/Steamworks_API/Steamworks_API.yy",},},
-    {"id":{"name":"Steamworks_paths","path":"scripts/Steamworks_paths/Steamworks_paths.yy",},},
     {"id":{"name":"spr_gm_background","path":"sprites/spr_gm_background/spr_gm_background.yy",},},
     {"id":{"name":"spr_gm_background1","path":"sprites/spr_gm_background1/spr_gm_background1.yy",},},
     {"id":{"name":"spr_gm_button","path":"sprites/spr_gm_button/spr_gm_button.yy",},},

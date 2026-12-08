@@ -1215,8 +1215,8 @@ const STEAM_SCREENSHOTS_THUMB_WIDTH : int32 = 200;
 const STEAM_SCREENSHOTS_INTERFACE_VERSION : string = "STEAMSCREENSHOTS_INTERFACE_VERSION003";
 [global, bind = typed_gml]
 function steam_screenshots_add_screenshot_to_library(
-    [gml_transform=__steamworks_resolve_read_path] filename: string,
-    [gml_transform=__steamworks_resolve_read_path] thumbnail_filename: string,
+    [file_path=read] filename: string,
+    [file_path=read] thumbnail_filename: string,
     width: int32,
     height: int32
 ): uint32;
@@ -1225,8 +1225,8 @@ function steam_screenshots_add_screenshot_to_library(
 [global, bind = typed_gml]
 function steam_screenshots_add_vr_screenshot_to_library(
     [type_hint=`SteamScreenshotsVrScreenshotType`] type: gmval,
-    [gml_transform=__steamworks_resolve_read_path] filename: string,
-    [gml_transform=__steamworks_resolve_read_path] vr_filename: string
+    [file_path=read] filename: string,
+    [file_path=read] vr_filename: string
 ): uint32;
 
 // HookScreenshots
@@ -2317,7 +2317,7 @@ function steam_ugc_add_item_key_value_tag(
 [global, bind = typed_gml]
 function steam_ugc_add_item_preview_file(
     [type_hint=uint64] update_handle: gmval,
-    [gml_transform=__steamworks_resolve_read_path] preview_file_path: string,
+    [file_path=read] preview_file_path: string,
     [type_hint=`SteamUgcItemPreviewType`] preview_type: gmval
 ): bool;
 
@@ -2889,7 +2889,7 @@ function steam_ugc_set_cloud_file_name_filter(
 [global, bind = typed_gml]
 function steam_ugc_set_item_content(
     [type_hint=uint64] update_handle: gmval,
-    [gml_transform=__steamworks_resolve_read_path] content_folder: string
+    [file_path=read] content_folder: string
 ): bool;
 
 
@@ -2912,7 +2912,7 @@ function steam_ugc_set_item_metadata(
 [global, bind = typed_gml]
 function steam_ugc_set_item_preview(
     [type_hint=uint64] update_handle: gmval,
-    [gml_transform=__steamworks_resolve_read_path] preview_file: string
+    [file_path=read] preview_file: string
 ): bool;
 
 
@@ -3131,7 +3131,7 @@ class `[[SteamUgcUserSubscribedItemsListChanged]]` prototype Object
 function steam_ugc_update_item_preview_file(
     [type_hint=uint64] update_handle: gmval,
     index: uint32,
-    [gml_transform=__steamworks_resolve_read_path] preview_file: string
+    [file_path=read] preview_file: string
 ): bool;
 
 // UpdateItemPreviewVideo
@@ -5772,7 +5772,7 @@ function steam_remote_storage_file_share(file_name: string, callback:func): unit
 function steam_remote_storage_ugc_download([type_hint=uint64] ugc_handle: gmval, priority: uint32, callback:func): unit;
 
 [global, bind = typed_gml]
-function steam_remote_storage_ugc_download_to_location([type_hint=uint64] ugc_handle: gmval, [gml_transform=__steamworks_resolve_write_path] location: string, priority: uint32, callback:func): unit;
+function steam_remote_storage_ugc_download_to_location([type_hint=uint64] ugc_handle: gmval, [file_path=write] location: string, priority: uint32, callback:func): unit;
 
 
 } // end group SteamRemoteStorage

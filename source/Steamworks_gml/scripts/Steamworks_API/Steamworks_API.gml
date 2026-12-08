@@ -15502,8 +15502,8 @@ function steam_screenshots_add_screenshot_to_library(_filename, _thumbnail_filen
     var __available__ = __Steamworks_is_available();
     if (!__available__) return;
 
-    _filename = __steamworks_resolve_read_path(_filename);
-    _thumbnail_filename = __steamworks_resolve_read_path(_thumbnail_filename);
+    _filename = __Steamworks_resolve_read_path(_filename);
+    _thumbnail_filename = __Steamworks_resolve_read_path(_thumbnail_filename);
 
     var __args_buffer__ = __ext_core_get_args_buffer();
 
@@ -15541,8 +15541,8 @@ function steam_screenshots_add_vr_screenshot_to_library(_type, _filename, _vr_fi
     var __available__ = __Steamworks_is_available();
     if (!__available__) return;
 
-    _filename = __steamworks_resolve_read_path(_filename);
-    _vr_filename = __steamworks_resolve_read_path(_vr_filename);
+    _filename = __Steamworks_resolve_read_path(_filename);
+    _vr_filename = __Steamworks_resolve_read_path(_vr_filename);
 
     var __args_buffer__ = __ext_core_get_args_buffer();
 
@@ -17337,7 +17337,7 @@ function steam_ugc_add_item_preview_file(_update_handle, _preview_file_path, _pr
     var __available__ = __Steamworks_is_available();
     if (!__available__) return;
 
-    _preview_file_path = __steamworks_resolve_read_path(_preview_file_path);
+    _preview_file_path = __Steamworks_resolve_read_path(_preview_file_path);
 
     var __args_buffer__ = __ext_core_get_args_buffer();
 
@@ -18806,7 +18806,7 @@ function steam_ugc_set_item_content(_update_handle, _content_folder)
     var __available__ = __Steamworks_is_available();
     if (!__available__) return;
 
-    _content_folder = __steamworks_resolve_read_path(_content_folder);
+    _content_folder = __Steamworks_resolve_read_path(_content_folder);
 
     var __args_buffer__ = __ext_core_get_args_buffer();
 
@@ -18886,7 +18886,7 @@ function steam_ugc_set_item_preview(_update_handle, _preview_file)
     var __available__ = __Steamworks_is_available();
     if (!__available__) return;
 
-    _preview_file = __steamworks_resolve_read_path(_preview_file);
+    _preview_file = __Steamworks_resolve_read_path(_preview_file);
 
     var __args_buffer__ = __ext_core_get_args_buffer();
 
@@ -19698,7 +19698,7 @@ function steam_ugc_update_item_preview_file(_update_handle, _index, _preview_fil
     var __available__ = __Steamworks_is_available();
     if (!__available__) return;
 
-    _preview_file = __steamworks_resolve_read_path(_preview_file);
+    _preview_file = __Steamworks_resolve_read_path(_preview_file);
 
     var __args_buffer__ = __ext_core_get_args_buffer();
 
@@ -24295,7 +24295,7 @@ function steam_remote_storage_ugc_download_to_location(_ugc_handle, _location, _
 
     var __dispatcher__ = __Steamworks_get_dispatcher();
 
-    _location = __steamworks_resolve_write_path(_location);
+    _location = __Steamworks_resolve_write_path(_location);
 
     var __args_buffer__ = __ext_core_get_args_buffer();
 
@@ -26490,6 +26490,33 @@ function __Steamworks_get_dispatcher()
 {
     static __dispatcher__ = new __GMNativeFunctionDispatcher(__Steamworks_invocation_handler, __Steamworks_get_decoders());
     return __dispatcher__;
+}
+/// @ignore
+function __Steamworks_path_is_absolute(_path)
+{
+    if (string_length(_path) == 0) return false;
+    var _first = string_char_at(_path, 1);
+    if (_first == "/" || _first == "\\") return true;
+    // A Windows drive, such as "C:\" or "C:/"
+    return string_length(_path) >= 2 && string_char_at(_path, 2) == ":";
+}
+
+/// @ignore
+function __Steamworks_resolve_read_path(_path)
+{
+    if (!is_string(_path) || _path == "" || __Steamworks_path_is_absolute(_path)) return _path;
+    var _save = game_save_id + _path;
+    if (file_exists(_save) || directory_exists(_save)) return _save;
+    var _bundle = working_directory + _path;
+    if (file_exists(_bundle) || directory_exists(_bundle)) return _bundle;
+    return _path;
+}
+
+/// @ignore
+function __Steamworks_resolve_write_path(_path)
+{
+    if (!is_string(_path) || _path == "" || __Steamworks_path_is_absolute(_path)) return _path;
+    return game_save_id + _path;
 }
 /// @ignore
 function __Steamworks_is_available()

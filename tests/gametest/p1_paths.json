@@ -7,35 +7,35 @@
  "chunks": [
   {
    "id": "absolute",
-   "src": "// Absolute paths are passed to Steam unchanged, for reading and for writing (#201)\nvar ok = __steamworks_resolve_read_path(\"/tmp/p1/a.png\") == \"/tmp/p1/a.png\"\n    && __steamworks_resolve_read_path(\"C:\\\\p1\\\\a.png\") == \"C:\\\\p1\\\\a.png\"\n    && __steamworks_resolve_read_path(\"C:/p1/a.png\") == \"C:/p1/a.png\"\n    && __steamworks_resolve_write_path(\"/tmp/p1/out.dat\") == \"/tmp/p1/out.dat\"\n    && __steamworks_resolve_write_path(game_save_id + \"out.dat\") == game_save_id + \"out.dat\";\nreturn ok ? 1 : 0;"
+   "src": "// Absolute paths are passed to Steam unchanged, for reading and for writing (#201)\nvar ok = __Steamworks_resolve_read_path(\"/tmp/p1/a.png\") == \"/tmp/p1/a.png\"\n    && __Steamworks_resolve_read_path(\"C:\\\\p1\\\\a.png\") == \"C:\\\\p1\\\\a.png\"\n    && __Steamworks_resolve_read_path(\"C:/p1/a.png\") == \"C:/p1/a.png\"\n    && __Steamworks_resolve_write_path(\"/tmp/p1/out.dat\") == \"/tmp/p1/out.dat\"\n    && __Steamworks_resolve_write_path(game_save_id + \"out.dat\") == game_save_id + \"out.dat\";\nreturn ok ? 1 : 0;"
   },
   {
    "id": "save",
-   "src": "// A relative path to a file in the save area resolves to it\nvar f = file_text_open_write(\"p1_save.txt\");\nfile_text_write_string(f, \"p1\");\nfile_text_close(f);\nvar r = __steamworks_resolve_read_path(\"p1_save.txt\");\nshow_debug_message(\"gametest: save file: \" + r);\nreturn r == game_save_id + \"p1_save.txt\" ? 1 : 0;"
+   "src": "// A relative path to a file in the save area resolves to it\nvar f = file_text_open_write(\"p1_save.txt\");\nfile_text_write_string(f, \"p1\");\nfile_text_close(f);\nvar r = __Steamworks_resolve_read_path(\"p1_save.txt\");\nshow_debug_message(\"gametest: save file: \" + r);\nreturn r == game_save_id + \"p1_save.txt\" ? 1 : 0;"
   },
   {
    "id": "save_dir",
-   "src": "// A folder in the save area (steam_ugc_set_item_content takes a folder)\ndirectory_create(\"p1_dir\");\nvar r = __steamworks_resolve_read_path(\"p1_dir\");\nreturn r == game_save_id + \"p1_dir\" ? 1 : 0;"
+   "src": "// A folder in the save area (steam_ugc_set_item_content takes a folder)\ndirectory_create(\"p1_dir\");\nvar r = __Steamworks_resolve_read_path(\"p1_dir\");\nreturn r == game_save_id + \"p1_dir\" ? 1 : 0;"
   },
   {
    "id": "bundle",
-   "src": "// An included file, not in the save area, resolves to the bundle\nvar r = __steamworks_resolve_read_path(\"basic_items.json\");\nshow_debug_message(\"gametest: bundle file: \" + r);\nreturn r == working_directory + \"basic_items.json\" ? 1 : 0;"
+   "src": "// An included file, not in the save area, resolves to the bundle\nvar r = __Steamworks_resolve_read_path(\"basic_items.json\");\nshow_debug_message(\"gametest: bundle file: \" + r);\nreturn r == working_directory + \"basic_items.json\" ? 1 : 0;"
   },
   {
    "id": "bundle_dir",
-   "src": "var r = __steamworks_resolve_read_path(\"steam_input\");\nreturn r == working_directory + \"steam_input\" ? 1 : 0;"
+   "src": "var r = __Steamworks_resolve_read_path(\"steam_input\");\nreturn r == working_directory + \"steam_input\" ? 1 : 0;"
   },
   {
    "id": "save_first",
-   "src": "// The save area comes before the bundle, as in 2.x\nvar f = file_text_open_write(\"basic_items.json\");\nfile_text_write_string(f, \"{}\");\nfile_text_close(f);\nvar r = __steamworks_resolve_read_path(\"basic_items.json\");\nfile_delete(\"basic_items.json\");\nreturn r == game_save_id + \"basic_items.json\" ? 1 : 0;"
+   "src": "// The save area comes before the bundle, as in 2.x\nvar f = file_text_open_write(\"basic_items.json\");\nfile_text_write_string(f, \"{}\");\nfile_text_close(f);\nvar r = __Steamworks_resolve_read_path(\"basic_items.json\");\nfile_delete(\"basic_items.json\");\nreturn r == game_save_id + \"basic_items.json\" ? 1 : 0;"
   },
   {
    "id": "missing",
-   "src": "// A relative path found in neither is unchanged; non-strings and \"\" are unchanged\nreturn (__steamworks_resolve_read_path(\"p1_missing.png\") == \"p1_missing.png\"\n     && __steamworks_resolve_read_path(\"\") == \"\"\n     && is_undefined(__steamworks_resolve_read_path(undefined))) ? 1 : 0;"
+   "src": "// A relative path found in neither is unchanged; non-strings and \"\" are unchanged\nreturn (__Steamworks_resolve_read_path(\"p1_missing.png\") == \"p1_missing.png\"\n     && __Steamworks_resolve_read_path(\"\") == \"\"\n     && is_undefined(__Steamworks_resolve_read_path(undefined))) ? 1 : 0;"
   },
   {
    "id": "write",
-   "src": "// A relative destination goes in the save area, as in 2.x\nreturn __steamworks_resolve_write_path(\"ugc/item.dat\") == game_save_id + \"ugc/item.dat\" ? 1 : 0;"
+   "src": "// A relative destination goes in the save area, as in 2.x\nreturn __Steamworks_resolve_write_path(\"ugc/item.dat\") == game_save_id + \"ugc/item.dat\" ? 1 : 0;"
   },
   {
    "id": "cleanup",
