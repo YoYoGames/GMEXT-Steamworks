@@ -79,9 +79,9 @@ void SteamRemoteStorage_PersistentCallbacks::OnUnsubscribed(RemoteStoragePublish
     if (cb)
         cb.call(rs_fromNative(*p));
 }
-void SteamRemoteStorage_PersistentCallbacks::OnLocalFileChange(RemoteStorageLocalFileChange_t* p)
+// Calls the game's local file change callback, if one is set, with the changes Steam lists now
+static void rs_dispatch_local_file_change()
 {
-    (void)p;
     gm::wire::GMFunction cb;
     {
         std::lock_guard<std::mutex> lock(g_callbacks_mtx);
@@ -106,6 +106,12 @@ void SteamRemoteStorage_PersistentCallbacks::OnLocalFileChange(RemoteStorageLoca
         }
     }
     cb.call(changes);
+}
+
+void SteamRemoteStorage_PersistentCallbacks::OnLocalFileChange(RemoteStorageLocalFileChange_t* p)
+{
+    (void)p;
+    rs_dispatch_local_file_change();
 }
 
 static SteamRemoteStorage_PersistentCallbacks g_rs_callbacks;
@@ -137,8 +143,15 @@ void steam_remote_storage_clear_callback_published_file_unsubscribed()
 void steam_remote_storage_set_callback_local_file_change(const gm::wire::GMFunction& cb)
 {
     steam_clear_last_error();
-    std::lock_guard<std::mutex> lock(g_callbacks_mtx);
-    g_cb_rs_local_file_change = cb;
+    {
+        std::lock_guard<std::mutex> lock(g_callbacks_mtx);
+        g_cb_rs_local_file_change = cb;
+    }
+#if defined(STEAMWORKS_TEST_HOOKS)
+    // Test builds call the callback once as soon as it's set, as if a sync had changed files, so a GameTest spec can
+    // check what it receives (a sync that changes files can't be made to happen). Never defined in a release build
+    rs_dispatch_local_file_change();
+#endif
 }
 void steam_remote_storage_clear_callback_local_file_change()
 {

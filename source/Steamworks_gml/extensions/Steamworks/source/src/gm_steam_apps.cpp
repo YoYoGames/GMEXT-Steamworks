@@ -616,7 +616,7 @@ static std::optional<gm_structs::SteamAppsOwnershipTicket> apps_ownership_ticket
     gm_structs::SteamAppsOwnershipTicket out{};
     out.size = (std::uint32_t)written;
     out.app_id_offset = (std::uint32_t)outAppId;
-    out.steam_id_offset = (std::uint32_t)outAccountId;
+    out.account_id_offset = (std::uint32_t)outAccountId;
     out.signature_offset = (std::uint32_t)sigOffset;
     out.signature_size = (std::uint32_t)sigSize;
     return out;

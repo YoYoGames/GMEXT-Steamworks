@@ -1952,7 +1952,7 @@ namespace gm_structs
     {
         std::uint32_t size;
         std::uint32_t app_id_offset;
-        std::uint32_t steam_id_offset;
+        std::uint32_t account_id_offset;
         std::uint32_t signature_offset;
         std::uint32_t signature_size;
     };
@@ -3284,7 +3284,7 @@ namespace gm::wire::codec
     {
         gm::wire::codec::writeValue(_buf, obj.size);
         gm::wire::codec::writeValue(_buf, obj.app_id_offset);
-        gm::wire::codec::writeValue(_buf, obj.steam_id_offset);
+        gm::wire::codec::writeValue(_buf, obj.account_id_offset);
         gm::wire::codec::writeValue(_buf, obj.signature_offset);
         gm::wire::codec::writeValue(_buf, obj.signature_size);
     }
@@ -3295,7 +3295,7 @@ namespace gm::wire::codec
         gm_structs::SteamAppsOwnershipTicket obj;
         obj.size = gm::wire::codec::readValue<std::uint32_t>(_buf);
         obj.app_id_offset = gm::wire::codec::readValue<std::uint32_t>(_buf);
-        obj.steam_id_offset = gm::wire::codec::readValue<std::uint32_t>(_buf);
+        obj.account_id_offset = gm::wire::codec::readValue<std::uint32_t>(_buf);
         obj.signature_offset = gm::wire::codec::readValue<std::uint32_t>(_buf);
         obj.signature_size = gm::wire::codec::readValue<std::uint32_t>(_buf);
         return obj;

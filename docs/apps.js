@@ -424,7 +424,7 @@
  *
  * @member {Real} size The size of the ticket in bytes, from the start of the buffer.
  * @member {Real} app_id_offset The offset of the app ID, a `buffer_u32`.
- * @member {Real} steam_id_offset The offset of the owner's account ID, a `buffer_u32` (the lower 32 bits of their Steam ID).
+ * @member {Real} account_id_offset The offset of the owner's account ID, a `buffer_u32` (the lower 32 bits of their Steam ID).
  * @member {Real} signature_offset The offset of the ticket's signature.
  * @member {Real} signature_size The size of the signature in bytes.
  * @struct_end

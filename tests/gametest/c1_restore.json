@@ -16,7 +16,7 @@
   },
   {
    "id": "ticket",
-   "src": "// Steam only gives ownership tickets to apps allowed to read them, so the two functions must agree: the same\n// size, or both fail. A ticket's offsets must lie inside it\nvar b = buffer_create(4096, buffer_fixed, 1);\nvar size = steam_apps_get_app_ownership_ticket_data(480, b);\nvar t = steam_apps_get_app_ownership_ticket(480, b);\nshow_debug_message(\"gametest: ticket: \" + string(size) + \" \" + string(t) + \" \" + string(steam_api_last_error()));\nbuffer_delete(b);\nif (size == 0) return is_undefined(t) ? 1 : 0;\nreturn (is_struct(t) && t.size == size && t.app_id_offset + 4 <= size && t.steam_id_offset + 4 <= size && t.signature_offset + t.signature_size <= size) ? 1 : 0;"
+   "src": "// Steam only gives ownership tickets to apps allowed to read them, so the two functions must agree: the same\n// size, or both fail. A ticket's offsets must lie inside it\nvar b = buffer_create(4096, buffer_fixed, 1);\nvar size = steam_apps_get_app_ownership_ticket_data(480, b);\nvar t = steam_apps_get_app_ownership_ticket(480, b);\nshow_debug_message(\"gametest: ticket: \" + string(size) + \" \" + string(t) + \" \" + string(steam_api_last_error()));\nbuffer_delete(b);\nif (size == 0) return is_undefined(t) ? 1 : 0;\nreturn (is_struct(t) && t.size == size && t.app_id_offset + 4 <= size && t.account_id_offset + 4 <= size && t.signature_offset + t.signature_size <= size) ? 1 : 0;"
   },
   {
    "id": "ticket_small",

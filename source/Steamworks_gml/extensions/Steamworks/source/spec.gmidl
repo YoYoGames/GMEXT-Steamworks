@@ -1082,7 +1082,7 @@ class `[[SteamAppsOwnershipTicket]]` prototype Object
     [field] property size : uint32 { get; set; }
     // Offsets into the ticket of the app ID (uint32), the account ID (uint32) and the signature
     [field] property app_id_offset : uint32 { get; set; }
-    [field] property steam_id_offset : uint32 { get; set; }
+    [field] property account_id_offset : uint32 { get; set; }
     [field] property signature_offset : uint32 { get; set; }
     [field] property signature_size : uint32 { get; set; }
 }

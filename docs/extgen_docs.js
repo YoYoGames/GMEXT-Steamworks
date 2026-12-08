@@ -4697,7 +4697,7 @@
  * @struct_partial SteamAppsOwnershipTicket
  * @member {Real} size
  * @member {Real} app_id_offset
- * @member {Real} steam_id_offset
+ * @member {Real} account_id_offset
  * @member {Real} signature_offset
  * @member {Real} signature_size
  * @struct_end

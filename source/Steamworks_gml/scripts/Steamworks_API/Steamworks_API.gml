@@ -2065,7 +2065,7 @@ function SteamAppsOwnershipTicket() constructor
 
     self.size = undefined;
     self.app_id_offset = undefined;
-    self.steam_id_offset = undefined;
+    self.account_id_offset = undefined;
     self.signature_offset = undefined;
     self.signature_size = undefined;
 
@@ -5530,9 +5530,9 @@ function __SteamAppsOwnershipTicket_encode(_inst, _buffer, _offset, _where = _GM
         if (!is_numeric(self.app_id_offset)) show_error($"{_where} :: self.app_id_offset expected number", true);
         buffer_write(_buffer, buffer_u32, self.app_id_offset);
 
-        // field: steam_id_offset, type: UInt32
-        if (!is_numeric(self.steam_id_offset)) show_error($"{_where} :: self.steam_id_offset expected number", true);
-        buffer_write(_buffer, buffer_u32, self.steam_id_offset);
+        // field: account_id_offset, type: UInt32
+        if (!is_numeric(self.account_id_offset)) show_error($"{_where} :: self.account_id_offset expected number", true);
+        buffer_write(_buffer, buffer_u32, self.account_id_offset);
 
         // field: signature_offset, type: UInt32
         if (!is_numeric(self.signature_offset)) show_error($"{_where} :: self.signature_offset expected number", true);
@@ -5565,8 +5565,8 @@ function __SteamAppsOwnershipTicket_decode(_buffer, _offset)
         // field: app_id_offset, type: UInt32
         self.app_id_offset = buffer_read(_buffer, buffer_u32);
 
-        // field: steam_id_offset, type: UInt32
-        self.steam_id_offset = buffer_read(_buffer, buffer_u32);
+        // field: account_id_offset, type: UInt32
+        self.account_id_offset = buffer_read(_buffer, buffer_u32);
 
         // field: signature_offset, type: UInt32
         self.signature_offset = buffer_read(_buffer, buffer_u32);
