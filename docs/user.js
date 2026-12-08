@@ -404,9 +404,14 @@
  * ```gml
  * /// Step Event
  * var _size = steam_networking_messages_receive_message_on_channel(1, receive_buffer);
- * while (_size > 0)
+ * while (_size != 0)
  * {
- *     if (steam_user_decompress_voice_into(receive_buffer, pcm_buffer, sample_rate, 0, _size) == SteamApiVoiceResult.Ok)
+ *     if (_size == STEAM_NETWORKING_MESSAGES_RECEIVE_DOES_NOT_FIT)
+ *     {
+ *         // Too big for receive_buffer, so not a voice packet: drop it, or it blocks the channel
+ *         steam_networking_messages_discard_held_message(1);
+ *     }
+ *     else if (steam_user_decompress_voice_into(receive_buffer, pcm_buffer, sample_rate, 0, _size) == SteamApiVoiceResult.Ok)
  *     {
  *         var _pcm_size = steam_user_decompress_voice_last_written();
  *         var _chunk = buffer_create(_pcm_size, buffer_fixed, 1);
@@ -416,7 +421,7 @@
  *     _size = steam_networking_messages_receive_message_on_channel(1, receive_buffer);
  * }
  * ```
- * The above code receives every voice packet waiting on channel 1, decodes each into `pcm_buffer`, and queues a copy of the audio for playback. An audio queue reads from the buffer until the audio has played, so each chunk gets its own buffer, to be deleted in the Async - Audio Playback event. None of this creates garbage for the garbage collector.
+ * The above code receives every voice packet waiting on channel 1, decodes each into `pcm_buffer`, and queues a copy of the audio for playback. A message too big for `receive_buffer` is held by ${function.steam_networking_messages_receive_message_on_channel} until it is read or discarded, so it is discarded here; otherwise it would block every message behind it. An audio queue reads from the buffer until the audio has played, so each chunk gets its own buffer, to be deleted in the Async - Audio Playback event. None of this creates garbage for the garbage collector.
  * @function_end
  */
 

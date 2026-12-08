@@ -194,7 +194,6 @@
   "resourceVersion":"2.0",
   "RoomOrderNodes":[
     {"roomId":{"name":"rm_steam_init","path":"rooms/rm_steam_init/rm_steam_init.yy",},},
-    {"roomId":{"name":"rm_steam_voice","path":"rooms/rm_steam_voice/rm_steam_voice.yy",},},
     {"roomId":{"name":"rm_steam_main","path":"rooms/rm_steam_main/rm_steam_main.yy",},},
     {"roomId":{"name":"rm_steam_overlay","path":"rooms/rm_steam_overlay/rm_steam_overlay.yy",},},
     {"roomId":{"name":"rm_steam_remote_storage","path":"rooms/rm_steam_remote_storage/rm_steam_remote_storage.yy",},},
@@ -208,6 +207,7 @@
     {"roomId":{"name":"rm_steam_timeline","path":"rooms/rm_steam_timeline/rm_steam_timeline.yy",},},
     {"roomId":{"name":"rm_steam_networking_messages","path":"rooms/rm_steam_networking_messages/rm_steam_networking_messages.yy",},},
     {"roomId":{"name":"rm_steam_networking_messages_no_alloc","path":"rooms/rm_steam_networking_messages_no_alloc/rm_steam_networking_messages_no_alloc.yy",},},
+    {"roomId":{"name":"rm_steam_voice","path":"rooms/rm_steam_voice/rm_steam_voice.yy",},},
     {"roomId":{"name":"rm_steam_networking_sockets_server","path":"rooms/rm_steam_networking_sockets_server/rm_steam_networking_sockets_server.yy",},},
     {"roomId":{"name":"rm_steam_networking_sockets_client","path":"rooms/rm_steam_networking_sockets_client/rm_steam_networking_sockets_client.yy",},},
     {"roomId":{"name":"rm_steam_networking_sockets_local_test","path":"rooms/rm_steam_networking_sockets_local_test/rm_steam_networking_sockets_local_test.yy",},},
