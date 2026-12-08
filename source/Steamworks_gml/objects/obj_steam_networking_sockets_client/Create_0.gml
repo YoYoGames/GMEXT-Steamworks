@@ -5,13 +5,26 @@ event_inherited()
 
 text = "client"
 
-net_buffer      = buffer_create(1024, buffer_grow, 1);
+// Big enough for any message: a message bigger than the buffer would wait until a big enough buffer is used
+net_buffer      = buffer_create(STEAM_NETWORKING_SOCKETS_MAX_MESSAGE_SIZE_SEND, buffer_fixed, 1);
 net_connection  = -1;
 net_listen      = -1;
 
-net_host_steamid64 = 76561199257286820//0; // set this on the client before connecting
-
 NET_P2P_PORT = 7
+NET_IP_PORT = 27020 // the server's IP listen port
+
+// The same lanes as the server: lane 0 (priority 0) for the circles, lane 1 (priority 1) for a bulk message once a
+// second
+NET_LANE_PRIORITIES = [0, 1];
+NET_BULK_SIZE = 16384;
+bulk_timer = 0;
+bulk_received = 0;
+
+// Connect by IP address instead of to a friend: press I and enter the server's address
+ip_request = -1;
+
+// This machine's identity, shown on screen; undefined until Steam knows it
+net_identity = steam_networking_sockets_get_identity();
 
 steam_networking_sockets_set_callback_connection_status_changed(function(data){
 		show_debug_message(data)
@@ -28,6 +41,8 @@ steam_networking_sockets_set_callback_connection_status_changed(function(data){
 		{
 		    net_connection = conn;
 		    show_debug_message($"SteamNet: CONNECTED on conn {conn}");
+			var _lanes = steam_networking_sockets_configure_connection_lanes(conn, NET_LANE_PRIORITIES);
+			show_debug_message($"SteamNet: lanes on conn {conn}: {_lanes}");
 		}
 		else if (state == SteamNetworkingConnectionState.ClosedByPeer || state == SteamNetworkingConnectionState.ProblemDetectedLocally)
 		{
@@ -45,8 +60,9 @@ steam_networking_sockets_set_callback_connection_status_changed(function(data){
 var flag = SteamFriendsFriendFlag.All
 var count = steam_friends_get_friend_count(flag)
 
+// Below the connection status, which Draw puts at the top
 var X = 100
-var Y = 150
+var Y = 200
 for(var i = 0 ; i < count ; i++)
 {
 	var friend_id = steam_friends_get_friend_by_index(i,flag)
@@ -58,7 +74,7 @@ for(var i = 0 ; i < count ; i++)
 	
 	if(Y > room_height-100)
 	{
-		Y = 150
+		Y = 200
 		X += 200
 	}
 }
