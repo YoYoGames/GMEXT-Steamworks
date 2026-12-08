@@ -185,6 +185,12 @@ std::uint32_t steam_networking_sockets_create_listen_socket_ip(std::uint32_t por
                                  + "\" (expected an IPv4 or IPv6 address without a port).");
             return 0;
         }
+        // ParseString also takes "ip:port" and "[ipv6]:port"; the port comes from the port argument only
+        if (addr.m_port != 0) {
+            steam_set_last_error("steam_networking_sockets_create_listen_socket_ip: address \"" + a
+                                 + "\" has a port; pass the address without one and the port as the first argument.");
+            return 0;
+        }
     }
     addr.m_port = (uint16)port;
 
@@ -427,7 +433,10 @@ std::vector<gm_structs::SteamNetworkingSendResult> steam_networking_sockets_send
     }
 
     // Each result is the message number (> 0), a negated EResult, or 0 when the message wasn't attempted because an
-    // earlier one to the same connection failed (a connection given twice)
+    // earlier one to the same connection failed (a connection given twice). From isteamnetworkingsockets.h, SendMessages:
+    // "Once a message fails to send on a connection, any further messages in the array going to the same connection
+    // will not be attempted. The pOutMessageNumberOrResult for such message will always be set to 0."
+    // Such a message gets the result of the earlier one that failed
     std::vector<int64> results(n, 0);
     s->SendMessages(n, msgs.data(), results.data(), /*bDeleteFailedMessages=*/true);
 

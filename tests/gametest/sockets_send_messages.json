@@ -22,6 +22,10 @@
    "src": "global.n1_listen = steam_networking_sockets_create_listen_socket_ip(27904, \"127.0.0.1\");\nvar a = steam_networking_sockets_get_listen_socket_address(global.n1_listen);\nshow_debug_message(\"gametest: bound to \" + a);\nsteam_networking_sockets_close_listen_socket(global.n1_listen);\nreturn (global.n1_listen != 0 && a == \"127.0.0.1:27904\") ? 1 : 0;"
   },
   {
+   "id": "bind_port",
+   "src": "// ParseString takes \"ip:port\" too; the port must come from the port argument only\nvar h = steam_networking_sockets_create_listen_socket_ip(27904, \"127.0.0.1:1234\");\nshow_debug_message(\"gametest: address with a port: \" + string(steam_api_last_error()));\nreturn (h == 0 && string_pos(\"has a port\", steam_api_last_error()) > 0) ? 1 : 0;"
+  },
+  {
    "id": "send",
    "src": "// Extension enums aren't available in a chunk: 8 = SteamNetworkingSendFlags.Reliable\nvar p1 = steam_networking_sockets_create_socket_pair(false);\nvar p2 = steam_networking_sockets_create_socket_pair(false);\nglobal.n1_a1 = p1[0]; global.n1_b1 = p1[1]; global.n1_a2 = p2[0]; global.n1_b2 = p2[1];\nglobal.n1_send = buffer_create(40, buffer_fixed, 1);\nbuffer_poke(global.n1_send, 0, buffer_u8, 7);\nbuffer_poke(global.n1_send, 39, buffer_u8, 9);\nglobal.n1_recv = buffer_create(100, buffer_fixed, 1);\nglobal.n1_r = steam_networking_sockets_send_messages([global.n1_a1, global.n1_a2, 999999], global.n1_send, 8);\nshow_debug_message(\"gametest: send_messages: \" + string(global.n1_r));\nreturn array_length(global.n1_r);"
   },
@@ -44,6 +48,14 @@
   {
    "id": "range_none",
    "src": "var m = steam_networking_sockets_receive_messages_on_connection(global.n1_b1, global.n1_recv, 10);\nreturn array_length(m) == 0 ? 1 : 0;"
+  },
+  {
+   "id": "dup",
+   "src": "// Extension enums aren't available in a chunk: 8 = SteamNetworkingSendFlags.Reliable and SteamApiResult.InvalidParam, 1 = SteamApiResult.OK\n// A connection given twice: both messages go, with consecutive numbers. After a failure, Steam doesn't attempt\n// the later messages to that connection (result 0), and they get the earlier failure's result\nglobal.n1_dup = steam_networking_sockets_send_messages([global.n1_a1, 999999, global.n1_a1, 999999], global.n1_send, 8);\nshow_debug_message(\"gametest: duplicates: \" + string(global.n1_dup));\nvar r = global.n1_dup;\nreturn (array_length(r) == 4 && r[0].result == 1 && r[2].result == 1 && r[2].message_number == r[0].message_number + 1\n     && r[1].result == 8 && r[3].result == 8 && r[3].message_number == 0) ? 1 : 0;"
+  },
+  {
+   "id": "dup_recv",
+   "src": "var m = steam_networking_sockets_receive_messages_on_connection(global.n1_b1, global.n1_recv, 10);\nreturn (array_length(m) == 2 && m[1].message_number == m[0].message_number + 1) ? 1 : 0;"
   },
   {
    "id": "empty",
@@ -90,13 +102,21 @@
   {
    "frame": 64,
    "assert": {
+    "id": "bind_port",
+    "name": "an address with a port fails, saying so",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 65,
+   "assert": {
     "id": "send",
     "name": "send_messages returns one result per connection",
     "expect": 3
    }
   },
   {
-   "frame": 65,
+   "frame": 66,
    "assert": {
     "id": "send_ok",
     "name": "messages to the two connections are sent, each with a message number",
@@ -104,7 +124,7 @@
    }
   },
   {
-   "frame": 66,
+   "frame": 67,
    "assert": {
     "id": "send_bad",
     "name": "a connection that doesn't exist fails on its own, with no message number",
@@ -138,13 +158,29 @@
   {
    "frame": 76,
    "assert": {
+    "id": "dup",
+    "name": "a connection given twice gets both messages; a failing one given twice fails twice",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 80,
+   "assert": {
+    "id": "dup_recv",
+    "name": "the connection given twice receives both messages",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 81,
+   "assert": {
     "id": "empty",
     "name": "no connections, no results",
     "expect": 1
    }
   },
   {
-   "frame": 77,
+   "frame": 82,
    "assert": {
     "id": "cleanup",
     "name": "connections and buffers cleaned up",
