@@ -1006,6 +1006,43 @@
  */
 
 /**
+ * @function_partial steam_user_get_available_voice_size
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_user_get_voice_into
+ * @param {Buffer} out_data
+ * @param {Real} [buffer_offset]
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_user_get_voice_last_written
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_user_decompress_voice_into
+ * @param {Buffer} compressed
+ * @param {Buffer} dest
+ * @param {Real} desired_sample_rate
+ * @param {Real} [buffer_offset]
+ * @param {Real} [buffer_count]
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_user_decompress_voice_last_written
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
  * @function_partial steam_user_request_encrypted_app_ticket
  * @param {Buffer} data_to_include
  * @param {Function} callback
