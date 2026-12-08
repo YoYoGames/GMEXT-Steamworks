@@ -7100,9 +7100,17 @@ GMEXPORT double __EXT_NATIVE__steam_networking_sockets_clear_callback_connection
     return 0;
 }
 
-GMEXPORT double __EXT_NATIVE__steam_networking_sockets_create_listen_socket_ip(double port)
+GMEXPORT double __EXT_NATIVE__steam_networking_sockets_create_listen_socket_ip(char* __arg_buffer, double __arg_buffer_length)
 {
-    auto&& __result = steam_networking_sockets_create_listen_socket_ip(static_cast<std::uint32_t>(port));
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: port, type: UInt32
+    std::uint32_t port = gm::wire::codec::readValue<std::uint32_t>(__br);
+
+    // field: address, type: optional<String>
+    std::optional<std::string_view> address = gm::wire::codec::readOptional<std::string_view>(__br);
+
+    auto&& __result = steam_networking_sockets_create_listen_socket_ip(port, address);
     return static_cast<double>(__result);
 }
 
@@ -7213,6 +7221,34 @@ GMEXPORT double __EXT_NATIVE__steam_networking_sockets_send_message_to_connectio
     return 0;
 }
 
+GMEXPORT double __EXT_NATIVE__steam_networking_sockets_send_messages(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: conns, type: UInt32[]
+    std::vector<std::uint32_t> conns = gm::wire::codec::readVector<std::uint32_t>(__br);
+
+    // field: data, type: Buffer
+    gm::wire::GMBuffer data = __buffer_queue.front();
+    __buffer_queue.pop();
+
+    // field: send_flags, type: enum SteamNetworkingSendFlags
+    gm_enums::SteamNetworkingSendFlags send_flags = gm::wire::codec::readValue<gm_enums::SteamNetworkingSendFlags>(__br);
+
+    // field: buffer_offset, type: optional<UInt32>
+    std::optional<std::uint32_t> buffer_offset = gm::wire::codec::readOptional<std::uint32_t>(__br);
+
+    // field: buffer_count, type: optional<UInt32>
+    std::optional<std::uint32_t> buffer_count = gm::wire::codec::readOptional<std::uint32_t>(__br);
+
+    auto&& __result = steam_networking_sockets_send_messages(conns, data, send_flags, buffer_offset, buffer_count);
+    gm::byteio::BufferWriter __bw{__ret_buffer, static_cast<size_t>(__ret_buffer_length)};
+
+    // return: __result, type: struct SteamNetworkingSendResult[]
+    gm::wire::codec::writeValue(__bw, __result);
+    return 0;
+}
+
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_flush_messages_on_connection(double conn, char* __ret_buffer, double __ret_buffer_length)
 {
     auto&& __result = steam_networking_sockets_flush_messages_on_connection(static_cast<std::uint32_t>(conn));
@@ -7296,6 +7332,16 @@ GMEXPORT double __EXT_NATIVE__steam_networking_sockets_connect_p2p(char* __arg_b
 
     auto&& __result = steam_networking_sockets_connect_p2p(steam_id_remote, remote_virtual_port);
     return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_networking_sockets_get_identity(char* __ret_buffer, double __ret_buffer_length)
+{
+    auto&& __result = steam_networking_sockets_get_identity();
+    gm::byteio::BufferWriter __bw{__ret_buffer, static_cast<size_t>(__ret_buffer_length)};
+
+    // return: __result, type: optional<struct SteamNetworkingIdentity>
+    gm::wire::codec::writeValue(__bw, __result);
+    return 0;
 }
 
 GMEXPORT char* __EXT_NATIVE__steam_networking_sockets_get_listen_socket_address(double listen_socket)

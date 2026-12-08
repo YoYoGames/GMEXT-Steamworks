@@ -4254,6 +4254,7 @@
 /**
  * @function_partial steam_networking_sockets_create_listen_socket_ip
  * @param {Real} port
+ * @param {String} [address]
  * @returns {Real}
  * @function_end
  */
@@ -4331,6 +4332,17 @@
  */
 
 /**
+ * @function_partial steam_networking_sockets_send_messages
+ * @param {Array[Real]} conns
+ * @param {Buffer} data
+ * @param {Enum.SteamNetworkingSendFlags} send_flags
+ * @param {Real} [buffer_offset]
+ * @param {Real} [buffer_count]
+ * @returns {Array[Struct.SteamNetworkingSendResult]}
+ * @function_end
+ */
+
+/**
  * @function_partial steam_networking_sockets_flush_messages_on_connection
  * @param {Real} conn
  * @returns {Enum.SteamApiResult}
@@ -4384,6 +4396,12 @@
  * @param {Real} steam_id_remote
  * @param {Real} remote_virtual_port
  * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_sockets_get_identity
+ * @returns {Struct.SteamNetworkingIdentity}
  * @function_end
  */
 
@@ -5759,6 +5777,22 @@
  * @member {Enum.SteamNetworkingConnectionState} state
  * @member {Real} steam_id_remote
  * @member {String} addr_remote
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamNetworkingIdentity
+ * @member {Enum.SteamNetworkingIdentityType} identity_type
+ * @member {Real} steam_id
+ * @member {String} identity_string
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamNetworkingSendResult
+ * @member {Real} conn
+ * @member {Enum.SteamApiResult} result
+ * @member {Real} message_number
  * @struct_end
  */
 

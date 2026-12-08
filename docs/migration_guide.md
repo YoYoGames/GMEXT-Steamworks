@@ -628,7 +628,7 @@ Every function of 2.2.3, grouped as in the 2.x documentation. Where a 3.x functi
 
 | 2.x | 3.x | Notes |
 |---|---|---|
-| `steam_net_sockets_create_listen_socket_ip` | ${function.steam_networking_sockets_create_listen_socket_ip} |  |
+| `steam_net_sockets_create_listen_socket_ip` | ${function.steam_networking_sockets_create_listen_socket_ip} | The port comes first, and the address to bind to is an optional second argument (from 3.1.0) |
 | `steam_net_sockets_connect_by_ip` | ${function.steam_networking_sockets_connect_by_ip_address} |  |
 | `steam_net_sockets_create_listen_socket_p2p` | ${function.steam_networking_sockets_create_listen_socket_p2p} |  |
 | `steam_net_sockets_connect_p2p` | ${function.steam_networking_sockets_connect_p2p} |  |
@@ -636,7 +636,7 @@ Every function of 2.2.3, grouped as in the 2.x documentation. Where a 3.x functi
 | `steam_net_sockets_close_connection` | ${function.steam_networking_sockets_close_connection} |  |
 | `steam_net_sockets_create_socket_pair` | ${function.steam_networking_sockets_create_socket_pair} |  |
 | `steam_net_sockets_send_message` | ${function.steam_networking_sockets_send_message_to_connection} |  |
-| `steam_net_sockets_send_messages` | ${function.steam_networking_sockets_send_message_to_connection} | Send each message; a multi-send is returning in 3.1.0 |
+| `steam_net_sockets_send_messages` | ${function.steam_networking_sockets_send_messages} (from 3.1.0) | Returns an array with each connection's result and message number |
 | `steam_net_sockets_flush_messages_on_connection` | ${function.steam_networking_sockets_flush_messages_on_connection} |  |
 | `steam_net_sockets_recv_messages_on_connection` | ${function.steam_networking_sockets_receive_messages_on_connection} |  |
 | `steam_net_sockets_create_poll_group` | ${function.steam_networking_sockets_create_poll_group} |  |
