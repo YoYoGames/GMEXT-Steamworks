@@ -5185,7 +5185,7 @@
 
 /**
  * @struct_partial SteamInputTriggerEffectMultiplePositionFeedbackParam
- * @member {Array[Real]/*len:10*/} strength
+ * @member {Array[Real]} strength
  * @struct_end
  */
 
@@ -5201,7 +5201,7 @@
 /**
  * @struct_partial SteamInputTriggerEffectMultiplePositionVibrationParam
  * @member {Real} frequency
- * @member {Array[Real]/*len:10*/} amplitude
+ * @member {Array[Real]} amplitude
  * @struct_end
  */
 
@@ -5775,7 +5775,7 @@
 /**
  * @struct_partial SteamInputTriggerEffectParam
  * @member {Real} trigger_mask
- * @member {Array[Struct.SteamInputTriggerEffectCommand]/*len:2*/} command
+ * @member {Array[Struct.SteamInputTriggerEffectCommand]} command
  * @struct_end
  */
 

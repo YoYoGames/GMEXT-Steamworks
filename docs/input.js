@@ -336,7 +336,7 @@
  * [[Note: Steam Input only works with in-game actions: either an official configuration published for the game on the Steamworks partner site, or an action manifest given with this function. Without them, Steam loads a configuration with no actions for each controller, and ${function.steam_input_set_callback_configuration_loaded} reports `uses_steam_input_api` as `false`. Action handles then don't resolve, the action-name functions return empty strings, action data never changes, no action events arrive, and DualSense trigger effects set with ${function.steam_input_set_dualsense_trigger_effect} aren't felt. This includes testing with the Spacewar app ID (480) on a desktop, which has no configuration for most controllers. Add the manifest and the configuration files it lists to the game's included files, and call this function once Steam Input is initialised: right after ${function.steam_input_init}, or at the start of the game when the **Steam Input** extension option is on `Auto`.]]
  *
  * @param {String} path The absolute path of the Input Action Manifest file.
- * @returns {Boolean}
+ * @returns {Bool}
  * @function_end
  */
 
@@ -366,9 +366,9 @@
  *
  * [[Warning: It blocks the game while it waits, so the game freezes for up to `timeout_ms` milliseconds, or until data arrives if `wait_forever` is `true`. Don't call it with `wait_forever` set to `true` from a normal event.]]
  *
- * @param {Boolean} wait_forever Whether to wait with no time limit.
+ * @param {Bool} wait_forever Whether to wait with no time limit.
  * @param {Real} timeout_ms The longest time to wait, in milliseconds, when `wait_forever` is `false`.
- * @returns {Boolean}
+ * @returns {Bool}
  * @function_end
  */
 
@@ -378,7 +378,7 @@
  *
  * This function returns `true` if Steam has received new controller data since the action data was last read with ${function.steam_input_get_digital_action_data} or ${function.steam_input_get_analog_action_data}. The data is only updated by ${function.steam_input_run_frame} or ${function.steam_api_run_callbacks}, so call one of those first.
  *
- * @returns {Boolean}
+ * @returns {Bool}
  * @function_end
  */
 
@@ -413,7 +413,7 @@
  * This function sets the trigger effect for a DualSense controller.
  *
  * @param {Real} input_handle The handle of the controller to affect.
- * @param {Array[Real]} param The trigger parameters, as defined in isteamdualsense.h.
+ * @param {Struct.SteamInputTriggerEffectParam} param The trigger effect: its mode and the parameters for that mode, as in isteamdualsense.h.
  * @returns {Bool} 
  * @function_end 
  */
@@ -824,8 +824,8 @@
  * @member {Real} mapping_creator The Steam ID of the configuration's author. It can be someone other than the player, for an unmodified community or official configuration.
  * @member {Real} major_revision The binding revision from the game's In-Game Actions file, as ${function.steam_input_get_device_binding_revision} returns.
  * @member {Real} minor_revision The minor binding revision.
- * @member {Boolean} uses_steam_input_api Whether the configuration has any analog or digital actions.
- * @member {Boolean} uses_gamepad_api Whether the configuration has any XInput bindings.
+ * @member {Bool} uses_steam_input_api Whether the configuration has any analog or digital actions.
+ * @member {Bool} uses_gamepad_api Whether the configuration has any XInput bindings.
  * @struct_end
  */
 
@@ -852,11 +852,11 @@
  * @member {Real} controller_handle The handle of the controller.
  * @member {Enum.SteamInputActionEventType} event_type Whether this is a digital or an analog action.
  * @member {Real} action_handle The handle of the digital or analog action.
- * @member {Boolean} state Digital actions: whether the action is pressed.
+ * @member {Bool} state Digital actions: whether the action is pressed.
  * @member {Enum.SteamInputControllerSourceMode} mode Analog actions: the type of data, as set in the action set.
  * @member {Real} x Analog actions: the x value.
  * @member {Real} y Analog actions: the y value.
- * @member {Boolean} active Whether the action is available in the active action set.
+ * @member {Bool} active Whether the action is available in the active action set.
  * @struct_end
  */
 
