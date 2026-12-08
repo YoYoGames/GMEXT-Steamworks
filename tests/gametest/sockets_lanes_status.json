@@ -50,6 +50,10 @@
    "src": "// More lanes than the connection has, and a connection that doesn't exist\nvar more = steam_networking_sockets_get_connection_real_time_status(global.l_a, 3);\nvar none = steam_networking_sockets_get_connection_real_time_status(999999);\nreturn (is_undefined(more) && is_undefined(none)) ? 1 : 0;"
   },
   {
+   "id": "limits",
+   "src": "// Extension enums aren't available in a chunk: 8 = SteamNetworkingSendFlags.Reliable and SteamApiResult.InvalidParam\n// The limits checked before Steam is called: a lane above 65535, no priorities, more than 255, lane_count above 255\nvar big = steam_networking_sockets_send_messages([global.l_a], global.l_send, 8, 0, 10, 65536);\nvar none = steam_networking_sockets_configure_connection_lanes(global.l_a, []);\nvar many = array_create(256, 0);\nvar too_many = steam_networking_sockets_configure_connection_lanes(global.l_a, many);\nvar lc = steam_networking_sockets_get_connection_real_time_status(global.l_a, 256);\nvar lc_err = steam_api_last_error();\nshow_debug_message(\"gametest: limits: \" + string([big[0].result, none, too_many, lc, lc_err]));\nreturn (big[0].result == 8 && none == 8 && too_many == 8 && is_undefined(lc) && string_pos(\"255 or less\", lc_err) > 0) ? 1 : 0;"
+  },
+  {
    "id": "cleanup",
    "src": "steam_networking_sockets_close_connection(global.l_a, 0, \"\", false);\nsteam_networking_sockets_close_connection(global.l_b, 0, \"\", false);\nbuffer_delete(global.l_send);\nbuffer_delete(global.l_recv);\nreturn 1;"
   }
@@ -169,6 +173,14 @@
   },
   {
    "frame": 119,
+   "assert": {
+    "id": "limits",
+    "name": "a lane above 65535, no priorities, 256 priorities and lane_count 256 are refused",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 120,
    "assert": {
     "id": "cleanup",
     "name": "connections and buffers cleaned up",

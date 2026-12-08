@@ -447,10 +447,11 @@
  * var _status = steam_networking_sockets_get_connection_real_time_status(conn);
  * if (_status != undefined)
  * {
- *     draw_text(10, 10, $"Ping: {_status.ping} ms, quality: {_status.connection_quality_local * 100}%");
+ *     var _quality = (_status.connection_quality_local < 0) ? "unknown" : $"{_status.connection_quality_local * 100}%";
+ *     draw_text(10, 10, $"Ping: {_status.ping} ms, quality: {_quality}");
  * }
  * ```
- * The above code draws a connection's ping and the share of packets that arrive.
+ * The above code draws a connection's ping and the share of packets that arrive, which is negative until Steam knows it.
  * @function_end
  */
 
