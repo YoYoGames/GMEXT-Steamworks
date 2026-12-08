@@ -26497,8 +26497,8 @@ function __Steamworks_path_is_absolute(_path)
     if (string_length(_path) == 0) return false;
     var _first = string_char_at(_path, 1);
     if (_first == "/" || _first == "\\") return true;
-    // A Windows drive, such as "C:\" or "C:/"
-    return string_length(_path) >= 2 && string_char_at(_path, 2) == ":";
+    // A Windows drive, such as "C:\" or "C:/". Only on Windows: elsewhere "a:b" is a relative name
+    return os_type == os_windows && string_length(_path) >= 2 && string_char_at(_path, 2) == ":";
 }
 
 /// @ignore
