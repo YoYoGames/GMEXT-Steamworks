@@ -4295,7 +4295,25 @@
  * @param {Enum.SteamNetworkingSendFlags} send_flags
  * @param {Real} [buffer_offset]
  * @param {Real} [buffer_count]
+ * @param {Real} [lane]
  * @returns {Array[Struct.SteamNetworkingSendResult]}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_sockets_configure_connection_lanes
+ * @param {Real} conn
+ * @param {Array[Real]} priorities
+ * @param {Array[Real]} [weights]
+ * @returns {Enum.SteamApiResult}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_sockets_get_connection_real_time_status
+ * @param {Real} conn
+ * @param {Real} [lane_count]
+ * @returns {Struct.SteamNetworkingRealTimeStatus}
  * @function_end
  */
 
@@ -4353,6 +4371,18 @@
  * @param {Real} steam_id_remote
  * @param {Real} remote_virtual_port
  * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_sockets_init_authentication
+ * @returns {Enum.SteamNetworkingAvailability}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_sockets_get_authentication_status
+ * @returns {Struct.SteamNetworkingAuthenticationStatus}
  * @function_end
  */
 
@@ -5703,6 +5733,7 @@
  * @member {Real} usec_time_received
  * @member {Real} message_number
  * @member {Real} conn_user_data
+ * @member {Real} lane
  * @struct_end
  */
 
@@ -5720,6 +5751,13 @@
  */
 
 /**
+ * @struct_partial SteamNetworkingAuthenticationStatus
+ * @member {Enum.SteamNetworkingAvailability} availability
+ * @member {String} debug_message
+ * @struct_end
+ */
+
+/**
  * @struct_partial SteamNetworkingIdentity
  * @member {Enum.SteamNetworkingIdentityType} identity_type
  * @member {Real} steam_id
@@ -5732,6 +5770,15 @@
  * @member {Real} conn
  * @member {Enum.SteamApiResult} result
  * @member {Real} message_number
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamNetworkingRealTimeLaneStatus
+ * @member {Real} pending_unreliable
+ * @member {Real} pending_reliable
+ * @member {Real} sent_unacked_reliable
+ * @member {Real} queue_time_usec
  * @struct_end
  */
 
@@ -5796,6 +5843,25 @@
  * @member {Real} conn
  * @member {Enum.SteamNetworkingConnectionState} old_state
  * @member {Struct.SteamNetworkingSocketsConnectionInfo} info
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamNetworkingRealTimeStatus
+ * @member {Enum.SteamNetworkingConnectionState} state
+ * @member {Real} ping
+ * @member {Real} connection_quality_local
+ * @member {Real} connection_quality_remote
+ * @member {Real} out_packets_per_sec
+ * @member {Real} out_bytes_per_sec
+ * @member {Real} in_packets_per_sec
+ * @member {Real} in_bytes_per_sec
+ * @member {Real} send_rate_bytes_per_sec
+ * @member {Real} pending_unreliable
+ * @member {Real} pending_reliable
+ * @member {Real} sent_unacked_reliable
+ * @member {Real} queue_time_usec
+ * @member {Array[Struct.SteamNetworkingRealTimeLaneStatus]} lanes
  * @struct_end
  */
 
@@ -6232,6 +6298,20 @@
  * @member NoRecentPurchases
  * @member AcceptedWalletGift
  * @member TradeCooldown
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamNetworkingAvailability
+ * @member CannotTry
+ * @member Failed
+ * @member Previously
+ * @member Retrying
+ * @member Unknown
+ * @member NeverTried
+ * @member Waiting
+ * @member Attempting
+ * @member Current
  * @enum_end
  */
 
