@@ -670,6 +670,47 @@ std::uint32_t steam_networking_sockets_connect_p2p(std::uint64_t steam_id_remote
     return (std::uint32_t)c;
 }
 
+static gm_enums::SteamNetworkingAvailability sn_availability(ESteamNetworkingAvailability a)
+{
+    switch (a) {
+    case k_ESteamNetworkingAvailability_CannotTry:  return gm_enums::SteamNetworkingAvailability::CannotTry;
+    case k_ESteamNetworkingAvailability_Failed:     return gm_enums::SteamNetworkingAvailability::Failed;
+    case k_ESteamNetworkingAvailability_Previously: return gm_enums::SteamNetworkingAvailability::Previously;
+    case k_ESteamNetworkingAvailability_Retrying:   return gm_enums::SteamNetworkingAvailability::Retrying;
+    case k_ESteamNetworkingAvailability_NeverTried: return gm_enums::SteamNetworkingAvailability::NeverTried;
+    case k_ESteamNetworkingAvailability_Waiting:    return gm_enums::SteamNetworkingAvailability::Waiting;
+    case k_ESteamNetworkingAvailability_Attempting: return gm_enums::SteamNetworkingAvailability::Attempting;
+    case k_ESteamNetworkingAvailability_Current:    return gm_enums::SteamNetworkingAvailability::Current;
+    default:                                        return gm_enums::SteamNetworkingAvailability::Unknown;
+    }
+}
+
+gm_enums::SteamNetworkingAvailability steam_networking_sockets_init_authentication()
+{
+    STEAM_GUARD_RET(gm_enums::SteamNetworkingAvailability::Unknown);
+
+    ISteamNetworkingSockets* s = steam_networking_sockets_iface();
+    if (!s) return gm_enums::SteamNetworkingAvailability::Unknown;
+
+    return sn_availability(s->InitAuthentication());
+}
+
+gm_structs::SteamNetworkingAuthenticationStatus steam_networking_sockets_get_authentication_status()
+{
+    gm_structs::SteamNetworkingAuthenticationStatus out{};
+    out.availability = gm_enums::SteamNetworkingAvailability::Unknown;
+    STEAM_GUARD_RET(out);
+
+    ISteamNetworkingSockets* s = steam_networking_sockets_iface();
+    if (!s) return out;
+
+    SteamNetAuthenticationStatus_t details{};
+    out.availability = sn_availability(s->GetAuthenticationStatus(&details));
+    details.m_debugMsg[sizeof(details.m_debugMsg) - 1] = '\0';
+    out.debug_message = details.m_debugMsg;
+    return out;
+}
+
 std::optional<gm_structs::SteamNetworkingIdentity> steam_networking_sockets_get_identity()
 {
     STEAM_GUARD_RET(std::nullopt);

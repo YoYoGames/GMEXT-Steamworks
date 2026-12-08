@@ -6,7 +6,15 @@ steam_networking_sockets_run_callbacks()
 if (net_connection <= 0 && keyboard_check_pressed(ord("I")) && ip_request < 0)
 	ip_request = get_string_async("Server IP address", "127.0.0.1");
 
-if(net_connection > 0)
+// Connect to the address typed in once this machine is ready for authenticated connections
+if (ip_pending != "" && steam_networking_sockets_get_authentication_status().availability == SteamNetworkingAvailability.Current)
+{
+	net_connection = steam_networking_sockets_connect_by_ip_address(ip_pending, NET_IP_PORT);
+	show_debug_message($"Client: connecting to {ip_pending}:{NET_IP_PORT}, conn = {net_connection}");
+	ip_pending = "";
+}
+
+if(net_connected)
 {
 	if(keyboard_check(vk_space))//just to simulate interuptions
 		exit

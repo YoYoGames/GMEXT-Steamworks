@@ -66,5 +66,8 @@ net_listen_ip = steam_networking_sockets_create_listen_socket_ip(NET_IP_PORT);
 net_listen_ip_address = net_listen_ip > 0 ? steam_networking_sockets_get_listen_socket_address(net_listen_ip) : "failed";
 show_debug_message($"Host: IP listen socket = {net_listen_ip} ({net_listen_ip_address})");
 
+// Connections by IP address need certificates from Steam. Start fetching them now; Draw shows when they're ready
+steam_networking_sockets_init_authentication();
+
 // This machine's identity, shown on screen; undefined until Steam knows it
 net_identity = steam_networking_sockets_get_identity();

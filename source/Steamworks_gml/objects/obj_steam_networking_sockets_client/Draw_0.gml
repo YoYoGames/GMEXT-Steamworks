@@ -14,9 +14,22 @@ var _y = 95;
 draw_text(_x, _y, is_undefined(net_identity) ? "Identity: not known yet" : $"Identity: {net_identity.identity_string}");
 _y += 16;
 
+var _auth = steam_networking_sockets_get_authentication_status();
+var _auth_text = _auth.availability == SteamNetworkingAvailability.Current ? "ready" : $"not ready ({_auth.availability}) {_auth.debug_message}";
+draw_text(_x, _y, "Authentication: " + _auth_text);
+_y += 16;
+
 if (net_connection <= 0)
 {
-	draw_text(_x, _y, $"Select the friend running the server and click \"client\", or press I to connect by IP address (port {NET_IP_PORT})");
+	draw_text(_x, _y, ip_pending != ""
+		? $"Waiting for authentication to connect to {ip_pending}:{NET_IP_PORT}"
+		: $"Select the friend running the server and click \"client\", or press I to connect by IP address (port {NET_IP_PORT})");
+	exit;
+}
+
+if (!net_connected)
+{
+	draw_text(_x, _y, $"Connecting on conn {net_connection}...");
 	exit;
 }
 

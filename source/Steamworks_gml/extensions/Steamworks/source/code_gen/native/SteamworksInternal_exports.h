@@ -630,6 +630,8 @@ GMEXPORT double __EXT_NATIVE__steam_networking_sockets_run_callbacks();
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_create_socket_pair(double use_network_loopback, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_create_listen_socket_p2p(double local_virtual_port);
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_connect_p2p(char* __arg_buffer, double __arg_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_networking_sockets_init_authentication(char* __ret_buffer, double __ret_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_networking_sockets_get_authentication_status(char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_get_identity(char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT char* __EXT_NATIVE__steam_networking_sockets_get_listen_socket_address(double listen_socket);
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_create_poll_group();

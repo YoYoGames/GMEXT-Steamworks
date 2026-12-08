@@ -9,6 +9,10 @@ var _y = 125;
 
 draw_text(_x, _y, is_undefined(net_identity) ? "Identity: not known yet" : $"Identity: {net_identity.identity_string}");
 _y += 16;
+var _auth = steam_networking_sockets_get_authentication_status();
+var _auth_text = _auth.availability == SteamNetworkingAvailability.Current ? "ready" : $"not ready ({_auth.availability}) {_auth.debug_message}";
+draw_text(_x, _y, "Authentication: " + _auth_text);
+_y += 16;
 draw_text(_x, _y, $"Listening on P2P port {NET_P2P_PORT}, and by IP on {net_listen_ip_address}");
 _y += 16;
 draw_text(_x, _y, $"Clients: {array_length(net_connections)}, bulk messages received: {bulk_received}");

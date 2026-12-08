@@ -8,6 +8,7 @@ text = "client"
 // Big enough for any message: a message bigger than the buffer would wait until a big enough buffer is used
 net_buffer      = buffer_create(STEAM_NETWORKING_SOCKETS_MAX_MESSAGE_SIZE_SEND, buffer_fixed, 1);
 net_connection  = -1;
+net_connected   = false; // set once the connection is up, by the status callback
 net_listen      = -1;
 
 NET_P2P_PORT = 7
@@ -22,6 +23,11 @@ bulk_received = 0;
 
 // Connect by IP address instead of to a friend: press I and enter the server's address
 ip_request = -1;
+ip_pending = ""; // an address typed in, waiting for authentication to be ready
+
+// Connections by IP address need certificates from Steam. Start fetching them now; Draw shows when they're ready
+steam_networking_sockets_init_authentication();
+
 
 // This machine's identity, shown on screen; undefined until Steam knows it
 net_identity = steam_networking_sockets_get_identity();
@@ -40,6 +46,7 @@ steam_networking_sockets_set_callback_connection_status_changed(function(data){
 		if (state == SteamNetworkingConnectionState.Connected)
 		{
 		    net_connection = conn;
+		    net_connected = true;
 		    show_debug_message($"SteamNet: CONNECTED on conn {conn}");
 			var _lanes = steam_networking_sockets_configure_connection_lanes(conn, NET_LANE_PRIORITIES);
 			show_debug_message($"SteamNet: lanes on conn {conn}: {_lanes}");
@@ -50,6 +57,7 @@ steam_networking_sockets_set_callback_connection_status_changed(function(data){
 		    if (net_connection == conn)
 		    {
 		        net_connection = -1;
+		        net_connected = false;
 		    }
 		}
 	})

@@ -4375,6 +4375,18 @@
  */
 
 /**
+ * @function_partial steam_networking_sockets_init_authentication
+ * @returns {Enum.SteamNetworkingAvailability}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_sockets_get_authentication_status
+ * @returns {Struct.SteamNetworkingAuthenticationStatus}
+ * @function_end
+ */
+
+/**
  * @function_partial steam_networking_sockets_get_identity
  * @returns {Struct.SteamNetworkingIdentity}
  * @function_end
@@ -5739,6 +5751,13 @@
  */
 
 /**
+ * @struct_partial SteamNetworkingAuthenticationStatus
+ * @member {Enum.SteamNetworkingAvailability} availability
+ * @member {String} debug_message
+ * @struct_end
+ */
+
+/**
  * @struct_partial SteamNetworkingIdentity
  * @member {Enum.SteamNetworkingIdentityType} identity_type
  * @member {Real} steam_id
@@ -6279,6 +6298,20 @@
  * @member NoRecentPurchases
  * @member AcceptedWalletGift
  * @member TradeCooldown
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamNetworkingAvailability
+ * @member CannotTry
+ * @member Failed
+ * @member Previously
+ * @member Retrying
+ * @member Unknown
+ * @member NeverTried
+ * @member Waiting
+ * @member Attempting
+ * @member Current
  * @enum_end
  */
 

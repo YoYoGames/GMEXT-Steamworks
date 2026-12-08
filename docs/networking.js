@@ -243,6 +243,8 @@
  *
  * Note that incoming connection attempts are reported through the callback set with ${function.steam_networking_sockets_set_callback_connection_status_changed}.
  *
+ * [[Note: Call ${function.steam_networking_sockets_init_authentication} first, on both ends, and wait for ${function.steam_networking_sockets_get_authentication_status} to report `SteamNetworkingAvailability.Current`. Until Steam has its certificates, a connection can fail during the handshake with an `end_debug` message like "Bad cert: CA key ... is not known to us".]]
+ *
  * By default the socket listens on all local addresses. Pass `address` to listen on one of them only, for example `"127.0.0.1"` for connections from this machine, or a LAN address. The address is an IPv4 or IPv6 address without a port. If it can't be parsed, or it has a port (such as `"127.0.0.1:1234"`), the function returns 0 and ${function.steam_api_last_error} says why.
  *
  * @param {Real} port The local port to bind the listen socket to.
@@ -271,6 +273,8 @@
  * A [SteamNetConnectionStatusChangedCallback_t](https://partner.steamgames.com/doc/api/ISteamNetworkingSockets#SteamNetConnectionStatusChangedCallback_t) callback is triggered when the connection attempt starts, and another one on either timeout or successful connection.
  *
  * Note that the progress of the connection is reported through the callback set with ${function.steam_networking_sockets_set_callback_connection_status_changed}.
+ *
+ * [[Note: Call ${function.steam_networking_sockets_init_authentication} first, on both ends, and wait for ${function.steam_networking_sockets_get_authentication_status} to report `SteamNetworkingAvailability.Current`. Until Steam has its certificates, a connection can fail during the handshake with an `end_debug` message like "Bad cert: CA key ... is not known to us".]]
  *
  * @param {String} ip The IPv4 or IPv6 address of the server to connect to.
  * @param {Real} port The port of the server to connect to.
@@ -561,6 +565,47 @@
  */
 
 /**
+ * @function steam_networking_sockets_init_authentication
+ * @description > **Steamworks Function**: [ISteamNetworkingSockets::InitAuthentication](https://partner.steamgames.com/doc/api/ISteamNetworkingSockets#InitAuthentication)
+ *
+ * This function tells Steam to get ready for authenticated connections: connections by IP address (${function.steam_networking_sockets_create_listen_socket_ip} and ${function.steam_networking_sockets_connect_by_ip_address}) and P2P connections. Steam fetches the certificates they need in the background.
+ *
+ * Call it early, for example once Steam is initialised, on both ends of a connection. It returns straight away with the status at that moment, which is usually not `SteamNetworkingAvailability.Current` yet. Use ${function.steam_networking_sockets_get_authentication_status} to see when it's ready. Connecting before then can fail during the handshake.
+ *
+ * Calling it again is harmless. If an earlier attempt failed, it tries again.
+ *
+ * @returns {Enum.SteamNetworkingAvailability} The status now
+ *
+ * @example
+ * ```gml
+ * // Create event
+ * steam_networking_sockets_init_authentication();
+ *
+ * // Step event
+ * var _auth = steam_networking_sockets_get_authentication_status();
+ * if (_auth.availability == SteamNetworkingAvailability.Current && !connected)
+ * {
+ *     conn = steam_networking_sockets_connect_by_ip_address("192.168.1.10", 27020);
+ *     connected = true;
+ * }
+ * ```
+ * The above code starts authentication in the Create event, and connects to a server by IP address once this machine is ready.
+ * @function_end
+ */
+
+/**
+ * @function steam_networking_sockets_get_authentication_status
+ * @description > **Steamworks Function**: [ISteamNetworkingSockets::GetAuthenticationStatus](https://partner.steamgames.com/doc/api/ISteamNetworkingSockets#GetAuthenticationStatus)
+ *
+ * This function returns whether this machine is ready for authenticated connections. See ${function.steam_networking_sockets_init_authentication}.
+ *
+ * The `availability` is `SteamNetworkingAvailability.Current` when ready. A negative value means a problem; calling ${function.steam_networking_sockets_init_authentication} again tries again.
+ *
+ * @returns {Struct.SteamNetworkingAuthenticationStatus}
+ * @function_end
+ */
+
+/**
  * @function steam_networking_sockets_get_identity
  * @description > **Steamworks Function**: [ISteamNetworkingSockets::GetIdentity](https://partner.steamgames.com/doc/api/ISteamNetworkingSockets#GetIdentity)
  *
@@ -762,6 +807,17 @@
  */
 
 /**
+ * @struct SteamNetworkingAuthenticationStatus
+ * @description > **Steamworks Struct**: [SteamNetAuthenticationStatus_t](https://partner.steamgames.com/doc/api/ISteamNetworkingSockets#SteamNetAuthenticationStatus_t)
+ *
+ * This struct says whether this machine is ready for authenticated connections, as returned by ${function.steam_networking_sockets_get_authentication_status}.
+ *
+ * @member {Enum.SteamNetworkingAvailability} availability `SteamNetworkingAvailability.Current` when ready.
+ * @member {String} debug_message What Steam is doing, or what went wrong, in English. For debugging only.
+ * @struct_end
+ */
+
+/**
  * @struct SteamNetworkingIdentity
  * @description > **Steamworks Struct**: [SteamNetworkingIdentity](https://partner.steamgames.com/doc/api/steamnetworkingtypes#SteamNetworkingIdentity)
  *
@@ -774,6 +830,24 @@
  */
 
 // CONSTANTS
+
+/**
+ * @enum SteamNetworkingAvailability
+ * @description > **Steamworks Enum**: [ESteamNetworkingAvailability](https://partner.steamgames.com/doc/api/steamnetworkingtypes#ESteamNetworkingAvailability)
+ *
+ * This enum says whether a networking resource, such as the certificates for authenticated connections, is ready. Negative values are problems.
+ *
+ * @member CannotTry Something it depends on is missing, for example there's no internet connection, so it can't be tried.
+ * @member Failed It has been tried for long enough that it should have worked by now, and it never has.
+ * @member Previously It worked before, but now there's a problem.
+ * @member Retrying It failed before and is being tried again.
+ * @member Unknown The status couldn't be read, for example because Steam isn't initialised.
+ * @member NeverTried It hasn't been tried yet.
+ * @member Waiting It's waiting for something it depends on, for example for Steam to sign in.
+ * @member Attempting It's being tried now.
+ * @member Current It's ready.
+ * @enum_end
+ */
 
 /**
  * @enum SteamNetworkingIdentityType

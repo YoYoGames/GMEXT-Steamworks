@@ -10994,6 +10994,42 @@
         },
         {
           "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_sockets_init_authentication",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_sockets_init_authentication",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_sockets_init_authentication",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_sockets_get_authentication_status",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_sockets_get_authentication_status",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_sockets_get_authentication_status",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
           "%Name": "__steam_networking_sockets_get_identity",
           "argCount": 2,
           "args": [

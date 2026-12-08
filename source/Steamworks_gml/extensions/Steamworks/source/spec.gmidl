@@ -1460,6 +1460,22 @@ function steam_user_decompress_voice(
 function steam_user_end_auth_session([type_hint=uint64] steam_id: gmval): unit;
 
 
+// Whether a networking resource, such as the certificates for authenticated connections, is ready
+// (ESteamNetworkingAvailability). Negative values are problems
+[global, bind = typed_gml]
+enum SteamNetworkingAvailability : int32
+{
+    CannotTry = -102,
+    Failed = -101,
+    Previously = -100,
+    Retrying = -10,
+    Unknown = 0,
+    NeverTried = 1,
+    Waiting = 2,
+    Attempting = 3,
+    Current = 100,
+}
+
 [global, bind = typed_gml]
 enum SteamNetworkingIdentityType
 {
@@ -6358,6 +6374,15 @@ class `[[SteamNetworkingSocketsConnectionInfo]]` prototype Object
     [field] property addr_remote : string { get; set; }
 }
 
+// Whether this machine is ready for authenticated connections (steam_networking_sockets_get_authentication_status)
+[global]
+class `[[SteamNetworkingAuthenticationStatus]]` prototype Object
+{
+    [field, type_hint=`SteamNetworkingAvailability`] property availability : gmval { get; set; }
+    // What Steam is doing or what went wrong, in English. For debugging only
+    [field] property debug_message : string { get; set; }
+}
+
 // An identity on the network (steam_networking_sockets_get_identity)
 [global]
 class `[[SteamNetworkingIdentity]]` prototype Object
@@ -6526,6 +6551,15 @@ function steam_networking_sockets_connect_p2p(
     [type_hint=uint64] steam_id_remote: gmval,
     remote_virtual_port: int32
 ): uint32;
+
+// Get ready for authenticated connections (ISteamNetworkingSockets::InitAuthentication): fetch the certificates
+// connections by IP address and P2P need. Returns the status now; it changes to Current when ready
+[global, bind = typed_gml, type_hint=`SteamNetworkingAvailability`]
+function steam_networking_sockets_init_authentication(): gmval;
+
+// Whether this machine is ready for authenticated connections (ISteamNetworkingSockets::GetAuthenticationStatus)
+[global, bind = typed_gml, type_hint=`SteamNetworkingAuthenticationStatus`]
+function steam_networking_sockets_get_authentication_status(): gmval;
 
 // This machine's identity (ISteamNetworkingSockets::GetIdentity); undefined until Steam knows it
 [global, bind = typed_gml, type_hint=`SteamNetworkingIdentity?`]
