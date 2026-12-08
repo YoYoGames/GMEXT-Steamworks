@@ -86,9 +86,11 @@ In 2.x, a game run from the IDE behaved as if **Debug** were `Enabled`, so it co
 
 2.x's **Steam Input** option defaulted to `Auto`, which initialised Steam Input at start-up. 3.x has the same option from 3.1.0, but it defaults to `Manual`: call ${function.steam_input_init}, or set the option to `Auto`.
 
-## File paths aren't resolved for you
+## File paths
 
-2.x looked up a relative file path in your game's save area, then in its bundle, before passing it to Steam. 3.x passes the path to Steam as it is. That affects every function that takes a file on disk, such as ${function.steam_ugc_set_item_content}, ${function.steam_ugc_set_item_preview}, ${function.steam_screenshots_add_screenshot_to_library} and ${function.steam_remote_storage_ugc_download_to_location}. Pass an absolute path, for example `game_save_id + "preview.png"`. 3.1.0 brings back 2.x's lookup for relative paths.
+2.x looked up a relative file path in your game's save area, then in its bundle, before passing it to Steam. 3.0 passed the path to Steam as it is. From 3.1.0, 3.x looks up relative paths as 2.x did again, for every function that takes a file on disk: ${function.steam_ugc_set_item_content}, ${function.steam_ugc_set_item_preview}, ${function.steam_ugc_add_item_preview_file}, ${function.steam_ugc_update_item_preview_file}, ${function.steam_screenshots_add_screenshot_to_library} and ${function.steam_screenshots_add_vr_screenshot_to_library}. A relative destination for ${function.steam_remote_storage_ugc_download_to_location} goes in the save area, as in 2.x.
+
+An absolute path, such as `game_save_id + "preview.png"`, is passed to Steam unchanged. Unlike 2.x, that includes a download destination, so a full path into the save area works.
 
 ## Failed calls still call back
 

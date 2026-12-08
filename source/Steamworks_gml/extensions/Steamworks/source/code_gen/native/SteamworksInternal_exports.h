@@ -124,7 +124,7 @@ GMEXPORT double __EXT_NATIVE__steam_apps_mark_content_corrupt(double missing_fil
 GMEXPORT double __EXT_NATIVE__steam_apps_uninstall_dlc(double app_id);
 GMEXPORT double __EXT_NATIVE__steam_apps_set_callback_dlc_installed(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_apps_clear_callback_dlc_installed();
-GMEXPORT double __EXT_NATIVE__steam_screenshots_add_screenshot_to_library(char* filename, char* thumbnail_filename, double width, double height);
+GMEXPORT double __EXT_NATIVE__steam_screenshots_add_screenshot_to_library(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_screenshots_add_vr_screenshot_to_library(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_screenshots_hook_screenshots(double hook);
 GMEXPORT double __EXT_NATIVE__steam_screenshots_is_screenshots_hooked();

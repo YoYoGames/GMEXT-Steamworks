@@ -2031,20 +2031,18 @@
         },
         {
           "$GMExtensionFunction": "",
-          "%Name": "steam_screenshots_add_screenshot_to_library",
-          "argCount": 4,
+          "%Name": "__steam_screenshots_add_screenshot_to_library",
+          "argCount": 2,
           "args": [
             1,
-            1,
-            2,
             2
           ],
-          "documentation": "@param {String} filename\r\n@param {String} thumbnail_filename\r\n@param {Real} width\r\n@param {Real} height\r\n@returns {Real}",
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
           "externalName": "__EXT_NATIVE__steam_screenshots_add_screenshot_to_library",
           "help": "",
-          "hidden": false,
+          "hidden": true,
           "kind": 4,
-          "name": "steam_screenshots_add_screenshot_to_library",
+          "name": "__steam_screenshots_add_screenshot_to_library",
           "resourceType": "GMExtensionFunction",
           "resourceVersion": "2.0",
           "returnType": 2

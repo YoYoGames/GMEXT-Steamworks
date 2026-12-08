@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"Steamworks_paths",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"Steamworks_paths",
+  "parent":{
+    "name":"Steamworks",
+    "path":"folders/Steamworks.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

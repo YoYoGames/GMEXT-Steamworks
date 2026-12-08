@@ -89,7 +89,7 @@
  * [[Note: This must be set before you submit the UGC update handle using ${function.steam_ugc_submit_item_update}.]]
  *
  * @param {Real} update_handle The workshop item update handle to customise.
- * @param {String} preview_file_path The absolute path to the local image.
+ * @param {String} preview_file_path The path to the local image. A relative path is looked for in the game's save area, then in its included files.
  * @param {Enum.SteamUgcItemPreviewType} preview_type The type of this preview.
  * @returns {Bool} 
  * @function_end 
@@ -917,7 +917,7 @@
  * [[Note: This must be set before you submit the UGC update handle using ${function.steam_ugc_submit_item_update}.]]
  *
  * @param {Real} update_handle The item update handle, as returned by ${function.steam_ugc_start_item_update}.
- * @param {String} content_folder The absolute path to a local folder containing the content for the item.
+ * @param {String} content_folder The path to a local folder containing the content for the item. A relative path is looked for in the game's save area, then in its included files.
  * @returns {Bool} 
  * @function_end 
  */
@@ -967,7 +967,7 @@
  * [[Note: This must be set before you submit the UGC update handle using ${function.steam_ugc_submit_item_update}.]]
  *
  * @param {Real} update_handle The item update handle, as returned by ${function.steam_ugc_start_item_update}.
- * @param {String} preview_file The absolute path to a local preview file (image) to use as the primary preview for the item.
+ * @param {String} preview_file The path to a local preview file (image) to use as the primary preview for the item. A relative path is looked for in the game's save area, then in its included files.
  * @returns {Bool} 
  * @function_end 
  */
@@ -1467,7 +1467,7 @@
  *
  * @param {Real} update_handle The item update handle, as returned by ${function.steam_ugc_start_item_update}.
  * @param {Real} index The (zero-based) index of the preview file to update.
- * @param {String} preview_file The absolute path to the local image file that will replace the existing preview.
+ * @param {String} preview_file The path to the local image file that will replace the existing preview. A relative path is looked for in the game's save area, then in its included files.
  * @returns {Bool} 
  * @function_end
  */
