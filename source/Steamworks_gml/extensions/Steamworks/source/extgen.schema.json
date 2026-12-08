@@ -43,6 +43,9 @@
             },
             "outputFile": {
               "type": "string"
+            },
+            "allowGmlAttributes": {
+              "type": "boolean"
             }
           }
         },
