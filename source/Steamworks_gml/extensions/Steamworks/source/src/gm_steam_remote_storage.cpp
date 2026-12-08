@@ -87,8 +87,25 @@ void SteamRemoteStorage_PersistentCallbacks::OnLocalFileChange(RemoteStorageLoca
         std::lock_guard<std::mutex> lock(g_callbacks_mtx);
         cb = g_cb_rs_local_file_change;
     }
-    if (cb)
-        cb.call();
+    if (!cb) return;
+
+    // RemoteStorageLocalFileChange_t has no fields: the changes are read with GetLocalFileChange while the callback
+    // runs, and passed to the game's callback as an array
+    std::vector<gm_structs::SteamRemoteStorageLocalFileChange> changes;
+    if (ISteamRemoteStorage* s = SteamRemoteStorage()) {
+        const int n = s->GetLocalFileChangeCount();
+        for (int i = 0; i < n; ++i) {
+            ERemoteStorageLocalFileChange change = k_ERemoteStorageLocalFileChange_Invalid;
+            ERemoteStorageFilePathType path_type = k_ERemoteStorageFilePathType_Invalid;
+            const char* file = s->GetLocalFileChange(i, &change, &path_type);
+            gm_structs::SteamRemoteStorageLocalFileChange c{};
+            c.file = file ? file : "";
+            c.change_type = static_cast<gm_enums::SteamRemoteStorageLocalFileChangeType>((int)change);
+            c.path_type = static_cast<gm_enums::SteamRemoteStorageFilePathType>((int)path_type);
+            changes.push_back(std::move(c));
+        }
+    }
+    cb.call(changes);
 }
 
 static SteamRemoteStorage_PersistentCallbacks g_rs_callbacks;
@@ -128,6 +145,36 @@ void steam_remote_storage_clear_callback_local_file_change()
     steam_clear_last_error();
     std::lock_guard<std::mutex> lock(g_callbacks_mtx);
     g_cb_rs_local_file_change = nullptr;
+}
+
+std::int32_t steam_remote_storage_get_local_file_change_count()
+{
+    STEAM_GUARD_RET(0);
+    ISteamRemoteStorage* s = steam_remote_storage_iface();
+    if (!s) return 0;
+    return (std::int32_t)s->GetLocalFileChangeCount();
+}
+
+std::optional<gm_structs::SteamRemoteStorageLocalFileChange> steam_remote_storage_get_local_file_change(std::int32_t index)
+{
+    STEAM_GUARD_RET(std::nullopt);
+    ISteamRemoteStorage* s = steam_remote_storage_iface();
+    if (!s) return std::nullopt;
+
+    if (index < 0 || index >= s->GetLocalFileChangeCount()) {
+        steam_set_last_error("steam_remote_storage_get_local_file_change: index out of range (0 to steam_remote_storage_get_local_file_change_count() - 1).");
+        return std::nullopt;
+    }
+
+    ERemoteStorageLocalFileChange change = k_ERemoteStorageLocalFileChange_Invalid;
+    ERemoteStorageFilePathType path_type = k_ERemoteStorageFilePathType_Invalid;
+    const char* file = s->GetLocalFileChange((int)index, &change, &path_type);
+
+    gm_structs::SteamRemoteStorageLocalFileChange out{};
+    out.file = file ? file : "";
+    out.change_type = static_cast<gm_enums::SteamRemoteStorageLocalFileChangeType>((int)change);
+    out.path_type = static_cast<gm_enums::SteamRemoteStorageFilePathType>((int)path_type);
+    return out;
 }
 
 bool steam_remote_storage_is_cloud_enabled_for_account()

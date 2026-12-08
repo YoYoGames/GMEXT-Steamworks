@@ -147,6 +147,13 @@
  */
 
 /**
+ * @function_partial steam_friends_get_clan_by_index
+ * @param {Real} index
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
  * @function_partial steam_friends_get_clan_name
  * @param {Real} steam_id_clan
  * @returns {String}
@@ -693,6 +700,14 @@
  * @param {Real} app_id
  * @param {Buffer} ticket_buffer
  * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_apps_get_app_ownership_ticket
+ * @param {Real} app_id
+ * @param {Buffer} ticket_buffer
+ * @returns {Struct.SteamAppsOwnershipTicket}
  * @function_end
  */
 
@@ -3571,6 +3586,19 @@
  */
 
 /**
+ * @function_partial steam_remote_storage_get_local_file_change_count
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_storage_get_local_file_change
+ * @param {Real} index
+ * @returns {Struct.SteamRemoteStorageLocalFileChange}
+ * @function_end
+ */
+
+/**
  * @function_partial steam_remote_storage_is_cloud_enabled_for_account
  * @returns {Bool}
  * @function_end
@@ -4025,6 +4053,21 @@
  * @param {Real} steam_id_lobby
  * @param {Bool} joinable
  * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_matchmaking_set_lobby_member_limit
+ * @param {Real} steam_id_lobby
+ * @param {Real} max_members
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_matchmaking_get_lobby_member_limit
+ * @param {Real} steam_id_lobby
+ * @returns {Real}
  * @function_end
  */
 
@@ -4647,6 +4690,16 @@
  * @struct_partial SteamFriendsGameServerChangeRequested
  * @member {String} server
  * @member {String} password
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamAppsOwnershipTicket
+ * @member {Real} size
+ * @member {Real} app_id_offset
+ * @member {Real} steam_id_offset
+ * @member {Real} signature_offset
+ * @member {Real} signature_size
  * @struct_end
  */
 
@@ -5556,6 +5609,14 @@
  * @struct_partial SteamRemoteStoragePublishedFileUnsubscribed
  * @member {Real} app_id
  * @member {Real} published_file_id
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamRemoteStorageLocalFileChange
+ * @member {String} file
+ * @member {Enum.SteamRemoteStorageLocalFileChangeType} change_type
+ * @member {Enum.SteamRemoteStorageFilePathType} path_type
  * @struct_end
  */
 
@@ -7216,11 +7277,28 @@
  */
 
 /**
+ * @enum_partial SteamRemoteStorageLocalFileChangeType
+ * @member Invalid
+ * @member FileUpdated
+ * @member FileDeleted
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamRemoteStorageFilePathType
+ * @member Invalid
+ * @member Absolute
+ * @member APIFilename
+ * @enum_end
+ */
+
+/**
  * @enum_partial SteamMatchmakingLobbyType
  * @member Private
  * @member FriendsOnly
  * @member Public
  * @member Invisible
+ * @member PrivateUnique
  * @enum_end
  */
 

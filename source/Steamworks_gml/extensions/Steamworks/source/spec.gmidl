@@ -531,6 +531,10 @@ function steam_friends_get_clan_chat_message([type_hint=uint64] steam_id_clan_ch
 [global, bind = typed_gml]
 function steam_friends_get_clan_count(): int32;
 
+// GetClanByIndex: the Steam ID of one of the user's groups, 0 <= index < steam_friends_get_clan_count()
+[global, bind = typed_gml, type_hint=uint64]
+function steam_friends_get_clan_by_index(index: int32): gmval;
+
 // GetClanName
 [global, bind = typed_gml]
 function steam_friends_get_clan_name([type_hint=uint64] steam_id_clan: gmval): string;
@@ -1069,6 +1073,26 @@ function steam_apps_get_app_ownership_ticket_data(
     app_id: uint32,
     [type_hint=buffer] ticket_buffer: gmval
 ): uint32;
+
+// An app ownership ticket written to a buffer, with where its fields are (GetAppOwnershipTicketData)
+[global]
+class `[[SteamAppsOwnershipTicket]]` prototype Object
+{
+    // The ticket's size in bytes, from the start of the buffer
+    [field] property size : uint32 { get; set; }
+    // Offsets into the ticket of the app ID (uint32), the account ID (uint32) and the signature
+    [field] property app_id_offset : uint32 { get; set; }
+    [field] property steam_id_offset : uint32 { get; set; }
+    [field] property signature_offset : uint32 { get; set; }
+    [field] property signature_size : uint32 { get; set; }
+}
+
+// GetAppOwnershipTicketData, with the offsets of the ticket's fields; undefined on failure
+[global, bind = typed_gml, type_hint=`SteamAppsOwnershipTicket?`]
+function steam_apps_get_app_ownership_ticket(
+    app_id: uint32,
+    [type_hint=buffer] ticket_buffer: gmval
+): gmval;
 
 [global]
 class `[[SteamAppsFileDetailsResult]]` prototype Object
@@ -5683,6 +5707,42 @@ function steam_remote_storage_set_callback_local_file_change(callback:func): uni
 [global, bind = typed_gml]
 function steam_remote_storage_clear_callback_local_file_change(): unit;
 
+// From ERemoteStorageLocalFileChange
+[global, bind = typed_gml]
+enum SteamRemoteStorageLocalFileChangeType
+{
+    Invalid = 0,
+    FileUpdated = 1,
+    FileDeleted = 2,
+}
+
+// From ERemoteStorageFilePathType
+[global, bind = typed_gml]
+enum SteamRemoteStorageFilePathType
+{
+    Invalid = 0,
+    Absolute = 1,
+    APIFilename = 2,
+}
+
+// One file Steam changed on disk (GetLocalFileChange)
+[global]
+class `[[SteamRemoteStorageLocalFileChange]]` prototype Object
+{
+    // The file's name in the cloud, or its absolute path, as path_type says
+    [field] property file : string { get; set; }
+    [field, type_hint=`SteamRemoteStorageLocalFileChangeType`] property change_type : gmval { get; set; }
+    [field, type_hint=`SteamRemoteStorageFilePathType`] property path_type : gmval { get; set; }
+}
+
+// GetLocalFileChangeCount: how many files Steam changed in the last sync
+[global, bind = typed_gml]
+function steam_remote_storage_get_local_file_change_count(): int32;
+
+// GetLocalFileChange: one of them, 0 <= index < the count; undefined for a bad index
+[global, bind = typed_gml, type_hint=`SteamRemoteStorageLocalFileChange?`]
+function steam_remote_storage_get_local_file_change(index: int32): gmval;
+
 [global, bind = typed_gml]
 function steam_remote_storage_is_cloud_enabled_for_account(): bool;
 
@@ -5796,6 +5856,7 @@ enum SteamMatchmakingLobbyType
     FriendsOnly = 1,
     Public = 2,
     Invisible = 3,
+    PrivateUnique = 4,
 }
 
 [global, bind = typed_gml]
@@ -6053,6 +6114,14 @@ function steam_matchmaking_request_lobby_data([type_hint=uint64] steam_id_lobby:
 
 [global, bind = typed_gml]
 function steam_matchmaking_set_lobby_joinable([type_hint=uint64] steam_id_lobby: gmval, joinable: bool): bool;
+
+// SetLobbyMemberLimit
+[global, bind = typed_gml]
+function steam_matchmaking_set_lobby_member_limit([type_hint=uint64] steam_id_lobby: gmval, max_members: int32): bool;
+
+// GetLobbyMemberLimit: 0 if there's no limit or the lobby's data isn't known
+[global, bind = typed_gml]
+function steam_matchmaking_get_lobby_member_limit([type_hint=uint64] steam_id_lobby: gmval): int32;
 
 // SetLobbyType
 [global, bind = typed_gml]
