@@ -6354,6 +6354,27 @@ class `[[SteamNetworkingSocketsConnectionInfo]]` prototype Object
     [field] property addr_remote : string { get; set; }
 }
 
+// An identity on the network (steam_networking_sockets_get_identity)
+[global]
+class `[[SteamNetworkingIdentity]]` prototype Object
+{
+    [field, type_hint=`SteamNetworkingIdentityType`] property identity_type : gmval { get; set; }
+    // The Steam ID, or 0 if the identity isn't a Steam ID
+    [field, type_hint=uint64] property steam_id : gmval { get; set; }
+    // The identity as text, for example "steamid:76561197960287930"
+    [field] property identity_string : string { get; set; }
+}
+
+// The outcome of one message of steam_networking_sockets_send_messages
+[global]
+class `[[SteamNetworkingSendResult]]` prototype Object
+{
+    [field] property conn : uint32 { get; set; }
+    [field, type_hint=`SteamApiResult`] property result : gmval { get; set; }
+    // The message number given to the message when result is OK, 0 otherwise
+    [field, type_hint=uint64] property message_number : gmval { get; set; }
+}
+
 [global]
 class `[[SteamNetworkingSocketsStatusChanged]]` prototype Object
 {
@@ -6370,7 +6391,11 @@ function steam_networking_sockets_set_callback_connection_status_changed(callbac
 function steam_networking_sockets_clear_callback_connection_status_changed(): unit;
 
 [global, bind = typed_gml]
-function steam_networking_sockets_create_listen_socket_ip(port: uint32): uint32;
+function steam_networking_sockets_create_listen_socket_ip(
+    port: uint32,
+    // A local IPv4 or IPv6 address to bind to, without a port. Omitted or "", all local addresses
+    [type_hint=`string?`] address: gmval
+): uint32;
 
 [global, bind = typed_gml]
 function steam_networking_sockets_close_listen_socket(listen_socket: uint32): bool;
@@ -6399,6 +6424,17 @@ function steam_networking_sockets_get_connection_name(conn: uint32): string;
 [global, bind = typed_gml, type_hint=`SteamApiResult`]
 function steam_networking_sockets_send_message_to_connection(
     conn: uint32,
+    [type_hint=buffer] data: gmval,
+    [type_hint=`SteamNetworkingSendFlags`] send_flags: gmval,
+    [type_hint=`uint32?`] buffer_offset: gmval,
+    [type_hint=`uint32?`] buffer_count: gmval
+): gmval;
+
+// Send the same bytes to each connection in one call (ISteamNetworkingSockets::SendMessages).
+// One result per connection, in the order given.
+[global, bind = typed_gml, type_hint=`SteamNetworkingSendResult[]`]
+function steam_networking_sockets_send_messages(
+    [type_hint=`uint32[]`] conns: gmval,
     [type_hint=buffer] data: gmval,
     [type_hint=`SteamNetworkingSendFlags`] send_flags: gmval,
     [type_hint=`uint32?`] buffer_offset: gmval,
@@ -6436,6 +6472,10 @@ function steam_networking_sockets_connect_p2p(
     [type_hint=uint64] steam_id_remote: gmval,
     remote_virtual_port: int32
 ): uint32;
+
+// This machine's identity (ISteamNetworkingSockets::GetIdentity); undefined until Steam knows it
+[global, bind = typed_gml, type_hint=`SteamNetworkingIdentity?`]
+function steam_networking_sockets_get_identity(): gmval;
 
 [global, bind = typed_gml]
 function steam_networking_sockets_get_listen_socket_address(listen_socket: uint32): string;

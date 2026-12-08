@@ -609,7 +609,7 @@ GMEXPORT double __EXT_NATIVE__steam_networking_messages_close_session_with_user(
 GMEXPORT double __EXT_NATIVE__steam_networking_messages_close_channel_with_user(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_set_callback_connection_status_changed(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_clear_callback_connection_status_changed();
-GMEXPORT double __EXT_NATIVE__steam_networking_sockets_create_listen_socket_ip(double port);
+GMEXPORT double __EXT_NATIVE__steam_networking_sockets_create_listen_socket_ip(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_close_listen_socket(double listen_socket);
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_connect_by_ip_address(char* ip, double port);
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_accept_connection(double conn, char* __ret_buffer, double __ret_buffer_length);
@@ -619,6 +619,7 @@ GMEXPORT double __EXT_NATIVE__steam_networking_sockets_get_connection_user_data(
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_set_connection_name(double conn, char* name);
 GMEXPORT char* __EXT_NATIVE__steam_networking_sockets_get_connection_name(double conn);
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_send_message_to_connection(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_networking_sockets_send_messages(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_flush_messages_on_connection(double conn, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_receive_messages_on_connection(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_get_connection_info(double conn, char* __ret_buffer, double __ret_buffer_length);
@@ -627,6 +628,7 @@ GMEXPORT double __EXT_NATIVE__steam_networking_sockets_run_callbacks();
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_create_socket_pair(double use_network_loopback, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_create_listen_socket_p2p(double local_virtual_port);
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_connect_p2p(char* __arg_buffer, double __arg_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_networking_sockets_get_identity(char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT char* __EXT_NATIVE__steam_networking_sockets_get_listen_socket_address(double listen_socket);
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_create_poll_group();
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_destroy_poll_group(double poll_group);

@@ -243,8 +243,11 @@
  *
  * Note that incoming connection attempts are reported through the callback set with ${function.steam_networking_sockets_set_callback_connection_status_changed}.
  *
+ * By default the socket listens on all local addresses. Pass `address` to listen on one of them only, for example `"127.0.0.1"` for connections from this machine, or a LAN address. The address is an IPv4 or IPv6 address without a port. If it can't be parsed, or it has a port (such as `"127.0.0.1:1234"`), the function returns 0 and ${function.steam_api_last_error} says why.
+ *
  * @param {Real} port The local port to bind the listen socket to.
- * @returns {Real} The handle to the listen socket
+ * @param {String} [address] The local IPv4 or IPv6 address to bind to, without a port. Omit it, or pass `""`, to listen on all local addresses.
+ * @returns {Real} The handle to the listen socket, or 0 if it couldn't be created
  * @function_end 
  */
 
@@ -368,6 +371,38 @@
  */
 
 /**
+ * @function steam_networking_sockets_send_messages
+ * @description > **Steamworks Function**: [ISteamNetworkingSockets::SendMessages](https://partner.steamgames.com/doc/api/ISteamNetworkingSockets#SendMessages)
+ *
+ * This function sends the same message to each of several connections in one call, for example a game state update to every player connected to a host.
+ *
+ * It returns one ${struct.SteamNetworkingSendResult} per connection, in the order of `conns`. A message that is sent gets a message number, which is the `message_number` of the ${struct.SteamNetworkingMessage} the other end receives. A connection that fails, for example one that is closed, doesn't stop the message going to the others. A connection can be given more than once, and gets the message once for each time; once a send to it fails, the later ones to it aren't attempted and get the same result.
+ *
+ * If `buffer_offset` and `buffer_count` are outside the buffer, nothing is sent, and every result is `SteamApiResult.InvalidParam`.
+ *
+ * @param {Array[Real]} conns The connections to send the message on.
+ * @param {Buffer} data The buffer holding the message data to send.
+ * @param {Enum.SteamNetworkingSendFlags} send_flags The send flags that determine the delivery guarantees, buffering behaviour, etc., for the message.
+ * @param {Real} [buffer_offset] The offset into the buffer, in bytes. Defaults to 0.
+ * @param {Real} [buffer_count] The number of bytes to send. Defaults to the buffer size minus the offset.
+ * @returns {Array[Struct.SteamNetworkingSendResult]}
+ *
+ * @example
+ * ```gml
+ * var _results = steam_networking_sockets_send_messages(clients, state_buffer, SteamNetworkingSendFlags.Unreliable, 0, state_size);
+ * for (var i = 0; i < array_length(_results); i++)
+ * {
+ *     if (_results[i].result != SteamApiResult.OK)
+ *     {
+ *         show_debug_message($"Couldn't send to connection {_results[i].conn}: {_results[i].result}");
+ *     }
+ * }
+ * ```
+ * The above code sends the first `state_size` bytes of a buffer to every connection in the `clients` array and reports any connection the message couldn't be sent to.
+ * @function_end
+ */
+
+/**
  * @function steam_networking_sockets_flush_messages_on_connection
  * @description > **Steamworks Function**: [ISteamNetworkingSockets::FlushMessagesOnConnection](https://partner.steamgames.com/doc/api/ISteamNetworkingSockets#FlushMessagesOnConnection)
  *
@@ -470,6 +505,18 @@
  * @param {Real} remote_virtual_port The remote virtual port on the peer to connect to.
  * @returns {Real} 
  * @function_end 
+ */
+
+/**
+ * @function steam_networking_sockets_get_identity
+ * @description > **Steamworks Function**: [ISteamNetworkingSockets::GetIdentity](https://partner.steamgames.com/doc/api/ISteamNetworkingSockets#GetIdentity)
+ *
+ * This function returns the identity this machine has on the network, which is the identity the other end of a connection sees. For a signed-in Steam user it's their Steam ID.
+ *
+ * It returns `undefined` if the identity isn't known yet, for example right after start-up while Steam is still signing in.
+ *
+ * @returns {Struct.SteamNetworkingIdentity}
+ * @function_end
  */
 
 /**
@@ -611,6 +658,28 @@
  * @member {Real} conn The connection handle.
  * @member {Enum.SteamNetworkingConnectionState} old_state The prevoius state. (current state is in `info.state`)
  * @member {Struct.SteamNetworkingSocketsConnectionInfo} info Full connection info.
+ * @struct_end
+ */
+
+/**
+ * @struct SteamNetworkingSendResult
+ * @description This struct holds the result of sending a message to one connection with ${function.steam_networking_sockets_send_messages}.
+ *
+ * @member {Real} conn The connection the message was sent on.
+ * @member {Enum.SteamApiResult} result `SteamApiResult.OK` if the message was sent, otherwise why it wasn't (see [SendMessageToConnection](https://partner.steamgames.com/doc/api/ISteamNetworkingSockets#SendMessageToConnection) for the possible results).
+ * @member {Real} message_number The number given to the message if it was sent, 0 if it wasn't.
+ * @struct_end
+ */
+
+/**
+ * @struct SteamNetworkingIdentity
+ * @description > **Steamworks Struct**: [SteamNetworkingIdentity](https://partner.steamgames.com/doc/api/steamnetworkingtypes#SteamNetworkingIdentity)
+ *
+ * This struct describes an identity on the network, as returned by ${function.steam_networking_sockets_get_identity}.
+ *
+ * @member {Enum.SteamNetworkingIdentityType} identity_type The kind of identity.
+ * @member {Real} steam_id The Steam ID, or 0 if the identity isn't a Steam ID.
+ * @member {String} identity_string The identity as text, for example `"steamid:76561197960287930"`.
  * @struct_end
  */
 

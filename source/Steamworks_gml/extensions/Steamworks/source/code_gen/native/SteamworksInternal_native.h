@@ -1794,6 +1794,8 @@ namespace gm_structs
     struct SteamNetworkingMessagesSessionFailed;
     struct SteamNetworkingMessage;
     struct SteamNetworkingSocketsConnectionInfo;
+    struct SteamNetworkingIdentity;
+    struct SteamNetworkingSendResult;
     struct SteamPartiesBeaconLocation;
     struct SteamPartiesCreateBeaconResult;
     struct SteamPartiesJoinPartyResult;
@@ -2852,6 +2854,20 @@ namespace gm_structs
         gm_enums::SteamNetworkingConnectionState state;
         std::uint64_t steam_id_remote;
         std::string addr_remote;
+    };
+
+    struct SteamNetworkingIdentity
+    {
+        gm_enums::SteamNetworkingIdentityType identity_type;
+        std::uint64_t steam_id;
+        std::string identity_string;
+    };
+
+    struct SteamNetworkingSendResult
+    {
+        std::uint32_t conn;
+        gm_enums::SteamApiResult result;
+        std::uint64_t message_number;
     };
 
     struct SteamPartiesBeaconLocation
@@ -5605,6 +5621,42 @@ namespace gm::wire::codec
     }
 
     template<>
+    inline void writeValue<gm_structs::SteamNetworkingIdentity>(gm::byteio::IByteWriter& _buf, const gm_structs::SteamNetworkingIdentity& obj)
+    {
+        gm::wire::codec::writeValue(_buf, obj.identity_type);
+        gm::wire::codec::writeValue(_buf, obj.steam_id);
+        gm::wire::codec::writeValue(_buf, obj.identity_string);
+    }
+
+    template<>
+    inline gm_structs::SteamNetworkingIdentity readValue<gm_structs::SteamNetworkingIdentity>(gm::byteio::BufferReader& _buf)
+    {
+        gm_structs::SteamNetworkingIdentity obj;
+        obj.identity_type = gm::wire::codec::readValue<gm_enums::SteamNetworkingIdentityType>(_buf);
+        obj.steam_id = gm::wire::codec::readValue<std::uint64_t>(_buf);
+        obj.identity_string = gm::wire::codec::readValue<std::string>(_buf);
+        return obj;
+    }
+
+    template<>
+    inline void writeValue<gm_structs::SteamNetworkingSendResult>(gm::byteio::IByteWriter& _buf, const gm_structs::SteamNetworkingSendResult& obj)
+    {
+        gm::wire::codec::writeValue(_buf, obj.conn);
+        gm::wire::codec::writeValue(_buf, obj.result);
+        gm::wire::codec::writeValue(_buf, obj.message_number);
+    }
+
+    template<>
+    inline gm_structs::SteamNetworkingSendResult readValue<gm_structs::SteamNetworkingSendResult>(gm::byteio::BufferReader& _buf)
+    {
+        gm_structs::SteamNetworkingSendResult obj;
+        obj.conn = gm::wire::codec::readValue<std::uint32_t>(_buf);
+        obj.result = gm::wire::codec::readValue<gm_enums::SteamApiResult>(_buf);
+        obj.message_number = gm::wire::codec::readValue<std::uint64_t>(_buf);
+        return obj;
+    }
+
+    template<>
     inline void writeValue<gm_structs::SteamPartiesBeaconLocation>(gm::byteio::IByteWriter& _buf, const gm_structs::SteamPartiesBeaconLocation& obj)
     {
         gm::wire::codec::writeValue(_buf, obj.location_id);
@@ -6800,73 +6852,87 @@ namespace gm::wire::details
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamPartiesBeaconLocation>
+    struct gm_struct_traits<gm_structs::SteamNetworkingIdentity>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 145;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamPartiesCreateBeaconResult>
+    struct gm_struct_traits<gm_structs::SteamNetworkingSendResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 146;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamPartiesJoinPartyResult>
+    struct gm_struct_traits<gm_structs::SteamPartiesBeaconLocation>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 147;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamPartiesChangeNumOpenSlotsResult>
+    struct gm_struct_traits<gm_structs::SteamPartiesCreateBeaconResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 148;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamPartiesReservationNotification>
+    struct gm_struct_traits<gm_structs::SteamPartiesJoinPartyResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 149;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamPartiesBeaconDetails>
+    struct gm_struct_traits<gm_structs::SteamPartiesChangeNumOpenSlotsResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 150;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectCommandData>
+    struct gm_struct_traits<gm_structs::SteamPartiesReservationNotification>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 151;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamNetworkingSocketsStatusChanged>
+    struct gm_struct_traits<gm_structs::SteamPartiesBeaconDetails>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 152;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectCommand>
+    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectCommandData>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 153;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectParam>
+    struct gm_struct_traits<gm_structs::SteamNetworkingSocketsStatusChanged>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 154;
+    };
+
+    template<>
+    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectCommand>
+    {
+        static constexpr bool is_gm_struct = true;
+        static constexpr std::uint32_t codec_id = 155;
+    };
+
+    template<>
+    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectParam>
+    {
+        static constexpr bool is_gm_struct = true;
+        static constexpr std::uint32_t codec_id = 156;
     };
 
 }
@@ -7471,7 +7537,7 @@ bool steam_networking_messages_close_session_with_user(std::uint64_t steam_id_re
 bool steam_networking_messages_close_channel_with_user(std::uint64_t steam_id_remote, std::int32_t local_channel);
 void steam_networking_sockets_set_callback_connection_status_changed(const gm::wire::GMFunction& callback);
 void steam_networking_sockets_clear_callback_connection_status_changed();
-std::uint32_t steam_networking_sockets_create_listen_socket_ip(std::uint32_t port);
+std::uint32_t steam_networking_sockets_create_listen_socket_ip(std::uint32_t port, std::optional<std::string_view> address);
 bool steam_networking_sockets_close_listen_socket(std::uint32_t listen_socket);
 std::uint32_t steam_networking_sockets_connect_by_ip_address(std::string_view ip, std::uint32_t port);
 gm_enums::SteamApiResult steam_networking_sockets_accept_connection(std::uint32_t conn);
@@ -7481,6 +7547,7 @@ std::uint64_t steam_networking_sockets_get_connection_user_data(std::uint32_t co
 void steam_networking_sockets_set_connection_name(std::uint32_t conn, std::string_view name);
 std::string steam_networking_sockets_get_connection_name(std::uint32_t conn);
 gm_enums::SteamApiResult steam_networking_sockets_send_message_to_connection(std::uint32_t conn, gm::wire::GMBuffer data, gm_enums::SteamNetworkingSendFlags send_flags, std::optional<std::uint32_t> buffer_offset, std::optional<std::uint32_t> buffer_count);
+std::vector<gm_structs::SteamNetworkingSendResult> steam_networking_sockets_send_messages(const std::vector<std::uint32_t>& conns, gm::wire::GMBuffer data, gm_enums::SteamNetworkingSendFlags send_flags, std::optional<std::uint32_t> buffer_offset, std::optional<std::uint32_t> buffer_count);
 gm_enums::SteamApiResult steam_networking_sockets_flush_messages_on_connection(std::uint32_t conn);
 std::vector<gm_structs::SteamNetworkingMessage> steam_networking_sockets_receive_messages_on_connection(std::uint32_t conn, gm::wire::GMBuffer out_data, std::uint32_t count);
 std::optional<gm_structs::SteamNetworkingSocketsConnectionInfo> steam_networking_sockets_get_connection_info(std::uint32_t conn);
@@ -7489,6 +7556,7 @@ void steam_networking_sockets_run_callbacks();
 std::vector<std::uint32_t> steam_networking_sockets_create_socket_pair(bool use_network_loopback);
 std::uint32_t steam_networking_sockets_create_listen_socket_p2p(std::int32_t local_virtual_port);
 std::uint32_t steam_networking_sockets_connect_p2p(std::uint64_t steam_id_remote, std::int32_t remote_virtual_port);
+std::optional<gm_structs::SteamNetworkingIdentity> steam_networking_sockets_get_identity();
 std::string steam_networking_sockets_get_listen_socket_address(std::uint32_t listen_socket);
 std::uint32_t steam_networking_sockets_create_poll_group();
 bool steam_networking_sockets_destroy_poll_group(std::uint32_t poll_group);
