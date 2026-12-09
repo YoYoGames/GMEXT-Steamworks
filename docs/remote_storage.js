@@ -493,7 +493,7 @@
  * This function downloads the UGC content referred to by the given handle to the given location.
  *
  * @param {Real} ugc_handle The handle of the UGC content to download.
- * @param {String} location The absolute file path to download the content to.
+ * @param {String} location The file path to download the content to. A relative path is in the game's save area; an absolute path is used as it is.
  * @param {Real} priority The download priority, where a lower value indicates a higher priority.
  * @param {Function} callback The function to call upon completion.
  *

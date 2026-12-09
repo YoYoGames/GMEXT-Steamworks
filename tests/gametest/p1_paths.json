@@ -1,0 +1,131 @@
+{
+ "version": 1,
+ "seed": 1,
+ "total_frames": 30,
+ "fps": 60,
+ "stop_on_error": false,
+ "chunks": [
+  {
+   "id": "absolute",
+   "src": "// Absolute paths are passed to Steam unchanged, for reading and for writing (#201)\nvar ok = __Steamworks_resolve_read_path(\"/tmp/p1/a.png\") == \"/tmp/p1/a.png\"\n    && __Steamworks_resolve_read_path(\"C:\\\\p1\\\\a.png\") == \"C:\\\\p1\\\\a.png\"\n    && __Steamworks_resolve_read_path(\"C:/p1/a.png\") == \"C:/p1/a.png\"\n    && __Steamworks_resolve_write_path(\"/tmp/p1/out.dat\") == \"/tmp/p1/out.dat\"\n    && __Steamworks_resolve_write_path(game_save_id + \"out.dat\") == game_save_id + \"out.dat\";\nreturn ok ? 1 : 0;"
+  },
+  {
+   "id": "save",
+   "src": "// A relative path to a file in the save area resolves to it\nvar f = file_text_open_write(\"p1_save.txt\");\nfile_text_write_string(f, \"p1\");\nfile_text_close(f);\nvar r = __Steamworks_resolve_read_path(\"p1_save.txt\");\nshow_debug_message(\"gametest: save file: \" + r);\nreturn r == game_save_id + \"p1_save.txt\" ? 1 : 0;"
+  },
+  {
+   "id": "save_dir",
+   "src": "// A folder in the save area (steam_ugc_set_item_content takes a folder)\ndirectory_create(\"p1_dir\");\nvar r = __Steamworks_resolve_read_path(\"p1_dir\");\nreturn r == game_save_id + \"p1_dir\" ? 1 : 0;"
+  },
+  {
+   "id": "bundle",
+   "src": "// An included file, not in the save area, resolves to the bundle\nvar r = __Steamworks_resolve_read_path(\"basic_items.json\");\nshow_debug_message(\"gametest: bundle file: \" + r);\nreturn r == working_directory + \"basic_items.json\" ? 1 : 0;"
+  },
+  {
+   "id": "bundle_dir",
+   "src": "var r = __Steamworks_resolve_read_path(\"steam_input\");\nreturn r == working_directory + \"steam_input\" ? 1 : 0;"
+  },
+  {
+   "id": "save_first",
+   "src": "// The save area comes before the bundle, as in 2.x\nvar f = file_text_open_write(\"basic_items.json\");\nfile_text_write_string(f, \"{}\");\nfile_text_close(f);\nvar r = __Steamworks_resolve_read_path(\"basic_items.json\");\nfile_delete(\"basic_items.json\");\nreturn r == game_save_id + \"basic_items.json\" ? 1 : 0;"
+  },
+  {
+   "id": "missing",
+   "src": "// A relative path found in neither is unchanged; non-strings and \"\" are unchanged\nreturn (__Steamworks_resolve_read_path(\"p1_missing.png\") == \"p1_missing.png\"\n     && __Steamworks_resolve_read_path(\"\") == \"\"\n     && is_undefined(__Steamworks_resolve_read_path(undefined))) ? 1 : 0;"
+  },
+  {
+   "id": "write",
+   "src": "// A relative destination goes in the save area, as in 2.x\nreturn __Steamworks_resolve_write_path(\"ugc/item.dat\") == game_save_id + \"ugc/item.dat\" ? 1 : 0;"
+  },
+  {
+   "id": "native",
+   "src": "// The runner's own lookup, which the resolvers try first: a GMRT with ExtensionFiles_SaveFileName and the others,\n// or the classic runner. Where there is none it returns \"\" and the GML lookup above is used. Where there is one, it\n// must agree with that GML lookup\nvar r = __Steamworks_resolve_path(\"p1_save.txt\", 0);\nvar b = __Steamworks_resolve_path(\"basic_items.json\", 0);\nvar w = __Steamworks_resolve_path(\"ugc/item.dat\", 1);\nvar m = __Steamworks_resolve_path(\"p1_missing.png\", 0);\nshow_debug_message(\"gametest: runner lookup: \" + (r == \"\" ? \"not available, the GML lookup is used\" : r));\nreturn ((r == \"\" && b == \"\" && w == \"\") || (r == game_save_id + \"p1_save.txt\" && b == working_directory + \"basic_items.json\" && w == game_save_id + \"ugc/item.dat\")) && m == \"\" ? 1 : 0;"
+  },
+  {
+   "id": "cleanup",
+   "src": "file_delete(\"p1_save.txt\");\ndirectory_destroy(\"p1_dir\");\nreturn 1;"
+  }
+ ],
+ "timeline": [
+  {
+   "frame": 10,
+   "assert": {
+    "id": "absolute",
+    "name": "absolute paths are unchanged, for reading and for writing",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 11,
+   "assert": {
+    "id": "save",
+    "name": "a relative path to a file in the save area resolves to it",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 12,
+   "assert": {
+    "id": "save_dir",
+    "name": "a relative path to a folder in the save area resolves to it",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 13,
+   "assert": {
+    "id": "bundle",
+    "name": "a relative path to an included file resolves to the bundle",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 14,
+   "assert": {
+    "id": "bundle_dir",
+    "name": "a relative path to an included folder resolves to the bundle",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 15,
+   "assert": {
+    "id": "save_first",
+    "name": "the save area is looked in before the bundle",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 16,
+   "assert": {
+    "id": "missing",
+    "name": "a path found in neither, \"\" and undefined are unchanged",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 17,
+   "assert": {
+    "id": "write",
+    "name": "a relative destination goes in the save area",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 18,
+   "assert": {
+    "id": "native",
+    "name": "the runner's lookup, where there is one, agrees with the GML lookup; a missing file isn't found",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 19,
+   "assert": {
+    "id": "cleanup",
+    "name": "files cleaned up",
+    "expect": 1
+   }
+  }
+ ]
+}

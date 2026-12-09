@@ -26,6 +26,15 @@ GMEXPORT double __EXT_NATIVE__Steamworks_queue_buffer(char* __arg_buffer, double
     return 1.0;
 }
 
+// Internal function the file_path resolvers call first: the full path the runner uses for a relative
+// path, to read it (mode 0) or write it (mode 1), or "" when the runner can't look it up
+GMEXPORT const char* __EXT_NATIVE__Steamworks_resolve_path(const char* path, double mode)
+{
+    static std::string __resolved;
+    __resolved = mode == 0 ? gm::files::ResolveReadPath(path) : gm::files::ResolveWritePath(path);
+    return __resolved.c_str();
+}
+
 GMEXPORT char* __EXT_NATIVE__steam_api_last_error()
 {
     static std::string __result;
@@ -1222,9 +1231,23 @@ GMEXPORT double __EXT_NATIVE__steam_apps_clear_callback_dlc_installed()
     return 0;
 }
 
-GMEXPORT double __EXT_NATIVE__steam_screenshots_add_screenshot_to_library(char* filename, char* thumbnail_filename, double width, double height)
+GMEXPORT double __EXT_NATIVE__steam_screenshots_add_screenshot_to_library(char* __arg_buffer, double __arg_buffer_length)
 {
-    auto&& __result = steam_screenshots_add_screenshot_to_library(filename, thumbnail_filename, static_cast<std::int32_t>(width), static_cast<std::int32_t>(height));
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: filename, type: String
+    std::string_view filename = gm::wire::codec::readValue<std::string_view>(__br);
+
+    // field: thumbnail_filename, type: String
+    std::string_view thumbnail_filename = gm::wire::codec::readValue<std::string_view>(__br);
+
+    // field: width, type: Int32
+    std::int32_t width = gm::wire::codec::readValue<std::int32_t>(__br);
+
+    // field: height, type: Int32
+    std::int32_t height = gm::wire::codec::readValue<std::int32_t>(__br);
+
+    auto&& __result = steam_screenshots_add_screenshot_to_library(filename, thumbnail_filename, width, height);
     return static_cast<double>(__result);
 }
 

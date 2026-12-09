@@ -9,8 +9,8 @@
  *
  * Note that the result is delivered through the callback set with ${function.steam_screenshots_set_callback_screenshot_ready}.
  *
- * @param {String} filename The absolute file path to the JPG, PNG, or TGA screenshot.
- * @param {String} thumbnail_filename The absolute file path to an optional thumbnail image. This must be 200px wide, as described by [k_ScreenshotThumbWidth](https://partner.steamgames.com/doc/api/ISteamScreenshots#k_ScreenshotThumbWidth) and the same aspect ratio. Pass an empty string `""` if there is no thumbnail, one will be created automatically.
+ * @param {String} filename The path to the JPG, PNG, or TGA screenshot. A relative path is looked for in the game's save area, then in its included files.
+ * @param {String} thumbnail_filename The path to an optional thumbnail image. A relative path is looked for in the game's save area, then in its included files. This must be 200px wide, as described by [k_ScreenshotThumbWidth](https://partner.steamgames.com/doc/api/ISteamScreenshots#k_ScreenshotThumbWidth) and the same aspect ratio. Pass an empty string `""` if there is no thumbnail, one will be created automatically.
  * @param {Real} width The width of the screenshot.
  * @param {Real} height The height of the screenshot.
  * @returns {Real} Screenshot handle, or `STEAM_SCREENSHOTS_INVALID_SCREENSHOT_HANDLE` if the file could not be saved (See: ${constant.macros})
@@ -26,8 +26,8 @@
  * Note that the result is delivered through the callback set with ${function.steam_screenshots_set_callback_screenshot_ready}.
  *
  * @param {Enum.SteamScreenshotsVrScreenshotType} type The type of VR screenshot that this is.
- * @param {String} filename The absolute file path to a 2D JPG, PNG, or TGA version of the screenshot for the library view.
- * @param {String} vr_filename The absolute file path to the VR screenshot, this should be the same type of screenshot specified in `type`.
+ * @param {String} filename The path to a 2D JPG, PNG, or TGA version of the screenshot for the library view. A relative path is looked for in the game's save area, then in its included files.
+ * @param {String} vr_filename The path to the VR screenshot, this should be the same type of screenshot specified in `type`. A relative path is looked for in the game's save area, then in its included files.
  * @returns {Real} Screenshot handle, or `STEAM_SCREENSHOTS_INVALID_SCREENSHOT_HANDLE` if the file could not be saved (See: ${constant.macros})
  * @function_end
  */
