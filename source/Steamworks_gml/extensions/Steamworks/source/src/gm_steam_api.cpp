@@ -272,7 +272,11 @@ bool steam_api_init(uint32_t own_app_id)
 
         // https://partner.steamgames.com/doc/sdk/api#initialization_and_shutdown
         if (SteamAPI_RestartAppIfNecessary(static_cast<AppId_t>(own_app_id))) {
-            TRACE("RestartAppIfNecessary check failed, the game is not allowed to continue");
+            // Say why the game closes: without this, a game run outside Steam just disappears
+            LOG_WARNING("Steamworks: this game wasn't started by Steam, so Steam is starting it again and this copy is "
+                        "closing. The extension's Debug option is \"Auto\", which skips this check only for a game run "
+                        "from the GameMaker IDE, on a runner that reports IDE runs. To run the game outside Steam while "
+                        "developing, set Debug to \"Enabled\", and set it back to \"Auto\" before you publish.");
             steam_set_last_error("Steam API: restart through Steam is required.");
             steam_set_initialized(false);
             std::exit(0); // match YoYo behavior as closely as possible
