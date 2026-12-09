@@ -1,2 +1,4 @@
 # Steamworks SDK (vendored locally, never committed)
-Steamworks_sdk/
+# No trailing slash, so a symlink to the SDK is ignored too; both spellings, for case-sensitive file systems
+/Steamworks_sdk
+/steamworks_sdk
