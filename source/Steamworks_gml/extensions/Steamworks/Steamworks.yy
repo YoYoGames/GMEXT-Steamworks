@@ -15,7 +15,7 @@
   "copyToTargets": 194,
   "description": "",
   "exportToGame": true,
-  "extensionVersion": "3.0.2",
+  "extensionVersion": "3.1.0",
   "files": [
     {
       "$GMExtensionFile": "v1",
