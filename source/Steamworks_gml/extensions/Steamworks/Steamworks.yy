@@ -11755,7 +11755,7 @@
       "$GMExtensionOption": "",
       "%Name": "debug",
       "defaultValue": "Auto",
-      "description": "Auto - automatically sets debug to false on export;\nEnabled - will always keep debug mode on (USE AT OWN RISK);",
+      "description": "Auto - runs from the IDE use your local build; an exported build that wasn't started by Steam is closed and Steam starts its own installed copy instead (the default);\nEnabled - the game always runs where you launched it, even outside Steam, and Steam never checks that the user owns it (USE AT OWN RISK);",
       "displayName": "Debug",
       "exportToINI": true,
       "extensionId": null,
