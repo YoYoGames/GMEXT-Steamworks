@@ -11755,7 +11755,7 @@
       "$GMExtensionOption": "",
       "%Name": "debug",
       "defaultValue": "Auto",
-      "description": "Auto - debug only when the game is run from the IDE: exported builds must be started by Steam, which checks the user owns the game (the default);\nEnabled - debug always, exported builds too, so Steam doesn't check ownership (USE AT OWN RISK);",
+      "description": "Auto - runs from the IDE use your local build; an exported build that wasn't started by Steam is closed and Steam starts its own installed copy instead (the default);\nEnabled - the game always runs where you launched it, even outside Steam, and Steam never checks that the user owns it (USE AT OWN RISK);",
       "displayName": "Debug",
       "exportToINI": true,
       "extensionId": null,
