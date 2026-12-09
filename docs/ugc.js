@@ -1364,6 +1364,8 @@
  * 
  * You can track the progress of an item update with ${function.steam_ugc_get_item_update_progress}.
  *
+ * [[Note: Steam only reads the folder set with ${function.steam_ugc_set_item_content} and the file set with ${function.steam_ugc_set_item_preview} when the update is submitted. If either can't be found, those functions still return `true`, and the callback's `result` is `SteamApiResult.Fail`. Write the item's files with relative names (GameMaker puts them in the save area) and pass the same relative names.]]
+ *
  * @param {Real} update_handle The item update handle, as returned by ${function.steam_ugc_start_item_update}.
  * @param {String} change_note A change note detailing what was altered in this item update; can be an empty string.
  * @param {Function} callback The function to call upon completion.

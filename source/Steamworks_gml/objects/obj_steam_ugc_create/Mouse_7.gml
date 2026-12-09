@@ -1,4 +1,3 @@
-
 steam_ugc_create_item(steam_utils_get_app_id(), SteamRemoteStorageWorkshopFileType.Community,function(data){
 	
 		show_debug_message(data)
@@ -20,24 +19,22 @@ steam_ugc_create_item(steam_utils_get_app_id(), SteamRemoteStorageWorkshopFileTy
 		ok = steam_ugc_set_item_tags(updateHandle, tagArray);
 		show_debug_message($"ok = {ok}")
 	
-	var work_path = string_replace_all(working_directory,"\\","/")
-	show_debug_message(work_path)
-	
-		var itemPath = work_path + "itemFolderContent/myItem.png"
+		// Write the item's files with relative names. GameMaker writes them to the game's save area
+		// (writing to working_directory isn't allowed, so a path starting with it would be sent there too).
+		var itemFolder = "itemFolderContent";
+		var itemPath = itemFolder + "/myItem.png";
 		var spr = sprite_duplicate(spr_gm_button);
 		sprite_save(spr, 0, itemPath);
 		sprite_delete(spr);
 		
-		show_debug_message(itemPath)
-		
-		var localFile = work_path + "itemFolderContent/item.txt";
-		var file = file_text_open_write(localFile);
+		var file = file_text_open_write(itemFolder + "/item.txt");
 		file_text_write_string(file,"YoYo-Item");
 		file_text_close(file);
-		
-		show_debug_message(localFile)
 	
-		ok = steam_ugc_set_item_content(updateHandle, work_path + "itemFolderContent");
+		// Pass the same relative names: the extension finds them in the save area (then in the included
+		// files) and gives Steam the full paths. Steam only reads the folder and the preview when the update
+		// is submitted, so if it can't find them, submit calls back with SteamApiResult.Fail.
+		ok = steam_ugc_set_item_content(updateHandle, itemFolder);
 		show_debug_message($"ok = {ok}")
 		ok = steam_ugc_set_item_preview(updateHandle, itemPath)
 		show_debug_message($"ok = {ok}")
