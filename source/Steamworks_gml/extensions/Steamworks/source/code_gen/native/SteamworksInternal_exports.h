@@ -9,6 +9,9 @@ GMEXPORT double __EXT_NATIVE__Steamworks_invocation_handler(char* __ret_buffer, 
 // Internal function used for queueing buffers to native code
 GMEXPORT double __EXT_NATIVE__Steamworks_queue_buffer(char* __arg_buffer, double __arg_buffer_length);
 
+// Internal function the file_path resolvers call first: the runner's lookup for a relative path
+GMEXPORT const char* __EXT_NATIVE__Steamworks_resolve_path(const char* path, double mode);
+
 GMEXPORT char* __EXT_NATIVE__steam_api_last_error();
 GMEXPORT double __EXT_NATIVE__steam_api_is_initialized();
 GMEXPORT double __EXT_NATIVE__steam_api_init(double own_app_id);

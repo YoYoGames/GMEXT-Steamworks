@@ -200,6 +200,53 @@ namespace gm::files {
 
     void AllowDirectory(const char* path, Access access) { gm::ExtUtils::AllowPath(path, true, access == Access::ReadWrite); }
 
+    namespace {
+        std::string LookUpName(gm::ExtUtils::FileNameFn lookup, const char* name)
+        {
+            if (lookup == nullptr || name == nullptr || *name == '\0')
+                return {};
+            // The name is the game's folder plus the file name, so this is enough on every platform
+            std::string buffer(std::strlen(name) + 4096, '\0');
+            if (!lookup(buffer.data(), static_cast<int>(buffer.size()), name))
+                return {};
+            buffer.resize(std::strlen(buffer.c_str()));
+            return buffer;
+        }
+    } // namespace
+
+    bool HasFileLookup()
+    {
+        return gm::ExtUtils::BundleFileExistsFn() && gm::ExtUtils::BundleFileNameFn() && gm::ExtUtils::SaveFileExistsFn()
+            && gm::ExtUtils::SaveFileNameFn();
+    }
+
+    bool BundleFileExists(const char* name)
+    {
+        auto fn = gm::ExtUtils::BundleFileExistsFn();
+        return fn != nullptr && name != nullptr && *name != '\0' && fn(name);
+    }
+
+    bool SaveFileExists(const char* name)
+    {
+        auto fn = gm::ExtUtils::SaveFileExistsFn();
+        return fn != nullptr && name != nullptr && *name != '\0' && fn(name);
+    }
+
+    std::string BundleFileName(const char* name) { return LookUpName(gm::ExtUtils::BundleFileNameFn(), name); }
+
+    std::string SaveFileName(const char* name) { return LookUpName(gm::ExtUtils::SaveFileNameFn(), name); }
+
+    std::string ResolveReadPath(const char* name)
+    {
+        if (SaveFileExists(name))
+            return SaveFileName(name);
+        if (BundleFileExists(name))
+            return BundleFileName(name);
+        return {};
+    }
+
+    std::string ResolveWritePath(const char* name) { return SaveFileName(name); }
+
 } // namespace gm::files
 
 // -------------------------------

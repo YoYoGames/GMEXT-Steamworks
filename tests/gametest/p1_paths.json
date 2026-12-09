@@ -38,6 +38,10 @@
    "src": "// A relative destination goes in the save area, as in 2.x\nreturn __Steamworks_resolve_write_path(\"ugc/item.dat\") == game_save_id + \"ugc/item.dat\" ? 1 : 0;"
   },
   {
+   "id": "native",
+   "src": "// The runner's own lookup, which the resolvers try first: a GMRT with ExtensionFiles_SaveFileName and the others,\n// or the classic runner. Where there is none it returns \"\" and the GML lookup above is used. Where there is one, it\n// must agree with that GML lookup\nvar r = __Steamworks_resolve_path(\"p1_save.txt\", 0);\nvar b = __Steamworks_resolve_path(\"basic_items.json\", 0);\nvar w = __Steamworks_resolve_path(\"ugc/item.dat\", 1);\nvar m = __Steamworks_resolve_path(\"p1_missing.png\", 0);\nshow_debug_message(\"gametest: runner lookup: \" + (r == \"\" ? \"not available, the GML lookup is used\" : r));\nreturn ((r == \"\" && b == \"\" && w == \"\") || (r == game_save_id + \"p1_save.txt\" && b == working_directory + \"basic_items.json\" && w == game_save_id + \"ugc/item.dat\")) && m == \"\" ? 1 : 0;"
+  },
+  {
    "id": "cleanup",
    "src": "file_delete(\"p1_save.txt\");\ndirectory_destroy(\"p1_dir\");\nreturn 1;"
   }
@@ -109,6 +113,14 @@
   },
   {
    "frame": 18,
+   "assert": {
+    "id": "native",
+    "name": "the runner's lookup, where there is one, agrees with the GML lookup; a missing file isn't found",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 19,
    "assert": {
     "id": "cleanup",
     "name": "files cleaned up",

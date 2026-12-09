@@ -11481,6 +11481,24 @@
           "resourceType": "GMExtensionFunction",
           "resourceVersion": "2.0",
           "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__Steamworks_resolve_path",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {String} _path\r\n@param {Real} _mode\r\n@returns {String}",
+          "externalName": "__EXT_NATIVE__Steamworks_resolve_path",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__Steamworks_resolve_path",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 1
         }
       ],
       "init": "",

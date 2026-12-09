@@ -2,6 +2,10 @@ struct GMRTRunnerInterface
 {
     const char* (*ExtOptGetString)(const char* _ext, const char* _opt);
     void (*AllowPath)(const char* _path, bool _isDirectory, bool _allowWrite);
+    bool (*BundleFileExists)(const char* _pszFileName);
+    bool (*BundleFileName)(char* _name, int _size, const char* _pszFileName);
+    bool (*SaveFileExists)(const char* _pszFileName);
+    bool (*SaveFileName)(char* _name, int _size, const char* _pszFileName);
 };
 void Init_Steamworks()
 {
@@ -11,6 +15,17 @@ void Init_Steamworks()
     ri.AllowPath = &ExtensionFiles_AllowPath;
     #else
     ri.AllowPath = nullptr;
+    #endif
+    #if defined(GMRT_HAS_EXTENSION_FILES_LOOKUP)
+    ri.BundleFileExists = &ExtensionFiles_BundleFileExists;
+    ri.BundleFileName = &ExtensionFiles_BundleFileName;
+    ri.SaveFileExists = &ExtensionFiles_SaveFileExists;
+    ri.SaveFileName = &ExtensionFiles_SaveFileName;
+    #else
+    ri.BundleFileExists = nullptr;
+    ri.BundleFileName = nullptr;
+    ri.SaveFileExists = nullptr;
+    ri.SaveFileName = nullptr;
     #endif
 
     using FunctionPointer = void (*)(GMRTRunnerInterface*, size_t);

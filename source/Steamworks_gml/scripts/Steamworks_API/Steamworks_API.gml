@@ -27275,6 +27275,9 @@ function __Steamworks_path_is_absolute(_path)
 function __Steamworks_resolve_read_path(_path)
 {
     if (!is_string(_path) || _path == "" || __Steamworks_path_is_absolute(_path)) return _path;
+    // The runner's own lookup, where it gives extensions one; it finds files, not folders
+    var _native = __Steamworks_resolve_path(_path, 0);
+    if (_native != "") return _native;
     var _save = game_save_id + _path;
     if (file_exists(_save) || directory_exists(_save)) return _save;
     var _bundle = working_directory + _path;
@@ -27286,6 +27289,8 @@ function __Steamworks_resolve_read_path(_path)
 function __Steamworks_resolve_write_path(_path)
 {
     if (!is_string(_path) || _path == "" || __Steamworks_path_is_absolute(_path)) return _path;
+    var _native = __Steamworks_resolve_path(_path, 1);
+    if (_native != "") return _native;
     return game_save_id + _path;
 }
 /// @ignore

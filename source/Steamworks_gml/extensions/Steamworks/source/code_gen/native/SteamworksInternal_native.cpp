@@ -26,6 +26,15 @@ GMEXPORT double __EXT_NATIVE__Steamworks_queue_buffer(char* __arg_buffer, double
     return 1.0;
 }
 
+// Internal function the file_path resolvers call first: the full path the runner uses for a relative
+// path, to read it (mode 0) or write it (mode 1), or "" when the runner can't look it up
+GMEXPORT const char* __EXT_NATIVE__Steamworks_resolve_path(const char* path, double mode)
+{
+    static std::string __resolved;
+    __resolved = mode == 0 ? gm::files::ResolveReadPath(path) : gm::files::ResolveWritePath(path);
+    return __resolved.c_str();
+}
+
 GMEXPORT char* __EXT_NATIVE__steam_api_last_error()
 {
     static std::string __result;
