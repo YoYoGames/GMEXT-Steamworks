@@ -103,8 +103,8 @@ static void steam_api_try_remove_appid_file(const std::filesystem::path& path)
 }
 
 // Debug on "Enabled" always; on "Auto", only when the game was started from the IDE, so an IDE run can use Steam
-// without being relaunched through it while an exported build still is. GMRT doesn't tell extensions about IDE runs
-// yet, so there "Auto" behaves like an exported build.
+// without being relaunched through it while an exported build still is. A GMRT without Runner_IsRunningFromIDE
+// doesn't tell extensions about IDE runs, so there "Auto" behaves like an exported build.
 static bool steam_api_get_debug_mode()
 {
     const std::string debug_opt =

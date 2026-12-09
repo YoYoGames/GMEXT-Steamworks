@@ -20,7 +20,7 @@ To use the Steamworks extension, follow these steps:
 
    The **Steam SDK** build option must point at the folder you extracted in step 3, and the **Application ID** app option must hold your game's app ID from the [Steamworks dashboard](https://partner.steamgames.com/dashboard). Full details on every option: ${page.extension_options}.
 
-   [[Note: On the classic runner, `Auto` treats a game run from the IDE as a debug run, so it can use Steam without being relaunched through it. On GMRT, set **Debug** to `Enabled` while developing: with `Auto`, a game that was not launched through Steam is relaunched through it and the process started by the IDE exits at once. Set it back to `Auto` before publishing.]]
+   [[Note: `Auto` treats a game run from the IDE as a debug run, so it can use Steam without being relaunched through it. On GMRT this needs a version that tells extensions about IDE runs. With an older GMRT, set **Debug** to `Enabled` while developing: with `Auto`, a game that was not launched through Steam is relaunched through it and the process started by the IDE exits at once. Set it back to `Auto` before publishing.]]
 
 # Initialising
 

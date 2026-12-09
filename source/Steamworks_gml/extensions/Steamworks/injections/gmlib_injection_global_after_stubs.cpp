@@ -6,6 +6,7 @@ struct GMRTRunnerInterface
     bool (*BundleFileName)(char* _name, int _size, const char* _pszFileName);
     bool (*SaveFileExists)(const char* _pszFileName);
     bool (*SaveFileName)(char* _name, int _size, const char* _pszFileName);
+    bool (*IsRunningFromIDE)();
 };
 void Init_Steamworks()
 {
@@ -26,6 +27,11 @@ void Init_Steamworks()
     ri.BundleFileName = nullptr;
     ri.SaveFileExists = nullptr;
     ri.SaveFileName = nullptr;
+    #endif
+    #if defined(GMRT_HAS_EXTENSION_IDE_RUN)
+    ri.IsRunningFromIDE = &Runner_IsRunningFromIDE;
+    #else
+    ri.IsRunningFromIDE = nullptr;
     #endif
 
     using FunctionPointer = void (*)(GMRTRunnerInterface*, size_t);
