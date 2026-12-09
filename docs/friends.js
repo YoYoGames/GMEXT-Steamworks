@@ -1008,6 +1008,13 @@
  *
  * This function sets the callback function to use when the user tries to join a lobby from their friends list or from an invite.
  *
+ * Steam shows **Join Game** in the friends list for a friend who is in a lobby of your game that isn't private (see ${function.steam_matchmaking_create_lobby}). When the user clicks it, or accepts a lobby invite:
+ *
+ * * If your game is running, Steam calls this callback, and your game joins the lobby with ${function.steam_matchmaking_join_lobby}. Set the callback once, in a persistent object, so that it works in every room.
+ * * If your game isn't running, Steam starts it with `+connect_lobby <lobby ID>` on the command line instead, and this callback isn't called. Read it with `parameter_count()` and `parameter_string()` once ${function.steam_api_init} has succeeded.
+ *
+ * [[Note: Nothing happens when the user clicks **Join Game** unless your game handles both cases. The demo project's `obj_steam` shows how.]]
+ *
  * @param {Function} callback The function to use as the callback function.
  *
  * @event callback
@@ -1017,6 +1024,31 @@
  *
  * @member {Struct.SteamFriendsGameLobbyJoinRequested} result The details of the lobby join request.
  * @event_end
+ *
+ * @example
+ * ```gml
+ * // Create event of a persistent object, after steam_api_init has succeeded
+ * steam_friends_set_callback_game_lobby_join_requested(function(_data)
+ * {
+ *     steam_matchmaking_join_lobby(_data.steam_id_lobby, function(_result)
+ *     {
+ *         if (_result.result == SteamApiResult.Ok) room_goto(rm_lobby);
+ *     });
+ * });
+ *
+ * // Started by Steam to join a lobby
+ * for (var i = 1; i < parameter_count() - 1; i++)
+ * {
+ *     if (parameter_string(i) == "+connect_lobby")
+ *     {
+ *         steam_matchmaking_join_lobby(int64(parameter_string(i + 1)), function(_result)
+ *         {
+ *             if (_result.result == SteamApiResult.Ok) room_goto(rm_lobby);
+ *         });
+ *     }
+ * }
+ * ```
+ * The above code joins the lobby when the user clicks **Join Game** on a friend, whether or not the game is already running.
  * @function_end
  */
 
