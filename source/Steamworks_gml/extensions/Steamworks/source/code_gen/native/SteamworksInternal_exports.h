@@ -35,6 +35,7 @@ GMEXPORT double __EXT_NATIVE__steam_friends_get_clan_activity_counts(char* __arg
 GMEXPORT double __EXT_NATIVE__steam_friends_get_clan_chat_member_count(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_friends_get_clan_chat_message(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_friends_get_clan_count();
+GMEXPORT double __EXT_NATIVE__steam_friends_get_clan_by_index(double index, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT char* __EXT_NATIVE__steam_friends_get_clan_name(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_friends_get_clan_officer_by_index(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_friends_get_clan_officer_count(char* __arg_buffer, double __arg_buffer_length);
@@ -117,6 +118,7 @@ GMEXPORT char* __EXT_NATIVE__steam_apps_get_current_game_language();
 GMEXPORT double __EXT_NATIVE__steam_apps_get_dlc_count();
 GMEXPORT double __EXT_NATIVE__steam_apps_get_dlc_download_progress(double app_id, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_apps_get_app_ownership_ticket_data(char* __arg_buffer, double __arg_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_apps_get_app_ownership_ticket(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_apps_get_earliest_purchase_unix_time(double app_id);
 GMEXPORT double __EXT_NATIVE__steam_apps_get_file_details(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_apps_get_installed_depots(double app_id, double max_depots, char* __ret_buffer, double __ret_buffer_length);
@@ -524,6 +526,8 @@ GMEXPORT double __EXT_NATIVE__steam_remote_storage_set_callback_published_file_u
 GMEXPORT double __EXT_NATIVE__steam_remote_storage_clear_callback_published_file_unsubscribed();
 GMEXPORT double __EXT_NATIVE__steam_remote_storage_set_callback_local_file_change(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_remote_storage_clear_callback_local_file_change();
+GMEXPORT double __EXT_NATIVE__steam_remote_storage_get_local_file_change_count();
+GMEXPORT double __EXT_NATIVE__steam_remote_storage_get_local_file_change(double index, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_remote_storage_is_cloud_enabled_for_account();
 GMEXPORT double __EXT_NATIVE__steam_remote_storage_is_cloud_enabled_for_app();
 GMEXPORT double __EXT_NATIVE__steam_remote_storage_set_cloud_enabled_for_app(double enabled);
@@ -588,6 +592,8 @@ GMEXPORT double __EXT_NATIVE__steam_matchmaking_get_lobby_chat_entry(char* __arg
 GMEXPORT double __EXT_NATIVE__steam_matchmaking_add_request_lobby_list_filter_slots_available(double slots_available);
 GMEXPORT double __EXT_NATIVE__steam_matchmaking_request_lobby_data(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_matchmaking_set_lobby_joinable(char* __arg_buffer, double __arg_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_matchmaking_set_lobby_member_limit(char* __arg_buffer, double __arg_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_matchmaking_get_lobby_member_limit(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_matchmaking_set_lobby_type(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_matchmaking_invite_user_to_lobby(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_matchmaking_set_lobby_game_server(char* __arg_buffer, double __arg_buffer_length);

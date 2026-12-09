@@ -40,6 +40,18 @@ function gametest_event_count(_name)
 	return global.gametest_event_counts[$ _name] ?? 0;
 }
 
+/// For a callback that takes no arguments, as games written for a callback with no payload do:
+/// gametest_noarg_counter("name") counts each call in the same counts as gametest_event_counter.
+function gametest_noarg_counter(_name)
+{
+	return method({ name: _name }, function()
+	{
+		if (!variable_global_exists("gametest_event_counts"))
+			global.gametest_event_counts = {};
+		global.gametest_event_counts[$ name] = (global.gametest_event_counts[$ name] ?? 0) + 1;
+	});
+}
+
 /// For callbacks whose payload a spec inspects: gametest_payload_recorder("name") keeps the last payload in
 /// global.gametest_payloads[$ name], which gametest_payload("name") reads (undefined until the first call).
 function gametest_payload_recorder(_name)

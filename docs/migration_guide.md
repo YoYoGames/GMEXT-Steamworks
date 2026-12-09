@@ -9,7 +9,7 @@ Version 3 of the extension is a rewrite. The functions are named after the Steam
 - the 2.x constants and where they went;
 - a table for every 2.x function, giving its 3.x replacement or saying it was removed or is coming back.
 
-[[Note: The tables cover all 346 functions of 2.2.3. 2 of them have no 3.x version yet and are marked **Returning in 3.1.0** or **Returning in 3.2.0**. If your game needs one of them, stay on 2.2.x until that release.]]
+[[Note: The tables cover all 346 functions of 2.2.3. Each one has a 3.x version or is marked as removed.]]
 
 If you're porting from 2.2.2 or earlier: 2.2.3 removed 13 `steam_net_sockets_*` functions for dedicated servers, fake IPs and relay tickets, which never worked. They aren't in 3.x either, and the tables don't list them. Dedicated servers aren't supported.
 
@@ -357,7 +357,7 @@ The above code finds the leaderboard once and keeps its handle, which the other 
 | `steam_input_controller_haptic_type_*` | None: no function in the Steamworks SDK 1.65 takes a haptic type |
 | `steam_input_steam_controller_pad_*` | `SteamInputControllerPad` (from 3.1.0) |
 | `steam_input_action_event_*` | `SteamInputActionEventType` (from 3.1.0) |
-| `steam_local_file_change_*`, `steam_local_file_path_type_*` | **Returning in 3.1.0** with the functions that use them |
+| `steam_local_file_change_*`, `steam_local_file_path_type_*` | `SteamRemoteStorageLocalFileChangeType`, `SteamRemoteStorageFilePathType` (from 3.1.0) |
 | `steam_net_connection_state_*` | `SteamNetworkingConnectionState` |
 | `steam_net_connection_end_*` | `SteamNetworkingConnectionEnd` |
 | `steam_net_send_flag_*` | `SteamNetworkingSendFlags` |
@@ -507,8 +507,8 @@ Every function of 2.2.3, grouped as in the 2.x documentation. Where a 3.x functi
 | `steam_file_exists` | ${function.steam_remote_storage_file_exists} |  |
 | `steam_file_size` | ${function.steam_remote_storage_get_file_size} |  |
 | `steam_file_share` | ${function.steam_remote_storage_file_share} | Asynchronous: the UGC handle arrives in the callback |
-| `steam_get_local_file_change_count` | - | **Returning in 3.1.0** (${function.steam_remote_storage_set_callback_local_file_change} says when files change) |
-| `steam_get_local_file_change` | - | **Returning in 3.1.0** |
+| `steam_get_local_file_change_count` | ${function.steam_remote_storage_get_local_file_change_count} (from 3.1.0) | The ${function.steam_remote_storage_set_callback_local_file_change} callback also receives the changes as an array |
+| `steam_get_local_file_change` | ${function.steam_remote_storage_get_local_file_change} (from 3.1.0) | Returns a struct with `file`, `change_type` and `path_type` |
 | `steam_file_get_list` | ${function.steam_remote_storage_get_file_count} + ${function.steam_remote_storage_get_file_name_and_size} | Loop over the files |
 | `steam_file_read_buffer` | ${function.steam_remote_storage_file_read} |  |
 | `steam_file_write_buffer` | ${function.steam_remote_storage_file_write} |  |

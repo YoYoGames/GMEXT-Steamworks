@@ -267,6 +267,16 @@ GMEXPORT double __EXT_NATIVE__steam_friends_get_clan_count()
     return static_cast<double>(__result);
 }
 
+GMEXPORT double __EXT_NATIVE__steam_friends_get_clan_by_index(double index, char* __ret_buffer, double __ret_buffer_length)
+{
+    auto&& __result = steam_friends_get_clan_by_index(static_cast<std::int32_t>(index));
+    gm::byteio::BufferWriter __bw{__ret_buffer, static_cast<size_t>(__ret_buffer_length)};
+
+    // return: __result, type: UInt64
+    gm::wire::codec::writeValue(__bw, __result);
+    return 0;
+}
+
 GMEXPORT char* __EXT_NATIVE__steam_friends_get_clan_name(char* __arg_buffer, double __arg_buffer_length)
 {
     gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
@@ -1118,6 +1128,25 @@ GMEXPORT double __EXT_NATIVE__steam_apps_get_app_ownership_ticket_data(char* __a
 
     auto&& __result = steam_apps_get_app_ownership_ticket_data(app_id, ticket_buffer);
     return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_apps_get_app_ownership_ticket(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: app_id, type: UInt32
+    std::uint32_t app_id = gm::wire::codec::readValue<std::uint32_t>(__br);
+
+    // field: ticket_buffer, type: Buffer
+    gm::wire::GMBuffer ticket_buffer = __buffer_queue.front();
+    __buffer_queue.pop();
+
+    auto&& __result = steam_apps_get_app_ownership_ticket(app_id, ticket_buffer);
+    gm::byteio::BufferWriter __bw{__ret_buffer, static_cast<size_t>(__ret_buffer_length)};
+
+    // return: __result, type: optional<struct SteamAppsOwnershipTicket>
+    gm::wire::codec::writeValue(__bw, __result);
+    return 0;
 }
 
 GMEXPORT double __EXT_NATIVE__steam_apps_get_earliest_purchase_unix_time(double app_id)
@@ -6001,6 +6030,22 @@ GMEXPORT double __EXT_NATIVE__steam_remote_storage_clear_callback_local_file_cha
     return 0;
 }
 
+GMEXPORT double __EXT_NATIVE__steam_remote_storage_get_local_file_change_count()
+{
+    auto&& __result = steam_remote_storage_get_local_file_change_count();
+    return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_remote_storage_get_local_file_change(double index, char* __ret_buffer, double __ret_buffer_length)
+{
+    auto&& __result = steam_remote_storage_get_local_file_change(static_cast<std::int32_t>(index));
+    gm::byteio::BufferWriter __bw{__ret_buffer, static_cast<size_t>(__ret_buffer_length)};
+
+    // return: __result, type: optional<struct SteamRemoteStorageLocalFileChange>
+    gm::wire::codec::writeValue(__bw, __result);
+    return 0;
+}
+
 GMEXPORT double __EXT_NATIVE__steam_remote_storage_is_cloud_enabled_for_account()
 {
     auto&& __result = steam_remote_storage_is_cloud_enabled_for_account();
@@ -6769,6 +6814,31 @@ GMEXPORT double __EXT_NATIVE__steam_matchmaking_set_lobby_joinable(char* __arg_b
     bool joinable = gm::wire::codec::readValue<bool>(__br);
 
     auto&& __result = steam_matchmaking_set_lobby_joinable(steam_id_lobby, joinable);
+    return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_matchmaking_set_lobby_member_limit(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: steam_id_lobby, type: UInt64
+    std::uint64_t steam_id_lobby = gm::wire::codec::readValue<std::uint64_t>(__br);
+
+    // field: max_members, type: Int32
+    std::int32_t max_members = gm::wire::codec::readValue<std::int32_t>(__br);
+
+    auto&& __result = steam_matchmaking_set_lobby_member_limit(steam_id_lobby, max_members);
+    return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_matchmaking_get_lobby_member_limit(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: steam_id_lobby, type: UInt64
+    std::uint64_t steam_id_lobby = gm::wire::codec::readValue<std::uint64_t>(__br);
+
+    auto&& __result = steam_matchmaking_get_lobby_member_limit(steam_id_lobby);
     return static_cast<double>(__result);
 }
 

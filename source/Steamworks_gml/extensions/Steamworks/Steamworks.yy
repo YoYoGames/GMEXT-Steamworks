@@ -420,6 +420,25 @@
         },
         {
           "$GMExtensionFunction": "",
+          "%Name": "__steam_friends_get_clan_by_index",
+          "argCount": 3,
+          "args": [
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Real} index\n@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_friends_get_clan_by_index",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_friends_get_clan_by_index",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
           "%Name": "__steam_friends_get_clan_name",
           "argCount": 2,
           "args": [
@@ -1851,6 +1870,26 @@
           "hidden": true,
           "kind": 4,
           "name": "__steam_apps_get_app_ownership_ticket_data",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_apps_get_app_ownership_ticket",
+          "argCount": 4,
+          "args": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_apps_get_app_ownership_ticket",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_apps_get_app_ownership_ticket",
           "resourceType": "GMExtensionFunction",
           "resourceVersion": "2.0",
           "returnType": 2
@@ -9045,6 +9084,40 @@
         },
         {
           "$GMExtensionFunction": "",
+          "%Name": "steam_remote_storage_get_local_file_change_count",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_storage_get_local_file_change_count",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_storage_get_local_file_change_count",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_remote_storage_get_local_file_change",
+          "argCount": 3,
+          "args": [
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Real} index\n@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_storage_get_local_file_change",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_remote_storage_get_local_file_change",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
           "%Name": "steam_remote_storage_is_cloud_enabled_for_account",
           "argCount": 0,
           "args": [],
@@ -10172,6 +10245,42 @@
           "hidden": true,
           "kind": 4,
           "name": "__steam_matchmaking_set_lobby_joinable",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_matchmaking_set_lobby_member_limit",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_matchmaking_set_lobby_member_limit",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_matchmaking_set_lobby_member_limit",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_matchmaking_get_lobby_member_limit",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_matchmaking_get_lobby_member_limit",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_matchmaking_get_lobby_member_limit",
           "resourceType": "GMExtensionFunction",
           "resourceVersion": "2.0",
           "returnType": 2

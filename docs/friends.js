@@ -232,6 +232,27 @@
  */
 
 /**
+ * @function steam_friends_get_clan_by_index
+ * @description > **Steamworks Function**: [ISteamFriends::GetClanByIndex](https://partner.steamgames.com/doc/api/ISteamFriends#GetClanByIndex)
+ *
+ * This function gets the Steam ID of one of the Steam groups the current user is a member of, by its index from 0 to ${function.steam_friends_get_clan_count} - 1. An index out of range returns 0, and ${function.steam_api_last_error} says so.
+ *
+ * @param {Real} index The index of the group.
+ * @returns {Real} The group's Steam ID
+ *
+ * @example
+ * ```gml
+ * for (var i = 0; i < steam_friends_get_clan_count(); i++)
+ * {
+ *     var _clan = steam_friends_get_clan_by_index(i);
+ *     show_debug_message(steam_friends_get_clan_name(_clan));
+ * }
+ * ```
+ * The above code prints the name of every group the user is in.
+ * @function_end
+ */
+
+/**
  * @function steam_friends_get_clan_name
  * @description > **Steamworks Function**: [ISteamFriends::GetClanName](https://partner.steamgames.com/doc/api/ISteamFriends#GetClanName)
  *

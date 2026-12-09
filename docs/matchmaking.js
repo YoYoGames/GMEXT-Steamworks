@@ -533,6 +533,29 @@
  */
 
 /**
+ * @function steam_matchmaking_set_lobby_member_limit
+ * @description > **Steamworks Function**: [ISteamMatchmaking::SetLobbyMemberLimit](https://partner.steamgames.com/doc/api/ISteamMatchmaking#SetLobbyMemberLimit)
+ *
+ * This function sets the maximum number of players that can join a lobby. Only the lobby's owner can set it.
+ *
+ * @param {Real} steam_id_lobby The Steam ID of the lobby.
+ * @param {Real} max_members The maximum number of players.
+ * @returns {Bool} `false` if the local user isn't the lobby's owner, or the lobby isn't valid
+ * @function_end
+ */
+
+/**
+ * @function steam_matchmaking_get_lobby_member_limit
+ * @description > **Steamworks Function**: [ISteamMatchmaking::GetLobbyMemberLimit](https://partner.steamgames.com/doc/api/ISteamMatchmaking#GetLobbyMemberLimit)
+ *
+ * This function gets the maximum number of players that can join a lobby, as set when it was created or with ${function.steam_matchmaking_set_lobby_member_limit}.
+ *
+ * @param {Real} steam_id_lobby The Steam ID of the lobby.
+ * @returns {Real} The limit, or 0 if there's no limit or the lobby's data isn't known
+ * @function_end
+ */
+
+/**
  * @function steam_matchmaking_set_lobby_type
  * @description > **Steamworks Function**: [ISteamMatchmaking::SetLobbyType](https://partner.steamgames.com/doc/api/ISteamMatchmaking#SetLobbyType)
  * 
@@ -820,6 +843,7 @@
  * @member FriendsOnly Joinable by friends and invitees, but does not show up in the lobby list.
  * @member Public Returned by search and visible to friends.
  * @member Invisible Returned by search, but not visible to other friends. This is useful if you want a user in two lobbies, for example matching groups together. A user can be in only one regular lobby, and up to two invisible lobbies.
+ * @member PrivateUnique Private, unique, and not deleted when empty. Only one of these can exist for each unique set of lobby data keys.
  * @enum_end 
  */
 
