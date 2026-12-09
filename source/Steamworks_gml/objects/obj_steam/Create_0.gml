@@ -12,12 +12,14 @@ show_debug_message(steam_api_init(steam_app_id))
 
 steam_api_restart_app_if_necessary(steam_app_id)
 
-// Joins a lobby and opens the lobby room, as the lobby list does
+// Joins a lobby and opens the lobby room, as the lobby list does. A lobby the player is already in is left by the
+// lobby room when it ends (it leaves the lobby it was showing), so a failed join changes nothing
 join_lobby = function(_lobby_id)
 {
 	show_debug_message($"Joining lobby {_lobby_id}");
-	if (variable_global_exists("lobby_id") && global.lobby_id != _lobby_id)
-		steam_matchmaking_leave_lobby(global.lobby_id);
+	// Already showing it: restarting the room would leave it
+	if (room == rm_steam_networking_lobby && global.lobby_id == _lobby_id)
+		return;
 	steam_matchmaking_join_lobby(_lobby_id, function(data)
 	{
 		if (data.result != SteamApiResult.Ok)
@@ -28,7 +30,7 @@ join_lobby = function(_lobby_id)
 			return;
 		}
 		global.lobby_id = data.lobby_id;
-		room_goto(rm_steam_networking_lobby);
+		room_goto(rm_steam_networking_lobby); // restarts the room if the player is already in it
 	});
 }
 

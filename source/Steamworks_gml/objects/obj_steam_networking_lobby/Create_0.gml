@@ -1,4 +1,6 @@
-
+// The lobby this room is showing. Room end leaves this one, not whatever global.lobby_id is by then: a join
+// request (obj_steam) can set global.lobby_id to a new lobby and restart this room
+my_lobby_id = global.lobby_id;
 
 steam_matchmaking_set_callback_lobby_data_update(function(data){show_debug_message($"data_update: {data}")})
 
