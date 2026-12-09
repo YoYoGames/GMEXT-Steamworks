@@ -14450,6 +14450,8 @@ function steam_friends_activate_game_overlay_to_web_page(_url, _mode)
     var __available__ = __Steamworks_is_available();
     if (!__available__) return;
 
+    if (is_undefined(_mode)) _mode = SteamFriendsOverlayToWebpageMode.Default;
+
     var __args_buffer__ = __ext_core_get_args_buffer();
 
     // param: _url, type: String
@@ -14457,10 +14459,18 @@ function steam_friends_activate_game_overlay_to_web_page(_url, _mode)
     buffer_write(__args_buffer__, buffer_u32, string_byte_length(_url));
     buffer_write(__args_buffer__, buffer_string, _url);
 
-    // param: _mode, type: enum SteamFriendsOverlayToWebpageMode
+    // param: _mode, type: optional<enum SteamFriendsOverlayToWebpageMode>
+    if (is_undefined(_mode))
+    {
+        buffer_write(__args_buffer__, buffer_bool, false);
+    }
+    else
+    {
+        buffer_write(__args_buffer__, buffer_bool, true);
 
-    if (!is_numeric(_mode)) show_error($"{_GMFUNCTION_} :: _mode expected number", true);
-    buffer_write(__args_buffer__, buffer_u64, _mode);
+        if (!is_numeric(_mode)) show_error($"{_GMFUNCTION_} :: _mode expected number", true);
+        buffer_write(__args_buffer__, buffer_u64, _mode);
+    }
 
     var __return_value__ = __steam_friends_activate_game_overlay_to_web_page(buffer_get_address(__args_buffer__), buffer_tell(__args_buffer__));
 

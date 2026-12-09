@@ -453,7 +453,7 @@ function steam_friends_activate_game_overlay_to_store(app_id: uint32, [type_hint
 function steam_friends_activate_game_overlay_to_user(dialog: string, [type_hint=uint64] steam_id: gmval): unit;
 
 [global, bind = typed_gml]
-function steam_friends_activate_game_overlay_to_web_page(url: string, [type_hint=`SteamFriendsOverlayToWebpageMode`] mode: gmval): unit;
+function steam_friends_activate_game_overlay_to_web_page(url: string, [type_hint=`SteamFriendsOverlayToWebpageMode?`, gml_default=`SteamFriendsOverlayToWebpageMode.Default`] mode: gmval): unit;
 
 [global, bind = typed_gml]
 function steam_friends_clear_rich_presence(): unit;

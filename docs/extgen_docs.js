@@ -68,7 +68,7 @@
 /**
  * @function_partial steam_friends_activate_game_overlay_to_web_page
  * @param {String} url
- * @param {Enum.SteamFriendsOverlayToWebpageMode} mode
+ * @param {Enum.SteamFriendsOverlayToWebpageMode} [mode]
  * @function_end
  */
 

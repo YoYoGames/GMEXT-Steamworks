@@ -7183,7 +7183,7 @@ void steam_friends_activate_game_overlay(std::string_view dialog);
 void steam_friends_activate_game_overlay_invite_dialog(std::uint64_t steam_id_lobby);
 void steam_friends_activate_game_overlay_to_store(std::uint32_t app_id, gm_enums::SteamFriendsOverlayToStoreFlag flag);
 void steam_friends_activate_game_overlay_to_user(std::string_view dialog, std::uint64_t steam_id);
-void steam_friends_activate_game_overlay_to_web_page(std::string_view url, gm_enums::SteamFriendsOverlayToWebpageMode mode);
+void steam_friends_activate_game_overlay_to_web_page(std::string_view url, std::optional<gm_enums::SteamFriendsOverlayToWebpageMode> mode);
 void steam_friends_clear_rich_presence();
 bool steam_friends_close_clan_chat_window_in_steam(std::uint64_t steam_id_clan_chat);
 bool steam_friends_download_clan_activity_counts(const std::vector<std::uint64_t>& steam_id_clans, const gm::wire::GMFunction& callback);
