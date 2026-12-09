@@ -222,6 +222,10 @@ namespace gm::details {
         bool (*BundleFileName)(char* _name, int _size, const char* _pszFileName);
         bool (*SaveFileExists)(const char* _pszFileName);
         bool (*SaveFileName)(char* _name, int _size, const char* _pszFileName);
+        // GMRT's Runner_IsRunningFromIDE: true when the IDE started the game (its Run or Debug),
+        // as the classic runner's IsRunningFromIDE. Null when the GMRT the game is built with
+        // doesn't have it. Before ExtGetVersion, like the lookups.
+        bool (*IsRunningFromIDE)();
 #if defined(TARGET_APPLE_MOBILE)
         // Only the Apple-mobile objc initializer currently wires this up.
         const char* (*ExtGetVersion)(const char* _ext);
@@ -342,7 +346,8 @@ namespace gm {
 #endif
 
         // Whether the game was started from the IDE (a Run or Debug from GameMaker), as opposed to an exported build.
-        // The classic runner reports this; GMRT doesn't pass it to extensions yet, so there it is always false.
+        // The classic runner reports this, and so does a GMRT with Runner_IsRunningFromIDE (desktop runs); otherwise
+        // it is always false.
         static bool IsRunningFromIDE()
         {
             return s_isRunningFromIDE ? s_isRunningFromIDE() : false;
@@ -384,6 +389,8 @@ namespace gm {
                 s_saveFileExists = runner.SaveFileExists;
             if (runner.SaveFileName)
                 s_saveFileName = runner.SaveFileName;
+            if (runner.IsRunningFromIDE)
+                s_isRunningFromIDE = runner.IsRunningFromIDE;
 #if defined(TARGET_APPLE_MOBILE)
             if (runner.ExtGetVersion)
                 s_getExtensionVersion = runner.ExtGetVersion;
