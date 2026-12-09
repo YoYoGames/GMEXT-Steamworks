@@ -57,6 +57,8 @@
  *
  * The extension performs this check itself as part of the automatic initialisation (unless the Debug extension option is enabled), so you do not normally need to call it.
  *
+ * [[Warning: This function doesn't look at the Debug extension option. Called from a game run from the IDE, or any other game not started by Steam, it makes Steam launch the app's installed copy, so the build you started isn't the one that runs. If Steam isn't running, it starts Steam to do so.]]
+ *
  * See [Initialization and Shutdown](https://partner.steamgames.com/doc/sdk/api#initialization_and_shutdown) for additional information.
  *
  * [[Note: This function is hidden from code completion, since the automatic initialisation covers the normal case.]]

@@ -10,7 +10,9 @@ var steam_app_id = extension_get_option_value("Steamworks","appID")
 
 show_debug_message(steam_api_init(steam_app_id))
 
-steam_api_restart_app_if_necessary(steam_app_id)
+// Don't call steam_api_restart_app_if_necessary here. The extension already makes that check when it initialises,
+// and skips it when the Debug option allows a run outside Steam (such as from the IDE). Calling it again ignores
+// Debug: Steam would relaunch the game as the app's installed copy, and start Steam if it wasn't running (#283)
 
 // Joins a lobby and opens the lobby room, as the lobby list does. A lobby the player is already in is left by the
 // lobby room when it ends (it leaves the lobby it was showing), so a failed join changes nothing
