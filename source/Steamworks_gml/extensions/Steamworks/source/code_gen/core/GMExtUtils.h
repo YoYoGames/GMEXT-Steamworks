@@ -433,7 +433,7 @@ namespace gm {
         inline static FileNameFn s_saveFileName = nullptr;
 
         inline static GetExtensionOptionFn s_getExtensionOption = nullptr;
-        // Classic runner only (YYRunnerInterface::isRunningFromIDE).
+        // YYRunnerInterface::IsRunningFromIDE, or GMRTRunnerInterface::IsRunningFromIDE on a GMRT that has it.
         inline static bool (*s_isRunningFromIDE)() = nullptr;
 #if defined(TARGET_APPLE_MOBILE)
         inline static GetExtensionVersionFn s_getExtensionVersion = nullptr;
