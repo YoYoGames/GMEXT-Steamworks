@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "seed": 1,
+ "total_frames": 90,
+ "fps": 60,
+ "stop_on_error": false,
+ "chunks": [
+  {
+   "id": "init",
+   "src": "if (!steam_api_is_initialized()) show_debug_message(\"gametest: Steam not initialised: \" + string(steam_api_last_error()));\nreturn steam_api_is_initialized() ? 1 : 0;"
+  },
+  {
+   "id": "no_mode",
+   "src": "// #275: mode is optional and defaults to SteamFriendsOverlayToWebpageMode.Default (before, the wrapper stopped the game)\nsteam_friends_activate_game_overlay_to_web_page(\"https://store.steampowered.com/app/480\");\nreturn 1;"
+  },
+  {
+   "id": "undefined_mode",
+   "src": "steam_friends_activate_game_overlay_to_web_page(\"https://store.steampowered.com/app/480\", undefined);\nreturn 1;"
+  },
+  {
+   "id": "modal",
+   "src": "steam_friends_activate_game_overlay_to_web_page(\"https://store.steampowered.com/app/480\", 1); // 1 = SteamFriendsOverlayToWebpageMode.Modal (a chunk can't see extension enums)\nreturn 1;"
+  }
+ ],
+ "timeline": [
+  {
+   "frame": 60,
+   "assert": {
+    "id": "init",
+    "name": "Steam is initialised (tier 3: needs a signed-in Steam client)",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 61,
+   "assert": {
+    "id": "no_mode",
+    "name": "steam_friends_activate_game_overlay_to_web_page with only a URL runs",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 62,
+   "assert": {
+    "id": "undefined_mode",
+    "name": "steam_friends_activate_game_overlay_to_web_page with mode undefined runs",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 63,
+   "assert": {
+    "id": "modal",
+    "name": "steam_friends_activate_game_overlay_to_web_page with SteamFriendsOverlayToWebpageMode.Modal runs",
+    "expect": 1
+   }
+  }
+ ]
+}

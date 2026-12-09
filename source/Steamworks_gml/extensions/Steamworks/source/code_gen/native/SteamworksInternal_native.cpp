@@ -130,8 +130,8 @@ GMEXPORT double __EXT_NATIVE__steam_friends_activate_game_overlay_to_web_page(ch
     // field: url, type: String
     std::string_view url = gm::wire::codec::readValue<std::string_view>(__br);
 
-    // field: mode, type: enum SteamFriendsOverlayToWebpageMode
-    gm_enums::SteamFriendsOverlayToWebpageMode mode = gm::wire::codec::readValue<gm_enums::SteamFriendsOverlayToWebpageMode>(__br);
+    // field: mode, type: optional<enum SteamFriendsOverlayToWebpageMode>
+    std::optional<gm_enums::SteamFriendsOverlayToWebpageMode> mode = gm::wire::codec::readOptional<gm_enums::SteamFriendsOverlayToWebpageMode>(__br);
 
     steam_friends_activate_game_overlay_to_web_page(url, mode);
     return 0;

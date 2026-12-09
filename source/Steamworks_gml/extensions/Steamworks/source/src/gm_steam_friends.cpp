@@ -128,7 +128,7 @@ void steam_friends_activate_game_overlay_to_user(std::string_view dialog, std::u
 }
 
 void steam_friends_activate_game_overlay_to_web_page(
-    std::string_view url, gm_enums::SteamFriendsOverlayToWebpageMode mode
+    std::string_view url, std::optional<gm_enums::SteamFriendsOverlayToWebpageMode> mode
 )
 {
     STEAM_GUARD();
@@ -137,7 +137,7 @@ void steam_friends_activate_game_overlay_to_web_page(
         return;
 
     std::string _url(url);
-    f->ActivateGameOverlayToWebPage(_url.c_str(), (EActivateGameOverlayToWebPageMode)(int)mode);
+    f->ActivateGameOverlayToWebPage(_url.c_str(), (EActivateGameOverlayToWebPageMode)(int)mode.value_or(gm_enums::SteamFriendsOverlayToWebpageMode::Default));
 }
 
 void steam_friends_clear_rich_presence()
