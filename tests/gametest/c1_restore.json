@@ -1,0 +1,120 @@
+{
+ "version": 1,
+ "seed": 1,
+ "total_frames": 420,
+ "fps": 60,
+ "pacing": "realtime",
+ "stop_on_error": false,
+ "chunks": [
+  {
+   "id": "init",
+   "src": "if (!steam_api_is_initialized()) show_debug_message(\"gametest: Steam not initialised: \" + string(steam_api_last_error()));\nreturn steam_api_is_initialized() ? 1 : 0;"
+  },
+  {
+   "id": "clans",
+   "src": "// The test account may be in no groups: check every index in range, and one past the end\nvar n = steam_friends_get_clan_count();\nvar ok = 1;\nfor (var i = 0; i < n; i++) {\n    var id = steam_friends_get_clan_by_index(i);\n    if (id == 0 || steam_friends_get_clan_name(id) == \"\") ok = 0;\n}\nvar past = steam_friends_get_clan_by_index(n);\nshow_debug_message(\"gametest: clans: \" + string(n) + \", past the end: \" + string(steam_api_last_error()));\nreturn (ok == 1 && past == 0 && string_pos(\"out of range\", steam_api_last_error()) > 0) ? 1 : 0;"
+  },
+  {
+   "id": "ticket",
+   "src": "// Steam only gives ownership tickets to apps allowed to read them, so the two functions must agree: the same\n// size, or both fail. A ticket's offsets must lie inside it\nvar b = buffer_create(4096, buffer_fixed, 1);\nvar size = steam_apps_get_app_ownership_ticket_data(480, b);\nvar t = steam_apps_get_app_ownership_ticket(480, b);\nshow_debug_message(\"gametest: ticket: \" + string(size) + \" \" + string(t) + \" \" + string(steam_api_last_error()));\nbuffer_delete(b);\nif (size == 0) return is_undefined(t) ? 1 : 0;\nreturn (is_struct(t) && t.size == size && t.app_id_offset + 4 <= size && t.account_id_offset + 4 <= size && t.signature_offset + t.signature_size <= size) ? 1 : 0;"
+  },
+  {
+   "id": "ticket_small",
+   "src": "// A buffer too small for any ticket\nvar b = buffer_create(1, buffer_fixed, 1);\nvar t = steam_apps_get_app_ownership_ticket(480, b);\nbuffer_delete(b);\nreturn is_undefined(t) ? 1 : 0;"
+  },
+  {
+   "id": "file_changes",
+   "src": "// No sync has changed files in this run, but the count and the range checks still work\nvar n = steam_remote_storage_get_local_file_change_count();\nvar ok = (n >= 0) ? 1 : 0;\nfor (var i = 0; i < n; i++) {\n    var c = steam_remote_storage_get_local_file_change(i);\n    if (!is_struct(c) || c.file == \"\") ok = 0;\n}\nvar bad = steam_remote_storage_get_local_file_change(-1);\nvar past = steam_remote_storage_get_local_file_change(n);\nreturn (ok == 1 && is_undefined(bad) && is_undefined(past) && string_pos(\"out of range\", steam_api_last_error()) > 0) ? 1 : 0;"
+  },
+  {
+   "id": "lobby",
+   "src": "// Extension enums aren't available in a chunk: 0 = SteamMatchmakingLobbyType.Private\nsteam_matchmaking_create_lobby(0, 4, gametest_payload_recorder(\"lobby\"));\nreturn 1;"
+  },
+  {
+   "id": "limit",
+   "src": "// Extension enums aren't available in a chunk: 1 = SteamApiResult.OK\nvar p = gametest_payload(\"lobby\");\nshow_debug_message(\"gametest: lobby: \" + string(p));\nif (!is_struct(p) || p.result != 1) return -1;\nglobal.c1_lobby = p.lobby_id;\nvar before = steam_matchmaking_get_lobby_member_limit(p.lobby_id);\nvar set = steam_matchmaking_set_lobby_member_limit(p.lobby_id, 3);\nvar after = steam_matchmaking_get_lobby_member_limit(p.lobby_id);\nshow_debug_message(\"gametest: member limit: \" + string([before, set, after]));\nreturn (before == 4 && set && after == 3) ? 1 : 0;"
+  },
+  {
+   "id": "limit_bad",
+   "src": "// A lobby that doesn't exist has no limit\nreturn steam_matchmaking_get_lobby_member_limit(12345) == 0 ? 1 : 0;"
+  },
+  {
+   "id": "cleanup",
+   "src": "if (variable_global_exists(\"c1_lobby\")) steam_matchmaking_leave_lobby(global.c1_lobby);\nreturn 1;"
+  }
+ ],
+ "timeline": [
+  {
+   "frame": 60,
+   "assert": {
+    "id": "init",
+    "name": "Steam is initialised (tier 3: needs a signed-in Steam client)",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 61,
+   "assert": {
+    "id": "clans",
+    "name": "each of the user's groups has an ID and a name, and an index past the end gives 0",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 62,
+   "assert": {
+    "id": "ticket",
+    "name": "get_app_ownership_ticket agrees with get_app_ownership_ticket_data, with offsets inside the ticket",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 63,
+   "assert": {
+    "id": "ticket_small",
+    "name": "a buffer too small for a ticket gives undefined",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 64,
+   "assert": {
+    "id": "file_changes",
+    "name": "the local file change count, and indexes out of range give undefined",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 65,
+   "assert": {
+    "id": "lobby",
+    "name": "a private lobby for 4 is requested",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 400,
+   "assert": {
+    "id": "limit",
+    "name": "the lobby's member limit is 4, and set to 3 it reads back as 3",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 401,
+   "assert": {
+    "id": "limit_bad",
+    "name": "a lobby that doesn't exist has limit 0",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 402,
+   "assert": {
+    "id": "cleanup",
+    "name": "lobby left",
+    "expect": 1
+   }
+  }
+ ]
+}

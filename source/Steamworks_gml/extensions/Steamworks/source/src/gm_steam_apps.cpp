@@ -552,18 +552,17 @@ void steam_apps_clear_callback_dlc_installed()
 
 #include "steam/isteamappticket.h"
 #include <mutex>
-std::uint32_t steam_apps_get_app_ownership_ticket_data(
-    std::uint32_t app_id,
-    gm::wire::GMBuffer ticket_buffer)
+// GetAppOwnershipTicketData into ticket_buffer; the ticket's size and its fields' offsets, or nullopt with the last error set
+static std::optional<gm_structs::SteamAppsOwnershipTicket> apps_ownership_ticket(const char* fn, std::uint32_t app_id,
+                                                                                 gm::wire::GMBuffer& ticket_buffer)
 {
-    STEAM_GUARD_RET(0);
 
     if (ticket_buffer.length() == 0)
-        return 0;
+        return std::nullopt;
 
     ISteamClient* client = SteamClient();
     if (!client)
-        return 0;
+        return std::nullopt;
 
     ISteamAppTicket* appTicket =
         (ISteamAppTicket*)client->GetISteamGenericInterface(
@@ -574,8 +573,8 @@ std::uint32_t steam_apps_get_app_ownership_ticket_data(
 
     if (!appTicket)
     {
-        steam_set_last_error("GetISteamGenericInterface returned NULL for ISteamAppTicket");
-        return 0;
+        steam_set_last_error(std::string(fn) + ": GetISteamGenericInterface returned NULL for ISteamAppTicket");
+        return std::nullopt;
     }
 
     // ISteamAppTicket exposes no size-query API and its header carries no documented max ticket size,
@@ -585,10 +584,11 @@ std::uint32_t steam_apps_get_app_ownership_ticket_data(
     // signed app-ownership ticket.
     std::uint8_t tmp[4096];
 
+    // Offsets into the ticket of the app ID and the account ID (each a uint32), and of the signature, with its size
     uint32 outAppId = 0;
-    uint32 outAccountId = 0;          // NOTE: accountID, not SteamID64
-    uint32 sigOffset = 0;             // offset into blob where signature starts
-    uint32 sigSize = 0;               // signature size in bytes
+    uint32 outAccountId = 0;
+    uint32 sigOffset = 0;
+    uint32 sigSize = 0;
 
     const uint32 written = appTicket->GetAppOwnershipTicketData(
         (uint32)app_id,
@@ -600,17 +600,39 @@ std::uint32_t steam_apps_get_app_ownership_ticket_data(
         &sigSize
     );
 
-    if (written == 0)
-        return 0;
+    if (written == 0) {
+        steam_set_last_error(std::string(fn) + ": GetAppOwnershipTicketData returned no ticket.");
+        return std::nullopt;
+    }
 
     if ((std::uint64_t)written > ticket_buffer.length()) {
-        steam_set_last_error("steam_apps_get_app_ownership_ticket_data: output buffer too small for ticket data.");
-        return 0;
+        steam_set_last_error(std::string(fn) + ": output buffer too small for ticket data.");
+        return std::nullopt;
     }
 
     auto w = ticket_buffer.getWriter();
     w.writeBytes((const char*)tmp, (int)written);
 
-    return (std::uint32_t)written;
+    gm_structs::SteamAppsOwnershipTicket out{};
+    out.size = (std::uint32_t)written;
+    out.app_id_offset = (std::uint32_t)outAppId;
+    out.account_id_offset = (std::uint32_t)outAccountId;
+    out.signature_offset = (std::uint32_t)sigOffset;
+    out.signature_size = (std::uint32_t)sigSize;
+    return out;
+}
+
+std::uint32_t steam_apps_get_app_ownership_ticket_data(std::uint32_t app_id, gm::wire::GMBuffer ticket_buffer)
+{
+    STEAM_GUARD_RET(0);
+    auto t = apps_ownership_ticket("steam_apps_get_app_ownership_ticket_data", app_id, ticket_buffer);
+    return t ? t->size : 0;
+}
+
+std::optional<gm_structs::SteamAppsOwnershipTicket> steam_apps_get_app_ownership_ticket(std::uint32_t app_id,
+                                                                                       gm::wire::GMBuffer ticket_buffer)
+{
+    STEAM_GUARD_RET(std::nullopt);
+    return apps_ownership_ticket("steam_apps_get_app_ownership_ticket", app_id, ticket_buffer);
 }
 

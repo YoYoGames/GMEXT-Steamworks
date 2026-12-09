@@ -1,0 +1,83 @@
+{
+ "version": 1,
+ "seed": 1,
+ "total_frames": 90,
+ "fps": 60,
+ "stop_on_error": false,
+ "chunks": [
+  {
+   "id": "init",
+   "src": "return steam_api_is_initialized() ? 1 : 0;"
+  },
+  {
+   "id": "set",
+   "src": "// This test build (STEAMWORKS_TEST_HOOKS) calls the callback once as soon as it's set, as if a sync had changed files\nsteam_remote_storage_set_callback_local_file_change(gametest_payload_recorder(\"changes\"));\nreturn 1;"
+  },
+  {
+   "id": "payload",
+   "src": "// The callback receives an array of SteamRemoteStorageLocalFileChange, one per change Steam lists\nvar p = gametest_payload(\"changes\");\nshow_debug_message(\"gametest: local file change payload: \" + string(p));\nif (is_undefined(p)) return -1;\nreturn (is_array(p) && array_length(p) == steam_remote_storage_get_local_file_change_count()) ? 1 : 0;"
+  },
+  {
+   "id": "noarg",
+   "src": "// A callback written for the old payload, with no arguments, still runs\nsteam_remote_storage_set_callback_local_file_change(gametest_noarg_counter(\"noarg\"));\nreturn 1;"
+  },
+  {
+   "id": "noarg_count",
+   "src": "return gametest_event_count(\"noarg\");"
+  },
+  {
+   "id": "cleanup",
+   "src": "steam_remote_storage_clear_callback_local_file_change();\nreturn 1;"
+  }
+ ],
+ "timeline": [
+  {
+   "frame": 60,
+   "assert": {
+    "id": "init",
+    "name": "Steam is initialised (tier 3: needs a signed-in Steam client)",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 61,
+   "assert": {
+    "id": "set",
+    "name": "the local file change callback is set (the hooks build calls it at once)",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 70,
+   "assert": {
+    "id": "payload",
+    "name": "the callback received an array with one entry per local file change",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 71,
+   "assert": {
+    "id": "noarg",
+    "name": "a callback that takes no arguments is set",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 80,
+   "assert": {
+    "id": "noarg_count",
+    "name": "the callback with no arguments ran once",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 81,
+   "assert": {
+    "id": "cleanup",
+    "name": "callback cleared",
+    "expect": 1
+   }
+  }
+ ]
+}
