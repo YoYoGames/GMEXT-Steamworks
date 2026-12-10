@@ -114,9 +114,35 @@ if(APPLE)
         "  ${STEAMWORKS_SDK_ROOT}")
     endif()
 
+    # libsteam_api.dylib's install name is '@loader_path/libsteam_api.dylib', so a dylib linked against it only
+    # finds it in its own folder. A VM game built into an .app has them apart: Application Oven moves any
+    # libsteam_api.dylib to Contents/MacOS, while this extension's dylib stays in Contents/Resources (#243).
+    # So link against a copy whose install name is '@rpath/libsteam_api.dylib': the extension then records that
+    # dependency, and the rpaths set below look next to the extension first (IDE runs, GMRT, YYC) and then next to
+    # the executable (Application Oven). The copy is only for linking. The game ships the SDK's own dylib, which
+    # post_build_step.sh copies. This is done here, not in cmake/macos/extgen_post_project.cmake, because extgen
+    # rewrites that file (and the top-level CMakeLists.txt) on every run, and it leaves this one alone.
+    set(_STEAM_DYLIB_LINK "${CMAKE_BINARY_DIR}/steam_api_link/libsteam_api.dylib")
+    configure_file("${_STEAM_DYLIB}" "${_STEAM_DYLIB_LINK}" COPYONLY)
+    execute_process(
+      COMMAND install_name_tool -id "@rpath/libsteam_api.dylib" "${_STEAM_DYLIB_LINK}"
+      RESULT_VARIABLE _STEAM_ID_RESULT
+      ERROR_VARIABLE _STEAM_ID_ERROR)
+    execute_process(COMMAND otool -D "${_STEAM_DYLIB_LINK}" OUTPUT_VARIABLE _STEAM_ID_NOW)
+    if(NOT _STEAM_ID_RESULT EQUAL 0 OR NOT _STEAM_ID_NOW MATCHES "\n@rpath/libsteam_api\\.dylib")
+      message(FATAL_ERROR
+        "Couldn't give the link copy of libsteam_api.dylib the install name @rpath/libsteam_api.dylib (#243).\n"
+        "  ${_STEAM_DYLIB_LINK}\n${_STEAM_ID_ERROR}${_STEAM_ID_NOW}")
+    endif()
+
     add_library(Steamworks::steam_api SHARED IMPORTED GLOBAL)
     set_target_properties(Steamworks::steam_api PROPERTIES
-      IMPORTED_LOCATION "${_STEAM_DYLIB}"
+      IMPORTED_LOCATION "${_STEAM_DYLIB_LINK}"
+    )
+
+    # Replaces the "@loader_path" that cmake/macos/extgen_post_project.cmake sets, which runs before this file
+    set_target_properties(${PROJECT_NAME} PROPERTIES
+      INSTALL_RPATH "@loader_path;@executable_path"
     )
 
     target_link_libraries(ext_third_party INTERFACE Steamworks::steam_api)

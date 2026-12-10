@@ -20,7 +20,7 @@ To use the Steamworks extension, follow these steps:
 
    The **Steam SDK** build option must point at the folder you extracted in step 3, and the **Application ID** app option must hold your game's app ID from the [Steamworks dashboard](https://partner.steamgames.com/dashboard). Full details on every option: ${page.extension_options}.
 
-   [[Note: While developing from the IDE, set **Debug** to `Enabled`. With `Auto`, a game that was not launched through Steam is relaunched through it and the process started by the IDE exits at once. Set it back to `Auto` before publishing.]]
+   [[Note: `Auto` treats a game run from the IDE as a debug run, so it can use Steam without being relaunched through it. On GMRT this needs a version that tells extensions about IDE runs. With an older GMRT, set **Debug** to `Enabled` while developing: with `Auto`, a game that was not launched through Steam is relaunched through it and the process started by the IDE exits at once. Set it back to `Auto` before publishing.]]
 
 # Initialising
 
@@ -117,13 +117,13 @@ dlopen(.../Steam.AppBundle/Steam/Contents/MacOS/steamclient.dylib): code signatu
 
 # Testing
 
-Run the game from the IDE with **Debug** set to `Enabled` and the Steam client logged in. With the default **Application ID** of `480` (Valve's test app, Spacewar) the extension initialises without a Steamworks account of your own, which is enough to try the friends, overlay and inventory functions (on macOS the overlay needs the extra step below). Achievements, stats and leaderboards need your own app ID and their definitions set up on the Steamworks dashboard first.
+Run the game from the IDE with the Steam client running and logged in. With **Debug** on `Auto`, the extension treats an IDE run as a debug run, so the game uses Steam directly instead of being relaunched through it. On GMRT this needs a version that tells extensions about IDE runs, so with an older GMRT set **Debug** to `Enabled` while testing. With the default **Application ID** of `480` (Valve's test app, Spacewar) the extension initialises without a Steamworks account of your own, which is enough to try the friends, overlay and inventory functions (on macOS the overlay needs the extra step below). Achievements, stats and leaderboards need your own app ID and their definitions set up on the Steamworks dashboard first.
 
 # Testing the overlay on macOS
 
 On macOS the Steam overlay is not available when the game is run from the IDE. Steam loads the overlay into a game by setting `DYLD_INSERT_LIBRARIES` when it launches it, and the IDE starts the game itself, so ${function.steam_utils_is_overlay_enabled} returns `false`, **Shift+Tab** does nothing, and neither do ${function.steam_friends_activate_game_overlay} and the other `steam_friends_activate_game_overlay_*` functions. Everything else, including achievements and DLC ownership, works as normal.
 
-To test the overlay without uploading a build to Steam, build the game from the IDE with **Debug** still set to `Enabled` and then start it from Terminal with the variable set, with the Steam client running:
+To test the overlay without uploading a build to Steam, build the game from the IDE with **Debug** set to `Enabled` (a game started from Terminal isn't an IDE run, so `Auto` would relaunch it through Steam) and then start it from Terminal with the variable set, with the Steam client running:
 
 ```sh
 cd "<Game>.app/Contents/Resources"

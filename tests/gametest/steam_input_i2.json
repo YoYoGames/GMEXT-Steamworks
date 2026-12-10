@@ -1,0 +1,84 @@
+{
+ "version": 1,
+ "seed": 1,
+ "total_frames": 120,
+ "fps": 60,
+ "pacing": "realtime",
+ "stop_on_error": false,
+ "chunks": [
+  {
+   "id": "init",
+   "src": "return steam_api_is_initialized() ? 1 : 0;"
+  },
+  {
+   "id": "input_init",
+   "src": "return steam_input_init(false) ? 1 : 0;"
+  },
+  {
+   "id": "simple_haptic",
+   "src": "// No controller on the runner: the calls must return quietly. Extension enums and macros aren't available in a chunk: 3 = SteamInputHapticLocation.Both, -1 = STEAM_INPUT_HANDLE_ALL_CONTROLLERS\nsteam_input_run_frame();\nsteam_input_trigger_simple_haptic_event(0, 3, 200, 0, 200, 0);\nsteam_input_trigger_simple_haptic_event(-1, 3, 300, -200, 300, 200);\nreturn 1;"
+  },
+  {
+   "id": "legacy_pulse",
+   "src": "// 1 = SteamInputControllerPad.Right\nsteam_input_trigger_haptic_pulse_legacy(0, 1, 2000);\nsteam_input_trigger_haptic_pulse_legacy(-1, 1, 100000);\nreturn 1;"
+  },
+  {
+   "id": "legacy_repeated",
+   "src": "// 2 = SteamInputControllerPad.Both\nsteam_input_trigger_repeated_haptic_pulse_legacy(0, 2, 2000, 1000, 3, 0);\nsteam_input_trigger_repeated_haptic_pulse_legacy(-1, 2, 2000, 1000, 3, 0);\nreturn 1;"
+  },
+  {
+   "id": "still_running",
+   "src": "// The game is still running and Steam still answers after the haptic calls\nreturn (steam_api_is_initialized() && is_numeric(steam_input_get_session_input_configuration_settings())) ? 1 : 0;"
+  }
+ ],
+ "timeline": [
+  {
+   "frame": 60,
+   "assert": {
+    "id": "init",
+    "name": "Steam is initialised (tier 3: needs a signed-in Steam client)",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 61,
+   "assert": {
+    "id": "input_init",
+    "name": "steam_input_init succeeds",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 62,
+   "assert": {
+    "id": "simple_haptic",
+    "name": "steam_input_trigger_simple_haptic_event returns, including out-of-range values",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 63,
+   "assert": {
+    "id": "legacy_pulse",
+    "name": "steam_input_trigger_haptic_pulse_legacy returns, including an out-of-range duration",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 64,
+   "assert": {
+    "id": "legacy_repeated",
+    "name": "steam_input_trigger_repeated_haptic_pulse_legacy returns",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 90,
+   "assert": {
+    "id": "still_running",
+    "name": "the game keeps running after the haptic calls",
+    "expect": 1
+   }
+  }
+ ]
+}

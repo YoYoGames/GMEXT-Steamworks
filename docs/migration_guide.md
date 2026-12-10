@@ -9,7 +9,7 @@ Version 3 of the extension is a rewrite. The functions are named after the Steam
 - the 2.x constants and where they went;
 - a table for every 2.x function, giving its 3.x replacement or saying it was removed or is coming back.
 
-[[Note: The tables cover all 346 functions of 2.2.3. 20 of them have no 3.x version yet and are marked **Returning in 3.1.0** or **Returning in 3.2.0**. If your game needs one of them, stay on 2.2.x until that release.]]
+[[Note: The tables cover all 346 functions of 2.2.3. Each one has a 3.x version or is marked as removed.]]
 
 If you're porting from 2.2.2 or earlier: 2.2.3 removed 13 `steam_net_sockets_*` functions for dedicated servers, fake IPs and relay tickets, which never worked. They aren't in 3.x either, and the tables don't list them. Dedicated servers aren't supported.
 
@@ -78,13 +78,19 @@ steam_userstats_store_stats();
 
 Call it after a batch of changes, for example at the end of a level, rather than after every change: Steam rate-limits stores.
 
-## The Debug option on `Auto` doesn't treat an IDE run as a debug run
+## The Debug option on `Auto` and IDE runs
 
-In 2.x, a game run from the IDE behaved as if **Debug** were `Enabled`, so it could use Steam without being launched through it. In 3.x, `Auto` relaunches the game through Steam if it wasn't launched by Steam, and the IDE run exits. Set **Debug** to `Enabled` while you work in the IDE, and back to `Auto` before you ship (see ${page.extension_options}). 3.1.0 brings back 2.x's behaviour.
+In 2.x, a game run from the IDE behaved as if **Debug** were `Enabled`, so it could use Steam without being launched through it. 3.0 dropped that: `Auto` relaunched the game through Steam, and the IDE run exited. From 3.1.0, `Auto` treats an IDE run as a debug run again on the classic runner. GMRT doesn't tell extensions about IDE runs yet, so there set **Debug** to `Enabled` while you work in the IDE, and back to `Auto` before you ship (see ${page.extension_options}).
 
-## File paths aren't resolved for you
+## Steam Input isn't initialised for you by default
 
-2.x looked up a relative file path in your game's save area, then in its bundle, before passing it to Steam. 3.x passes the path to Steam as it is. That affects every function that takes a file on disk, such as ${function.steam_ugc_set_item_content}, ${function.steam_ugc_set_item_preview}, ${function.steam_screenshots_add_screenshot_to_library} and ${function.steam_remote_storage_ugc_download_to_location}. Pass an absolute path, for example `game_save_id + "preview.png"`. 3.1.0 brings back 2.x's lookup for relative paths.
+2.x's **Steam Input** option defaulted to `Auto`, which initialised Steam Input at start-up. 3.x has the same option from 3.1.0, but it defaults to `Manual`: call ${function.steam_input_init}, or set the option to `Auto`.
+
+## File paths
+
+2.x looked up a relative file path in your game's save area, then in its bundle, before passing it to Steam. 3.0 passed the path to Steam as it is. From 3.1.0, 3.x looks up relative paths as 2.x did again, for every function that takes a file on disk: ${function.steam_ugc_set_item_content}, ${function.steam_ugc_set_item_preview}, ${function.steam_ugc_add_item_preview_file}, ${function.steam_ugc_update_item_preview_file}, ${function.steam_screenshots_add_screenshot_to_library} and ${function.steam_screenshots_add_vr_screenshot_to_library}. A relative destination for ${function.steam_remote_storage_ugc_download_to_location} goes in the save area, as in 2.x.
+
+An absolute path, such as `game_save_id + "preview.png"`, is passed to Steam unchanged. Unlike 2.x, that includes a download destination, so a full path into the save area works.
 
 ## Failed calls still call back
 
@@ -346,13 +352,17 @@ The above code finds the leaderboard once and keeps its handle, which the other 
 | `steam_input_led_flag_*` | `SteamInputControllerLEDFlag` |
 | `steam_input_sce_pad_trigger_effect_mode_*` | `SteamInputTriggerEffectMode` |
 | `steam_input_handle_all_controllers` | None: pass the controller handle |
-| `steam_input_controller_haptic_*`, `steam_input_steam_controller_pad_*`, `steam_input_configuration_enable_*`, `steam_input_action_event_*` | **Returning in 3.1.0** with the functions that use them |
-| `steam_local_file_change_*`, `steam_local_file_path_type_*` | **Returning in 3.1.0** with the functions that use them |
+| `steam_input_configuration_enable_*` | `SteamInputConfigurationEnable` (from 3.1.0) |
+| `steam_input_controller_haptic_location_*` | `SteamInputHapticLocation` (from 3.1.0) |
+| `steam_input_controller_haptic_type_*` | None: no function in the Steamworks SDK 1.65 takes a haptic type |
+| `steam_input_steam_controller_pad_*` | `SteamInputControllerPad` (from 3.1.0) |
+| `steam_input_action_event_*` | `SteamInputActionEventType` (from 3.1.0) |
+| `steam_local_file_change_*`, `steam_local_file_path_type_*` | `SteamRemoteStorageLocalFileChangeType`, `SteamRemoteStorageFilePathType` (from 3.1.0) |
 | `steam_net_connection_state_*` | `SteamNetworkingConnectionState` |
 | `steam_net_connection_end_*` | `SteamNetworkingConnectionEnd` |
 | `steam_net_send_flag_*` | `SteamNetworkingSendFlags` |
 | `steam_net_identity_type_*` | `SteamNetworkingIdentityType` |
-| `steam_net_availability_*` | **Returning in 3.2.0** with Networking Sockets authentication |
+| `steam_net_availability_*` | `SteamNetworkingAvailability` (from 3.1.0) |
 | `steam_net_packet_type_*`, `steam_net_version` | None: they belonged to the old P2P API (see [P2P networking](#p2p-networking)) |
 | `steam_net_fake_ip_*` | None |
 
@@ -497,8 +507,8 @@ Every function of 2.2.3, grouped as in the 2.x documentation. Where a 3.x functi
 | `steam_file_exists` | ${function.steam_remote_storage_file_exists} |  |
 | `steam_file_size` | ${function.steam_remote_storage_get_file_size} |  |
 | `steam_file_share` | ${function.steam_remote_storage_file_share} | Asynchronous: the UGC handle arrives in the callback |
-| `steam_get_local_file_change_count` | - | **Returning in 3.1.0** (${function.steam_remote_storage_set_callback_local_file_change} says when files change) |
-| `steam_get_local_file_change` | - | **Returning in 3.1.0** |
+| `steam_get_local_file_change_count` | ${function.steam_remote_storage_get_local_file_change_count} (from 3.1.0) | The ${function.steam_remote_storage_set_callback_local_file_change} callback also receives the changes as an array |
+| `steam_get_local_file_change` | ${function.steam_remote_storage_get_local_file_change} (from 3.1.0) | Returns a struct with `file`, `change_type` and `path_type` |
 | `steam_file_get_list` | ${function.steam_remote_storage_get_file_count} + ${function.steam_remote_storage_get_file_name_and_size} | Loop over the files |
 | `steam_file_read_buffer` | ${function.steam_remote_storage_file_read} |  |
 | `steam_file_write_buffer` | ${function.steam_remote_storage_file_write} |  |
@@ -620,7 +630,7 @@ Every function of 2.2.3, grouped as in the 2.x documentation. Where a 3.x functi
 
 | 2.x | 3.x | Notes |
 |---|---|---|
-| `steam_net_sockets_create_listen_socket_ip` | ${function.steam_networking_sockets_create_listen_socket_ip} |  |
+| `steam_net_sockets_create_listen_socket_ip` | ${function.steam_networking_sockets_create_listen_socket_ip} | The port comes first, and the address to bind to is an optional second argument (from 3.1.0) |
 | `steam_net_sockets_connect_by_ip` | ${function.steam_networking_sockets_connect_by_ip_address} |  |
 | `steam_net_sockets_create_listen_socket_p2p` | ${function.steam_networking_sockets_create_listen_socket_p2p} |  |
 | `steam_net_sockets_connect_p2p` | ${function.steam_networking_sockets_connect_p2p} |  |
@@ -628,7 +638,7 @@ Every function of 2.2.3, grouped as in the 2.x documentation. Where a 3.x functi
 | `steam_net_sockets_close_connection` | ${function.steam_networking_sockets_close_connection} |  |
 | `steam_net_sockets_create_socket_pair` | ${function.steam_networking_sockets_create_socket_pair} |  |
 | `steam_net_sockets_send_message` | ${function.steam_networking_sockets_send_message_to_connection} |  |
-| `steam_net_sockets_send_messages` | ${function.steam_networking_sockets_send_message_to_connection} | Send each message; a multi-send is returning in 3.1.0 |
+| `steam_net_sockets_send_messages` | ${function.steam_networking_sockets_send_messages} (from 3.1.0) | Returns an array with each connection's result and message number |
 | `steam_net_sockets_flush_messages_on_connection` | ${function.steam_networking_sockets_flush_messages_on_connection} |  |
 | `steam_net_sockets_recv_messages_on_connection` | ${function.steam_networking_sockets_receive_messages_on_connection} |  |
 | `steam_net_sockets_create_poll_group` | ${function.steam_networking_sockets_create_poll_group} |  |
@@ -636,16 +646,16 @@ Every function of 2.2.3, grouped as in the 2.x documentation. Where a 3.x functi
 | `steam_net_sockets_set_connection_poll_group` | ${function.steam_networking_sockets_set_connection_poll_group} |  |
 | `steam_net_sockets_recv_messages_on_poll_group` | ${function.steam_networking_sockets_receive_messages_on_poll_group} |  |
 | `steam_net_sockets_get_connection_info` | ${function.steam_networking_sockets_get_connection_info} |  |
-| `steam_net_sockets_get_connection_real_time_status` | - | **Returning in 3.1.0** |
+| `steam_net_sockets_get_connection_real_time_status` | ${function.steam_networking_sockets_get_connection_real_time_status} (from 3.1.0) | Returns `undefined` on failure instead of the result code, and the lanes' queues when you pass `lane_count` |
 | `steam_net_sockets_get_detailed_connection_status` | ${function.steam_networking_sockets_get_detailed_connection_status} |  |
 | `steam_net_sockets_set_connection_user_data` | ${function.steam_networking_sockets_set_connection_user_data} |  |
 | `steam_net_sockets_get_connection_user_data` | ${function.steam_networking_sockets_get_connection_user_data} |  |
 | `steam_net_sockets_set_connection_name` | ${function.steam_networking_sockets_set_connection_name} |  |
 | `steam_net_sockets_get_connection_name` | ${function.steam_networking_sockets_get_connection_name} |  |
-| `steam_net_sockets_configure_connection_lanes` | - | **Returning in 3.1.0** |
+| `steam_net_sockets_configure_connection_lanes` | ${function.steam_networking_sockets_configure_connection_lanes} (from 3.1.0) | Takes arrays of priorities and weights instead of a lane count and two buffers. Send on a lane with the `lane` argument of ${function.steam_networking_sockets_send_messages} |
 | `steam_net_sockets_get_listen_socket_address` | ${function.steam_networking_sockets_get_listen_socket_address} |  |
-| `steam_net_sockets_init_authentication` | - | **Returning in 3.2.0** |
-| `steam_net_sockets_get_authentication_status` | - | **Returning in 3.2.0** |
+| `steam_net_sockets_init_authentication` | ${function.steam_networking_sockets_init_authentication} (from 3.1.0) |  |
+| `steam_net_sockets_get_authentication_status` | ${function.steam_networking_sockets_get_authentication_status} (from 3.1.0) | Returns a struct with the `availability` and Steam's `debug_message` |
 | `steam_net_sockets_close_listen_socket` | ${function.steam_networking_sockets_close_listen_socket} |  |
 
 ## Inventory
@@ -687,13 +697,13 @@ Every function of 2.2.3, grouped as in the 2.x documentation. Where a 3.x functi
 |---|---|---|
 | `steam_input_init` | ${function.steam_input_init} |  |
 | `steam_input_shutdown` | ${function.steam_input_shutdown} |  |
-| `steam_input_set_input_action_manifest_file_path` | - | **Returning in 3.1.0** |
+| `steam_input_set_input_action_manifest_file_path` | ${function.steam_input_set_input_action_manifest_file_path} | From 3.1.0. The path must be absolute. A game without an official configuration on the Steamworks partner site needs it, or Steam has no actions for its controllers |
 | `steam_input_run_frame` | ${function.steam_input_run_frame} |  |
-| `steam_input_wait_for_data` | - | **Returning in 3.1.0** |
-| `steam_input_new_data_available` | - | **Returning in 3.1.0** |
+| `steam_input_wait_for_data` | ${function.steam_input_wait_for_data} | From 3.1.0. It blocks the game while it waits |
+| `steam_input_new_data_available` | ${function.steam_input_new_data_available} | From 3.1.0 |
 | `steam_input_get_connected_controllers` | ${function.steam_input_get_connected_controllers} |  |
-| `steam_input_enable_device_callbacks` | - | **Returning in 3.1.0** |
-| `steam_input_enable_action_event_callbacks` | - | **Returning in 3.1.0** |
+| `steam_input_enable_device_callbacks` | - | Removed: ${function.steam_input_init} turns device events on. Set the callbacks with ${function.steam_input_set_callback_device_connected} and ${function.steam_input_set_callback_device_disconnected} |
+| `steam_input_enable_action_event_callbacks` | ${function.steam_input_set_callback_action_event} | From 3.1.0. Pass the function to call |
 | `steam_input_get_action_set_handle` | ${function.steam_input_get_action_set_handle} |  |
 | `steam_input_activate_action_set` | ${function.steam_input_activate_action_set} |  |
 | `steam_input_get_current_action_set` | ${function.steam_input_get_current_action_set} |  |
@@ -704,34 +714,34 @@ Every function of 2.2.3, grouped as in the 2.x documentation. Where a 3.x functi
 | `steam_input_get_digital_action_handle` | ${function.steam_input_get_digital_action_handle} |  |
 | `steam_input_get_digital_action_data` | ${function.steam_input_get_digital_action_data} |  |
 | `steam_input_get_digital_action_origins` | ${function.steam_input_get_digital_action_origins} |  |
-| `steam_input_get_string_for_digital_action_name` | - | **Returning in 3.1.0** |
+| `steam_input_get_string_for_digital_action_name` | ${function.steam_input_get_string_for_digital_action_name} | From 3.1.0 |
 | `steam_input_get_analog_action_handle` | ${function.steam_input_get_analog_action_handle} |  |
 | `steam_input_get_analog_action_data` | ${function.steam_input_get_analog_action_data} |  |
 | `steam_input_get_analog_action_origins` | ${function.steam_input_get_analog_action_origins} |  |
 | `steam_input_get_glyph_png_for_action_origin` | ${function.steam_input_get_glyph_png_for_action_origin} |  |
 | `steam_input_get_glyph_svg_for_action_origin` | ${function.steam_input_get_glyph_svg_for_action_origin} |  |
-| `steam_input_get_glyph_for_action_origin_legacy` | - | **Returning in 3.1.0** |
+| `steam_input_get_glyph_for_action_origin_legacy` | ${function.steam_input_get_glyph_for_action_origin_legacy} | From 3.1.0 |
 | `steam_input_get_string_for_action_origin` | ${function.steam_input_get_string_for_action_origin} |  |
-| `steam_input_get_string_for_analog_action_name` | - | **Returning in 3.1.0** |
+| `steam_input_get_string_for_analog_action_name` | ${function.steam_input_get_string_for_analog_action_name} | From 3.1.0 |
 | `steam_input_stop_analog_action_momentum` | ${function.steam_input_stop_analog_action_momentum} |  |
 | `steam_input_get_motion_data` | ${function.steam_input_get_motion_data} |  |
 | `steam_input_trigger_vibration` | ${function.steam_input_trigger_vibration} |  |
 | `steam_input_trigger_vibration_extended` | ${function.steam_input_trigger_vibration_extended} |  |
-| `steam_input_trigger_simple_haptic_event` | - | **Returning in 3.1.0** |
+| `steam_input_trigger_simple_haptic_event` | ${function.steam_input_trigger_simple_haptic_event} | From 3.1.0. The location is a `SteamInputHapticLocation` |
 | `steam_input_set_led_color` | ${function.steam_input_set_led_color} |  |
-| `steam_input_trigger_haptic_pulse_legacy` | - | **Returning in 3.1.0** |
-| `steam_input_trigger_repeated_haptic_pulse_legacy` | - | **Returning in 3.1.0** |
+| `steam_input_trigger_haptic_pulse_legacy` | ${function.steam_input_trigger_haptic_pulse_legacy} | From 3.1.0. The pad is a `SteamInputControllerPad` |
+| `steam_input_trigger_repeated_haptic_pulse_legacy` | ${function.steam_input_trigger_repeated_haptic_pulse_legacy} | From 3.1.0. The pad is a `SteamInputControllerPad` |
 | `steam_input_show_binding_panel` | ${function.steam_input_show_binding_panel} |  |
 | `steam_input_get_input_type_for_handle` | ${function.steam_input_get_input_type_for_handle} |  |
 | `steam_input_get_controller_for_gamepad_index` | ${function.steam_input_get_controller_for_gamepad_index} |  |
 | `steam_input_get_gamepad_index_for_controller` | ${function.steam_input_get_gamepad_index_for_controller} |  |
-| `steam_input_get_string_for_xbox_origin` | - | **Returning in 3.1.0** |
-| `steam_input_get_glyph_for_xbox_origin` | - | **Returning in 3.1.0** |
+| `steam_input_get_string_for_xbox_origin` | ${function.steam_input_get_string_for_xbox_origin} | From 3.1.0 |
+| `steam_input_get_glyph_for_xbox_origin` | ${function.steam_input_get_glyph_for_xbox_origin} | From 3.1.0 |
 | `steam_input_get_action_origin_from_xbox_origin` | ${function.steam_input_get_action_origin_from_xbox_origin} |  |
 | `steam_input_translate_action_origin` | ${function.steam_input_translate_action_origin} |  |
 | `steam_input_get_device_binding_revision` | ${function.steam_input_get_device_binding_revision} |  |
 | `steam_input_get_remote_play_session_id` | ${function.steam_input_get_remote_play_session_id} |  |
-| `steam_input_get_session_input_configuration_settings` | - | **Returning in 3.1.0** |
+| `steam_input_get_session_input_configuration_settings` | ${function.steam_input_get_session_input_configuration_settings} | From 3.1.0. Returns a bitmask of `SteamInputConfigurationEnable` |
 | `steam_input_set_dualsense_trigger_effect` | ${function.steam_input_set_dualsense_trigger_effect} |  |
 
 ## Utilities

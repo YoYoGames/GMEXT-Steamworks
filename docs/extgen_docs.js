@@ -68,7 +68,7 @@
 /**
  * @function_partial steam_friends_activate_game_overlay_to_web_page
  * @param {String} url
- * @param {Enum.SteamFriendsOverlayToWebpageMode} mode
+ * @param {Enum.SteamFriendsOverlayToWebpageMode} [mode]
  * @function_end
  */
 
@@ -142,6 +142,13 @@
 
 /**
  * @function_partial steam_friends_get_clan_count
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_friends_get_clan_by_index
+ * @param {Real} index
  * @returns {Real}
  * @function_end
  */
@@ -693,6 +700,14 @@
  * @param {Real} app_id
  * @param {Buffer} ticket_buffer
  * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_apps_get_app_ownership_ticket
+ * @param {Real} app_id
+ * @param {Buffer} ticket_buffer
+ * @returns {Struct.SteamAppsOwnershipTicket}
  * @function_end
  */
 
@@ -2383,6 +2398,68 @@
  */
 
 /**
+ * @function_partial steam_input_get_string_for_digital_action_name
+ * @param {Real} digital_action_handle
+ * @returns {String}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_get_string_for_analog_action_name
+ * @param {Real} analog_action_handle
+ * @returns {String}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_get_glyph_for_action_origin_legacy
+ * @param {Enum.SteamInputActionOrigin} origin
+ * @returns {String}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_get_string_for_xbox_origin
+ * @param {Enum.SteamInputXboxOrigin} origin
+ * @returns {String}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_get_glyph_for_xbox_origin
+ * @param {Enum.SteamInputXboxOrigin} origin
+ * @returns {String}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_set_input_action_manifest_file_path
+ * @param {String} path
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_get_session_input_configuration_settings
+ * @returns {Enum.SteamInputConfigurationEnable}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_wait_for_data
+ * @param {Bool} wait_forever
+ * @param {Real} timeout_ms
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_new_data_available
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
  * @function_partial steam_input_init
  * @param {Bool} explicitly_call_run_frame
  * @returns {Bool}
@@ -2451,6 +2528,36 @@
  */
 
 /**
+ * @function_partial steam_input_trigger_simple_haptic_event
+ * @param {Real} input_handle
+ * @param {Enum.SteamInputHapticLocation} location
+ * @param {Real} intensity
+ * @param {Real} gain_db
+ * @param {Real} other_intensity
+ * @param {Real} other_gain_db
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_trigger_haptic_pulse_legacy
+ * @param {Real} input_handle
+ * @param {Enum.SteamInputControllerPad} pad
+ * @param {Real} duration_micro_sec
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_trigger_repeated_haptic_pulse_legacy
+ * @param {Real} input_handle
+ * @param {Enum.SteamInputControllerPad} pad
+ * @param {Real} duration_micro_sec
+ * @param {Real} off_micro_sec
+ * @param {Real} repeat
+ * @param {Real} flags
+ * @function_end
+ */
+
+/**
  * @function_partial steam_input_get_action_origin_from_xbox_origin
  * @param {Real} input_handle
  * @param {Enum.SteamInputXboxOrigin} origin
@@ -2499,6 +2606,39 @@
 
 /**
  * @function_partial steam_input_clear_callback_device_disconnected
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_set_callback_configuration_loaded
+ * @param {Function} callback
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_clear_callback_configuration_loaded
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_set_callback_gamepad_slot_change
+ * @param {Function} callback
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_clear_callback_gamepad_slot_change
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_set_callback_action_event
+ * @param {Function} callback
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_input_clear_callback_action_event
  * @function_end
  */
 
@@ -3446,6 +3586,19 @@
  */
 
 /**
+ * @function_partial steam_remote_storage_get_local_file_change_count
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_storage_get_local_file_change
+ * @param {Real} index
+ * @returns {Struct.SteamRemoteStorageLocalFileChange}
+ * @function_end
+ */
+
+/**
  * @function_partial steam_remote_storage_is_cloud_enabled_for_account
  * @returns {Bool}
  * @function_end
@@ -3904,6 +4057,21 @@
  */
 
 /**
+ * @function_partial steam_matchmaking_set_lobby_member_limit
+ * @param {Real} steam_id_lobby
+ * @param {Real} max_members
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_matchmaking_get_lobby_member_limit
+ * @param {Real} steam_id_lobby
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
  * @function_partial steam_matchmaking_set_lobby_type
  * @param {Real} steam_id_lobby
  * @param {Enum.SteamMatchmakingLobbyType} lobby_type
@@ -4086,6 +4254,7 @@
 /**
  * @function_partial steam_networking_sockets_create_listen_socket_ip
  * @param {Real} port
+ * @param {String} [address]
  * @returns {Real}
  * @function_end
  */
@@ -4163,6 +4332,35 @@
  */
 
 /**
+ * @function_partial steam_networking_sockets_send_messages
+ * @param {Array[Real]} conns
+ * @param {Buffer} data
+ * @param {Enum.SteamNetworkingSendFlags} send_flags
+ * @param {Real} [buffer_offset]
+ * @param {Real} [buffer_count]
+ * @param {Real} [lane]
+ * @returns {Array[Struct.SteamNetworkingSendResult]}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_sockets_configure_connection_lanes
+ * @param {Real} conn
+ * @param {Array[Real]} priorities
+ * @param {Array[Real]} [weights]
+ * @returns {Enum.SteamApiResult}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_sockets_get_connection_real_time_status
+ * @param {Real} conn
+ * @param {Real} [lane_count]
+ * @returns {Struct.SteamNetworkingRealTimeStatus}
+ * @function_end
+ */
+
+/**
  * @function_partial steam_networking_sockets_flush_messages_on_connection
  * @param {Real} conn
  * @returns {Enum.SteamApiResult}
@@ -4216,6 +4414,24 @@
  * @param {Real} steam_id_remote
  * @param {Real} remote_virtual_port
  * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_sockets_init_authentication
+ * @returns {Enum.SteamNetworkingAvailability}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_sockets_get_authentication_status
+ * @returns {Struct.SteamNetworkingAuthenticationStatus}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_sockets_get_identity
+ * @returns {Struct.SteamNetworkingIdentity}
  * @function_end
  */
 
@@ -4522,6 +4738,16 @@
  * @struct_partial SteamFriendsGameServerChangeRequested
  * @member {String} server
  * @member {String} password
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamAppsOwnershipTicket
+ * @member {Real} size
+ * @member {Real} app_id_offset
+ * @member {Real} account_id_offset
+ * @member {Real} signature_offset
+ * @member {Real} signature_size
  * @struct_end
  */
 
@@ -5060,7 +5286,7 @@
 
 /**
  * @struct_partial SteamInputTriggerEffectMultiplePositionFeedbackParam
- * @member {Array[Real]/*len:10*/} strength
+ * @member {Array[Real]} strength
  * @struct_end
  */
 
@@ -5076,13 +5302,48 @@
 /**
  * @struct_partial SteamInputTriggerEffectMultiplePositionVibrationParam
  * @member {Real} frequency
- * @member {Array[Real]/*len:10*/} amplitude
+ * @member {Array[Real]} amplitude
  * @struct_end
  */
 
 /**
  * @struct_partial SteamInputDeviceEvent
  * @member {Real} controller_handle
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamInputConfigurationLoaded
+ * @member {Real} app_id
+ * @member {Real} controller_handle
+ * @member {Real} mapping_creator
+ * @member {Real} major_revision
+ * @member {Real} minor_revision
+ * @member {Bool} uses_steam_input_api
+ * @member {Bool} uses_gamepad_api
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamInputGamepadSlotChange
+ * @member {Real} app_id
+ * @member {Real} controller_handle
+ * @member {Enum.SteamInputType} device_type
+ * @member {Real} old_gamepad_slot
+ * @member {Real} new_gamepad_slot
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamInputActionEvent
+ * @member {Real} controller_handle
+ * @member {Enum.SteamInputActionEventType} event_type
+ * @member {Real} action_handle
+ * @member {Bool} state
+ * @member {Enum.SteamInputControllerSourceMode} mode
+ * @member {Real} x
+ * @member {Real} y
+ * @member {Bool} active
  * @struct_end
  */
 
@@ -5400,6 +5661,14 @@
  */
 
 /**
+ * @struct_partial SteamRemoteStorageLocalFileChange
+ * @member {String} file
+ * @member {Enum.SteamRemoteStorageLocalFileChangeType} change_type
+ * @member {Enum.SteamRemoteStorageFilePathType} path_type
+ * @struct_end
+ */
+
+/**
  * @struct_partial SteamMatchmakingLobbyCreated
  * @member {Enum.SteamApiResult} result
  * @member {Real} lobby_id
@@ -5525,6 +5794,7 @@
  * @member {Real} usec_time_received
  * @member {Real} message_number
  * @member {Real} conn_user_data
+ * @member {Real} lane
  * @struct_end
  */
 
@@ -5538,6 +5808,38 @@
  * @member {Enum.SteamNetworkingConnectionState} state
  * @member {Real} steam_id_remote
  * @member {String} addr_remote
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamNetworkingAuthenticationStatus
+ * @member {Enum.SteamNetworkingAvailability} availability
+ * @member {String} debug_message
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamNetworkingIdentity
+ * @member {Enum.SteamNetworkingIdentityType} identity_type
+ * @member {Real} steam_id
+ * @member {String} identity_string
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamNetworkingSendResult
+ * @member {Real} conn
+ * @member {Enum.SteamApiResult} result
+ * @member {Real} message_number
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamNetworkingRealTimeLaneStatus
+ * @member {Real} pending_unreliable
+ * @member {Real} pending_reliable
+ * @member {Real} sent_unacked_reliable
+ * @member {Real} queue_time_usec
  * @struct_end
  */
 
@@ -5606,6 +5908,25 @@
  */
 
 /**
+ * @struct_partial SteamNetworkingRealTimeStatus
+ * @member {Enum.SteamNetworkingConnectionState} state
+ * @member {Real} ping
+ * @member {Real} connection_quality_local
+ * @member {Real} connection_quality_remote
+ * @member {Real} out_packets_per_sec
+ * @member {Real} out_bytes_per_sec
+ * @member {Real} in_packets_per_sec
+ * @member {Real} in_bytes_per_sec
+ * @member {Real} send_rate_bytes_per_sec
+ * @member {Real} pending_unreliable
+ * @member {Real} pending_reliable
+ * @member {Real} sent_unacked_reliable
+ * @member {Real} queue_time_usec
+ * @member {Array[Struct.SteamNetworkingRealTimeLaneStatus]} lanes
+ * @struct_end
+ */
+
+/**
  * @struct_partial SteamInputTriggerEffectCommand
  * @member {Enum.SteamInputTriggerEffectMode} mode
  * @member {Struct.SteamInputTriggerEffectCommandData} command_data
@@ -5615,7 +5936,7 @@
 /**
  * @struct_partial SteamInputTriggerEffectParam
  * @member {Real} trigger_mask
- * @member {Array[Struct.SteamInputTriggerEffectCommand]/*len:2*/} command
+ * @member {Array[Struct.SteamInputTriggerEffectCommand]} command
  * @struct_end
  */
 
@@ -6042,6 +6363,20 @@
  */
 
 /**
+ * @enum_partial SteamNetworkingAvailability
+ * @member CannotTry
+ * @member Failed
+ * @member Previously
+ * @member Retrying
+ * @member Unknown
+ * @member NeverTried
+ * @member Waiting
+ * @member Attempting
+ * @member Current
+ * @enum_end
+ */
+
+/**
  * @enum_partial SteamNetworkingIdentityType
  * @member Invalid
  * @member SteamId
@@ -6327,6 +6662,42 @@
  * @member Dark
  * @member NeutralColorABXY
  * @member SolidABXY
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamInputConfigurationEnable
+ * @member None
+ * @member Playstation
+ * @member Xbox
+ * @member Generic
+ * @member Switch
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamInputHapticLocation
+ * @member Left
+ * @member Right
+ * @member Both
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamInputControllerPad
+ * @member Left
+ * @member Right
+ * @member Both
+ * @member GripLeft
+ * @member GripRight
+ * @member GripBoth
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamInputActionEventType
+ * @member DigitalAction
+ * @member AnalogAction
  * @enum_end
  */
 
@@ -7020,11 +7391,28 @@
  */
 
 /**
+ * @enum_partial SteamRemoteStorageLocalFileChangeType
+ * @member Invalid
+ * @member FileUpdated
+ * @member FileDeleted
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamRemoteStorageFilePathType
+ * @member Invalid
+ * @member Absolute
+ * @member APIFilename
+ * @enum_end
+ */
+
+/**
  * @enum_partial SteamMatchmakingLobbyType
  * @member Private
  * @member FriendsOnly
  * @member Public
  * @member Invisible
+ * @member PrivateUnique
  * @enum_end
  */
 

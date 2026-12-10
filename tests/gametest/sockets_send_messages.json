@@ -1,0 +1,191 @@
+{
+ "version": 1,
+ "seed": 1,
+ "total_frames": 90,
+ "fps": 60,
+ "stop_on_error": false,
+ "chunks": [
+  {
+   "id": "init",
+   "src": "if (!steam_api_is_initialized()) show_debug_message(\"gametest: Steam not initialised: \" + string(steam_api_last_error()));\nreturn steam_api_is_initialized() ? 1 : 0;"
+  },
+  {
+   "id": "identity",
+   "src": "// Extension enums aren't available in a chunk: 1 = SteamNetworkingIdentityType.SteamId\nvar id = steam_networking_sockets_get_identity();\nshow_debug_message(\"gametest: identity: \" + string(id));\nif (!is_struct(id)) return -1;\nreturn (id.identity_type == 1 && id.steam_id == steam_user_get_steam_id() && string_pos(\"steamid:\", id.identity_string) == 1) ? 1 : 0;"
+  },
+  {
+   "id": "bind_bad",
+   "src": "var h = steam_networking_sockets_create_listen_socket_ip(27904, \"not an address\");\nshow_debug_message(\"gametest: bad address: \" + string(steam_api_last_error()));\nreturn (h == 0 && string_pos(\"not an address\", steam_api_last_error()) > 0) ? 1 : 0;"
+  },
+  {
+   "id": "bind",
+   "src": "global.n1_listen = steam_networking_sockets_create_listen_socket_ip(27904, \"127.0.0.1\");\nvar a = steam_networking_sockets_get_listen_socket_address(global.n1_listen);\nshow_debug_message(\"gametest: bound to \" + a);\nsteam_networking_sockets_close_listen_socket(global.n1_listen);\nreturn (global.n1_listen != 0 && a == \"127.0.0.1:27904\") ? 1 : 0;"
+  },
+  {
+   "id": "bind_port",
+   "src": "// ParseString takes \"ip:port\" too; the port must come from the port argument only\nvar h = steam_networking_sockets_create_listen_socket_ip(27904, \"127.0.0.1:1234\");\nshow_debug_message(\"gametest: address with a port: \" + string(steam_api_last_error()));\nreturn (h == 0 && string_pos(\"has a port\", steam_api_last_error()) > 0) ? 1 : 0;"
+  },
+  {
+   "id": "send",
+   "src": "// Extension enums aren't available in a chunk: 8 = SteamNetworkingSendFlags.Reliable\nvar p1 = steam_networking_sockets_create_socket_pair(false);\nvar p2 = steam_networking_sockets_create_socket_pair(false);\nglobal.n1_a1 = p1[0]; global.n1_b1 = p1[1]; global.n1_a2 = p2[0]; global.n1_b2 = p2[1];\nglobal.n1_send = buffer_create(40, buffer_fixed, 1);\nbuffer_poke(global.n1_send, 0, buffer_u8, 7);\nbuffer_poke(global.n1_send, 39, buffer_u8, 9);\nglobal.n1_recv = buffer_create(100, buffer_fixed, 1);\nglobal.n1_r = steam_networking_sockets_send_messages([global.n1_a1, global.n1_a2, 999999], global.n1_send, 8);\nshow_debug_message(\"gametest: send_messages: \" + string(global.n1_r));\nreturn array_length(global.n1_r);"
+  },
+  {
+   "id": "send_ok",
+   "src": "// Extension enums aren't available in a chunk: 1 = SteamApiResult.OK\nvar r = global.n1_r;\nreturn (r[0].conn == global.n1_a1 && r[0].result == 1 && r[0].message_number > 0\n     && r[1].conn == global.n1_a2 && r[1].result == 1 && r[1].message_number > 0) ? 1 : 0;"
+  },
+  {
+   "id": "send_bad",
+   "src": "// A connection that doesn't exist fails on its own, without a message number\nvar r = global.n1_r[2];\nreturn (r.conn == 999999 && r.result != 1 && r.message_number == 0) ? 1 : 0;"
+  },
+  {
+   "id": "recv",
+   "src": "var ok = 1;\nvar ends = [global.n1_b1, global.n1_b2];\nfor (var i = 0; i < 2; i++) {\n    var m = steam_networking_sockets_receive_messages_on_connection(ends[i], global.n1_recv, 10);\n    if (array_length(m) != 1 || m[0].size != 40 || buffer_peek(global.n1_recv, m[0].offset, buffer_u8) != 7 || buffer_peek(global.n1_recv, m[0].offset + 39, buffer_u8) != 9) ok = 0;\n}\nreturn ok;"
+  },
+  {
+   "id": "range",
+   "src": "// Extension enums aren't available in a chunk: 8 = SteamNetworkingSendFlags.Reliable and SteamApiResult.InvalidParam\nvar r = steam_networking_sockets_send_messages([global.n1_a1, global.n1_a2], global.n1_send, 8, 30, 20);\nreturn (array_length(r) == 2 && r[0].result == 8 && r[1].result == 8 && r[0].message_number == 0) ? 1 : 0;"
+  },
+  {
+   "id": "range_none",
+   "src": "var m = steam_networking_sockets_receive_messages_on_connection(global.n1_b1, global.n1_recv, 10);\nreturn array_length(m) == 0 ? 1 : 0;"
+  },
+  {
+   "id": "dup",
+   "src": "// Extension enums aren't available in a chunk: 8 = SteamNetworkingSendFlags.Reliable and SteamApiResult.InvalidParam, 1 = SteamApiResult.OK\n// A connection given twice: both messages go, with consecutive numbers. After a failure, Steam doesn't attempt\n// the later messages to that connection (result 0), and they get the earlier failure's result\nglobal.n1_dup = steam_networking_sockets_send_messages([global.n1_a1, 999999, global.n1_a1, 999999], global.n1_send, 8);\nshow_debug_message(\"gametest: duplicates: \" + string(global.n1_dup));\nvar r = global.n1_dup;\nreturn (array_length(r) == 4 && r[0].result == 1 && r[2].result == 1 && r[2].message_number == r[0].message_number + 1\n     && r[1].result == 8 && r[3].result == 8 && r[3].message_number == 0) ? 1 : 0;"
+  },
+  {
+   "id": "dup_recv",
+   "src": "var m = steam_networking_sockets_receive_messages_on_connection(global.n1_b1, global.n1_recv, 10);\nreturn (array_length(m) == 2 && m[1].message_number == m[0].message_number + 1) ? 1 : 0;"
+  },
+  {
+   "id": "empty",
+   "src": "return array_length(steam_networking_sockets_send_messages([], global.n1_send, 8)) == 0 ? 1 : 0;"
+  },
+  {
+   "id": "cleanup",
+   "src": "steam_networking_sockets_close_connection(global.n1_a1, 0, \"\", false);\nsteam_networking_sockets_close_connection(global.n1_b1, 0, \"\", false);\nsteam_networking_sockets_close_connection(global.n1_a2, 0, \"\", false);\nsteam_networking_sockets_close_connection(global.n1_b2, 0, \"\", false);\nbuffer_delete(global.n1_send);\nbuffer_delete(global.n1_recv);\nreturn 1;"
+  }
+ ],
+ "timeline": [
+  {
+   "frame": 60,
+   "assert": {
+    "id": "init",
+    "name": "Steam is initialised (tier 3: needs a signed-in Steam client)",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 61,
+   "assert": {
+    "id": "identity",
+    "name": "get_identity returns the signed-in user's Steam ID identity",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 62,
+   "assert": {
+    "id": "bind_bad",
+    "name": "a listen socket with an address that doesn't parse fails, naming the address",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 63,
+   "assert": {
+    "id": "bind",
+    "name": "a listen socket bound to 127.0.0.1 reports that address",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 64,
+   "assert": {
+    "id": "bind_port",
+    "name": "an address with a port fails, saying so",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 65,
+   "assert": {
+    "id": "send",
+    "name": "send_messages returns one result per connection",
+    "expect": 3
+   }
+  },
+  {
+   "frame": 66,
+   "assert": {
+    "id": "send_ok",
+    "name": "messages to the two connections are sent, each with a message number",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 67,
+   "assert": {
+    "id": "send_bad",
+    "name": "a connection that doesn't exist fails on its own, with no message number",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 70,
+   "assert": {
+    "id": "recv",
+    "name": "both other ends receive the same 40 bytes",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 71,
+   "assert": {
+    "id": "range",
+    "name": "a range past the buffer's end fails for every connection with InvalidParam",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 75,
+   "assert": {
+    "id": "range_none",
+    "name": "nothing was sent for the failed range",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 76,
+   "assert": {
+    "id": "dup",
+    "name": "a connection given twice gets both messages; a failing one given twice fails twice",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 80,
+   "assert": {
+    "id": "dup_recv",
+    "name": "the connection given twice receives both messages",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 81,
+   "assert": {
+    "id": "empty",
+    "name": "no connections, no results",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 82,
+   "assert": {
+    "id": "cleanup",
+    "name": "connections and buffers cleaned up",
+    "expect": 1
+   }
+  }
+ ]
+}

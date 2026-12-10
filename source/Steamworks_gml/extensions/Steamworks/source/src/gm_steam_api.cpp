@@ -102,12 +102,21 @@ static void steam_api_try_remove_appid_file(const std::filesystem::path& path)
     }
 }
 
+// Debug on "Enabled" always; on "Auto", only when the game was started from the IDE, so an IDE run can use Steam
+// without being relaunched through it while an exported build still is. A GMRT without Runner_IsRunningFromIDE
+// doesn't tell extensions about IDE runs, so there "Auto" behaves like an exported build.
 static bool steam_api_get_debug_mode()
 {
     const std::string debug_opt =
         gm::ExtUtils::GetExtensionOption("Steamworks", "debug");
 
-    return (debug_opt == "Enabled");
+    if (debug_opt == "Enabled")
+        return true;
+    if (gm::ExtUtils::IsRunningFromIDE()) {
+        TRACE("Debug: on Auto and running from the IDE, so treating this run as a debug run");
+        return true;
+    }
+    return false;
 }
 
 static void steam_api_clear_all_callbacks()
@@ -127,6 +136,10 @@ static void steam_api_clear_all_callbacks()
     // input
     steam_input_clear_callback_device_connected();
     steam_input_clear_callback_device_disconnected();
+    steam_input_clear_callback_configuration_loaded();
+    steam_input_clear_callback_gamepad_slot_change();
+    steam_input_clear_callback_action_event();
+    steam_input_reset_state();
 
     // inventory
     steam_inventory_clear_callback_result_ready();
@@ -259,7 +272,14 @@ bool steam_api_init(uint32_t own_app_id)
 
         // https://partner.steamgames.com/doc/sdk/api#initialization_and_shutdown
         if (SteamAPI_RestartAppIfNecessary(static_cast<AppId_t>(own_app_id))) {
-            TRACE("RestartAppIfNecessary check failed, the game is not allowed to continue");
+            // Say why the game closes: without this, a game run outside Steam just disappears
+            LOG_WARNING(
+                "Steamworks: this game wasn't started by Steam, so Steam is launching its own installed copy "
+                "of the game and this copy is closing. That means you are not running the build you just "
+                "started. The extension's Debug option is \"Auto\", which only skips this for a game run from "
+                "the GameMaker IDE on a runner that reports IDE runs. To run your local build while developing, "
+                "set Debug to \"Enabled\", then set it back to \"Auto\" before you publish."
+            );
             steam_set_last_error("Steam API: restart through Steam is required.");
             steam_set_initialized(false);
             std::exit(0); // match YoYo behavior as closely as possible
@@ -270,10 +290,13 @@ bool steam_api_init(uint32_t own_app_id)
     SteamErrMsg errMsg = {};
     if (SteamAPI_InitEx(&errMsg) != k_ESteamAPIInitResult_OK) {
         if (errMsg[0] != '\0') {
-            TRACE("Failed to init Steam.\n%s", errMsg);
+            TRACE("Failed to init Steam. Is Steam running and signed in?\n%s", errMsg);
             steam_set_last_error(errMsg);
         } else {
-            TRACE("SteamAPI_InitEx had failed, please check your Steamworks SDK path and that Steam is running! See Output above for possible errors.");
+            TRACE(
+                "SteamAPI_InitEx had failed, please check your Steamworks SDK path and that Steam is running! See "
+                "Output above for possible errors."
+            );
             steam_set_last_error(
                 "SteamAPI_InitEx failed, please check that Steam is running and the Steamworks runtime is available."
             );
@@ -287,6 +310,12 @@ bool steam_api_init(uint32_t own_app_id)
     steam_set_initialized(true);
     steam_networking_sockets_register_status_callback();
     steam_ugc_allow_installed_items();
+
+    // The steamInput option: on "Auto", initialise Steam Input now rather than waiting for steam_input_init
+    if (gm::ExtUtils::GetExtensionOption("Steamworks", "steamInput") == "Auto") {
+        const bool input_ok = steam_input_init(false);
+        TRACE("Steam Input: initialised automatically (steamInput option is Auto): %s", input_ok ? "ok" : "failed");
+    }
     return true;
 }
 

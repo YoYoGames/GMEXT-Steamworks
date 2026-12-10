@@ -608,6 +608,19 @@ enum SteamMarketNotAllowedReasonFlags
     TradeCooldown = 65536
 }
 
+enum SteamNetworkingAvailability
+{
+    CannotTry = -102,
+    Failed = -101,
+    Previously = -100,
+    Retrying = -10,
+    Unknown = 0,
+    NeverTried = 1,
+    Waiting = 2,
+    Attempting = 3,
+    Current = 100
+}
+
 enum SteamNetworkingIdentityType
 {
     Invalid = 0,
@@ -871,6 +884,38 @@ enum SteamInputGlyphStyle
     Dark = 2,
     NeutralColorABXY = 16,
     SolidABXY = 32
+}
+
+enum SteamInputConfigurationEnable
+{
+    None = 0,
+    Playstation = 1,
+    Xbox = 2,
+    Generic = 4,
+    Switch = 8
+}
+
+enum SteamInputHapticLocation
+{
+    Left = 1,
+    Right = 2,
+    Both = 3
+}
+
+enum SteamInputControllerPad
+{
+    Left = 0,
+    Right = 1,
+    Both = 2,
+    GripLeft = 3,
+    GripRight = 4,
+    GripBoth = 5
+}
+
+enum SteamInputActionEventType
+{
+    DigitalAction = 0,
+    AnalogAction = 1
 }
 
 enum SteamInputType
@@ -1546,12 +1591,27 @@ enum SteamRemoteStorageWorkshopFileType
     GameManagedItem = 15
 }
 
+enum SteamRemoteStorageLocalFileChangeType
+{
+    Invalid = 0,
+    FileUpdated = 1,
+    FileDeleted = 2
+}
+
+enum SteamRemoteStorageFilePathType
+{
+    Invalid = 0,
+    Absolute = 1,
+    APIFilename = 2
+}
+
 enum SteamMatchmakingLobbyType
 {
     Private = 0,
     FriendsOnly = 1,
     Public = 2,
-    Invisible = 3
+    Invisible = 3,
+    PrivateUnique = 4
 }
 
 enum SteamMatchmakingLobbyComparison
@@ -2002,6 +2062,25 @@ function SteamFriendsGameServerChangeRequested() constructor
 
     self.server = undefined;
     self.password = undefined;
+
+}
+
+/**
+ * @returns {Struct.SteamAppsOwnershipTicket}
+ */
+function SteamAppsOwnershipTicket() constructor
+{
+    /**
+     * Internally generated hash for quick validation
+     * @ignore
+     */
+    static __uid = 3726116276;
+
+    self.size = undefined;
+    self.app_id_offset = undefined;
+    self.account_id_offset = undefined;
+    self.signature_offset = undefined;
+    self.signature_size = undefined;
 
 }
 
@@ -3188,6 +3267,68 @@ function SteamInputDeviceEvent() constructor
 }
 
 /**
+ * @returns {Struct.SteamInputConfigurationLoaded}
+ */
+function SteamInputConfigurationLoaded() constructor
+{
+    /**
+     * Internally generated hash for quick validation
+     * @ignore
+     */
+    static __uid = 3491795784;
+
+    self.app_id = undefined;
+    self.controller_handle = undefined;
+    self.mapping_creator = undefined;
+    self.major_revision = undefined;
+    self.minor_revision = undefined;
+    self.uses_steam_input_api = undefined;
+    self.uses_gamepad_api = undefined;
+
+}
+
+/**
+ * @returns {Struct.SteamInputGamepadSlotChange}
+ */
+function SteamInputGamepadSlotChange() constructor
+{
+    /**
+     * Internally generated hash for quick validation
+     * @ignore
+     */
+    static __uid = 2357288968;
+
+    self.app_id = undefined;
+    self.controller_handle = undefined;
+    self.device_type = undefined;
+    self.old_gamepad_slot = undefined;
+    self.new_gamepad_slot = undefined;
+
+}
+
+/**
+ * @returns {Struct.SteamInputActionEvent}
+ */
+function SteamInputActionEvent() constructor
+{
+    /**
+     * Internally generated hash for quick validation
+     * @ignore
+     */
+    static __uid = 1496899409;
+
+    self.controller_handle = undefined;
+    self.event_type = undefined;
+    self.action_handle = undefined;
+    self.state = undefined;
+    self.mode = undefined;
+    self.x = undefined;
+    self.y = undefined;
+    self.active = undefined;
+
+}
+
+/**
  * @returns {Struct.SteamUserStatsAchievementAndUnlockTime}
  */
 function SteamUserStatsAchievementAndUnlockTime() constructor
@@ -3861,6 +4002,23 @@ function SteamRemoteStoragePublishedFileUnsubscribed() constructor
 }
 
 /**
+ * @returns {Struct.SteamRemoteStorageLocalFileChange}
+ */
+function SteamRemoteStorageLocalFileChange() constructor
+{
+    /**
+     * Internally generated hash for quick validation
+     * @ignore
+     */
+    static __uid = 819464539;
+
+    self.file = undefined;
+    self.change_type = undefined;
+    self.path_type = undefined;
+
+}
+
+/**
  * @returns {Struct.SteamMatchmakingLobbyCreated}
  */
 function SteamMatchmakingLobbyCreated() constructor
@@ -4121,6 +4279,7 @@ function SteamNetworkingMessage() constructor
     self.usec_time_received = undefined;
     self.message_number = undefined;
     self.conn_user_data = undefined;
+    self.lane = undefined;
 
 }
 
@@ -4143,6 +4302,74 @@ function SteamNetworkingSocketsConnectionInfo() constructor
     self.state = undefined;
     self.steam_id_remote = undefined;
     self.addr_remote = undefined;
+
+}
+
+/**
+ * @returns {Struct.SteamNetworkingAuthenticationStatus}
+ */
+function SteamNetworkingAuthenticationStatus() constructor
+{
+    /**
+     * Internally generated hash for quick validation
+     * @ignore
+     */
+    static __uid = 128046811;
+
+    self.availability = undefined;
+    self.debug_message = undefined;
+
+}
+
+/**
+ * @returns {Struct.SteamNetworkingIdentity}
+ */
+function SteamNetworkingIdentity() constructor
+{
+    /**
+     * Internally generated hash for quick validation
+     * @ignore
+     */
+    static __uid = 3447469139;
+
+    self.identity_type = undefined;
+    self.steam_id = undefined;
+    self.identity_string = undefined;
+
+}
+
+/**
+ * @returns {Struct.SteamNetworkingSendResult}
+ */
+function SteamNetworkingSendResult() constructor
+{
+    /**
+     * Internally generated hash for quick validation
+     * @ignore
+     */
+    static __uid = 1210583758;
+
+    self.conn = undefined;
+    self.result = undefined;
+    self.message_number = undefined;
+
+}
+
+/**
+ * @returns {Struct.SteamNetworkingRealTimeLaneStatus}
+ */
+function SteamNetworkingRealTimeLaneStatus() constructor
+{
+    /**
+     * Internally generated hash for quick validation
+     * @ignore
+     */
+    static __uid = 1997727840;
+
+    self.pending_unreliable = undefined;
+    self.pending_reliable = undefined;
+    self.sent_unacked_reliable = undefined;
+    self.queue_time_usec = undefined;
 
 }
 
@@ -4283,6 +4510,34 @@ function SteamNetworkingSocketsStatusChanged() constructor
 }
 
 /**
+ * @returns {Struct.SteamNetworkingRealTimeStatus}
+ */
+function SteamNetworkingRealTimeStatus() constructor
+{
+    /**
+     * Internally generated hash for quick validation
+     * @ignore
+     */
+    static __uid = 1818976878;
+
+    self.state = undefined;
+    self.ping = undefined;
+    self.connection_quality_local = undefined;
+    self.connection_quality_remote = undefined;
+    self.out_packets_per_sec = undefined;
+    self.out_bytes_per_sec = undefined;
+    self.in_packets_per_sec = undefined;
+    self.in_bytes_per_sec = undefined;
+    self.send_rate_bytes_per_sec = undefined;
+    self.pending_unreliable = undefined;
+    self.pending_reliable = undefined;
+    self.sent_unacked_reliable = undefined;
+    self.queue_time_usec = undefined;
+    self.lanes = undefined;
+
+}
+
+/**
  * @returns {Struct.SteamInputTriggerEffectCommand}
  */
 function SteamInputTriggerEffectCommand() constructor
@@ -4403,7 +4658,7 @@ function __SteamId_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamId();
+    var _inst = new SteamId();
     with (_inst)
     {
         // field: id64, type: UInt64
@@ -4493,7 +4748,7 @@ function __SteamFriendsGetFollowerCountResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsGetFollowerCountResult();
+    var _inst = new SteamFriendsGetFollowerCountResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -4550,7 +4805,7 @@ function __SteamFriendsIsFollowingResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsIsFollowingResult();
+    var _inst = new SteamFriendsIsFollowingResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -4613,7 +4868,7 @@ function __SteamFriendsEnumerateFollowingListResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsEnumerateFollowingListResult();
+    var _inst = new SteamFriendsEnumerateFollowingListResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -4679,7 +4934,7 @@ function __SteamFriendsRequestClanOfficerListResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsRequestClanOfficerListResult();
+    var _inst = new SteamFriendsRequestClanOfficerListResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -4730,7 +4985,7 @@ function __SteamFriendsDownloadClanActivityCountsResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsDownloadClanActivityCountsResult();
+    var _inst = new SteamFriendsDownloadClanActivityCountsResult();
     with (_inst)
     {
         // field: result, type: Bool
@@ -4784,7 +5039,7 @@ function __SteamFriendsAvatarImageLoaded_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsAvatarImageLoaded();
+    var _inst = new SteamFriendsAvatarImageLoaded();
     with (_inst)
     {
         // field: steam_id_64, type: UInt64
@@ -4843,7 +5098,7 @@ function __SteamFriendsClanActivityCounts_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsClanActivityCounts();
+    var _inst = new SteamFriendsClanActivityCounts();
     with (_inst)
     {
         // field: online, type: Int32
@@ -4901,7 +5156,7 @@ function __SteamFriendsClanChatMessage_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsClanChatMessage();
+    var _inst = new SteamFriendsClanChatMessage();
     with (_inst)
     {
         // field: text, type: String
@@ -4966,7 +5221,7 @@ function __SteamFriendsFriendGamePlayed_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsFriendGamePlayed();
+    var _inst = new SteamFriendsFriendGamePlayed();
     with (_inst)
     {
         // field: game_id, type: UInt64
@@ -5034,7 +5289,7 @@ function __SteamFriendsFriendMessage_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsFriendMessage();
+    var _inst = new SteamFriendsFriendMessage();
     with (_inst)
     {
         // field: entry_type, type: enum SteamFriendsChatEntryType
@@ -5092,7 +5347,7 @@ function __SteamFriendsPersonaStateChange_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsPersonaStateChange();
+    var _inst = new SteamFriendsPersonaStateChange();
     with (_inst)
     {
         // field: steam_id, type: UInt64
@@ -5145,7 +5400,7 @@ function __SteamFriendsGameOverlayActivated_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsGameOverlayActivated();
+    var _inst = new SteamFriendsGameOverlayActivated();
     with (_inst)
     {
         // field: active, type: Bool
@@ -5198,7 +5453,7 @@ function __SteamFriendsGameRichPresenceJoinRequested_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsGameRichPresenceJoinRequested();
+    var _inst = new SteamFriendsGameRichPresenceJoinRequested();
     with (_inst)
     {
         // field: steam_id_friend, type: UInt64
@@ -5248,7 +5503,7 @@ function __SteamFriendsGameLobbyJoinRequested_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsGameLobbyJoinRequested();
+    var _inst = new SteamFriendsGameLobbyJoinRequested();
     with (_inst)
     {
         // field: steam_id_friend, type: UInt64
@@ -5297,7 +5552,7 @@ function __SteamFriendsFriendRichPresenceUpdate_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsFriendRichPresenceUpdate();
+    var _inst = new SteamFriendsFriendRichPresenceUpdate();
     with (_inst)
     {
         // field: steam_id_friend, type: UInt64
@@ -5348,7 +5603,7 @@ function __SteamFriendsGameServerChangeRequested_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamFriendsGameServerChangeRequested();
+    var _inst = new SteamFriendsGameServerChangeRequested();
     with (_inst)
     {
         // field: server, type: String
@@ -5358,6 +5613,76 @@ function __SteamFriendsGameServerChangeRequested_decode(_buffer, _offset)
         // field: password, type: String
         buffer_read(_buffer, buffer_u32);
         self.password = buffer_read(_buffer, buffer_string);
+
+    }
+
+    return _inst;
+}
+
+/**
+ * @func __SteamAppsOwnershipTicket_encode(_inst, _buffer, _offset, _where)
+ * @param {Struct.SteamAppsOwnershipTicket} _inst
+ * @param {Id.Buffer} _buffer
+ * @param {Real} _offset
+ * @param {String} _where
+ * @ignore
+ */
+function __SteamAppsOwnershipTicket_encode(_inst, _buffer, _offset, _where = _GMFUNCTION_)
+{
+    buffer_seek(_buffer, buffer_seek_start, _offset);
+    with (_inst)
+    {
+        // field: size, type: UInt32
+        if (!is_numeric(self.size)) show_error($"{_where} :: self.size expected number", true);
+        buffer_write(_buffer, buffer_u32, self.size);
+
+        // field: app_id_offset, type: UInt32
+        if (!is_numeric(self.app_id_offset)) show_error($"{_where} :: self.app_id_offset expected number", true);
+        buffer_write(_buffer, buffer_u32, self.app_id_offset);
+
+        // field: account_id_offset, type: UInt32
+        if (!is_numeric(self.account_id_offset)) show_error($"{_where} :: self.account_id_offset expected number", true);
+        buffer_write(_buffer, buffer_u32, self.account_id_offset);
+
+        // field: signature_offset, type: UInt32
+        if (!is_numeric(self.signature_offset)) show_error($"{_where} :: self.signature_offset expected number", true);
+        buffer_write(_buffer, buffer_u32, self.signature_offset);
+
+        // field: signature_size, type: UInt32
+        if (!is_numeric(self.signature_size)) show_error($"{_where} :: self.signature_size expected number", true);
+        buffer_write(_buffer, buffer_u32, self.signature_size);
+
+    }
+}
+
+/**
+ * @func __SteamAppsOwnershipTicket_decode(_buffer, _offset)
+ * @param {Id.Buffer} _buffer
+ * @param {Real} _offset
+ * @returns {Struct.SteamAppsOwnershipTicket}
+ * @ignore
+ */
+function __SteamAppsOwnershipTicket_decode(_buffer, _offset)
+{
+    buffer_seek(_buffer, buffer_seek_start, _offset);
+
+    var _inst = new SteamAppsOwnershipTicket();
+    with (_inst)
+    {
+        // field: size, type: UInt32
+        self.size = buffer_read(_buffer, buffer_u32);
+
+        // field: app_id_offset, type: UInt32
+        self.app_id_offset = buffer_read(_buffer, buffer_u32);
+
+        // field: account_id_offset, type: UInt32
+        self.account_id_offset = buffer_read(_buffer, buffer_u32);
+
+        // field: signature_offset, type: UInt32
+        self.signature_offset = buffer_read(_buffer, buffer_u32);
+
+        // field: signature_size, type: UInt32
+        self.signature_size = buffer_read(_buffer, buffer_u32);
 
     }
 
@@ -5409,7 +5734,7 @@ function __SteamAppsFileDetailsResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamAppsFileDetailsResult();
+    var _inst = new SteamAppsFileDetailsResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -5470,7 +5795,7 @@ function __SteamAppsDlcData_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamAppsDlcData();
+    var _inst = new SteamAppsDlcData();
     with (_inst)
     {
         // field: app_id, type: UInt32
@@ -5523,7 +5848,7 @@ function __SteamAppsIsTimedTrialResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamAppsIsTimedTrialResult();
+    var _inst = new SteamAppsIsTimedTrialResult();
     with (_inst)
     {
         // field: seconds_allowed, type: UInt32
@@ -5576,7 +5901,7 @@ function __SteamAppsNumBetas_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamAppsNumBetas();
+    var _inst = new SteamAppsNumBetas();
     with (_inst)
     {
         // field: total, type: Int32
@@ -5643,7 +5968,7 @@ function __SteamAppsBetaInfo_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamAppsBetaInfo();
+    var _inst = new SteamAppsBetaInfo();
     with (_inst)
     {
         // field: flags, type: enum SteamAppsBetaBranchFlags
@@ -5703,7 +6028,7 @@ function __SteamAppsDlcDownloadProgress_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamAppsDlcDownloadProgress();
+    var _inst = new SteamAppsDlcDownloadProgress();
     with (_inst)
     {
         // field: bytes_downloaded, type: UInt64
@@ -5748,7 +6073,7 @@ function __SteamAppsDlcInstalled_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamAppsDlcInstalled();
+    var _inst = new SteamAppsDlcInstalled();
     with (_inst)
     {
         // field: app_id, type: UInt32
@@ -5795,7 +6120,7 @@ function __SteamScreenshotsScreenshotReady_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamScreenshotsScreenshotReady();
+    var _inst = new SteamScreenshotsScreenshotReady();
     with (_inst)
     {
         // field: screenshot_handle, type: UInt32
@@ -5846,7 +6171,7 @@ function __SteamUserStoreAuthUrlResponse_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStoreAuthUrlResponse();
+    var _inst = new SteamUserStoreAuthUrlResponse();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -5893,7 +6218,7 @@ function __SteamUserEncryptedAppTicketResponse_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserEncryptedAppTicketResponse();
+    var _inst = new SteamUserEncryptedAppTicketResponse();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -5966,7 +6291,7 @@ function __SteamUserDurationControl_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserDurationControl();
+    var _inst = new SteamUserDurationControl();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -6051,7 +6376,7 @@ function __SteamUserMarketEligibilityResponse_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserMarketEligibilityResponse();
+    var _inst = new SteamUserMarketEligibilityResponse();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -6112,7 +6437,7 @@ function __SteamUserAuthSessionTicket_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserAuthSessionTicket();
+    var _inst = new SteamUserAuthSessionTicket();
     with (_inst)
     {
         // field: auth_ticket_handle, type: UInt32
@@ -6162,7 +6487,7 @@ function __SteamUserGetAuthSessionTicketResponse_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserGetAuthSessionTicketResponse();
+    var _inst = new SteamUserGetAuthSessionTicketResponse();
     with (_inst)
     {
         // field: auth_ticket_handle, type: UInt32
@@ -6216,7 +6541,7 @@ function __SteamUserAvailableVoice_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserAvailableVoice();
+    var _inst = new SteamUserAvailableVoice();
     with (_inst)
     {
         // field: result, type: enum SteamApiVoiceResult
@@ -6273,7 +6598,7 @@ function __SteamUserGetVoiceResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserGetVoiceResult();
+    var _inst = new SteamUserGetVoiceResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiVoiceResult
@@ -6326,7 +6651,7 @@ function __SteamUserDecompressVoiceResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserDecompressVoiceResult();
+    var _inst = new SteamUserDecompressVoiceResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiVoiceResult
@@ -6380,7 +6705,7 @@ function __SteamUserGetTicketForWebApiResponse_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserGetTicketForWebApiResponse();
+    var _inst = new SteamUserGetTicketForWebApiResponse();
     with (_inst)
     {
         // field: auth_ticket_handle, type: UInt32
@@ -6437,7 +6762,7 @@ function __SteamUserValidateAuthTicketResponse_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserValidateAuthTicketResponse();
+    var _inst = new SteamUserValidateAuthTicketResponse();
     with (_inst)
     {
         // field: steam_id, type: UInt64
@@ -6486,7 +6811,7 @@ function __SteamUserSteamServersDisconnected_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserSteamServersDisconnected();
+    var _inst = new SteamUserSteamServersDisconnected();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -6533,7 +6858,7 @@ function __SteamUserSteamServerConnectFailure_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserSteamServerConnectFailure();
+    var _inst = new SteamUserSteamServerConnectFailure();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -6595,7 +6920,7 @@ function __SteamUserClientGameServerDeny_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserClientGameServerDeny();
+    var _inst = new SteamUserClientGameServerDeny();
     with (_inst)
     {
         // field: app_id, type: UInt32
@@ -6657,7 +6982,7 @@ function __SteamUserMicroTxnAuthorizationResponse_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserMicroTxnAuthorizationResponse();
+    var _inst = new SteamUserMicroTxnAuthorizationResponse();
     with (_inst)
     {
         // field: app_id, type: UInt32
@@ -6706,7 +7031,7 @@ function __SteamUtilsCheckFileSignatureResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUtilsCheckFileSignatureResult();
+    var _inst = new SteamUtilsCheckFileSignatureResult();
     with (_inst)
     {
         // field: result, type: enum SteamUtilsCheckFileSignature
@@ -6748,7 +7073,7 @@ function __SteamUtilsLowBatteryPower_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUtilsLowBatteryPower();
+    var _inst = new SteamUtilsLowBatteryPower();
     with (_inst)
     {
         // field: minutes_battery_left, type: UInt32
@@ -6798,7 +7123,7 @@ function __SteamUtilsSteamApiCallCompleted_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUtilsSteamApiCallCompleted();
+    var _inst = new SteamUtilsSteamApiCallCompleted();
     with (_inst)
     {
         // field: async_call, type: UInt64
@@ -6850,7 +7175,7 @@ function __SteamUtilsImageSize_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUtilsImageSize();
+    var _inst = new SteamUtilsImageSize();
     with (_inst)
     {
         // field: width, type: UInt32
@@ -6900,7 +7225,7 @@ function __SteamUtilsFilterTextResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUtilsFilterTextResult();
+    var _inst = new SteamUtilsFilterTextResult();
     with (_inst)
     {
         // field: characters_filtered, type: Int32
@@ -6950,7 +7275,7 @@ function __SteamUtilsGamepadTextInputDismissed_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUtilsGamepadTextInputDismissed();
+    var _inst = new SteamUtilsGamepadTextInputDismissed();
     with (_inst)
     {
         // field: submitted, type: Bool
@@ -7000,7 +7325,7 @@ function __SteamUtilsWarningMessage_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUtilsWarningMessage();
+    var _inst = new SteamUtilsWarningMessage();
     with (_inst)
     {
         // field: severity, type: Int32
@@ -7050,7 +7375,7 @@ function __SteamUgcItemDownloadInfo_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcItemDownloadInfo();
+    var _inst = new SteamUgcItemDownloadInfo();
     with (_inst)
     {
         // field: bytes_downloaded, type: UInt64
@@ -7104,7 +7429,7 @@ function __SteamUgcItemInstallInfo_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcItemInstallInfo();
+    var _inst = new SteamUgcItemInstallInfo();
     with (_inst)
     {
         // field: size_on_disk, type: UInt64
@@ -7162,7 +7487,7 @@ function __SteamUgcItemUpdateProgress_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcItemUpdateProgress();
+    var _inst = new SteamUgcItemUpdateProgress();
     with (_inst)
     {
         // field: status, type: enum SteamUgcItemUpdateStatus
@@ -7322,7 +7647,7 @@ function __SteamUgcQueryResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcQueryResult();
+    var _inst = new SteamUgcQueryResult();
     with (_inst)
     {
         // field: published_file_id, type: UInt64
@@ -7458,7 +7783,7 @@ function __SteamUgcAdditionalPreview_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcAdditionalPreview();
+    var _inst = new SteamUgcAdditionalPreview();
     with (_inst)
     {
         // field: url_or_video_id, type: String
@@ -7514,7 +7839,7 @@ function __SteamUgcKeyValueTag_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcKeyValueTag();
+    var _inst = new SteamUgcKeyValueTag();
     with (_inst)
     {
         // field: key, type: String
@@ -7565,7 +7890,7 @@ function __SteamUgcItemInstalled_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcItemInstalled();
+    var _inst = new SteamUgcItemInstalled();
     with (_inst)
     {
         // field: app_id, type: UInt32
@@ -7610,7 +7935,7 @@ function __SteamUgcUserSubscribedItemsListChanged_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcUserSubscribedItemsListChanged();
+    var _inst = new SteamUgcUserSubscribedItemsListChanged();
     with (_inst)
     {
         // field: app_id, type: UInt32
@@ -7669,7 +7994,7 @@ function __SteamUgcQueryCompleted_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcQueryCompleted();
+    var _inst = new SteamUgcQueryCompleted();
     with (_inst)
     {
         // field: query_handle, type: UInt64
@@ -7732,7 +8057,7 @@ function __SteamUgcCreateItemResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcCreateItemResult();
+    var _inst = new SteamUgcCreateItemResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -7785,7 +8110,7 @@ function __SteamUgcSubmitItemUpdateResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcSubmitItemUpdateResult();
+    var _inst = new SteamUgcSubmitItemUpdateResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -7835,7 +8160,7 @@ function __SteamUgcSubscribeItemResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcSubscribeItemResult();
+    var _inst = new SteamUgcSubscribeItemResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -7885,7 +8210,7 @@ function __SteamUgcUnsubscribeItemResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcUnsubscribeItemResult();
+    var _inst = new SteamUgcUnsubscribeItemResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -7939,7 +8264,7 @@ function __SteamUgcFavoriteItemsListChanged_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcFavoriteItemsListChanged();
+    var _inst = new SteamUgcFavoriteItemsListChanged();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -7996,7 +8321,7 @@ function __SteamUgcSetUserItemVoteResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcSetUserItemVoteResult();
+    var _inst = new SteamUgcSetUserItemVoteResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -8061,7 +8386,7 @@ function __SteamUgcGetUserItemVoteResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcGetUserItemVoteResult();
+    var _inst = new SteamUgcGetUserItemVoteResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -8121,7 +8446,7 @@ function __SteamUgcSupportedGameVersionData_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcSupportedGameVersionData();
+    var _inst = new SteamUgcSupportedGameVersionData();
     with (_inst)
     {
         // field: game_branch_min, type: String
@@ -8173,7 +8498,7 @@ function __SteamUgcDeleteItemResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcDeleteItemResult();
+    var _inst = new SteamUgcDeleteItemResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -8227,7 +8552,7 @@ function __SteamUgcAddAppDependencyResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcAddAppDependencyResult();
+    var _inst = new SteamUgcAddAppDependencyResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -8284,7 +8609,7 @@ function __SteamUgcRemoveAppDependencyResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcRemoveAppDependencyResult();
+    var _inst = new SteamUgcRemoveAppDependencyResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -8341,7 +8666,7 @@ function __SteamUgcAddUGCDependencyResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcAddUGCDependencyResult();
+    var _inst = new SteamUgcAddUGCDependencyResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -8398,7 +8723,7 @@ function __SteamUgcRemoveUGCDependencyResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcRemoveUGCDependencyResult();
+    var _inst = new SteamUgcRemoveUGCDependencyResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -8469,7 +8794,7 @@ function __SteamUgcGetAppDependenciesResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcGetAppDependenciesResult();
+    var _inst = new SteamUgcGetAppDependenciesResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -8529,7 +8854,7 @@ function __SteamUgcStartPlaytimeTrackingResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcStartPlaytimeTrackingResult();
+    var _inst = new SteamUgcStartPlaytimeTrackingResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -8572,7 +8897,7 @@ function __SteamUgcStopPlaytimeTrackingResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcStopPlaytimeTrackingResult();
+    var _inst = new SteamUgcStopPlaytimeTrackingResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -8623,7 +8948,7 @@ function __SteamUgcDownloadItemResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcDownloadItemResult();
+    var _inst = new SteamUgcDownloadItemResult();
     with (_inst)
     {
         // field: app_id, type: UInt32
@@ -8692,7 +9017,7 @@ function __SteamUgcWorkshopEULAStatusResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUgcWorkshopEULAStatusResult();
+    var _inst = new SteamUgcWorkshopEULAStatusResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -8762,7 +9087,7 @@ function __SteamInputAnalogActionData_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputAnalogActionData();
+    var _inst = new SteamInputAnalogActionData();
     with (_inst)
     {
         // field: mode, type: enum SteamInputControllerSourceMode
@@ -8817,7 +9142,7 @@ function __SteamInputDigitalActionData_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputDigitalActionData();
+    var _inst = new SteamInputDigitalActionData();
     with (_inst)
     {
         // field: state, type: Bool
@@ -8898,7 +9223,7 @@ function __SteamInputMotionData_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputMotionData();
+    var _inst = new SteamInputMotionData();
     with (_inst)
     {
         // field: rot_quat_x, type: Float32
@@ -8974,7 +9299,7 @@ function __SteamInputActionOrigins_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputActionOrigins();
+    var _inst = new SteamInputActionOrigins();
     with (_inst)
     {
         // field: origins, type: enum SteamInputActionOrigin[]
@@ -9025,7 +9350,7 @@ function __SteamInputDeviceBindingRevision_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputDeviceBindingRevision();
+    var _inst = new SteamInputDeviceBindingRevision();
     with (_inst)
     {
         // field: major, type: Int32
@@ -9074,7 +9399,7 @@ function __SteamInputTriggerEffectFeedbackParam_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputTriggerEffectFeedbackParam();
+    var _inst = new SteamInputTriggerEffectFeedbackParam();
     with (_inst)
     {
         // field: position, type: UInt8
@@ -9127,7 +9452,7 @@ function __SteamInputTriggerEffectWeaponParam_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputTriggerEffectWeaponParam();
+    var _inst = new SteamInputTriggerEffectWeaponParam();
     with (_inst)
     {
         // field: start_position, type: UInt8
@@ -9183,7 +9508,7 @@ function __SteamInputTriggerEffectVibrationParam_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputTriggerEffectVibrationParam();
+    var _inst = new SteamInputTriggerEffectVibrationParam();
     with (_inst)
     {
         // field: position, type: UInt8
@@ -9235,7 +9560,7 @@ function __SteamInputTriggerEffectMultiplePositionFeedbackParam_decode(_buffer, 
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputTriggerEffectMultiplePositionFeedbackParam();
+    var _inst = new SteamInputTriggerEffectMultiplePositionFeedbackParam();
     with (_inst)
     {
         // field: strength, type: UInt8[10]
@@ -9293,7 +9618,7 @@ function __SteamInputTriggerEffectSlopeFeedbackParam_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputTriggerEffectSlopeFeedbackParam();
+    var _inst = new SteamInputTriggerEffectSlopeFeedbackParam();
     with (_inst)
     {
         // field: start_position, type: UInt8
@@ -9352,7 +9677,7 @@ function __SteamInputTriggerEffectMultiplePositionVibrationParam_decode(_buffer,
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputTriggerEffectMultiplePositionVibrationParam();
+    var _inst = new SteamInputTriggerEffectMultiplePositionVibrationParam();
     with (_inst)
     {
         // field: frequency, type: UInt8
@@ -9401,11 +9726,259 @@ function __SteamInputDeviceEvent_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputDeviceEvent();
+    var _inst = new SteamInputDeviceEvent();
     with (_inst)
     {
         // field: controller_handle, type: UInt64
         self.controller_handle = buffer_read(_buffer, buffer_u64);
+
+    }
+
+    return _inst;
+}
+
+/**
+ * @func __SteamInputConfigurationLoaded_encode(_inst, _buffer, _offset, _where)
+ * @param {Struct.SteamInputConfigurationLoaded} _inst
+ * @param {Id.Buffer} _buffer
+ * @param {Real} _offset
+ * @param {String} _where
+ * @ignore
+ */
+function __SteamInputConfigurationLoaded_encode(_inst, _buffer, _offset, _where = _GMFUNCTION_)
+{
+    buffer_seek(_buffer, buffer_seek_start, _offset);
+    with (_inst)
+    {
+        // field: app_id, type: UInt32
+        if (!is_numeric(self.app_id)) show_error($"{_where} :: self.app_id expected number", true);
+        buffer_write(_buffer, buffer_u32, self.app_id);
+
+        // field: controller_handle, type: UInt64
+        if (!is_numeric(self.controller_handle)) show_error($"{_where} :: self.controller_handle expected number", true);
+        buffer_write(_buffer, buffer_u64, self.controller_handle);
+
+        // field: mapping_creator, type: UInt64
+        if (!is_numeric(self.mapping_creator)) show_error($"{_where} :: self.mapping_creator expected number", true);
+        buffer_write(_buffer, buffer_u64, self.mapping_creator);
+
+        // field: major_revision, type: UInt32
+        if (!is_numeric(self.major_revision)) show_error($"{_where} :: self.major_revision expected number", true);
+        buffer_write(_buffer, buffer_u32, self.major_revision);
+
+        // field: minor_revision, type: UInt32
+        if (!is_numeric(self.minor_revision)) show_error($"{_where} :: self.minor_revision expected number", true);
+        buffer_write(_buffer, buffer_u32, self.minor_revision);
+
+        // field: uses_steam_input_api, type: Bool
+        if (!is_bool(self.uses_steam_input_api)) show_error($"{_where} :: self.uses_steam_input_api expected bool", true);
+        buffer_write(_buffer, buffer_bool, self.uses_steam_input_api);
+
+        // field: uses_gamepad_api, type: Bool
+        if (!is_bool(self.uses_gamepad_api)) show_error($"{_where} :: self.uses_gamepad_api expected bool", true);
+        buffer_write(_buffer, buffer_bool, self.uses_gamepad_api);
+
+    }
+}
+
+/**
+ * @func __SteamInputConfigurationLoaded_decode(_buffer, _offset)
+ * @param {Id.Buffer} _buffer
+ * @param {Real} _offset
+ * @returns {Struct.SteamInputConfigurationLoaded}
+ * @ignore
+ */
+function __SteamInputConfigurationLoaded_decode(_buffer, _offset)
+{
+    buffer_seek(_buffer, buffer_seek_start, _offset);
+
+    var _inst = new SteamInputConfigurationLoaded();
+    with (_inst)
+    {
+        // field: app_id, type: UInt32
+        self.app_id = buffer_read(_buffer, buffer_u32);
+
+        // field: controller_handle, type: UInt64
+        self.controller_handle = buffer_read(_buffer, buffer_u64);
+
+        // field: mapping_creator, type: UInt64
+        self.mapping_creator = buffer_read(_buffer, buffer_u64);
+
+        // field: major_revision, type: UInt32
+        self.major_revision = buffer_read(_buffer, buffer_u32);
+
+        // field: minor_revision, type: UInt32
+        self.minor_revision = buffer_read(_buffer, buffer_u32);
+
+        // field: uses_steam_input_api, type: Bool
+        self.uses_steam_input_api = bool(buffer_read(_buffer, buffer_bool));
+
+        // field: uses_gamepad_api, type: Bool
+        self.uses_gamepad_api = bool(buffer_read(_buffer, buffer_bool));
+
+    }
+
+    return _inst;
+}
+
+/**
+ * @func __SteamInputGamepadSlotChange_encode(_inst, _buffer, _offset, _where)
+ * @param {Struct.SteamInputGamepadSlotChange} _inst
+ * @param {Id.Buffer} _buffer
+ * @param {Real} _offset
+ * @param {String} _where
+ * @ignore
+ */
+function __SteamInputGamepadSlotChange_encode(_inst, _buffer, _offset, _where = _GMFUNCTION_)
+{
+    buffer_seek(_buffer, buffer_seek_start, _offset);
+    with (_inst)
+    {
+        // field: app_id, type: UInt32
+        if (!is_numeric(self.app_id)) show_error($"{_where} :: self.app_id expected number", true);
+        buffer_write(_buffer, buffer_u32, self.app_id);
+
+        // field: controller_handle, type: UInt64
+        if (!is_numeric(self.controller_handle)) show_error($"{_where} :: self.controller_handle expected number", true);
+        buffer_write(_buffer, buffer_u64, self.controller_handle);
+
+        // field: device_type, type: enum SteamInputType
+
+        if (!is_numeric(self.device_type)) show_error($"{_where} :: self.device_type expected number", true);
+        buffer_write(_buffer, buffer_u64, self.device_type);
+
+        // field: old_gamepad_slot, type: Int32
+        if (!is_numeric(self.old_gamepad_slot)) show_error($"{_where} :: self.old_gamepad_slot expected number", true);
+        buffer_write(_buffer, buffer_s32, self.old_gamepad_slot);
+
+        // field: new_gamepad_slot, type: Int32
+        if (!is_numeric(self.new_gamepad_slot)) show_error($"{_where} :: self.new_gamepad_slot expected number", true);
+        buffer_write(_buffer, buffer_s32, self.new_gamepad_slot);
+
+    }
+}
+
+/**
+ * @func __SteamInputGamepadSlotChange_decode(_buffer, _offset)
+ * @param {Id.Buffer} _buffer
+ * @param {Real} _offset
+ * @returns {Struct.SteamInputGamepadSlotChange}
+ * @ignore
+ */
+function __SteamInputGamepadSlotChange_decode(_buffer, _offset)
+{
+    buffer_seek(_buffer, buffer_seek_start, _offset);
+
+    var _inst = new SteamInputGamepadSlotChange();
+    with (_inst)
+    {
+        // field: app_id, type: UInt32
+        self.app_id = buffer_read(_buffer, buffer_u32);
+
+        // field: controller_handle, type: UInt64
+        self.controller_handle = buffer_read(_buffer, buffer_u64);
+
+        // field: device_type, type: enum SteamInputType
+        self.device_type = buffer_read(_buffer, buffer_u64);
+
+        // field: old_gamepad_slot, type: Int32
+        self.old_gamepad_slot = buffer_read(_buffer, buffer_s32);
+
+        // field: new_gamepad_slot, type: Int32
+        self.new_gamepad_slot = buffer_read(_buffer, buffer_s32);
+
+    }
+
+    return _inst;
+}
+
+/**
+ * @func __SteamInputActionEvent_encode(_inst, _buffer, _offset, _where)
+ * @param {Struct.SteamInputActionEvent} _inst
+ * @param {Id.Buffer} _buffer
+ * @param {Real} _offset
+ * @param {String} _where
+ * @ignore
+ */
+function __SteamInputActionEvent_encode(_inst, _buffer, _offset, _where = _GMFUNCTION_)
+{
+    buffer_seek(_buffer, buffer_seek_start, _offset);
+    with (_inst)
+    {
+        // field: controller_handle, type: UInt64
+        if (!is_numeric(self.controller_handle)) show_error($"{_where} :: self.controller_handle expected number", true);
+        buffer_write(_buffer, buffer_u64, self.controller_handle);
+
+        // field: event_type, type: enum SteamInputActionEventType
+
+        if (!is_numeric(self.event_type)) show_error($"{_where} :: self.event_type expected number", true);
+        buffer_write(_buffer, buffer_u64, self.event_type);
+
+        // field: action_handle, type: UInt64
+        if (!is_numeric(self.action_handle)) show_error($"{_where} :: self.action_handle expected number", true);
+        buffer_write(_buffer, buffer_u64, self.action_handle);
+
+        // field: state, type: Bool
+        if (!is_bool(self.state)) show_error($"{_where} :: self.state expected bool", true);
+        buffer_write(_buffer, buffer_bool, self.state);
+
+        // field: mode, type: enum SteamInputControllerSourceMode
+
+        if (!is_numeric(self.mode)) show_error($"{_where} :: self.mode expected number", true);
+        buffer_write(_buffer, buffer_u64, self.mode);
+
+        // field: x, type: Float32
+        if (!is_numeric(self.x)) show_error($"{_where} :: self.x expected number", true);
+        buffer_write(_buffer, buffer_f32, self.x);
+
+        // field: y, type: Float32
+        if (!is_numeric(self.y)) show_error($"{_where} :: self.y expected number", true);
+        buffer_write(_buffer, buffer_f32, self.y);
+
+        // field: active, type: Bool
+        if (!is_bool(self.active)) show_error($"{_where} :: self.active expected bool", true);
+        buffer_write(_buffer, buffer_bool, self.active);
+
+    }
+}
+
+/**
+ * @func __SteamInputActionEvent_decode(_buffer, _offset)
+ * @param {Id.Buffer} _buffer
+ * @param {Real} _offset
+ * @returns {Struct.SteamInputActionEvent}
+ * @ignore
+ */
+function __SteamInputActionEvent_decode(_buffer, _offset)
+{
+    buffer_seek(_buffer, buffer_seek_start, _offset);
+
+    var _inst = new SteamInputActionEvent();
+    with (_inst)
+    {
+        // field: controller_handle, type: UInt64
+        self.controller_handle = buffer_read(_buffer, buffer_u64);
+
+        // field: event_type, type: enum SteamInputActionEventType
+        self.event_type = buffer_read(_buffer, buffer_u64);
+
+        // field: action_handle, type: UInt64
+        self.action_handle = buffer_read(_buffer, buffer_u64);
+
+        // field: state, type: Bool
+        self.state = bool(buffer_read(_buffer, buffer_bool));
+
+        // field: mode, type: enum SteamInputControllerSourceMode
+        self.mode = buffer_read(_buffer, buffer_u64);
+
+        // field: x, type: Float32
+        self.x = buffer_read(_buffer, buffer_f32);
+
+        // field: y, type: Float32
+        self.y = buffer_read(_buffer, buffer_f32);
+
+        // field: active, type: Bool
+        self.active = bool(buffer_read(_buffer, buffer_bool));
 
     }
 
@@ -9447,7 +10020,7 @@ function __SteamUserStatsAchievementAndUnlockTime_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsAchievementAndUnlockTime();
+    var _inst = new SteamUserStatsAchievementAndUnlockTime();
     with (_inst)
     {
         // field: achieved, type: Bool
@@ -9505,7 +10078,7 @@ function __SteamUserStatsMostAchievedAchievementInfo_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsMostAchievedAchievementInfo();
+    var _inst = new SteamUserStatsMostAchievedAchievementInfo();
     with (_inst)
     {
         // field: name, type: String
@@ -9579,7 +10152,7 @@ function __SteamUserStatsDownloadedLeaderboardEntry_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsDownloadedLeaderboardEntry();
+    var _inst = new SteamUserStatsDownloadedLeaderboardEntry();
     with (_inst)
     {
         // field: steam_id_user, type: UInt64
@@ -9647,7 +10220,7 @@ function __SteamUserStatsLeaderboardFindResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsLeaderboardFindResult();
+    var _inst = new SteamUserStatsLeaderboardFindResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -9708,7 +10281,7 @@ function __SteamUserStatsScoresDownloadedResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsScoresDownloadedResult();
+    var _inst = new SteamUserStatsScoresDownloadedResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -9784,7 +10357,7 @@ function __SteamUserStatsScoreUploadedResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsScoreUploadedResult();
+    var _inst = new SteamUserStatsScoreUploadedResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -9853,7 +10426,7 @@ function __SteamUserStatsNumberOfCurrentPlayersResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsNumberOfCurrentPlayersResult();
+    var _inst = new SteamUserStatsNumberOfCurrentPlayersResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -9906,7 +10479,7 @@ function __SteamUserStatsGlobalAchievementPercentagesReadyResult_decode(_buffer,
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsGlobalAchievementPercentagesReadyResult();
+    var _inst = new SteamUserStatsGlobalAchievementPercentagesReadyResult();
     with (_inst)
     {
         // field: game_id, type: UInt64
@@ -9956,7 +10529,7 @@ function __SteamUserStatsGlobalStatsReceivedResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsGlobalStatsReceivedResult();
+    var _inst = new SteamUserStatsGlobalStatsReceivedResult();
     with (_inst)
     {
         // field: game_id, type: UInt64
@@ -10006,7 +10579,7 @@ function __SteamUserStatsAttachLeaderboardUgcResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsAttachLeaderboardUgcResult();
+    var _inst = new SteamUserStatsAttachLeaderboardUgcResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -10064,7 +10637,7 @@ function __SteamUserStatsAchievementIconFetched_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsAchievementIconFetched();
+    var _inst = new SteamUserStatsAchievementIconFetched();
     with (_inst)
     {
         // field: game_id, type: UInt64
@@ -10116,7 +10689,7 @@ function __SteamUserStatsUnloaded_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsUnloaded();
+    var _inst = new SteamUserStatsUnloaded();
     with (_inst)
     {
         // field: steam_id_user, type: UInt64
@@ -10167,7 +10740,7 @@ function __SteamUserStatsUserStatsReceived_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsUserStatsReceived();
+    var _inst = new SteamUserStatsUserStatsReceived();
     with (_inst)
     {
         // field: game_id, type: UInt64
@@ -10220,7 +10793,7 @@ function __SteamUserStatsUserStatsStored_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsUserStatsStored();
+    var _inst = new SteamUserStatsUserStatsStored();
     with (_inst)
     {
         // field: game_id, type: UInt64
@@ -10282,7 +10855,7 @@ function __SteamUserStatsUserAchievementStored_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsUserAchievementStored();
+    var _inst = new SteamUserStatsUserAchievementStored();
     with (_inst)
     {
         // field: game_id, type: UInt64
@@ -10341,7 +10914,7 @@ function __SteamUserStatsIntMinMax_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsIntMinMax();
+    var _inst = new SteamUserStatsIntMinMax();
     with (_inst)
     {
         // field: min, type: Int32
@@ -10390,7 +10963,7 @@ function __SteamUserStatsFloatMinMax_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamUserStatsFloatMinMax();
+    var _inst = new SteamUserStatsFloatMinMax();
     with (_inst)
     {
         // field: min, type: Float64
@@ -10436,7 +11009,7 @@ function __SteamMusicPlaybackStatusHasChanged_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamMusicPlaybackStatusHasChanged();
+    var _inst = new SteamMusicPlaybackStatusHasChanged();
     with (_inst)
     {
         // field: playback_status, type: enum SteamMusicPlaybackStatus
@@ -10478,7 +11051,7 @@ function __SteamMusicVolumeHasChanged_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamMusicVolumeHasChanged();
+    var _inst = new SteamMusicVolumeHasChanged();
     with (_inst)
     {
         // field: volume, type: Float32
@@ -10542,7 +11115,7 @@ function __SteamTimelineGamePhaseRecordingExists_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamTimelineGamePhaseRecordingExists();
+    var _inst = new SteamTimelineGamePhaseRecordingExists();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -10609,7 +11182,7 @@ function __SteamTimelineEventRecordingExists_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamTimelineEventRecordingExists();
+    var _inst = new SteamTimelineEventRecordingExists();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -10661,7 +11234,7 @@ function __SteamInventoryItemDefQuantity_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInventoryItemDefQuantity();
+    var _inst = new SteamInventoryItemDefQuantity();
     with (_inst)
     {
         // field: itemdef_id, type: UInt32
@@ -10710,7 +11283,7 @@ function __SteamInventoryItemInstanceQuantity_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInventoryItemInstanceQuantity();
+    var _inst = new SteamInventoryItemInstanceQuantity();
     with (_inst)
     {
         // field: item_instance_id, type: UInt64
@@ -10763,7 +11336,7 @@ function __SteamInventoryItemWithPrice_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInventoryItemWithPrice();
+    var _inst = new SteamInventoryItemWithPrice();
     with (_inst)
     {
         // field: itemdef_id, type: UInt32
@@ -10824,7 +11397,7 @@ function __SteamInventoryItemDetails_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInventoryItemDetails();
+    var _inst = new SteamInventoryItemDetails();
     with (_inst)
     {
         // field: item_instance_id, type: UInt64
@@ -10880,7 +11453,7 @@ function __SteamInventoryDeserializeResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInventoryDeserializeResult();
+    var _inst = new SteamInventoryDeserializeResult();
     with (_inst)
     {
         // field: result_handle, type: Int32
@@ -10929,7 +11502,7 @@ function __SteamInventoryItemPrice_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInventoryItemPrice();
+    var _inst = new SteamInventoryItemPrice();
     with (_inst)
     {
         // field: current_price, type: UInt64
@@ -10979,7 +11552,7 @@ function __SteamInventoryResultReady_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInventoryResultReady();
+    var _inst = new SteamInventoryResultReady();
     with (_inst)
     {
         // field: result_handle, type: Int32
@@ -11024,7 +11597,7 @@ function __SteamInventoryFullUpdate_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInventoryFullUpdate();
+    var _inst = new SteamInventoryFullUpdate();
     with (_inst)
     {
         // field: result_handle, type: Int32
@@ -11075,7 +11648,7 @@ function __SteamInventoryStartPurchaseResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInventoryStartPurchaseResult();
+    var _inst = new SteamInventoryStartPurchaseResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -11132,7 +11705,7 @@ function __SteamInventoryEligiblePromoItemDefIdsResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInventoryEligiblePromoItemDefIdsResult();
+    var _inst = new SteamInventoryEligiblePromoItemDefIdsResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -11186,7 +11759,7 @@ function __SteamInventoryRequestPricesResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInventoryRequestPricesResult();
+    var _inst = new SteamInventoryRequestPricesResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -11237,7 +11810,7 @@ function __SteamRemoteStorageFileNameAndSize_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamRemoteStorageFileNameAndSize();
+    var _inst = new SteamRemoteStorageFileNameAndSize();
     with (_inst)
     {
         // field: file_name, type: String
@@ -11287,7 +11860,7 @@ function __SteamRemoteStorageQuota_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamRemoteStorageQuota();
+    var _inst = new SteamRemoteStorageQuota();
     with (_inst)
     {
         // field: total_bytes, type: UInt64
@@ -11349,7 +11922,7 @@ function __SteamRemoteStorageUgcDetails_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamRemoteStorageUgcDetails();
+    var _inst = new SteamRemoteStorageUgcDetails();
     with (_inst)
     {
         // field: ugc_handle, type: UInt64
@@ -11414,7 +11987,7 @@ function __SteamRemoteStorageFileShareResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamRemoteStorageFileShareResult();
+    var _inst = new SteamRemoteStorageFileShareResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -11464,7 +12037,7 @@ function __SteamRemoteStorageFileWriteAsyncResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamRemoteStorageFileWriteAsyncResult();
+    var _inst = new SteamRemoteStorageFileWriteAsyncResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -11528,7 +12101,7 @@ function __SteamRemoteStorageDownloadUgcResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamRemoteStorageDownloadUgcResult();
+    var _inst = new SteamRemoteStorageDownloadUgcResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -11590,7 +12163,7 @@ function __SteamRemoteStoragePublishedFileSubscribed_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamRemoteStoragePublishedFileSubscribed();
+    var _inst = new SteamRemoteStoragePublishedFileSubscribed();
     with (_inst)
     {
         // field: app_id, type: UInt32
@@ -11639,7 +12212,7 @@ function __SteamRemoteStoragePublishedFileUnsubscribed_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamRemoteStoragePublishedFileUnsubscribed();
+    var _inst = new SteamRemoteStoragePublishedFileUnsubscribed();
     with (_inst)
     {
         // field: app_id, type: UInt32
@@ -11647,6 +12220,66 @@ function __SteamRemoteStoragePublishedFileUnsubscribed_decode(_buffer, _offset)
 
         // field: published_file_id, type: UInt64
         self.published_file_id = buffer_read(_buffer, buffer_u64);
+
+    }
+
+    return _inst;
+}
+
+/**
+ * @func __SteamRemoteStorageLocalFileChange_encode(_inst, _buffer, _offset, _where)
+ * @param {Struct.SteamRemoteStorageLocalFileChange} _inst
+ * @param {Id.Buffer} _buffer
+ * @param {Real} _offset
+ * @param {String} _where
+ * @ignore
+ */
+function __SteamRemoteStorageLocalFileChange_encode(_inst, _buffer, _offset, _where = _GMFUNCTION_)
+{
+    buffer_seek(_buffer, buffer_seek_start, _offset);
+    with (_inst)
+    {
+        // field: file, type: String
+        if (!is_string(self.file)) show_error($"{_where} :: self.file expected string", true);
+        buffer_write(_buffer, buffer_u32, string_byte_length(self.file));
+        buffer_write(_buffer, buffer_string, self.file);
+
+        // field: change_type, type: enum SteamRemoteStorageLocalFileChangeType
+
+        if (!is_numeric(self.change_type)) show_error($"{_where} :: self.change_type expected number", true);
+        buffer_write(_buffer, buffer_u64, self.change_type);
+
+        // field: path_type, type: enum SteamRemoteStorageFilePathType
+
+        if (!is_numeric(self.path_type)) show_error($"{_where} :: self.path_type expected number", true);
+        buffer_write(_buffer, buffer_u64, self.path_type);
+
+    }
+}
+
+/**
+ * @func __SteamRemoteStorageLocalFileChange_decode(_buffer, _offset)
+ * @param {Id.Buffer} _buffer
+ * @param {Real} _offset
+ * @returns {Struct.SteamRemoteStorageLocalFileChange}
+ * @ignore
+ */
+function __SteamRemoteStorageLocalFileChange_decode(_buffer, _offset)
+{
+    buffer_seek(_buffer, buffer_seek_start, _offset);
+
+    var _inst = new SteamRemoteStorageLocalFileChange();
+    with (_inst)
+    {
+        // field: file, type: String
+        buffer_read(_buffer, buffer_u32);
+        self.file = buffer_read(_buffer, buffer_string);
+
+        // field: change_type, type: enum SteamRemoteStorageLocalFileChangeType
+        self.change_type = buffer_read(_buffer, buffer_u64);
+
+        // field: path_type, type: enum SteamRemoteStorageFilePathType
+        self.path_type = buffer_read(_buffer, buffer_u64);
 
     }
 
@@ -11689,7 +12322,7 @@ function __SteamMatchmakingLobbyCreated_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamMatchmakingLobbyCreated();
+    var _inst = new SteamMatchmakingLobbyCreated();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -11752,7 +12385,7 @@ function __SteamMatchmakingLobbyEnter_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamMatchmakingLobbyEnter();
+    var _inst = new SteamMatchmakingLobbyEnter();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -11811,7 +12444,7 @@ function __SteamMatchmakingLobbyMatchList_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamMatchmakingLobbyMatchList();
+    var _inst = new SteamMatchmakingLobbyMatchList();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -11864,7 +12497,7 @@ function __SteamMatchmakingLobbyDataUpdate_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamMatchmakingLobbyDataUpdate();
+    var _inst = new SteamMatchmakingLobbyDataUpdate();
     with (_inst)
     {
         // field: lobby_id, type: UInt64
@@ -11925,7 +12558,7 @@ function __SteamMatchmakingLobbyChatUpdate_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamMatchmakingLobbyChatUpdate();
+    var _inst = new SteamMatchmakingLobbyChatUpdate();
     with (_inst)
     {
         // field: lobby_id, type: UInt64
@@ -11989,7 +12622,7 @@ function __SteamMatchmakingLobbyChatMsg_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamMatchmakingLobbyChatMsg();
+    var _inst = new SteamMatchmakingLobbyChatMsg();
     with (_inst)
     {
         // field: lobby_id, type: UInt64
@@ -12052,7 +12685,7 @@ function __SteamMatchmakingLobbyGameCreated_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamMatchmakingLobbyGameCreated();
+    var _inst = new SteamMatchmakingLobbyGameCreated();
     with (_inst)
     {
         // field: lobby_id, type: UInt64
@@ -12112,7 +12745,7 @@ function __SteamMatchmakingLobbyInvite_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamMatchmakingLobbyInvite();
+    var _inst = new SteamMatchmakingLobbyInvite();
     with (_inst)
     {
         // field: inviter_id, type: UInt64
@@ -12167,7 +12800,7 @@ function __SteamMatchmakingLobbyDataEntry_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamMatchmakingLobbyDataEntry();
+    var _inst = new SteamMatchmakingLobbyDataEntry();
     with (_inst)
     {
         // field: key, type: String
@@ -12223,7 +12856,7 @@ function __SteamMatchmakingLobbyChatEntry_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamMatchmakingLobbyChatEntry();
+    var _inst = new SteamMatchmakingLobbyChatEntry();
     with (_inst)
     {
         // field: bytes, type: UInt32
@@ -12279,7 +12912,7 @@ function __SteamMatchmakingLobbyGameServer_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamMatchmakingLobbyGameServer();
+    var _inst = new SteamMatchmakingLobbyGameServer();
     with (_inst)
     {
         // field: ip, type: UInt32
@@ -12347,7 +12980,7 @@ function __SteamMatchmakingFavoriteGame_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamMatchmakingFavoriteGame();
+    var _inst = new SteamMatchmakingFavoriteGame();
     with (_inst)
     {
         // field: app_id, type: UInt32
@@ -12404,7 +13037,7 @@ function __SteamNetworkingMessagesSessionRequest_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamNetworkingMessagesSessionRequest();
+    var _inst = new SteamNetworkingMessagesSessionRequest();
     with (_inst)
     {
         // field: steam_id_remote, type: UInt64
@@ -12456,7 +13089,7 @@ function __SteamNetworkingMessagesSessionFailed_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamNetworkingMessagesSessionFailed();
+    var _inst = new SteamNetworkingMessagesSessionFailed();
     with (_inst)
     {
         // field: steam_id_remote, type: UInt64
@@ -12524,6 +13157,10 @@ function __SteamNetworkingMessage_encode(_inst, _buffer, _offset, _where = _GMFU
         if (!is_numeric(self.conn_user_data)) show_error($"{_where} :: self.conn_user_data expected number", true);
         buffer_write(_buffer, buffer_u64, self.conn_user_data);
 
+        // field: lane, type: UInt32
+        if (!is_numeric(self.lane)) show_error($"{_where} :: self.lane expected number", true);
+        buffer_write(_buffer, buffer_u32, self.lane);
+
     }
 }
 
@@ -12538,7 +13175,7 @@ function __SteamNetworkingMessage_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamNetworkingMessage();
+    var _inst = new SteamNetworkingMessage();
     with (_inst)
     {
         // field: offset, type: UInt32
@@ -12567,6 +13204,9 @@ function __SteamNetworkingMessage_decode(_buffer, _offset)
 
         // field: conn_user_data, type: UInt64
         self.conn_user_data = buffer_read(_buffer, buffer_u64);
+
+        // field: lane, type: UInt32
+        self.lane = buffer_read(_buffer, buffer_u32);
 
     }
 
@@ -12638,7 +13278,7 @@ function __SteamNetworkingSocketsConnectionInfo_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamNetworkingSocketsConnectionInfo();
+    var _inst = new SteamNetworkingSocketsConnectionInfo();
     with (_inst)
     {
         // field: user_data, type: UInt64
@@ -12667,6 +13307,237 @@ function __SteamNetworkingSocketsConnectionInfo_decode(_buffer, _offset)
         // field: addr_remote, type: String
         buffer_read(_buffer, buffer_u32);
         self.addr_remote = buffer_read(_buffer, buffer_string);
+
+    }
+
+    return _inst;
+}
+
+/**
+ * @func __SteamNetworkingAuthenticationStatus_encode(_inst, _buffer, _offset, _where)
+ * @param {Struct.SteamNetworkingAuthenticationStatus} _inst
+ * @param {Id.Buffer} _buffer
+ * @param {Real} _offset
+ * @param {String} _where
+ * @ignore
+ */
+function __SteamNetworkingAuthenticationStatus_encode(_inst, _buffer, _offset, _where = _GMFUNCTION_)
+{
+    buffer_seek(_buffer, buffer_seek_start, _offset);
+    with (_inst)
+    {
+        // field: availability, type: enum SteamNetworkingAvailability
+
+        if (!is_numeric(self.availability)) show_error($"{_where} :: self.availability expected number", true);
+        buffer_write(_buffer, buffer_s32, self.availability);
+
+        // field: debug_message, type: String
+        if (!is_string(self.debug_message)) show_error($"{_where} :: self.debug_message expected string", true);
+        buffer_write(_buffer, buffer_u32, string_byte_length(self.debug_message));
+        buffer_write(_buffer, buffer_string, self.debug_message);
+
+    }
+}
+
+/**
+ * @func __SteamNetworkingAuthenticationStatus_decode(_buffer, _offset)
+ * @param {Id.Buffer} _buffer
+ * @param {Real} _offset
+ * @returns {Struct.SteamNetworkingAuthenticationStatus}
+ * @ignore
+ */
+function __SteamNetworkingAuthenticationStatus_decode(_buffer, _offset)
+{
+    buffer_seek(_buffer, buffer_seek_start, _offset);
+
+    var _inst = new SteamNetworkingAuthenticationStatus();
+    with (_inst)
+    {
+        // field: availability, type: enum SteamNetworkingAvailability
+        self.availability = buffer_read(_buffer, buffer_s32);
+
+        // field: debug_message, type: String
+        buffer_read(_buffer, buffer_u32);
+        self.debug_message = buffer_read(_buffer, buffer_string);
+
+    }
+
+    return _inst;
+}
+
+/**
+ * @func __SteamNetworkingIdentity_encode(_inst, _buffer, _offset, _where)
+ * @param {Struct.SteamNetworkingIdentity} _inst
+ * @param {Id.Buffer} _buffer
+ * @param {Real} _offset
+ * @param {String} _where
+ * @ignore
+ */
+function __SteamNetworkingIdentity_encode(_inst, _buffer, _offset, _where = _GMFUNCTION_)
+{
+    buffer_seek(_buffer, buffer_seek_start, _offset);
+    with (_inst)
+    {
+        // field: identity_type, type: enum SteamNetworkingIdentityType
+
+        if (!is_numeric(self.identity_type)) show_error($"{_where} :: self.identity_type expected number", true);
+        buffer_write(_buffer, buffer_u64, self.identity_type);
+
+        // field: steam_id, type: UInt64
+        if (!is_numeric(self.steam_id)) show_error($"{_where} :: self.steam_id expected number", true);
+        buffer_write(_buffer, buffer_u64, self.steam_id);
+
+        // field: identity_string, type: String
+        if (!is_string(self.identity_string)) show_error($"{_where} :: self.identity_string expected string", true);
+        buffer_write(_buffer, buffer_u32, string_byte_length(self.identity_string));
+        buffer_write(_buffer, buffer_string, self.identity_string);
+
+    }
+}
+
+/**
+ * @func __SteamNetworkingIdentity_decode(_buffer, _offset)
+ * @param {Id.Buffer} _buffer
+ * @param {Real} _offset
+ * @returns {Struct.SteamNetworkingIdentity}
+ * @ignore
+ */
+function __SteamNetworkingIdentity_decode(_buffer, _offset)
+{
+    buffer_seek(_buffer, buffer_seek_start, _offset);
+
+    var _inst = new SteamNetworkingIdentity();
+    with (_inst)
+    {
+        // field: identity_type, type: enum SteamNetworkingIdentityType
+        self.identity_type = buffer_read(_buffer, buffer_u64);
+
+        // field: steam_id, type: UInt64
+        self.steam_id = buffer_read(_buffer, buffer_u64);
+
+        // field: identity_string, type: String
+        buffer_read(_buffer, buffer_u32);
+        self.identity_string = buffer_read(_buffer, buffer_string);
+
+    }
+
+    return _inst;
+}
+
+/**
+ * @func __SteamNetworkingSendResult_encode(_inst, _buffer, _offset, _where)
+ * @param {Struct.SteamNetworkingSendResult} _inst
+ * @param {Id.Buffer} _buffer
+ * @param {Real} _offset
+ * @param {String} _where
+ * @ignore
+ */
+function __SteamNetworkingSendResult_encode(_inst, _buffer, _offset, _where = _GMFUNCTION_)
+{
+    buffer_seek(_buffer, buffer_seek_start, _offset);
+    with (_inst)
+    {
+        // field: conn, type: UInt32
+        if (!is_numeric(self.conn)) show_error($"{_where} :: self.conn expected number", true);
+        buffer_write(_buffer, buffer_u32, self.conn);
+
+        // field: result, type: enum SteamApiResult
+
+        if (!is_numeric(self.result)) show_error($"{_where} :: self.result expected number", true);
+        buffer_write(_buffer, buffer_u64, self.result);
+
+        // field: message_number, type: UInt64
+        if (!is_numeric(self.message_number)) show_error($"{_where} :: self.message_number expected number", true);
+        buffer_write(_buffer, buffer_u64, self.message_number);
+
+    }
+}
+
+/**
+ * @func __SteamNetworkingSendResult_decode(_buffer, _offset)
+ * @param {Id.Buffer} _buffer
+ * @param {Real} _offset
+ * @returns {Struct.SteamNetworkingSendResult}
+ * @ignore
+ */
+function __SteamNetworkingSendResult_decode(_buffer, _offset)
+{
+    buffer_seek(_buffer, buffer_seek_start, _offset);
+
+    var _inst = new SteamNetworkingSendResult();
+    with (_inst)
+    {
+        // field: conn, type: UInt32
+        self.conn = buffer_read(_buffer, buffer_u32);
+
+        // field: result, type: enum SteamApiResult
+        self.result = buffer_read(_buffer, buffer_u64);
+
+        // field: message_number, type: UInt64
+        self.message_number = buffer_read(_buffer, buffer_u64);
+
+    }
+
+    return _inst;
+}
+
+/**
+ * @func __SteamNetworkingRealTimeLaneStatus_encode(_inst, _buffer, _offset, _where)
+ * @param {Struct.SteamNetworkingRealTimeLaneStatus} _inst
+ * @param {Id.Buffer} _buffer
+ * @param {Real} _offset
+ * @param {String} _where
+ * @ignore
+ */
+function __SteamNetworkingRealTimeLaneStatus_encode(_inst, _buffer, _offset, _where = _GMFUNCTION_)
+{
+    buffer_seek(_buffer, buffer_seek_start, _offset);
+    with (_inst)
+    {
+        // field: pending_unreliable, type: Int32
+        if (!is_numeric(self.pending_unreliable)) show_error($"{_where} :: self.pending_unreliable expected number", true);
+        buffer_write(_buffer, buffer_s32, self.pending_unreliable);
+
+        // field: pending_reliable, type: Int32
+        if (!is_numeric(self.pending_reliable)) show_error($"{_where} :: self.pending_reliable expected number", true);
+        buffer_write(_buffer, buffer_s32, self.pending_reliable);
+
+        // field: sent_unacked_reliable, type: Int32
+        if (!is_numeric(self.sent_unacked_reliable)) show_error($"{_where} :: self.sent_unacked_reliable expected number", true);
+        buffer_write(_buffer, buffer_s32, self.sent_unacked_reliable);
+
+        // field: queue_time_usec, type: Int64
+        if (!is_numeric(self.queue_time_usec)) show_error($"{_where} :: self.queue_time_usec expected number", true);
+        buffer_write(_buffer, buffer_u64, self.queue_time_usec);
+
+    }
+}
+
+/**
+ * @func __SteamNetworkingRealTimeLaneStatus_decode(_buffer, _offset)
+ * @param {Id.Buffer} _buffer
+ * @param {Real} _offset
+ * @returns {Struct.SteamNetworkingRealTimeLaneStatus}
+ * @ignore
+ */
+function __SteamNetworkingRealTimeLaneStatus_decode(_buffer, _offset)
+{
+    buffer_seek(_buffer, buffer_seek_start, _offset);
+
+    var _inst = new SteamNetworkingRealTimeLaneStatus();
+    with (_inst)
+    {
+        // field: pending_unreliable, type: Int32
+        self.pending_unreliable = buffer_read(_buffer, buffer_s32);
+
+        // field: pending_reliable, type: Int32
+        self.pending_reliable = buffer_read(_buffer, buffer_s32);
+
+        // field: sent_unacked_reliable, type: Int32
+        self.sent_unacked_reliable = buffer_read(_buffer, buffer_s32);
+
+        // field: queue_time_usec, type: Int64
+        self.queue_time_usec = buffer_read(_buffer, buffer_u64);
 
     }
 
@@ -12709,7 +13580,7 @@ function __SteamPartiesBeaconLocation_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamPartiesBeaconLocation();
+    var _inst = new SteamPartiesBeaconLocation();
     with (_inst)
     {
         // field: location_id, type: UInt64
@@ -12759,7 +13630,7 @@ function __SteamPartiesCreateBeaconResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamPartiesCreateBeaconResult();
+    var _inst = new SteamPartiesCreateBeaconResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -12818,7 +13689,7 @@ function __SteamPartiesJoinPartyResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamPartiesJoinPartyResult();
+    var _inst = new SteamPartiesJoinPartyResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -12871,7 +13742,7 @@ function __SteamPartiesChangeNumOpenSlotsResult_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamPartiesChangeNumOpenSlotsResult();
+    var _inst = new SteamPartiesChangeNumOpenSlotsResult();
     with (_inst)
     {
         // field: result, type: enum SteamApiResult
@@ -12917,7 +13788,7 @@ function __SteamPartiesReservationNotification_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamPartiesReservationNotification();
+    var _inst = new SteamPartiesReservationNotification();
     with (_inst)
     {
         // field: beacon_id, type: UInt64
@@ -12976,7 +13847,7 @@ function __SteamPartiesBeaconDetails_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamPartiesBeaconDetails();
+    var _inst = new SteamPartiesBeaconDetails();
     with (_inst)
     {
         // field: beacon_owner_steam_id, type: UInt64
@@ -13096,7 +13967,7 @@ function __SteamInputTriggerEffectCommandData_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputTriggerEffectCommandData();
+    var _inst = new SteamInputTriggerEffectCommandData();
     with (_inst)
     {
         // field: feedback_param, type: optional<struct SteamInputTriggerEffectFeedbackParam>
@@ -13204,7 +14075,7 @@ function __SteamNetworkingSocketsStatusChanged_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamNetworkingSocketsStatusChanged();
+    var _inst = new SteamNetworkingSocketsStatusChanged();
     with (_inst)
     {
         // field: conn, type: UInt32
@@ -13215,6 +14086,151 @@ function __SteamNetworkingSocketsStatusChanged_decode(_buffer, _offset)
 
         // field: info, type: struct SteamNetworkingSocketsConnectionInfo
         self.info = __SteamNetworkingSocketsConnectionInfo_decode(_buffer, buffer_tell(_buffer));
+
+    }
+
+    return _inst;
+}
+
+/**
+ * @func __SteamNetworkingRealTimeStatus_encode(_inst, _buffer, _offset, _where)
+ * @param {Struct.SteamNetworkingRealTimeStatus} _inst
+ * @param {Id.Buffer} _buffer
+ * @param {Real} _offset
+ * @param {String} _where
+ * @ignore
+ */
+function __SteamNetworkingRealTimeStatus_encode(_inst, _buffer, _offset, _where = _GMFUNCTION_)
+{
+    buffer_seek(_buffer, buffer_seek_start, _offset);
+    with (_inst)
+    {
+        // field: state, type: enum SteamNetworkingConnectionState
+
+        if (!is_numeric(self.state)) show_error($"{_where} :: self.state expected number", true);
+        buffer_write(_buffer, buffer_u64, self.state);
+
+        // field: ping, type: Int32
+        if (!is_numeric(self.ping)) show_error($"{_where} :: self.ping expected number", true);
+        buffer_write(_buffer, buffer_s32, self.ping);
+
+        // field: connection_quality_local, type: Float32
+        if (!is_numeric(self.connection_quality_local)) show_error($"{_where} :: self.connection_quality_local expected number", true);
+        buffer_write(_buffer, buffer_f32, self.connection_quality_local);
+
+        // field: connection_quality_remote, type: Float32
+        if (!is_numeric(self.connection_quality_remote)) show_error($"{_where} :: self.connection_quality_remote expected number", true);
+        buffer_write(_buffer, buffer_f32, self.connection_quality_remote);
+
+        // field: out_packets_per_sec, type: Float32
+        if (!is_numeric(self.out_packets_per_sec)) show_error($"{_where} :: self.out_packets_per_sec expected number", true);
+        buffer_write(_buffer, buffer_f32, self.out_packets_per_sec);
+
+        // field: out_bytes_per_sec, type: Float32
+        if (!is_numeric(self.out_bytes_per_sec)) show_error($"{_where} :: self.out_bytes_per_sec expected number", true);
+        buffer_write(_buffer, buffer_f32, self.out_bytes_per_sec);
+
+        // field: in_packets_per_sec, type: Float32
+        if (!is_numeric(self.in_packets_per_sec)) show_error($"{_where} :: self.in_packets_per_sec expected number", true);
+        buffer_write(_buffer, buffer_f32, self.in_packets_per_sec);
+
+        // field: in_bytes_per_sec, type: Float32
+        if (!is_numeric(self.in_bytes_per_sec)) show_error($"{_where} :: self.in_bytes_per_sec expected number", true);
+        buffer_write(_buffer, buffer_f32, self.in_bytes_per_sec);
+
+        // field: send_rate_bytes_per_sec, type: Int32
+        if (!is_numeric(self.send_rate_bytes_per_sec)) show_error($"{_where} :: self.send_rate_bytes_per_sec expected number", true);
+        buffer_write(_buffer, buffer_s32, self.send_rate_bytes_per_sec);
+
+        // field: pending_unreliable, type: Int32
+        if (!is_numeric(self.pending_unreliable)) show_error($"{_where} :: self.pending_unreliable expected number", true);
+        buffer_write(_buffer, buffer_s32, self.pending_unreliable);
+
+        // field: pending_reliable, type: Int32
+        if (!is_numeric(self.pending_reliable)) show_error($"{_where} :: self.pending_reliable expected number", true);
+        buffer_write(_buffer, buffer_s32, self.pending_reliable);
+
+        // field: sent_unacked_reliable, type: Int32
+        if (!is_numeric(self.sent_unacked_reliable)) show_error($"{_where} :: self.sent_unacked_reliable expected number", true);
+        buffer_write(_buffer, buffer_s32, self.sent_unacked_reliable);
+
+        // field: queue_time_usec, type: Int64
+        if (!is_numeric(self.queue_time_usec)) show_error($"{_where} :: self.queue_time_usec expected number", true);
+        buffer_write(_buffer, buffer_u64, self.queue_time_usec);
+
+        // field: lanes, type: struct SteamNetworkingRealTimeLaneStatus[]
+        if (!is_array(self.lanes)) show_error($"{_where} :: self.lanes expected array", true);
+        var __length__ = array_length(self.lanes);
+        buffer_write(_buffer, buffer_u32, __length__);
+        for (var _i = 0; _i < __length__; ++_i)
+        {
+            if (self.lanes[_i].__uid != 1997727840) show_error($"{_where} :: self.lanes[_i] expected SteamNetworkingRealTimeLaneStatus", true);
+            __SteamNetworkingRealTimeLaneStatus_encode(self.lanes[_i], _buffer, buffer_tell(_buffer), _where);
+        }
+
+    }
+}
+
+/**
+ * @func __SteamNetworkingRealTimeStatus_decode(_buffer, _offset)
+ * @param {Id.Buffer} _buffer
+ * @param {Real} _offset
+ * @returns {Struct.SteamNetworkingRealTimeStatus}
+ * @ignore
+ */
+function __SteamNetworkingRealTimeStatus_decode(_buffer, _offset)
+{
+    buffer_seek(_buffer, buffer_seek_start, _offset);
+
+    var _inst = new SteamNetworkingRealTimeStatus();
+    with (_inst)
+    {
+        // field: state, type: enum SteamNetworkingConnectionState
+        self.state = buffer_read(_buffer, buffer_u64);
+
+        // field: ping, type: Int32
+        self.ping = buffer_read(_buffer, buffer_s32);
+
+        // field: connection_quality_local, type: Float32
+        self.connection_quality_local = buffer_read(_buffer, buffer_f32);
+
+        // field: connection_quality_remote, type: Float32
+        self.connection_quality_remote = buffer_read(_buffer, buffer_f32);
+
+        // field: out_packets_per_sec, type: Float32
+        self.out_packets_per_sec = buffer_read(_buffer, buffer_f32);
+
+        // field: out_bytes_per_sec, type: Float32
+        self.out_bytes_per_sec = buffer_read(_buffer, buffer_f32);
+
+        // field: in_packets_per_sec, type: Float32
+        self.in_packets_per_sec = buffer_read(_buffer, buffer_f32);
+
+        // field: in_bytes_per_sec, type: Float32
+        self.in_bytes_per_sec = buffer_read(_buffer, buffer_f32);
+
+        // field: send_rate_bytes_per_sec, type: Int32
+        self.send_rate_bytes_per_sec = buffer_read(_buffer, buffer_s32);
+
+        // field: pending_unreliable, type: Int32
+        self.pending_unreliable = buffer_read(_buffer, buffer_s32);
+
+        // field: pending_reliable, type: Int32
+        self.pending_reliable = buffer_read(_buffer, buffer_s32);
+
+        // field: sent_unacked_reliable, type: Int32
+        self.sent_unacked_reliable = buffer_read(_buffer, buffer_s32);
+
+        // field: queue_time_usec, type: Int64
+        self.queue_time_usec = buffer_read(_buffer, buffer_u64);
+
+        // field: lanes, type: struct SteamNetworkingRealTimeLaneStatus[]
+        var __length__ = buffer_read(_buffer, buffer_u32);
+        self.lanes = array_create(__length__);
+        for (var _i = 0; _i < __length__; ++_i)
+        {
+            self.lanes[_i] = __SteamNetworkingRealTimeLaneStatus_decode(_buffer, buffer_tell(_buffer));
+        }
 
     }
 
@@ -13257,7 +14273,7 @@ function __SteamInputTriggerEffectCommand_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputTriggerEffectCommand();
+    var _inst = new SteamInputTriggerEffectCommand();
     with (_inst)
     {
         // field: mode, type: enum SteamInputTriggerEffectMode
@@ -13310,7 +14326,7 @@ function __SteamInputTriggerEffectParam_decode(_buffer, _offset)
 {
     buffer_seek(_buffer, buffer_seek_start, _offset);
 
-    _inst = new SteamInputTriggerEffectParam();
+    var _inst = new SteamInputTriggerEffectParam();
     with (_inst)
     {
         // field: trigger_mask, type: UInt8
@@ -13434,6 +14450,8 @@ function steam_friends_activate_game_overlay_to_web_page(_url, _mode)
     var __available__ = __Steamworks_is_available();
     if (!__available__) return;
 
+    if (is_undefined(_mode)) _mode = SteamFriendsOverlayToWebpageMode.Default;
+
     var __args_buffer__ = __ext_core_get_args_buffer();
 
     // param: _url, type: String
@@ -13441,10 +14459,18 @@ function steam_friends_activate_game_overlay_to_web_page(_url, _mode)
     buffer_write(__args_buffer__, buffer_u32, string_byte_length(_url));
     buffer_write(__args_buffer__, buffer_string, _url);
 
-    // param: _mode, type: enum SteamFriendsOverlayToWebpageMode
+    // param: _mode, type: optional<enum SteamFriendsOverlayToWebpageMode>
+    if (is_undefined(_mode))
+    {
+        buffer_write(__args_buffer__, buffer_bool, false);
+    }
+    else
+    {
+        buffer_write(__args_buffer__, buffer_bool, true);
 
-    if (!is_numeric(_mode)) show_error($"{_GMFUNCTION_} :: _mode expected number", true);
-    buffer_write(__args_buffer__, buffer_u64, _mode);
+        if (!is_numeric(_mode)) show_error($"{_GMFUNCTION_} :: _mode expected number", true);
+        buffer_write(__args_buffer__, buffer_u64, _mode);
+    }
 
     var __return_value__ = __steam_friends_activate_game_overlay_to_web_page(buffer_get_address(__args_buffer__), buffer_tell(__args_buffer__));
 
@@ -13671,6 +14697,24 @@ function steam_friends_get_clan_chat_message(_steam_id_clan_chat, _message)
 
 // Skipping function steam_friends_get_clan_count (no wrapper is required)
 
+
+/**
+ * @param {Real} _index
+ * @returns {Real}
+ */
+function steam_friends_get_clan_by_index(_index)
+{
+    var __available__ = __Steamworks_is_available();
+    if (!__available__) return;
+
+    var __ret_buffer__ = __ext_core_get_ret_buffer();
+
+    var __return_value__ = __steam_friends_get_clan_by_index(_index, buffer_get_address(__ret_buffer__), buffer_get_size(__ret_buffer__));
+
+    var __result__ = undefined;
+    __result__ = buffer_read(__ret_buffer__, buffer_u64);
+    return __result__;
+}
 
 /**
  * @param {Real} _steam_id_clan
@@ -15031,6 +16075,42 @@ function steam_apps_get_app_ownership_ticket_data(_app_id, _ticket_buffer)
     return __return_value__;
 }
 
+/**
+ * @param {Real} _app_id
+ * @param {Id.Buffer} _ticket_buffer
+ * @returns {Struct.SteamAppsOwnershipTicket}
+ */
+function steam_apps_get_app_ownership_ticket(_app_id, _ticket_buffer)
+{
+    var __available__ = __Steamworks_is_available();
+    if (!__available__) return;
+
+    var __args_buffer__ = __ext_core_get_args_buffer();
+
+    // param: _app_id, type: UInt32
+    if (!is_numeric(_app_id)) show_error($"{_GMFUNCTION_} :: _app_id expected number", true);
+    buffer_write(__args_buffer__, buffer_u32, _app_id);
+
+    // param: _ticket_buffer, type: Buffer
+    if (!buffer_exists(_ticket_buffer)) show_error($"{_GMFUNCTION_} :: _ticket_buffer expected Id.Buffer", true);
+    __Steamworks_queue_buffer(buffer_get_address(_ticket_buffer), buffer_get_size(_ticket_buffer));
+
+    var __ret_buffer__ = __ext_core_get_ret_buffer();
+
+    var __return_value__ = __steam_apps_get_app_ownership_ticket(buffer_get_address(__args_buffer__), buffer_tell(__args_buffer__), buffer_get_address(__ret_buffer__), buffer_get_size(__ret_buffer__));
+
+    var __result__ = undefined;
+    if (buffer_read(__ret_buffer__, buffer_bool))
+    {
+        __result__ = __SteamAppsOwnershipTicket_decode(__ret_buffer__, buffer_tell(__ret_buffer__));
+    }
+    else
+    {
+        __result__ = undefined;
+    }
+    return __result__;
+}
+
 // Skipping function steam_apps_get_earliest_purchase_unix_time (no wrapper is required)
 
 
@@ -15148,8 +16228,45 @@ function steam_apps_set_callback_dlc_installed(_callback)
 // Skipping function steam_apps_clear_callback_dlc_installed (no wrapper is required)
 
 
-// Skipping function steam_screenshots_add_screenshot_to_library (no wrapper is required)
+/**
+ * @param {String} _filename
+ * @param {String} _thumbnail_filename
+ * @param {Real} _width
+ * @param {Real} _height
+ * @returns {Real}
+ */
+function steam_screenshots_add_screenshot_to_library(_filename, _thumbnail_filename, _width, _height)
+{
+    var __available__ = __Steamworks_is_available();
+    if (!__available__) return;
 
+    _filename = __Steamworks_resolve_read_path(_filename);
+    _thumbnail_filename = __Steamworks_resolve_read_path(_thumbnail_filename);
+
+    var __args_buffer__ = __ext_core_get_args_buffer();
+
+    // param: _filename, type: String
+    if (!is_string(_filename)) show_error($"{_GMFUNCTION_} :: _filename expected string", true);
+    buffer_write(__args_buffer__, buffer_u32, string_byte_length(_filename));
+    buffer_write(__args_buffer__, buffer_string, _filename);
+
+    // param: _thumbnail_filename, type: String
+    if (!is_string(_thumbnail_filename)) show_error($"{_GMFUNCTION_} :: _thumbnail_filename expected string", true);
+    buffer_write(__args_buffer__, buffer_u32, string_byte_length(_thumbnail_filename));
+    buffer_write(__args_buffer__, buffer_string, _thumbnail_filename);
+
+    // param: _width, type: Int32
+    if (!is_numeric(_width)) show_error($"{_GMFUNCTION_} :: _width expected number", true);
+    buffer_write(__args_buffer__, buffer_s32, _width);
+
+    // param: _height, type: Int32
+    if (!is_numeric(_height)) show_error($"{_GMFUNCTION_} :: _height expected number", true);
+    buffer_write(__args_buffer__, buffer_s32, _height);
+
+    var __return_value__ = __steam_screenshots_add_screenshot_to_library(buffer_get_address(__args_buffer__), buffer_tell(__args_buffer__));
+
+    return __return_value__;
+}
 
 /**
  * @param {Enum.SteamScreenshotsVrScreenshotType} _type
@@ -15161,6 +16278,9 @@ function steam_screenshots_add_vr_screenshot_to_library(_type, _filename, _vr_fi
 {
     var __available__ = __Steamworks_is_available();
     if (!__available__) return;
+
+    _filename = __Steamworks_resolve_read_path(_filename);
+    _vr_filename = __Steamworks_resolve_read_path(_vr_filename);
 
     var __args_buffer__ = __ext_core_get_args_buffer();
 
@@ -16955,6 +18075,8 @@ function steam_ugc_add_item_preview_file(_update_handle, _preview_file_path, _pr
     var __available__ = __Steamworks_is_available();
     if (!__available__) return;
 
+    _preview_file_path = __Steamworks_resolve_read_path(_preview_file_path);
+
     var __args_buffer__ = __ext_core_get_args_buffer();
 
     // param: _update_handle, type: UInt64
@@ -18422,6 +19544,8 @@ function steam_ugc_set_item_content(_update_handle, _content_folder)
     var __available__ = __Steamworks_is_available();
     if (!__available__) return;
 
+    _content_folder = __Steamworks_resolve_read_path(_content_folder);
+
     var __args_buffer__ = __ext_core_get_args_buffer();
 
     // param: _update_handle, type: UInt64
@@ -18499,6 +19623,8 @@ function steam_ugc_set_item_preview(_update_handle, _preview_file)
 {
     var __available__ = __Steamworks_is_available();
     if (!__available__) return;
+
+    _preview_file = __Steamworks_resolve_read_path(_preview_file);
 
     var __args_buffer__ = __ext_core_get_args_buffer();
 
@@ -19310,6 +20436,8 @@ function steam_ugc_update_item_preview_file(_update_handle, _index, _preview_fil
     var __available__ = __Steamworks_is_available();
     if (!__available__) return;
 
+    _preview_file = __Steamworks_resolve_read_path(_preview_file);
+
     var __args_buffer__ = __ext_core_get_args_buffer();
 
     // param: _update_handle, type: UInt64
@@ -19960,6 +21088,195 @@ function steam_input_get_string_for_action_origin(_origin)
     return __result__;
 }
 
+/**
+ * @param {Real} _digital_action_handle
+ * @returns {String}
+ */
+function steam_input_get_string_for_digital_action_name(_digital_action_handle)
+{
+    var __available__ = __Steamworks_is_available();
+    if (!__available__) return;
+
+    var __args_buffer__ = __ext_core_get_args_buffer();
+
+    // param: _digital_action_handle, type: UInt64
+    if (!is_numeric(_digital_action_handle)) show_error($"{_GMFUNCTION_} :: _digital_action_handle expected number", true);
+    buffer_write(__args_buffer__, buffer_u64, _digital_action_handle);
+
+    var __ret_buffer__ = __ext_core_get_ret_buffer();
+
+    var __return_value__ = __steam_input_get_string_for_digital_action_name(buffer_get_address(__args_buffer__), buffer_tell(__args_buffer__), buffer_get_address(__ret_buffer__), buffer_get_size(__ret_buffer__));
+
+    var __result__ = undefined;
+    if (buffer_read(__ret_buffer__, buffer_bool))
+    {
+        buffer_read(__ret_buffer__, buffer_u32);
+        __result__ = buffer_read(__ret_buffer__, buffer_string);
+    }
+    else
+    {
+        __result__ = undefined;
+    }
+    return __result__;
+}
+
+/**
+ * @param {Real} _analog_action_handle
+ * @returns {String}
+ */
+function steam_input_get_string_for_analog_action_name(_analog_action_handle)
+{
+    var __available__ = __Steamworks_is_available();
+    if (!__available__) return;
+
+    var __args_buffer__ = __ext_core_get_args_buffer();
+
+    // param: _analog_action_handle, type: UInt64
+    if (!is_numeric(_analog_action_handle)) show_error($"{_GMFUNCTION_} :: _analog_action_handle expected number", true);
+    buffer_write(__args_buffer__, buffer_u64, _analog_action_handle);
+
+    var __ret_buffer__ = __ext_core_get_ret_buffer();
+
+    var __return_value__ = __steam_input_get_string_for_analog_action_name(buffer_get_address(__args_buffer__), buffer_tell(__args_buffer__), buffer_get_address(__ret_buffer__), buffer_get_size(__ret_buffer__));
+
+    var __result__ = undefined;
+    if (buffer_read(__ret_buffer__, buffer_bool))
+    {
+        buffer_read(__ret_buffer__, buffer_u32);
+        __result__ = buffer_read(__ret_buffer__, buffer_string);
+    }
+    else
+    {
+        __result__ = undefined;
+    }
+    return __result__;
+}
+
+/**
+ * @param {Enum.SteamInputActionOrigin} _origin
+ * @returns {String}
+ */
+function steam_input_get_glyph_for_action_origin_legacy(_origin)
+{
+    var __available__ = __Steamworks_is_available();
+    if (!__available__) return;
+
+    var __args_buffer__ = __ext_core_get_args_buffer();
+
+    // param: _origin, type: enum SteamInputActionOrigin
+
+    if (!is_numeric(_origin)) show_error($"{_GMFUNCTION_} :: _origin expected number", true);
+    buffer_write(__args_buffer__, buffer_u64, _origin);
+
+    var __ret_buffer__ = __ext_core_get_ret_buffer();
+
+    var __return_value__ = __steam_input_get_glyph_for_action_origin_legacy(buffer_get_address(__args_buffer__), buffer_tell(__args_buffer__), buffer_get_address(__ret_buffer__), buffer_get_size(__ret_buffer__));
+
+    var __result__ = undefined;
+    if (buffer_read(__ret_buffer__, buffer_bool))
+    {
+        buffer_read(__ret_buffer__, buffer_u32);
+        __result__ = buffer_read(__ret_buffer__, buffer_string);
+    }
+    else
+    {
+        __result__ = undefined;
+    }
+    return __result__;
+}
+
+/**
+ * @param {Enum.SteamInputXboxOrigin} _origin
+ * @returns {String}
+ */
+function steam_input_get_string_for_xbox_origin(_origin)
+{
+    var __available__ = __Steamworks_is_available();
+    if (!__available__) return;
+
+    var __args_buffer__ = __ext_core_get_args_buffer();
+
+    // param: _origin, type: enum SteamInputXboxOrigin
+
+    if (!is_numeric(_origin)) show_error($"{_GMFUNCTION_} :: _origin expected number", true);
+    buffer_write(__args_buffer__, buffer_u64, _origin);
+
+    var __ret_buffer__ = __ext_core_get_ret_buffer();
+
+    var __return_value__ = __steam_input_get_string_for_xbox_origin(buffer_get_address(__args_buffer__), buffer_tell(__args_buffer__), buffer_get_address(__ret_buffer__), buffer_get_size(__ret_buffer__));
+
+    var __result__ = undefined;
+    if (buffer_read(__ret_buffer__, buffer_bool))
+    {
+        buffer_read(__ret_buffer__, buffer_u32);
+        __result__ = buffer_read(__ret_buffer__, buffer_string);
+    }
+    else
+    {
+        __result__ = undefined;
+    }
+    return __result__;
+}
+
+/**
+ * @param {Enum.SteamInputXboxOrigin} _origin
+ * @returns {String}
+ */
+function steam_input_get_glyph_for_xbox_origin(_origin)
+{
+    var __available__ = __Steamworks_is_available();
+    if (!__available__) return;
+
+    var __args_buffer__ = __ext_core_get_args_buffer();
+
+    // param: _origin, type: enum SteamInputXboxOrigin
+
+    if (!is_numeric(_origin)) show_error($"{_GMFUNCTION_} :: _origin expected number", true);
+    buffer_write(__args_buffer__, buffer_u64, _origin);
+
+    var __ret_buffer__ = __ext_core_get_ret_buffer();
+
+    var __return_value__ = __steam_input_get_glyph_for_xbox_origin(buffer_get_address(__args_buffer__), buffer_tell(__args_buffer__), buffer_get_address(__ret_buffer__), buffer_get_size(__ret_buffer__));
+
+    var __result__ = undefined;
+    if (buffer_read(__ret_buffer__, buffer_bool))
+    {
+        buffer_read(__ret_buffer__, buffer_u32);
+        __result__ = buffer_read(__ret_buffer__, buffer_string);
+    }
+    else
+    {
+        __result__ = undefined;
+    }
+    return __result__;
+}
+
+// Skipping function steam_input_set_input_action_manifest_file_path (no wrapper is required)
+
+
+/**
+ * @returns {Enum.SteamInputConfigurationEnable}
+ */
+function steam_input_get_session_input_configuration_settings()
+{
+    var __available__ = __Steamworks_is_available();
+    if (!__available__) return;
+
+    var __ret_buffer__ = __ext_core_get_ret_buffer();
+
+    var __return_value__ = __steam_input_get_session_input_configuration_settings(buffer_get_address(__ret_buffer__), buffer_get_size(__ret_buffer__));
+
+    var __result__ = undefined;
+    __result__ = buffer_read(__ret_buffer__, buffer_u64);
+    return __result__;
+}
+
+// Skipping function steam_input_wait_for_data (no wrapper is required)
+
+
+// Skipping function steam_input_new_data_available (no wrapper is required)
+
+
 // Skipping function steam_input_init (no wrapper is required)
 
 
@@ -20148,6 +21465,126 @@ function steam_input_trigger_vibration_extended(_input_handle, _left_speed, _rig
 
 /**
  * @param {Real} _input_handle
+ * @param {Enum.SteamInputHapticLocation} _location
+ * @param {Real} _intensity
+ * @param {Real} _gain_db
+ * @param {Real} _other_intensity
+ * @param {Real} _other_gain_db
+ */
+function steam_input_trigger_simple_haptic_event(_input_handle, _location, _intensity, _gain_db, _other_intensity, _other_gain_db)
+{
+    var __available__ = __Steamworks_is_available();
+    if (!__available__) return;
+
+    var __args_buffer__ = __ext_core_get_args_buffer();
+
+    // param: _input_handle, type: UInt64
+    if (!is_numeric(_input_handle)) show_error($"{_GMFUNCTION_} :: _input_handle expected number", true);
+    buffer_write(__args_buffer__, buffer_u64, _input_handle);
+
+    // param: _location, type: enum SteamInputHapticLocation
+
+    if (!is_numeric(_location)) show_error($"{_GMFUNCTION_} :: _location expected number", true);
+    buffer_write(__args_buffer__, buffer_u64, _location);
+
+    // param: _intensity, type: UInt32
+    if (!is_numeric(_intensity)) show_error($"{_GMFUNCTION_} :: _intensity expected number", true);
+    buffer_write(__args_buffer__, buffer_u32, _intensity);
+
+    // param: _gain_db, type: Int32
+    if (!is_numeric(_gain_db)) show_error($"{_GMFUNCTION_} :: _gain_db expected number", true);
+    buffer_write(__args_buffer__, buffer_s32, _gain_db);
+
+    // param: _other_intensity, type: UInt32
+    if (!is_numeric(_other_intensity)) show_error($"{_GMFUNCTION_} :: _other_intensity expected number", true);
+    buffer_write(__args_buffer__, buffer_u32, _other_intensity);
+
+    // param: _other_gain_db, type: Int32
+    if (!is_numeric(_other_gain_db)) show_error($"{_GMFUNCTION_} :: _other_gain_db expected number", true);
+    buffer_write(__args_buffer__, buffer_s32, _other_gain_db);
+
+    var __return_value__ = __steam_input_trigger_simple_haptic_event(buffer_get_address(__args_buffer__), buffer_tell(__args_buffer__));
+
+    return __return_value__;
+}
+
+/**
+ * @param {Real} _input_handle
+ * @param {Enum.SteamInputControllerPad} _pad
+ * @param {Real} _duration_micro_sec
+ */
+function steam_input_trigger_haptic_pulse_legacy(_input_handle, _pad, _duration_micro_sec)
+{
+    var __available__ = __Steamworks_is_available();
+    if (!__available__) return;
+
+    var __args_buffer__ = __ext_core_get_args_buffer();
+
+    // param: _input_handle, type: UInt64
+    if (!is_numeric(_input_handle)) show_error($"{_GMFUNCTION_} :: _input_handle expected number", true);
+    buffer_write(__args_buffer__, buffer_u64, _input_handle);
+
+    // param: _pad, type: enum SteamInputControllerPad
+
+    if (!is_numeric(_pad)) show_error($"{_GMFUNCTION_} :: _pad expected number", true);
+    buffer_write(__args_buffer__, buffer_u64, _pad);
+
+    // param: _duration_micro_sec, type: UInt32
+    if (!is_numeric(_duration_micro_sec)) show_error($"{_GMFUNCTION_} :: _duration_micro_sec expected number", true);
+    buffer_write(__args_buffer__, buffer_u32, _duration_micro_sec);
+
+    var __return_value__ = __steam_input_trigger_haptic_pulse_legacy(buffer_get_address(__args_buffer__), buffer_tell(__args_buffer__));
+
+    return __return_value__;
+}
+
+/**
+ * @param {Real} _input_handle
+ * @param {Enum.SteamInputControllerPad} _pad
+ * @param {Real} _duration_micro_sec
+ * @param {Real} _off_micro_sec
+ * @param {Real} _repeat
+ * @param {Real} _flags
+ */
+function steam_input_trigger_repeated_haptic_pulse_legacy(_input_handle, _pad, _duration_micro_sec, _off_micro_sec, _repeat, _flags)
+{
+    var __available__ = __Steamworks_is_available();
+    if (!__available__) return;
+
+    var __args_buffer__ = __ext_core_get_args_buffer();
+
+    // param: _input_handle, type: UInt64
+    if (!is_numeric(_input_handle)) show_error($"{_GMFUNCTION_} :: _input_handle expected number", true);
+    buffer_write(__args_buffer__, buffer_u64, _input_handle);
+
+    // param: _pad, type: enum SteamInputControllerPad
+
+    if (!is_numeric(_pad)) show_error($"{_GMFUNCTION_} :: _pad expected number", true);
+    buffer_write(__args_buffer__, buffer_u64, _pad);
+
+    // param: _duration_micro_sec, type: UInt32
+    if (!is_numeric(_duration_micro_sec)) show_error($"{_GMFUNCTION_} :: _duration_micro_sec expected number", true);
+    buffer_write(__args_buffer__, buffer_u32, _duration_micro_sec);
+
+    // param: _off_micro_sec, type: UInt32
+    if (!is_numeric(_off_micro_sec)) show_error($"{_GMFUNCTION_} :: _off_micro_sec expected number", true);
+    buffer_write(__args_buffer__, buffer_u32, _off_micro_sec);
+
+    // param: _repeat, type: UInt32
+    if (!is_numeric(_repeat)) show_error($"{_GMFUNCTION_} :: _repeat expected number", true);
+    buffer_write(__args_buffer__, buffer_u32, _repeat);
+
+    // param: _flags, type: UInt32
+    if (!is_numeric(_flags)) show_error($"{_GMFUNCTION_} :: _flags expected number", true);
+    buffer_write(__args_buffer__, buffer_u32, _flags);
+
+    var __return_value__ = __steam_input_trigger_repeated_haptic_pulse_legacy(buffer_get_address(__args_buffer__), buffer_tell(__args_buffer__));
+
+    return __return_value__;
+}
+
+/**
+ * @param {Real} _input_handle
  * @param {Enum.SteamInputXboxOrigin} _origin
  * @returns {Enum.SteamInputActionOrigin}
  */
@@ -20306,6 +21743,81 @@ function steam_input_set_callback_device_disconnected(_callback)
 }
 
 // Skipping function steam_input_clear_callback_device_disconnected (no wrapper is required)
+
+
+/**
+ * @param {Function} _callback
+ */
+function steam_input_set_callback_configuration_loaded(_callback)
+{
+    var __available__ = __Steamworks_is_available();
+    if (!__available__) return;
+
+    var __dispatcher__ = __Steamworks_get_dispatcher();
+
+    var __args_buffer__ = __ext_core_get_args_buffer();
+
+    // param: _callback, type: Function
+    if (!is_callable(_callback)) show_error($"{_GMFUNCTION_} :: _callback expected callable type", true);
+    var _callback_handle = __ext_core_function_register(_callback, __dispatcher__);
+    buffer_write(__args_buffer__, buffer_u64, _callback_handle);
+
+    var __return_value__ = __steam_input_set_callback_configuration_loaded(buffer_get_address(__args_buffer__), buffer_tell(__args_buffer__));
+
+    return __return_value__;
+}
+
+// Skipping function steam_input_clear_callback_configuration_loaded (no wrapper is required)
+
+
+/**
+ * @param {Function} _callback
+ */
+function steam_input_set_callback_gamepad_slot_change(_callback)
+{
+    var __available__ = __Steamworks_is_available();
+    if (!__available__) return;
+
+    var __dispatcher__ = __Steamworks_get_dispatcher();
+
+    var __args_buffer__ = __ext_core_get_args_buffer();
+
+    // param: _callback, type: Function
+    if (!is_callable(_callback)) show_error($"{_GMFUNCTION_} :: _callback expected callable type", true);
+    var _callback_handle = __ext_core_function_register(_callback, __dispatcher__);
+    buffer_write(__args_buffer__, buffer_u64, _callback_handle);
+
+    var __return_value__ = __steam_input_set_callback_gamepad_slot_change(buffer_get_address(__args_buffer__), buffer_tell(__args_buffer__));
+
+    return __return_value__;
+}
+
+// Skipping function steam_input_clear_callback_gamepad_slot_change (no wrapper is required)
+
+
+/**
+ * @param {Function} _callback
+ */
+function steam_input_set_callback_action_event(_callback)
+{
+    var __available__ = __Steamworks_is_available();
+    if (!__available__) return;
+
+    var __dispatcher__ = __Steamworks_get_dispatcher();
+
+    var __args_buffer__ = __ext_core_get_args_buffer();
+
+    // param: _callback, type: Function
+    if (!is_callable(_callback)) show_error($"{_GMFUNCTION_} :: _callback expected callable type", true);
+    var _callback_handle = __ext_core_function_register(_callback, __dispatcher__);
+    buffer_write(__args_buffer__, buffer_u64, _callback_handle);
+
+    var __return_value__ = __steam_input_set_callback_action_event(buffer_get_address(__args_buffer__), buffer_tell(__args_buffer__));
+
+    return __return_value__;
+}
+
+// Skipping function steam_input_clear_callback_action_event (no wrapper is required)
 
 
 /**
@@ -22969,6 +24481,34 @@ function steam_remote_storage_set_callback_local_file_change(_callback)
 // Skipping function steam_remote_storage_clear_callback_local_file_change (no wrapper is required)
 
 
+// Skipping function steam_remote_storage_get_local_file_change_count (no wrapper is required)
+
+
+/**
+ * @param {Real} _index
+ * @returns {Struct.SteamRemoteStorageLocalFileChange}
+ */
+function steam_remote_storage_get_local_file_change(_index)
+{
+    var __available__ = __Steamworks_is_available();
+    if (!__available__) return;
+
+    var __ret_buffer__ = __ext_core_get_ret_buffer();
+
+    var __return_value__ = __steam_remote_storage_get_local_file_change(_index, buffer_get_address(__ret_buffer__), buffer_get_size(__ret_buffer__));
+
+    var __result__ = undefined;
+    if (buffer_read(__ret_buffer__, buffer_bool))
+    {
+        __result__ = __SteamRemoteStorageLocalFileChange_decode(__ret_buffer__, buffer_tell(__ret_buffer__));
+    }
+    else
+    {
+        __result__ = undefined;
+    }
+    return __result__;
+}
+
 // Skipping function steam_remote_storage_is_cloud_enabled_for_account (no wrapper is required)
 
 
@@ -23520,6 +25060,8 @@ function steam_remote_storage_ugc_download_to_location(_ugc_handle, _location, _
     if (!__available__) return;
 
     var __dispatcher__ = __Steamworks_get_dispatcher();
+
+    _location = __Steamworks_resolve_write_path(_location);
 
     var __args_buffer__ = __ext_core_get_args_buffer();
 
@@ -24321,6 +25863,51 @@ function steam_matchmaking_set_lobby_joinable(_steam_id_lobby, _joinable)
 
 /**
  * @param {Real} _steam_id_lobby
+ * @param {Real} _max_members
+ * @returns {Bool}
+ */
+function steam_matchmaking_set_lobby_member_limit(_steam_id_lobby, _max_members)
+{
+    var __available__ = __Steamworks_is_available();
+    if (!__available__) return;
+
+    var __args_buffer__ = __ext_core_get_args_buffer();
+
+    // param: _steam_id_lobby, type: UInt64
+    if (!is_numeric(_steam_id_lobby)) show_error($"{_GMFUNCTION_} :: _steam_id_lobby expected number", true);
+    buffer_write(__args_buffer__, buffer_u64, _steam_id_lobby);
+
+    // param: _max_members, type: Int32
+    if (!is_numeric(_max_members)) show_error($"{_GMFUNCTION_} :: _max_members expected number", true);
+    buffer_write(__args_buffer__, buffer_s32, _max_members);
+
+    var __return_value__ = __steam_matchmaking_set_lobby_member_limit(buffer_get_address(__args_buffer__), buffer_tell(__args_buffer__));
+
+    return bool(__return_value__);
+}
+
+/**
+ * @param {Real} _steam_id_lobby
+ * @returns {Real}
+ */
+function steam_matchmaking_get_lobby_member_limit(_steam_id_lobby)
+{
+    var __available__ = __Steamworks_is_available();
+    if (!__available__) return;
+
+    var __args_buffer__ = __ext_core_get_args_buffer();
+
+    // param: _steam_id_lobby, type: UInt64
+    if (!is_numeric(_steam_id_lobby)) show_error($"{_GMFUNCTION_} :: _steam_id_lobby expected number", true);
+    buffer_write(__args_buffer__, buffer_u64, _steam_id_lobby);
+
+    var __return_value__ = __steam_matchmaking_get_lobby_member_limit(buffer_get_address(__args_buffer__), buffer_tell(__args_buffer__));
+
+    return __return_value__;
+}
+
+/**
+ * @param {Real} _steam_id_lobby
  * @param {Enum.SteamMatchmakingLobbyType} _lobby_type
  * @returns {Bool}
  */
@@ -24796,8 +26383,39 @@ function steam_networking_sockets_set_callback_connection_status_changed(_callba
 // Skipping function steam_networking_sockets_clear_callback_connection_status_changed (no wrapper is required)
 
 
-// Skipping function steam_networking_sockets_create_listen_socket_ip (no wrapper is required)
+/**
+ * @param {Real} _port
+ * @param {String} _address
+ * @returns {Real}
+ */
+function steam_networking_sockets_create_listen_socket_ip(_port, _address)
+{
+    var __available__ = __Steamworks_is_available();
+    if (!__available__) return;
 
+    var __args_buffer__ = __ext_core_get_args_buffer();
+
+    // param: _port, type: UInt32
+    if (!is_numeric(_port)) show_error($"{_GMFUNCTION_} :: _port expected number", true);
+    buffer_write(__args_buffer__, buffer_u32, _port);
+
+    // param: _address, type: optional<String>
+    if (is_undefined(_address))
+    {
+        buffer_write(__args_buffer__, buffer_bool, false);
+    }
+    else
+    {
+        buffer_write(__args_buffer__, buffer_bool, true);
+        if (!is_string(_address)) show_error($"{_GMFUNCTION_} :: _address expected string", true);
+        buffer_write(__args_buffer__, buffer_u32, string_byte_length(_address));
+        buffer_write(__args_buffer__, buffer_string, _address);
+    }
+
+    var __return_value__ = __steam_networking_sockets_create_listen_socket_ip(buffer_get_address(__args_buffer__), buffer_tell(__args_buffer__));
+
+    return __return_value__;
+}
 
 // Skipping function steam_networking_sockets_close_listen_socket (no wrapper is required)
 
@@ -24971,6 +26589,189 @@ function steam_networking_sockets_send_message_to_connection(_conn, _data, _send
 }
 
 /**
+ * @param {Array[Real]} _conns
+ * @param {Id.Buffer} _data
+ * @param {Enum.SteamNetworkingSendFlags} _send_flags
+ * @param {Real} _buffer_offset
+ * @param {Real} _buffer_count
+ * @param {Real} _lane
+ * @returns {Array[Struct.SteamNetworkingSendResult]}
+ */
+function steam_networking_sockets_send_messages(_conns, _data, _send_flags, _buffer_offset, _buffer_count, _lane)
+{
+    var __available__ = __Steamworks_is_available();
+    if (!__available__) return;
+
+    var __args_buffer__ = __ext_core_get_args_buffer();
+
+    // param: _conns, type: UInt32[]
+    if (!is_array(_conns)) show_error($"{_GMFUNCTION_} :: _conns expected array", true);
+    var __length__ = array_length(_conns);
+    buffer_write(__args_buffer__, buffer_u32, __length__);
+    for (var _i = 0; _i < __length__; ++_i)
+    {
+        if (!is_numeric(_conns[_i])) show_error($"{_GMFUNCTION_} :: _conns[_i] expected number", true);
+        buffer_write(__args_buffer__, buffer_u32, _conns[_i]);
+    }
+
+    // param: _data, type: Buffer
+    if (!buffer_exists(_data)) show_error($"{_GMFUNCTION_} :: _data expected Id.Buffer", true);
+    __Steamworks_queue_buffer(buffer_get_address(_data), buffer_get_size(_data));
+
+    // param: _send_flags, type: enum SteamNetworkingSendFlags
+
+    if (!is_numeric(_send_flags)) show_error($"{_GMFUNCTION_} :: _send_flags expected number", true);
+    buffer_write(__args_buffer__, buffer_u64, _send_flags);
+
+    // param: _buffer_offset, type: optional<UInt32>
+    if (is_undefined(_buffer_offset))
+    {
+        buffer_write(__args_buffer__, buffer_bool, false);
+    }
+    else
+    {
+        buffer_write(__args_buffer__, buffer_bool, true);
+        if (!is_numeric(_buffer_offset)) show_error($"{_GMFUNCTION_} :: _buffer_offset expected number", true);
+        buffer_write(__args_buffer__, buffer_u32, _buffer_offset);
+    }
+
+    // param: _buffer_count, type: optional<UInt32>
+    if (is_undefined(_buffer_count))
+    {
+        buffer_write(__args_buffer__, buffer_bool, false);
+    }
+    else
+    {
+        buffer_write(__args_buffer__, buffer_bool, true);
+        if (!is_numeric(_buffer_count)) show_error($"{_GMFUNCTION_} :: _buffer_count expected number", true);
+        buffer_write(__args_buffer__, buffer_u32, _buffer_count);
+    }
+
+    // param: _lane, type: optional<UInt32>
+    if (is_undefined(_lane))
+    {
+        buffer_write(__args_buffer__, buffer_bool, false);
+    }
+    else
+    {
+        buffer_write(__args_buffer__, buffer_bool, true);
+        if (!is_numeric(_lane)) show_error($"{_GMFUNCTION_} :: _lane expected number", true);
+        buffer_write(__args_buffer__, buffer_u32, _lane);
+    }
+
+    var __ret_buffer__ = __ext_core_get_ret_buffer();
+
+    var __return_value__ = __steam_networking_sockets_send_messages(buffer_get_address(__args_buffer__), buffer_tell(__args_buffer__), buffer_get_address(__ret_buffer__), buffer_get_size(__ret_buffer__));
+
+    var __result__ = undefined;
+    var __length__ = buffer_read(__ret_buffer__, buffer_u32);
+    __result__ = array_create(__length__);
+    for (var _i = 0; _i < __length__; ++_i)
+    {
+        __result__[_i] = __SteamNetworkingSendResult_decode(__ret_buffer__, buffer_tell(__ret_buffer__));
+    }
+    return __result__;
+}
+
+/**
+ * @param {Real} _conn
+ * @param {Array[Real]} _priorities
+ * @param {Array[Real]} _weights
+ * @returns {Enum.SteamApiResult}
+ */
+function steam_networking_sockets_configure_connection_lanes(_conn, _priorities, _weights)
+{
+    var __available__ = __Steamworks_is_available();
+    if (!__available__) return;
+
+    var __args_buffer__ = __ext_core_get_args_buffer();
+
+    // param: _conn, type: UInt32
+    if (!is_numeric(_conn)) show_error($"{_GMFUNCTION_} :: _conn expected number", true);
+    buffer_write(__args_buffer__, buffer_u32, _conn);
+
+    // param: _priorities, type: Int32[]
+    if (!is_array(_priorities)) show_error($"{_GMFUNCTION_} :: _priorities expected array", true);
+    var __length__ = array_length(_priorities);
+    buffer_write(__args_buffer__, buffer_u32, __length__);
+    for (var _i = 0; _i < __length__; ++_i)
+    {
+        if (!is_numeric(_priorities[_i])) show_error($"{_GMFUNCTION_} :: _priorities[_i] expected number", true);
+        buffer_write(__args_buffer__, buffer_s32, _priorities[_i]);
+    }
+
+    // param: _weights, type: optional<UInt32[]>
+    if (is_undefined(_weights))
+    {
+        buffer_write(__args_buffer__, buffer_bool, false);
+    }
+    else
+    {
+        buffer_write(__args_buffer__, buffer_bool, true);
+        if (!is_array(_weights)) show_error($"{_GMFUNCTION_} :: _weights expected array", true);
+        var __length__ = array_length(_weights);
+        buffer_write(__args_buffer__, buffer_u32, __length__);
+        for (var _i = 0; _i < __length__; ++_i)
+        {
+            if (!is_numeric(_weights[_i])) show_error($"{_GMFUNCTION_} :: _weights[_i] expected number", true);
+            buffer_write(__args_buffer__, buffer_u32, _weights[_i]);
+        }
+    }
+
+    var __ret_buffer__ = __ext_core_get_ret_buffer();
+
+    var __return_value__ = __steam_networking_sockets_configure_connection_lanes(buffer_get_address(__args_buffer__), buffer_tell(__args_buffer__), buffer_get_address(__ret_buffer__), buffer_get_size(__ret_buffer__));
+
+    var __result__ = undefined;
+    __result__ = buffer_read(__ret_buffer__, buffer_u64);
+    return __result__;
+}
+
+/**
+ * @param {Real} _conn
+ * @param {Real} _lane_count
+ * @returns {Struct.SteamNetworkingRealTimeStatus}
+ */
+function steam_networking_sockets_get_connection_real_time_status(_conn, _lane_count)
+{
+    var __available__ = __Steamworks_is_available();
+    if (!__available__) return;
+
+    var __args_buffer__ = __ext_core_get_args_buffer();
+
+    // param: _conn, type: UInt32
+    if (!is_numeric(_conn)) show_error($"{_GMFUNCTION_} :: _conn expected number", true);
+    buffer_write(__args_buffer__, buffer_u32, _conn);
+
+    // param: _lane_count, type: optional<UInt32>
+    if (is_undefined(_lane_count))
+    {
+        buffer_write(__args_buffer__, buffer_bool, false);
+    }
+    else
+    {
+        buffer_write(__args_buffer__, buffer_bool, true);
+        if (!is_numeric(_lane_count)) show_error($"{_GMFUNCTION_} :: _lane_count expected number", true);
+        buffer_write(__args_buffer__, buffer_u32, _lane_count);
+    }
+
+    var __ret_buffer__ = __ext_core_get_ret_buffer();
+
+    var __return_value__ = __steam_networking_sockets_get_connection_real_time_status(buffer_get_address(__args_buffer__), buffer_tell(__args_buffer__), buffer_get_address(__ret_buffer__), buffer_get_size(__ret_buffer__));
+
+    var __result__ = undefined;
+    if (buffer_read(__ret_buffer__, buffer_bool))
+    {
+        __result__ = __SteamNetworkingRealTimeStatus_decode(__ret_buffer__, buffer_tell(__ret_buffer__));
+    }
+    else
+    {
+        __result__ = undefined;
+    }
+    return __result__;
+}
+
+/**
  * @param {Real} _conn
  * @returns {Enum.SteamApiResult}
  */
@@ -25107,6 +26908,64 @@ function steam_networking_sockets_connect_p2p(_steam_id_remote, _remote_virtual_
     var __return_value__ = __steam_networking_sockets_connect_p2p(buffer_get_address(__args_buffer__), buffer_tell(__args_buffer__));
 
     return __return_value__;
+}
+
+/**
+ * @returns {Enum.SteamNetworkingAvailability}
+ */
+function steam_networking_sockets_init_authentication()
+{
+    var __available__ = __Steamworks_is_available();
+    if (!__available__) return;
+
+    var __ret_buffer__ = __ext_core_get_ret_buffer();
+
+    var __return_value__ = __steam_networking_sockets_init_authentication(buffer_get_address(__ret_buffer__), buffer_get_size(__ret_buffer__));
+
+    var __result__ = undefined;
+    __result__ = buffer_read(__ret_buffer__, buffer_s32);
+    return __result__;
+}
+
+/**
+ * @returns {Struct.SteamNetworkingAuthenticationStatus}
+ */
+function steam_networking_sockets_get_authentication_status()
+{
+    var __available__ = __Steamworks_is_available();
+    if (!__available__) return;
+
+    var __ret_buffer__ = __ext_core_get_ret_buffer();
+
+    var __return_value__ = __steam_networking_sockets_get_authentication_status(buffer_get_address(__ret_buffer__), buffer_get_size(__ret_buffer__));
+
+    var __result__ = undefined;
+    __result__ = __SteamNetworkingAuthenticationStatus_decode(__ret_buffer__, buffer_tell(__ret_buffer__));
+    return __result__;
+}
+
+/**
+ * @returns {Struct.SteamNetworkingIdentity}
+ */
+function steam_networking_sockets_get_identity()
+{
+    var __available__ = __Steamworks_is_available();
+    if (!__available__) return;
+
+    var __ret_buffer__ = __ext_core_get_ret_buffer();
+
+    var __return_value__ = __steam_networking_sockets_get_identity(buffer_get_address(__ret_buffer__), buffer_get_size(__ret_buffer__));
+
+    var __result__ = undefined;
+    if (buffer_read(__ret_buffer__, buffer_bool))
+    {
+        __result__ = __SteamNetworkingIdentity_decode(__ret_buffer__, buffer_tell(__ret_buffer__));
+    }
+    else
+    {
+        __result__ = undefined;
+    }
+    return __result__;
 }
 
 // Skipping function steam_networking_sockets_get_listen_socket_address (no wrapper is required)
@@ -25568,6 +27427,7 @@ function __Steamworks_get_decoders()
         __SteamFriendsGameLobbyJoinRequested_decode,
         __SteamFriendsFriendRichPresenceUpdate_decode,
         __SteamFriendsGameServerChangeRequested_decode,
+        __SteamAppsOwnershipTicket_decode,
         __SteamAppsFileDetailsResult_decode,
         __SteamAppsDlcData_decode,
         __SteamAppsIsTimedTrialResult_decode,
@@ -25637,6 +27497,9 @@ function __Steamworks_get_decoders()
         __SteamInputTriggerEffectSlopeFeedbackParam_decode,
         __SteamInputTriggerEffectMultiplePositionVibrationParam_decode,
         __SteamInputDeviceEvent_decode,
+        __SteamInputConfigurationLoaded_decode,
+        __SteamInputGamepadSlotChange_decode,
+        __SteamInputActionEvent_decode,
         __SteamUserStatsAchievementAndUnlockTime_decode,
         __SteamUserStatsMostAchievedAchievementInfo_decode,
         __SteamUserStatsDownloadedLeaderboardEntry_decode,
@@ -25677,6 +27540,7 @@ function __Steamworks_get_decoders()
         __SteamRemoteStorageDownloadUgcResult_decode,
         __SteamRemoteStoragePublishedFileSubscribed_decode,
         __SteamRemoteStoragePublishedFileUnsubscribed_decode,
+        __SteamRemoteStorageLocalFileChange_decode,
         __SteamMatchmakingLobbyCreated_decode,
         __SteamMatchmakingLobbyEnter_decode,
         __SteamMatchmakingLobbyMatchList_decode,
@@ -25693,6 +27557,10 @@ function __Steamworks_get_decoders()
         __SteamNetworkingMessagesSessionFailed_decode,
         __SteamNetworkingMessage_decode,
         __SteamNetworkingSocketsConnectionInfo_decode,
+        __SteamNetworkingAuthenticationStatus_decode,
+        __SteamNetworkingIdentity_decode,
+        __SteamNetworkingSendResult_decode,
+        __SteamNetworkingRealTimeLaneStatus_decode,
         __SteamPartiesBeaconLocation_decode,
         __SteamPartiesCreateBeaconResult_decode,
         __SteamPartiesJoinPartyResult_decode,
@@ -25701,6 +27569,7 @@ function __Steamworks_get_decoders()
         __SteamPartiesBeaconDetails_decode,
         __SteamInputTriggerEffectCommandData_decode,
         __SteamNetworkingSocketsStatusChanged_decode,
+        __SteamNetworkingRealTimeStatus_decode,
         __SteamInputTriggerEffectCommand_decode,
         __SteamInputTriggerEffectParam_decode
     ];
@@ -25713,6 +27582,38 @@ function __Steamworks_get_dispatcher()
     return __dispatcher__;
 }
 /// @ignore
+function __Steamworks_path_is_absolute(_path)
+{
+    if (string_length(_path) == 0) return false;
+    var _first = string_char_at(_path, 1);
+    if (_first == "/" || _first == "\\") return true;
+    // A Windows drive, such as "C:\" or "C:/". Only on Windows: elsewhere "a:b" is a relative name
+    return os_type == os_windows && string_length(_path) >= 2 && string_char_at(_path, 2) == ":";
+}
+
+/// @ignore
+function __Steamworks_resolve_read_path(_path)
+{
+    if (!is_string(_path) || _path == "" || __Steamworks_path_is_absolute(_path)) return _path;
+    // The runner's own lookup, where it gives extensions one; it finds files, not folders
+    var _native = __Steamworks_resolve_path(_path, 0);
+    if (_native != "") return _native;
+    var _save = game_save_id + _path;
+    if (file_exists(_save) || directory_exists(_save)) return _save;
+    var _bundle = working_directory + _path;
+    if (file_exists(_bundle) || directory_exists(_bundle)) return _bundle;
+    return _path;
+}
+
+/// @ignore
+function __Steamworks_resolve_write_path(_path)
+{
+    if (!is_string(_path) || _path == "" || __Steamworks_path_is_absolute(_path)) return _path;
+    var _native = __Steamworks_resolve_path(_path, 1);
+    if (_native != "") return _native;
+    return game_save_id + _path;
+}
+/// @ignore
 function __Steamworks_is_available()
 {
     static __available__ = extension_exists("Steamworks");
@@ -25722,4 +27623,4 @@ function __Steamworks_is_available()
 // # Exports
 // #####################################################################
 
-#export STEAM_API_BREAKPAD_INVALID_HANDLE, STEAM_API_GAME_EXTRA_INFO_MAX, STEAM_API_SALT_SIZE, STEAM_API_GID_NIL, STEAM_API_AUTH_TICKET_INVALID, STEAM_API_JOB_ID_NIL, STEAM_API_TXN_ID_NIL, STEAM_API_TXN_ID_UNKNOWN, STEAM_API_API_CALL_INVALID, STEAM_API_APP_ID_INVALID, STEAM_API_BUNDLE_ID_INVALID, STEAM_API_CELL_ID_INVALID, STEAM_API_DEPOT_ID_INVALID, STEAM_API_ASSET_CLASS_ID_INVALID, STEAM_API_MANIFEST_ID_INVALID, STEAM_API_STEAM_ACCOUNT_ID_MASK, STEAM_API_STEAM_ACCOUNT_INSTANCE_MASK, STEAM_API_STEAM_USER_CONSOLE_INSTANCE, STEAM_API_STEAM_USER_DESKTOP_INSTANCE, STEAM_API_STEAM_USER_WEB_INSTANCE, STEAM_API_PACKAGE_ID_FREE_SUB, STEAM_API_PACKAGE_ID_INVALID, STEAM_API_PARTNER_ID_INVALID, STEAM_API_PHYSICAL_ITEM_ID_INVALID, STEAM_API_QUERY_PORT_ERROR, STEAM_API_QUERY_PORT_NOT_INITIALIZED, STEAM_ID_NIL, STEAM_ID_NON_STEAM_GS, STEAM_FRIENDS_MAX_FRIENDS_GROUP_NAME, STEAM_FRIENDS_MAX_RICH_PRESENCE_KEY_LENGTH, STEAM_FRIENDS_MAX_RICH_PRESENCE_KEYS, STEAM_FRIENDS_MAX_RICH_PRESENCE_VALUE_LENGTH, STEAM_FRIENDS_PERSONA_NAME_MAX, STEAM_FRIENDS_ENUMERATE_FOLLOWERS_MAX, STEAM_FRIENDS_FRIENDS_GROUP_LIMIT, STEAM_FRIENDS_CHAT_METADATA_MAX, STEAM_FRIENDS_PERSONA_NAME_MAX_UTF16, STEAM_FRIENDS_GROUP_ID_INVALID, STEAM_FRIENDS_INTERFACE_VERSION, STEAM_APPS_APP_PROOF_OF_PURCHASE_KEY_MAX, STEAM_APPS_INTERFACE_VERSION, STEAM_SCREENSHOTS_INVALID_SCREENSHOT_HANDLE, STEAM_SCREENSHOTS_UFS_TAG_TYPE_MAX, STEAM_SCREENSHOTS_UFS_TAG_VALUE_MAX, STEAM_SCREENSHOTS_MAX_TAGGED_PUBLISHED_FILES, STEAM_SCREENSHOTS_MAX_TAGGED_USERS, STEAM_SCREENSHOTS_THUMB_WIDTH, STEAM_SCREENSHOTS_INTERFACE_VERSION, STEAM_USER_INTERFACE_VERSION, STEAM_USER_ENCRYPTED_APP_TICKET_SYMMETRIC_KEY_LEN, STEAM_UTILS_INTERFACE_VERSION, STEAM_UGC_NUM_RESULTS_PER_PAGE, STEAM_UGC_DEVELOPER_METADATA_MAX, STEAM_UGC_QUERY_HANDLE_INVALID, STEAM_UGC_UPDATE_HANDLE_INVALID, STEAM_UGC_INTERFACE_VERSION, STEAM_INPUT_INTERFACE_VERSION, STEAM_INPUT_HANDLE_ALL_CONTROLLERS, STEAM_INPUT_MAX_ANALOG_ACTIONS, STEAM_INPUT_MAX_ANALOG_ACTION_DATA, STEAM_INPUT_MAX_COUNT, STEAM_INPUT_MAX_DIGITAL_ACTIONS, STEAM_INPUT_MAX_ORIGINS, STEAM_INPUT_MIN_ANALOG_ACTION_DATA, STEAM_INPUT_TRIGGER_EFFECT_PARAM_INDEX_FOR_L2, STEAM_INPUT_TRIGGER_EFFECT_PARAM_INDEX_FOR_R2, STEAM_INPUT_TRIGGER_EFFECT_TRIGGER_NUM, STEAM_INPUT_TRIGGER_EFFECT_CONTROL_POINT_NUM, STEAM_USER_STATS_LEADERBOARD_NAME_MAX, STEAM_USER_STATS_STAT_NAME_MAX, STEAM_USER_STATS_LEADERBOARD_DETAILS_MAX, STEAM_USER_STATS_INTERFACE_VERSION, STEAM_MUSIC_INTERFACE_VERSION, STEAM_TIMELINE_MAX_TIMELINE_PRIORITY, STEAM_INVENTORY_RESULT_INVALID, STEAM_INVENTORY_ITEM_INSTANCE_ID_INVALID, STEAM_INVENTORY_INTERFACE_VERSION, STEAM_REMOTE_STORAGE_FILENAME_MAX, STEAM_REMOTE_STORAGE_PUBLISHED_DOCUMENT_CHANGE_DESCRIPTION_MAX, STEAM_REMOTE_STORAGE_PUBLISHED_DOCUMENT_DESCRIPTION_MAX, STEAM_REMOTE_STORAGE_PUBLISHED_DOCUMENT_TITLE_MAX, STEAM_REMOTE_STORAGE_PUBLISHED_FILE_URL_MAX, STEAM_REMOTE_STORAGE_TAG_LIST_MAX, STEAM_REMOTE_STORAGE_PUBLISHED_FILE_ID_INVALID, STEAM_REMOTE_STORAGE_PUBLISHED_FILE_UPDATE_HANDLE_INVALID, STEAM_REMOTE_STORAGE_UGC_FILE_STREAM_HANDLE_INVALID, STEAM_REMOTE_STORAGE_UGC_HANDLE_INVALID, STEAM_REMOTE_STORAGE_ENUMERATE_PUBLISHED_FILES_MAX_RESULTS, STEAM_REMOTE_STORAGE_MAX_CLOUD_FILE_CHUNK_SIZE, STEAM_REMOTE_STORAGE_INTERFACE_VERSION, STEAM_MATCHMAKING_SERVER_QUERY_INVALID, STEAM_MATCHMAKING_MAX_LOBBY_KEY_LENGTH, STEAM_MATCHMAKING_FAVORITE_FLAG_FAVORITE, STEAM_MATCHMAKING_FAVORITE_FLAG_HISTORY, STEAM_MATCHMAKING_FAVORITE_FLAG_NONE, STEAM_MATCHMAKING_SERVERS_INTERFACE_VERSION, STEAM_MATCHMAKING_INTERFACE_VERSION, STEAM_NETWORKING_MESSAGES_RECEIVE_DOES_NOT_FIT, STEAM_NETWORKING_POLL_GROUP_INVALID, STEAM_NETWORKING_SOCKETS_MAX_MESSAGE_SIZE_SEND, SteamApiAccountType, SteamApiDenyReason, SteamApiGameIdType, SteamApiLaunchOptionType, SteamApiMarketingMessageFlag, SteamApiNotificationPosition, SteamApiUniverse, SteamApiUserHasLicenseForAppResult, SteamApiVoiceResult, SteamApiResult, SteamFriendsOverlayToStoreFlag, SteamFriendsOverlayToWebpageMode, SteamFriendsChatEntryType, SteamFriendsFriendFlag, SteamFriendsPersonaState, SteamFriendsRelationship, SteamFriendsPersonaChange, SteamAppsBetaBranchFlags, SteamScreenshotsVrScreenshotType, SteamUserDurationControlProgress, SteamUserDurationControlNotification, SteamMarketNotAllowedReasonFlags, SteamNetworkingIdentityType, SteamUserBeginAuthSessionResult, SteamAuthSessionResponse, SteamUserDurationControlOnlineState, SteamUtilsCheckFileSignature, SteamUtilsApiCallFailure, SteamUtilsGamepadTextInputMode, SteamUtilsGamepadTextInputLineMode, SteamUtilsFloatingGamepadTextInputMode, SteamUtilsTextFilteringContext, SteamUgcMatchingUgcType, SteamUgcQuery, SteamUserUgcList, SteamUserUgcListSortOrder, SteamUgcItemPreviewType, SteamRemoteStoragePublishedFileVisibility, SteamUgcContentDescriptorId, SteamUgcItemState, SteamUgcItemUpdateStatus, SteamUgcStatisticType, SteamInputControllerSourceMode, SteamInputControllerLEDFlag, SteamInputGlyphSize, SteamInputGlyphStyle, SteamInputType, SteamInputXboxOrigin, SteamInputActionOrigin, SteamInputTriggerEffectTriggerMask, SteamInputTriggerEffectMode, SteamLeaderboardDataRequest, SteamLeaderboardSortMethod, SteamLeaderboardDisplayType, SteamLeaderboardUploadScoreMethod, SteamMusicPlaybackStatus, SteamTimelineGameMode, SteamTimelineEventClipPriority, SteamInventoryItemFlags, SteamRemoteStoragePlatform, SteamRemoteStorageUgcReadAction, SteamRemoteStorageWorkshopFileType, SteamMatchmakingLobbyType, SteamMatchmakingLobbyComparison, SteamMatchmakingLobbyDistanceFilter, SteamMatchmakingChatMemberStateChange, SteamMatchmakingChatRoomEnterResponse, SteamNetworkingConnectionEnd, SteamNetworkingConnectionState, SteamNetworkingSendFlags, SteamNetworkingConfigValue, SteamNetworkingConnectionInfoFlags, SteamPartiesBeaconLocationType, SteamPartiesBeaconLocationData, SteamId, SteamFriendsGetFollowerCountResult, SteamFriendsIsFollowingResult, SteamFriendsEnumerateFollowingListResult, SteamFriendsRequestClanOfficerListResult, SteamFriendsDownloadClanActivityCountsResult, SteamFriendsAvatarImageLoaded, SteamFriendsClanActivityCounts, SteamFriendsClanChatMessage, SteamFriendsFriendGamePlayed, SteamFriendsFriendMessage, SteamFriendsPersonaStateChange, SteamFriendsGameOverlayActivated, SteamFriendsGameRichPresenceJoinRequested, SteamFriendsGameLobbyJoinRequested, SteamFriendsFriendRichPresenceUpdate, SteamFriendsGameServerChangeRequested, SteamAppsFileDetailsResult, SteamAppsDlcData, SteamAppsIsTimedTrialResult, SteamAppsNumBetas, SteamAppsBetaInfo, SteamAppsDlcDownloadProgress, SteamAppsDlcInstalled, SteamScreenshotsScreenshotReady, SteamUserStoreAuthUrlResponse, SteamUserEncryptedAppTicketResponse, SteamUserDurationControl, SteamUserMarketEligibilityResponse, SteamUserAuthSessionTicket, SteamUserGetAuthSessionTicketResponse, SteamUserAvailableVoice, SteamUserGetVoiceResult, SteamUserDecompressVoiceResult, SteamUserGetTicketForWebApiResponse, SteamUserValidateAuthTicketResponse, SteamUserSteamServersDisconnected, SteamUserSteamServerConnectFailure, SteamUserClientGameServerDeny, SteamUserMicroTxnAuthorizationResponse, SteamUtilsCheckFileSignatureResult, SteamUtilsLowBatteryPower, SteamUtilsSteamApiCallCompleted, SteamUtilsImageSize, SteamUtilsFilterTextResult, SteamUtilsGamepadTextInputDismissed, SteamUtilsWarningMessage, SteamUgcItemDownloadInfo, SteamUgcItemInstallInfo, SteamUgcItemUpdateProgress, SteamUgcQueryResult, SteamUgcAdditionalPreview, SteamUgcKeyValueTag, SteamUgcItemInstalled, SteamUgcUserSubscribedItemsListChanged, SteamUgcQueryCompleted, SteamUgcCreateItemResult, SteamUgcSubmitItemUpdateResult, SteamUgcSubscribeItemResult, SteamUgcUnsubscribeItemResult, SteamUgcFavoriteItemsListChanged, SteamUgcSetUserItemVoteResult, SteamUgcGetUserItemVoteResult, SteamUgcSupportedGameVersionData, SteamUgcDeleteItemResult, SteamUgcAddAppDependencyResult, SteamUgcRemoveAppDependencyResult, SteamUgcAddUGCDependencyResult, SteamUgcRemoveUGCDependencyResult, SteamUgcGetAppDependenciesResult, SteamUgcStartPlaytimeTrackingResult, SteamUgcStopPlaytimeTrackingResult, SteamUgcDownloadItemResult, SteamUgcWorkshopEULAStatusResult, SteamInputAnalogActionData, SteamInputDigitalActionData, SteamInputMotionData, SteamInputActionOrigins, SteamInputDeviceBindingRevision, SteamInputTriggerEffectFeedbackParam, SteamInputTriggerEffectWeaponParam, SteamInputTriggerEffectVibrationParam, SteamInputTriggerEffectMultiplePositionFeedbackParam, SteamInputTriggerEffectSlopeFeedbackParam, SteamInputTriggerEffectMultiplePositionVibrationParam, SteamInputDeviceEvent, SteamUserStatsAchievementAndUnlockTime, SteamUserStatsMostAchievedAchievementInfo, SteamUserStatsDownloadedLeaderboardEntry, SteamUserStatsLeaderboardFindResult, SteamUserStatsScoresDownloadedResult, SteamUserStatsScoreUploadedResult, SteamUserStatsNumberOfCurrentPlayersResult, SteamUserStatsGlobalAchievementPercentagesReadyResult, SteamUserStatsGlobalStatsReceivedResult, SteamUserStatsAttachLeaderboardUgcResult, SteamUserStatsAchievementIconFetched, SteamUserStatsUnloaded, SteamUserStatsUserStatsReceived, SteamUserStatsUserStatsStored, SteamUserStatsUserAchievementStored, SteamUserStatsIntMinMax, SteamUserStatsFloatMinMax, SteamMusicPlaybackStatusHasChanged, SteamMusicVolumeHasChanged, SteamTimelineGamePhaseRecordingExists, SteamTimelineEventRecordingExists, SteamInventoryItemDefQuantity, SteamInventoryItemInstanceQuantity, SteamInventoryItemWithPrice, SteamInventoryItemDetails, SteamInventoryDeserializeResult, SteamInventoryItemPrice, SteamInventoryResultReady, SteamInventoryFullUpdate, SteamInventoryStartPurchaseResult, SteamInventoryEligiblePromoItemDefIdsResult, SteamInventoryRequestPricesResult, SteamRemoteStorageFileNameAndSize, SteamRemoteStorageQuota, SteamRemoteStorageUgcDetails, SteamRemoteStorageFileShareResult, SteamRemoteStorageFileWriteAsyncResult, SteamRemoteStorageDownloadUgcResult, SteamRemoteStoragePublishedFileSubscribed, SteamRemoteStoragePublishedFileUnsubscribed, SteamMatchmakingLobbyCreated, SteamMatchmakingLobbyEnter, SteamMatchmakingLobbyMatchList, SteamMatchmakingLobbyDataUpdate, SteamMatchmakingLobbyChatUpdate, SteamMatchmakingLobbyChatMsg, SteamMatchmakingLobbyGameCreated, SteamMatchmakingLobbyInvite, SteamMatchmakingLobbyDataEntry, SteamMatchmakingLobbyChatEntry, SteamMatchmakingLobbyGameServer, SteamMatchmakingFavoriteGame, SteamNetworkingMessagesSessionRequest, SteamNetworkingMessagesSessionFailed, SteamNetworkingMessage, SteamNetworkingSocketsConnectionInfo, SteamPartiesBeaconLocation, SteamPartiesCreateBeaconResult, SteamPartiesJoinPartyResult, SteamPartiesChangeNumOpenSlotsResult, SteamPartiesReservationNotification, SteamPartiesBeaconDetails, SteamInputTriggerEffectCommandData, SteamNetworkingSocketsStatusChanged, SteamInputTriggerEffectCommand, SteamInputTriggerEffectParam, steam_friends_activate_game_overlay_invite_dialog, steam_friends_activate_game_overlay_to_store, steam_friends_activate_game_overlay_to_user, steam_friends_activate_game_overlay_to_web_page, steam_friends_close_clan_chat_window_in_steam, steam_friends_download_clan_activity_counts, steam_friends_enumerate_following_list, steam_friends_set_callback_avatar_image_loaded, steam_friends_get_chat_member_by_index, steam_friends_get_clan_activity_counts, steam_friends_get_clan_chat_member_count, steam_friends_get_clan_chat_message, steam_friends_get_clan_name, steam_friends_get_clan_officer_by_index, steam_friends_get_clan_officer_count, steam_friends_get_clan_owner, steam_friends_get_clan_tag, steam_friends_get_coplay_friend, steam_friends_get_follower_count, steam_friends_get_friend_by_index, steam_friends_get_friend_coplay_game, steam_friends_get_friend_coplay_time, steam_friends_get_friend_count, steam_friends_get_friend_count_from_source, steam_friends_get_friend_from_source_by_index, steam_friends_get_friend_game_played, steam_friends_get_friend_message, steam_friends_get_friend_persona_name, steam_friends_get_friend_persona_name_history, steam_friends_get_friend_persona_state, steam_friends_get_friend_relationship, steam_friends_get_friend_rich_presence, steam_friends_get_friend_rich_presence_key_by_index, steam_friends_get_friend_rich_presence_key_count, steam_friends_get_friend_steam_level, steam_friends_get_large_friend_avatar, steam_friends_get_medium_friend_avatar, steam_friends_get_friends_group_members_list, steam_friends_get_persona_state, steam_friends_get_player_nickname, steam_friends_get_small_friend_avatar, steam_friends_has_friend, steam_friends_invite_user_to_game, steam_friends_is_clan_chat_admin, steam_friends_is_clan_public, steam_friends_is_clan_official_game_group, steam_friends_is_clan_chat_window_open_in_steam, steam_friends_is_following, steam_friends_request_clan_officer_list, steam_friends_request_friend_rich_presence, steam_friends_request_user_information, steam_friends_set_in_game_voice_speaking, steam_friends_set_played_with, steam_friends_set_callback_persona_state_change, steam_friends_set_callback_game_overlay_activated, steam_friends_set_callback_game_rich_presence_join_requested, steam_friends_set_callback_game_lobby_join_requested, steam_friends_set_callback_friend_rich_presence_update, steam_friends_set_callback_game_server_change_requested, steam_apps_get_dlc_data_by_index, steam_apps_is_timed_trial, steam_apps_get_app_install_dir, steam_apps_get_app_owner, steam_apps_get_current_beta_name, steam_apps_get_num_betas, steam_apps_get_beta_info, steam_apps_get_dlc_download_progress, steam_apps_get_app_ownership_ticket_data, steam_apps_get_file_details, steam_apps_get_installed_depots, steam_apps_get_launch_command_line, steam_apps_set_callback_dlc_installed, steam_screenshots_add_vr_screenshot_to_library, steam_screenshots_tag_published_file, steam_screenshots_tag_user, steam_screenshots_write_screenshot, steam_screenshots_set_callback_screenshot_ready, steam_screenshots_set_callback_screenshot_requested, steam_user_advertise_game, steam_user_begin_auth_session, steam_user_set_duration_control_online_state, steam_user_decompress_voice, steam_user_end_auth_session, steam_user_get_auth_session_ticket, steam_user_get_steam_id, steam_user_decode_steam_id, steam_user_get_available_voice, steam_user_get_voice, steam_user_request_encrypted_app_ticket, steam_user_get_encrypted_app_ticket, steam_user_request_auth_ticket_for_web_api, steam_user_fetch_auth_ticket_for_web_api, steam_user_get_duration_control, steam_user_request_store_auth_url, steam_user_get_market_eligibility, steam_user_track_app_usage_event, steam_user_user_has_license_for_app, steam_user_set_callback_steam_servers_connected, steam_user_set_callback_steam_server_connect_failure, steam_user_set_callback_steam_servers_disconnected, steam_user_set_callback_client_game_server_deny, steam_user_set_callback_licenses_updated, steam_user_set_callback_microtxn_authorization_response, steam_user_set_callback_get_auth_session_ticket_response, steam_user_set_callback_validate_auth_ticket_response, steam_utils_check_file_signature, steam_utils_get_api_call_failure_reason, steam_utils_get_api_call_result, steam_utils_set_callback_ip_country, steam_utils_set_callback_low_battery_power, steam_utils_set_callback_steam_api_call_completed, steam_utils_set_callback_app_resuming_from_suspend, steam_utils_set_callback_steam_shutdown, steam_utils_get_connected_universe, steam_utils_get_entered_gamepad_text_input, steam_utils_get_image_rgba, steam_utils_get_image_size, steam_utils_is_api_call_completed, steam_utils_filter_text, steam_utils_set_overlay_notification_position, steam_utils_show_gamepad_text_input, steam_utils_show_floating_gamepad_text_input, steam_utils_set_callback_gamepad_text_input_dismissed, steam_utils_set_callback_floating_gamepad_text_input_dismissed, steam_utils_set_callback_warning_message, steam_ugc_add_app_dependency, steam_ugc_add_dependency, steam_ugc_add_excluded_tag, steam_ugc_add_item_key_value_tag, steam_ugc_add_item_preview_file, steam_ugc_add_item_preview_video, steam_ugc_add_item_to_favorites, steam_ugc_add_required_key_value_tag, steam_ugc_add_required_tag, steam_ugc_add_required_tag_group, steam_ugc_create_item, steam_ugc_create_query_all_ugc_request, steam_ugc_create_query_ugc_details_request, steam_ugc_create_query_user_ugc_request, steam_ugc_delete_item, steam_ugc_download_item, steam_ugc_get_app_dependencies, steam_ugc_get_item_download_info, steam_ugc_get_item_install_info, steam_ugc_get_item_state, steam_ugc_get_item_update_progress, steam_ugc_get_subscribed_items, steam_ugc_get_query_ugc_result, steam_ugc_get_query_ugc_num_tags, steam_ugc_get_query_ugc_tag, steam_ugc_get_query_ugc_tag_display_name, steam_ugc_get_query_ugc_preview_url, steam_ugc_get_query_ugc_metadata, steam_ugc_get_query_ugc_children, steam_ugc_get_query_ugc_statistic, steam_ugc_get_query_ugc_num_additional_previews, steam_ugc_get_query_ugc_additional_preview, steam_ugc_get_supported_game_version_data, steam_ugc_get_query_ugc_num_key_value_tags, steam_ugc_get_query_ugc_key_value_tag, steam_ugc_get_query_ugc_content_descriptors, steam_ugc_remove_app_dependency, steam_ugc_remove_dependency, steam_ugc_remove_item_from_favorites, steam_ugc_remove_all_item_key_value_tags, steam_ugc_remove_item_key_value_tags, steam_ugc_remove_item_preview, steam_ugc_add_content_descriptor, steam_ugc_remove_content_descriptor, steam_ugc_set_required_game_versions, steam_ugc_send_query_ugc_request, steam_ugc_release_query_ugc_request, steam_ugc_set_callback_item_installed, steam_ugc_set_callback_download_item_result, steam_ugc_set_allow_cached_response, steam_ugc_set_cloud_file_name_filter, steam_ugc_set_item_content, steam_ugc_set_item_description, steam_ugc_set_item_metadata, steam_ugc_set_item_preview, steam_ugc_set_item_tags, steam_ugc_set_item_title, steam_ugc_set_item_update_language, steam_ugc_get_user_content_descriptor_preferences, steam_ugc_set_items_disabled_locally, steam_ugc_set_item_visibility, steam_ugc_set_language, steam_ugc_set_match_any_tag, steam_ugc_set_ranked_by_trend_days, steam_ugc_set_return_additional_previews, steam_ugc_set_return_children, steam_ugc_set_return_key_value_tags, steam_ugc_set_return_long_description, steam_ugc_set_return_metadata, steam_ugc_set_return_only_ids, steam_ugc_set_return_playtime_stats, steam_ugc_set_return_total_only, steam_ugc_set_search_text, steam_ugc_set_subscriptions_load_order, steam_ugc_set_user_item_vote, steam_ugc_get_user_item_vote, steam_ugc_start_item_update, steam_ugc_start_playtime_tracking, steam_ugc_stop_playtime_tracking, steam_ugc_stop_playtime_tracking_for_all_items, steam_ugc_submit_item_update, steam_ugc_subscribe_item, steam_ugc_unsubscribe_item, steam_ugc_set_callback_user_subscribed_items_list_changed, steam_ugc_update_item_preview_file, steam_ugc_update_item_preview_video, steam_ugc_get_workshop_eula_status, steam_ugc_get_num_supported_game_versions, steam_input_activate_action_set, steam_input_activate_action_set_layer, steam_input_deactivate_action_set_layer, steam_input_deactivate_all_action_set_layers, steam_input_get_active_action_set_layers, steam_input_get_action_set_handle, steam_input_get_analog_action_data, steam_input_get_analog_action_handle, steam_input_get_analog_action_origins, steam_input_get_glyph_png_for_action_origin, steam_input_get_glyph_svg_for_action_origin, steam_input_get_connected_controllers, steam_input_get_controller_for_gamepad_index, steam_input_get_current_action_set, steam_input_get_digital_action_data, steam_input_get_digital_action_handle, steam_input_get_digital_action_origins, steam_input_get_gamepad_index_for_controller, steam_input_get_input_type_for_handle, steam_input_get_motion_data, steam_input_get_string_for_action_origin, steam_input_set_dualsense_trigger_effect, steam_input_set_led_color, steam_input_show_binding_panel, steam_input_stop_analog_action_momentum, steam_input_trigger_vibration, steam_input_trigger_vibration_extended, steam_input_get_action_origin_from_xbox_origin, steam_input_translate_action_origin, steam_input_get_device_binding_revision, steam_input_get_remote_play_session_id, steam_input_set_callback_device_connected, steam_input_set_callback_device_disconnected, steam_userstats_get_stat_int, steam_userstats_get_stat_float, steam_userstats_get_achievement, steam_userstats_achievement_and_unlock_time, steam_userstats_request_user_stats, steam_userstats_user_stat_int, steam_userstats_user_stat_float, steam_userstats_user_achievement, steam_userstats_user_achievement_and_unlock_time, steam_userstats_find_or_create_leaderboard, steam_userstats_find_leaderboard, steam_userstats_leaderboard_name, steam_userstats_leaderboard_entry_count, steam_userstats_leaderboard_sort_method, steam_userstats_leaderboard_display_type, steam_userstats_download_leaderboard_entries, steam_userstats_download_leaderboard_entries_for_users, steam_userstats_downloaded_leaderboard_entry, steam_userstats_upload_leaderboard_score, steam_userstats_attach_leaderboard_ugc, steam_userstats_number_of_current_players, steam_userstats_request_global_achievement_percentages, steam_userstats_most_achieved_achievement_info, steam_userstats_next_most_achieved_achievement_info, steam_userstats_request_global_stats, steam_userstats_global_stat_int64, steam_userstats_global_stat_double, steam_userstats_global_stat_history_int64, steam_userstats_global_stat_history_double, steam_userstats_achievement_progress_int, steam_userstats_achievement_progress_float, steam_userstats_set_callback_user_stats_received, steam_userstats_set_callback_user_stats_stored, steam_userstats_set_callback_user_achievement_stored, steam_userstats_set_callback_user_achievement_icon_fetched, steam_userstats_set_callback_user_stats_unloaded, steam_music_get_playback_status, steam_music_set_callback_playback_status_has_changed, steam_music_set_callback_volume_has_changed, steam_timeline_add_instantaneous_timeline_event, steam_timeline_add_range_timeline_event, steam_timeline_start_range_timeline_event, steam_timeline_update_range_timeline_event, steam_timeline_end_range_timeline_event, steam_timeline_remove_timeline_event, steam_timeline_does_event_recording_exist, steam_timeline_does_game_phase_recording_exist, steam_timeline_set_timeline_game_mode, steam_timeline_open_overlay_to_timeline_event, steam_inventory_add_promo_item, steam_inventory_add_promo_items, steam_inventory_check_result_steam_id, steam_inventory_consume_item, steam_inventory_deserialize_result, steam_inventory_exchange_items, steam_inventory_generate_items, steam_inventory_get_result_items, steam_inventory_get_result_status, steam_inventory_request_eligible_promo_item_definition_ids, steam_inventory_get_eligible_promo_item_definition_ids, steam_inventory_get_item_definition_ids, steam_inventory_get_items_by_id, steam_inventory_serialize_result, steam_inventory_get_result_item_property_keys_array, steam_inventory_get_result_item_property, steam_inventory_start_purchase, steam_inventory_request_prices, steam_inventory_get_items_with_prices, steam_inventory_start_update_properties, steam_inventory_remove_property, steam_inventory_set_property_string, steam_inventory_set_property_bool, steam_inventory_set_property_int64, steam_inventory_set_property_float, steam_inventory_submit_update_properties, steam_inventory_transfer_item_quantity, steam_inventory_trigger_item_drop, steam_inventory_grant_promo_items, steam_inventory_get_item_definition_property, steam_inventory_get_item_definition_property_keys, steam_inventory_get_item_price, steam_inventory_set_callback_result_ready, steam_inventory_set_callback_full_update, steam_inventory_set_callback_definition_update, steam_remote_storage_set_callback_published_file_subscribed, steam_remote_storage_set_callback_published_file_unsubscribed, steam_remote_storage_set_callback_local_file_change, steam_remote_storage_file_write, steam_remote_storage_file_write_async, steam_remote_storage_file_read, steam_remote_storage_get_file_timestamp, steam_remote_storage_get_file_name_and_size, steam_remote_storage_get_quota, steam_remote_storage_set_sync_platforms, steam_remote_storage_get_sync_platforms, steam_remote_storage_file_write_stream_open, steam_remote_storage_file_write_stream_write_chunk, steam_remote_storage_file_write_stream_close, steam_remote_storage_file_write_stream_cancel, steam_remote_storage_get_cached_ugc_handle, steam_remote_storage_get_ugc_details, steam_remote_storage_ugc_read, steam_remote_storage_file_share, steam_remote_storage_ugc_download, steam_remote_storage_ugc_download_to_location, steam_matchmaking_set_callback_lobby_data_update, steam_matchmaking_set_callback_lobby_chat_update, steam_matchmaking_set_callback_lobby_chat_msg, steam_matchmaking_set_callback_lobby_game_created, steam_matchmaking_set_callback_lobby_invite, steam_matchmaking_create_lobby, steam_matchmaking_join_lobby, steam_matchmaking_request_lobby_list, steam_matchmaking_add_request_lobby_list_string_filter, steam_matchmaking_add_request_lobby_list_numerical_filter, steam_matchmaking_add_request_lobby_list_distance_filter, steam_matchmaking_get_lobby_by_index, steam_matchmaking_leave_lobby, steam_matchmaking_set_lobby_owner, steam_matchmaking_get_lobby_owner, steam_matchmaking_get_num_lobby_members, steam_matchmaking_get_lobby_member_by_index, steam_matchmaking_set_lobby_data, steam_matchmaking_get_lobby_data, steam_matchmaking_delete_lobby_data, steam_matchmaking_get_lobby_data_count, steam_matchmaking_get_lobby_data_by_index, steam_matchmaking_set_lobby_member_data, steam_matchmaking_get_lobby_member_data, steam_matchmaking_send_lobby_chat_msg, steam_matchmaking_get_lobby_chat_entry, steam_matchmaking_request_lobby_data, steam_matchmaking_set_lobby_joinable, steam_matchmaking_set_lobby_type, steam_matchmaking_invite_user_to_lobby, steam_matchmaking_set_lobby_game_server, steam_matchmaking_set_linked_lobby, steam_matchmaking_get_lobby_game_server, steam_matchmaking_get_favorite_game, steam_networking_messages_set_callback_session_request, steam_networking_messages_set_callback_session_failed, steam_networking_messages_send_message_to_user, steam_networking_messages_receive_messages_on_channel, steam_networking_messages_receive_message_on_channel, steam_networking_messages_get_last_message_steam_id, steam_networking_messages_accept_session_with_user, steam_networking_messages_close_session_with_user, steam_networking_messages_close_channel_with_user, steam_networking_sockets_set_callback_connection_status_changed, steam_networking_sockets_accept_connection, steam_networking_sockets_close_connection, steam_networking_sockets_set_connection_user_data, steam_networking_sockets_get_connection_user_data, steam_networking_sockets_send_message_to_connection, steam_networking_sockets_flush_messages_on_connection, steam_networking_sockets_receive_messages_on_connection, steam_networking_sockets_get_connection_info, steam_networking_sockets_create_socket_pair, steam_networking_sockets_connect_p2p, steam_networking_sockets_receive_messages_on_poll_group, steam_parties_set_callback_reservation_notification, steam_parties_set_callback_available_beacon_locations_updated, steam_parties_set_callback_active_beacons_updated, steam_parties_get_num_available_beacon_locations, steam_parties_get_available_beacon_locations, steam_parties_create_beacon, steam_parties_on_reservation_completed, steam_parties_cancel_reservation, steam_parties_change_num_open_slots, steam_parties_destroy_beacon, steam_parties_get_beacon_by_index, steam_parties_get_beacon_details, steam_parties_join_party, steam_parties_get_beacon_location_data
+#export STEAM_API_BREAKPAD_INVALID_HANDLE, STEAM_API_GAME_EXTRA_INFO_MAX, STEAM_API_SALT_SIZE, STEAM_API_GID_NIL, STEAM_API_AUTH_TICKET_INVALID, STEAM_API_JOB_ID_NIL, STEAM_API_TXN_ID_NIL, STEAM_API_TXN_ID_UNKNOWN, STEAM_API_API_CALL_INVALID, STEAM_API_APP_ID_INVALID, STEAM_API_BUNDLE_ID_INVALID, STEAM_API_CELL_ID_INVALID, STEAM_API_DEPOT_ID_INVALID, STEAM_API_ASSET_CLASS_ID_INVALID, STEAM_API_MANIFEST_ID_INVALID, STEAM_API_STEAM_ACCOUNT_ID_MASK, STEAM_API_STEAM_ACCOUNT_INSTANCE_MASK, STEAM_API_STEAM_USER_CONSOLE_INSTANCE, STEAM_API_STEAM_USER_DESKTOP_INSTANCE, STEAM_API_STEAM_USER_WEB_INSTANCE, STEAM_API_PACKAGE_ID_FREE_SUB, STEAM_API_PACKAGE_ID_INVALID, STEAM_API_PARTNER_ID_INVALID, STEAM_API_PHYSICAL_ITEM_ID_INVALID, STEAM_API_QUERY_PORT_ERROR, STEAM_API_QUERY_PORT_NOT_INITIALIZED, STEAM_ID_NIL, STEAM_ID_NON_STEAM_GS, STEAM_FRIENDS_MAX_FRIENDS_GROUP_NAME, STEAM_FRIENDS_MAX_RICH_PRESENCE_KEY_LENGTH, STEAM_FRIENDS_MAX_RICH_PRESENCE_KEYS, STEAM_FRIENDS_MAX_RICH_PRESENCE_VALUE_LENGTH, STEAM_FRIENDS_PERSONA_NAME_MAX, STEAM_FRIENDS_ENUMERATE_FOLLOWERS_MAX, STEAM_FRIENDS_FRIENDS_GROUP_LIMIT, STEAM_FRIENDS_CHAT_METADATA_MAX, STEAM_FRIENDS_PERSONA_NAME_MAX_UTF16, STEAM_FRIENDS_GROUP_ID_INVALID, STEAM_FRIENDS_INTERFACE_VERSION, STEAM_APPS_APP_PROOF_OF_PURCHASE_KEY_MAX, STEAM_APPS_INTERFACE_VERSION, STEAM_SCREENSHOTS_INVALID_SCREENSHOT_HANDLE, STEAM_SCREENSHOTS_UFS_TAG_TYPE_MAX, STEAM_SCREENSHOTS_UFS_TAG_VALUE_MAX, STEAM_SCREENSHOTS_MAX_TAGGED_PUBLISHED_FILES, STEAM_SCREENSHOTS_MAX_TAGGED_USERS, STEAM_SCREENSHOTS_THUMB_WIDTH, STEAM_SCREENSHOTS_INTERFACE_VERSION, STEAM_USER_INTERFACE_VERSION, STEAM_USER_ENCRYPTED_APP_TICKET_SYMMETRIC_KEY_LEN, STEAM_UTILS_INTERFACE_VERSION, STEAM_UGC_NUM_RESULTS_PER_PAGE, STEAM_UGC_DEVELOPER_METADATA_MAX, STEAM_UGC_QUERY_HANDLE_INVALID, STEAM_UGC_UPDATE_HANDLE_INVALID, STEAM_UGC_INTERFACE_VERSION, STEAM_INPUT_INTERFACE_VERSION, STEAM_INPUT_HANDLE_ALL_CONTROLLERS, STEAM_INPUT_MAX_ANALOG_ACTIONS, STEAM_INPUT_MAX_ANALOG_ACTION_DATA, STEAM_INPUT_MAX_COUNT, STEAM_INPUT_MAX_DIGITAL_ACTIONS, STEAM_INPUT_MAX_ORIGINS, STEAM_INPUT_MIN_ANALOG_ACTION_DATA, STEAM_INPUT_TRIGGER_EFFECT_PARAM_INDEX_FOR_L2, STEAM_INPUT_TRIGGER_EFFECT_PARAM_INDEX_FOR_R2, STEAM_INPUT_TRIGGER_EFFECT_TRIGGER_NUM, STEAM_INPUT_TRIGGER_EFFECT_CONTROL_POINT_NUM, STEAM_USER_STATS_LEADERBOARD_NAME_MAX, STEAM_USER_STATS_STAT_NAME_MAX, STEAM_USER_STATS_LEADERBOARD_DETAILS_MAX, STEAM_USER_STATS_INTERFACE_VERSION, STEAM_MUSIC_INTERFACE_VERSION, STEAM_TIMELINE_MAX_TIMELINE_PRIORITY, STEAM_INVENTORY_RESULT_INVALID, STEAM_INVENTORY_ITEM_INSTANCE_ID_INVALID, STEAM_INVENTORY_INTERFACE_VERSION, STEAM_REMOTE_STORAGE_FILENAME_MAX, STEAM_REMOTE_STORAGE_PUBLISHED_DOCUMENT_CHANGE_DESCRIPTION_MAX, STEAM_REMOTE_STORAGE_PUBLISHED_DOCUMENT_DESCRIPTION_MAX, STEAM_REMOTE_STORAGE_PUBLISHED_DOCUMENT_TITLE_MAX, STEAM_REMOTE_STORAGE_PUBLISHED_FILE_URL_MAX, STEAM_REMOTE_STORAGE_TAG_LIST_MAX, STEAM_REMOTE_STORAGE_PUBLISHED_FILE_ID_INVALID, STEAM_REMOTE_STORAGE_PUBLISHED_FILE_UPDATE_HANDLE_INVALID, STEAM_REMOTE_STORAGE_UGC_FILE_STREAM_HANDLE_INVALID, STEAM_REMOTE_STORAGE_UGC_HANDLE_INVALID, STEAM_REMOTE_STORAGE_ENUMERATE_PUBLISHED_FILES_MAX_RESULTS, STEAM_REMOTE_STORAGE_MAX_CLOUD_FILE_CHUNK_SIZE, STEAM_REMOTE_STORAGE_INTERFACE_VERSION, STEAM_MATCHMAKING_SERVER_QUERY_INVALID, STEAM_MATCHMAKING_MAX_LOBBY_KEY_LENGTH, STEAM_MATCHMAKING_FAVORITE_FLAG_FAVORITE, STEAM_MATCHMAKING_FAVORITE_FLAG_HISTORY, STEAM_MATCHMAKING_FAVORITE_FLAG_NONE, STEAM_MATCHMAKING_SERVERS_INTERFACE_VERSION, STEAM_MATCHMAKING_INTERFACE_VERSION, STEAM_NETWORKING_MESSAGES_RECEIVE_DOES_NOT_FIT, STEAM_NETWORKING_POLL_GROUP_INVALID, STEAM_NETWORKING_SOCKETS_MAX_MESSAGE_SIZE_SEND, SteamApiAccountType, SteamApiDenyReason, SteamApiGameIdType, SteamApiLaunchOptionType, SteamApiMarketingMessageFlag, SteamApiNotificationPosition, SteamApiUniverse, SteamApiUserHasLicenseForAppResult, SteamApiVoiceResult, SteamApiResult, SteamFriendsOverlayToStoreFlag, SteamFriendsOverlayToWebpageMode, SteamFriendsChatEntryType, SteamFriendsFriendFlag, SteamFriendsPersonaState, SteamFriendsRelationship, SteamFriendsPersonaChange, SteamAppsBetaBranchFlags, SteamScreenshotsVrScreenshotType, SteamUserDurationControlProgress, SteamUserDurationControlNotification, SteamMarketNotAllowedReasonFlags, SteamNetworkingAvailability, SteamNetworkingIdentityType, SteamUserBeginAuthSessionResult, SteamAuthSessionResponse, SteamUserDurationControlOnlineState, SteamUtilsCheckFileSignature, SteamUtilsApiCallFailure, SteamUtilsGamepadTextInputMode, SteamUtilsGamepadTextInputLineMode, SteamUtilsFloatingGamepadTextInputMode, SteamUtilsTextFilteringContext, SteamUgcMatchingUgcType, SteamUgcQuery, SteamUserUgcList, SteamUserUgcListSortOrder, SteamUgcItemPreviewType, SteamRemoteStoragePublishedFileVisibility, SteamUgcContentDescriptorId, SteamUgcItemState, SteamUgcItemUpdateStatus, SteamUgcStatisticType, SteamInputControllerSourceMode, SteamInputControllerLEDFlag, SteamInputGlyphSize, SteamInputGlyphStyle, SteamInputConfigurationEnable, SteamInputHapticLocation, SteamInputControllerPad, SteamInputActionEventType, SteamInputType, SteamInputXboxOrigin, SteamInputActionOrigin, SteamInputTriggerEffectTriggerMask, SteamInputTriggerEffectMode, SteamLeaderboardDataRequest, SteamLeaderboardSortMethod, SteamLeaderboardDisplayType, SteamLeaderboardUploadScoreMethod, SteamMusicPlaybackStatus, SteamTimelineGameMode, SteamTimelineEventClipPriority, SteamInventoryItemFlags, SteamRemoteStoragePlatform, SteamRemoteStorageUgcReadAction, SteamRemoteStorageWorkshopFileType, SteamRemoteStorageLocalFileChangeType, SteamRemoteStorageFilePathType, SteamMatchmakingLobbyType, SteamMatchmakingLobbyComparison, SteamMatchmakingLobbyDistanceFilter, SteamMatchmakingChatMemberStateChange, SteamMatchmakingChatRoomEnterResponse, SteamNetworkingConnectionEnd, SteamNetworkingConnectionState, SteamNetworkingSendFlags, SteamNetworkingConfigValue, SteamNetworkingConnectionInfoFlags, SteamPartiesBeaconLocationType, SteamPartiesBeaconLocationData, SteamId, SteamFriendsGetFollowerCountResult, SteamFriendsIsFollowingResult, SteamFriendsEnumerateFollowingListResult, SteamFriendsRequestClanOfficerListResult, SteamFriendsDownloadClanActivityCountsResult, SteamFriendsAvatarImageLoaded, SteamFriendsClanActivityCounts, SteamFriendsClanChatMessage, SteamFriendsFriendGamePlayed, SteamFriendsFriendMessage, SteamFriendsPersonaStateChange, SteamFriendsGameOverlayActivated, SteamFriendsGameRichPresenceJoinRequested, SteamFriendsGameLobbyJoinRequested, SteamFriendsFriendRichPresenceUpdate, SteamFriendsGameServerChangeRequested, SteamAppsOwnershipTicket, SteamAppsFileDetailsResult, SteamAppsDlcData, SteamAppsIsTimedTrialResult, SteamAppsNumBetas, SteamAppsBetaInfo, SteamAppsDlcDownloadProgress, SteamAppsDlcInstalled, SteamScreenshotsScreenshotReady, SteamUserStoreAuthUrlResponse, SteamUserEncryptedAppTicketResponse, SteamUserDurationControl, SteamUserMarketEligibilityResponse, SteamUserAuthSessionTicket, SteamUserGetAuthSessionTicketResponse, SteamUserAvailableVoice, SteamUserGetVoiceResult, SteamUserDecompressVoiceResult, SteamUserGetTicketForWebApiResponse, SteamUserValidateAuthTicketResponse, SteamUserSteamServersDisconnected, SteamUserSteamServerConnectFailure, SteamUserClientGameServerDeny, SteamUserMicroTxnAuthorizationResponse, SteamUtilsCheckFileSignatureResult, SteamUtilsLowBatteryPower, SteamUtilsSteamApiCallCompleted, SteamUtilsImageSize, SteamUtilsFilterTextResult, SteamUtilsGamepadTextInputDismissed, SteamUtilsWarningMessage, SteamUgcItemDownloadInfo, SteamUgcItemInstallInfo, SteamUgcItemUpdateProgress, SteamUgcQueryResult, SteamUgcAdditionalPreview, SteamUgcKeyValueTag, SteamUgcItemInstalled, SteamUgcUserSubscribedItemsListChanged, SteamUgcQueryCompleted, SteamUgcCreateItemResult, SteamUgcSubmitItemUpdateResult, SteamUgcSubscribeItemResult, SteamUgcUnsubscribeItemResult, SteamUgcFavoriteItemsListChanged, SteamUgcSetUserItemVoteResult, SteamUgcGetUserItemVoteResult, SteamUgcSupportedGameVersionData, SteamUgcDeleteItemResult, SteamUgcAddAppDependencyResult, SteamUgcRemoveAppDependencyResult, SteamUgcAddUGCDependencyResult, SteamUgcRemoveUGCDependencyResult, SteamUgcGetAppDependenciesResult, SteamUgcStartPlaytimeTrackingResult, SteamUgcStopPlaytimeTrackingResult, SteamUgcDownloadItemResult, SteamUgcWorkshopEULAStatusResult, SteamInputAnalogActionData, SteamInputDigitalActionData, SteamInputMotionData, SteamInputActionOrigins, SteamInputDeviceBindingRevision, SteamInputTriggerEffectFeedbackParam, SteamInputTriggerEffectWeaponParam, SteamInputTriggerEffectVibrationParam, SteamInputTriggerEffectMultiplePositionFeedbackParam, SteamInputTriggerEffectSlopeFeedbackParam, SteamInputTriggerEffectMultiplePositionVibrationParam, SteamInputDeviceEvent, SteamInputConfigurationLoaded, SteamInputGamepadSlotChange, SteamInputActionEvent, SteamUserStatsAchievementAndUnlockTime, SteamUserStatsMostAchievedAchievementInfo, SteamUserStatsDownloadedLeaderboardEntry, SteamUserStatsLeaderboardFindResult, SteamUserStatsScoresDownloadedResult, SteamUserStatsScoreUploadedResult, SteamUserStatsNumberOfCurrentPlayersResult, SteamUserStatsGlobalAchievementPercentagesReadyResult, SteamUserStatsGlobalStatsReceivedResult, SteamUserStatsAttachLeaderboardUgcResult, SteamUserStatsAchievementIconFetched, SteamUserStatsUnloaded, SteamUserStatsUserStatsReceived, SteamUserStatsUserStatsStored, SteamUserStatsUserAchievementStored, SteamUserStatsIntMinMax, SteamUserStatsFloatMinMax, SteamMusicPlaybackStatusHasChanged, SteamMusicVolumeHasChanged, SteamTimelineGamePhaseRecordingExists, SteamTimelineEventRecordingExists, SteamInventoryItemDefQuantity, SteamInventoryItemInstanceQuantity, SteamInventoryItemWithPrice, SteamInventoryItemDetails, SteamInventoryDeserializeResult, SteamInventoryItemPrice, SteamInventoryResultReady, SteamInventoryFullUpdate, SteamInventoryStartPurchaseResult, SteamInventoryEligiblePromoItemDefIdsResult, SteamInventoryRequestPricesResult, SteamRemoteStorageFileNameAndSize, SteamRemoteStorageQuota, SteamRemoteStorageUgcDetails, SteamRemoteStorageFileShareResult, SteamRemoteStorageFileWriteAsyncResult, SteamRemoteStorageDownloadUgcResult, SteamRemoteStoragePublishedFileSubscribed, SteamRemoteStoragePublishedFileUnsubscribed, SteamRemoteStorageLocalFileChange, SteamMatchmakingLobbyCreated, SteamMatchmakingLobbyEnter, SteamMatchmakingLobbyMatchList, SteamMatchmakingLobbyDataUpdate, SteamMatchmakingLobbyChatUpdate, SteamMatchmakingLobbyChatMsg, SteamMatchmakingLobbyGameCreated, SteamMatchmakingLobbyInvite, SteamMatchmakingLobbyDataEntry, SteamMatchmakingLobbyChatEntry, SteamMatchmakingLobbyGameServer, SteamMatchmakingFavoriteGame, SteamNetworkingMessagesSessionRequest, SteamNetworkingMessagesSessionFailed, SteamNetworkingMessage, SteamNetworkingSocketsConnectionInfo, SteamNetworkingAuthenticationStatus, SteamNetworkingIdentity, SteamNetworkingSendResult, SteamNetworkingRealTimeLaneStatus, SteamPartiesBeaconLocation, SteamPartiesCreateBeaconResult, SteamPartiesJoinPartyResult, SteamPartiesChangeNumOpenSlotsResult, SteamPartiesReservationNotification, SteamPartiesBeaconDetails, SteamInputTriggerEffectCommandData, SteamNetworkingSocketsStatusChanged, SteamNetworkingRealTimeStatus, SteamInputTriggerEffectCommand, SteamInputTriggerEffectParam, steam_friends_activate_game_overlay_invite_dialog, steam_friends_activate_game_overlay_to_store, steam_friends_activate_game_overlay_to_user, steam_friends_activate_game_overlay_to_web_page, steam_friends_close_clan_chat_window_in_steam, steam_friends_download_clan_activity_counts, steam_friends_enumerate_following_list, steam_friends_set_callback_avatar_image_loaded, steam_friends_get_chat_member_by_index, steam_friends_get_clan_activity_counts, steam_friends_get_clan_chat_member_count, steam_friends_get_clan_chat_message, steam_friends_get_clan_by_index, steam_friends_get_clan_name, steam_friends_get_clan_officer_by_index, steam_friends_get_clan_officer_count, steam_friends_get_clan_owner, steam_friends_get_clan_tag, steam_friends_get_coplay_friend, steam_friends_get_follower_count, steam_friends_get_friend_by_index, steam_friends_get_friend_coplay_game, steam_friends_get_friend_coplay_time, steam_friends_get_friend_count, steam_friends_get_friend_count_from_source, steam_friends_get_friend_from_source_by_index, steam_friends_get_friend_game_played, steam_friends_get_friend_message, steam_friends_get_friend_persona_name, steam_friends_get_friend_persona_name_history, steam_friends_get_friend_persona_state, steam_friends_get_friend_relationship, steam_friends_get_friend_rich_presence, steam_friends_get_friend_rich_presence_key_by_index, steam_friends_get_friend_rich_presence_key_count, steam_friends_get_friend_steam_level, steam_friends_get_large_friend_avatar, steam_friends_get_medium_friend_avatar, steam_friends_get_friends_group_members_list, steam_friends_get_persona_state, steam_friends_get_player_nickname, steam_friends_get_small_friend_avatar, steam_friends_has_friend, steam_friends_invite_user_to_game, steam_friends_is_clan_chat_admin, steam_friends_is_clan_public, steam_friends_is_clan_official_game_group, steam_friends_is_clan_chat_window_open_in_steam, steam_friends_is_following, steam_friends_request_clan_officer_list, steam_friends_request_friend_rich_presence, steam_friends_request_user_information, steam_friends_set_in_game_voice_speaking, steam_friends_set_played_with, steam_friends_set_callback_persona_state_change, steam_friends_set_callback_game_overlay_activated, steam_friends_set_callback_game_rich_presence_join_requested, steam_friends_set_callback_game_lobby_join_requested, steam_friends_set_callback_friend_rich_presence_update, steam_friends_set_callback_game_server_change_requested, steam_apps_get_dlc_data_by_index, steam_apps_is_timed_trial, steam_apps_get_app_install_dir, steam_apps_get_app_owner, steam_apps_get_current_beta_name, steam_apps_get_num_betas, steam_apps_get_beta_info, steam_apps_get_dlc_download_progress, steam_apps_get_app_ownership_ticket_data, steam_apps_get_app_ownership_ticket, steam_apps_get_file_details, steam_apps_get_installed_depots, steam_apps_get_launch_command_line, steam_apps_set_callback_dlc_installed, steam_screenshots_add_screenshot_to_library, steam_screenshots_add_vr_screenshot_to_library, steam_screenshots_tag_published_file, steam_screenshots_tag_user, steam_screenshots_write_screenshot, steam_screenshots_set_callback_screenshot_ready, steam_screenshots_set_callback_screenshot_requested, steam_user_advertise_game, steam_user_begin_auth_session, steam_user_set_duration_control_online_state, steam_user_decompress_voice, steam_user_end_auth_session, steam_user_get_auth_session_ticket, steam_user_get_steam_id, steam_user_decode_steam_id, steam_user_get_available_voice, steam_user_get_voice, steam_user_request_encrypted_app_ticket, steam_user_get_encrypted_app_ticket, steam_user_request_auth_ticket_for_web_api, steam_user_fetch_auth_ticket_for_web_api, steam_user_get_duration_control, steam_user_request_store_auth_url, steam_user_get_market_eligibility, steam_user_track_app_usage_event, steam_user_user_has_license_for_app, steam_user_set_callback_steam_servers_connected, steam_user_set_callback_steam_server_connect_failure, steam_user_set_callback_steam_servers_disconnected, steam_user_set_callback_client_game_server_deny, steam_user_set_callback_licenses_updated, steam_user_set_callback_microtxn_authorization_response, steam_user_set_callback_get_auth_session_ticket_response, steam_user_set_callback_validate_auth_ticket_response, steam_utils_check_file_signature, steam_utils_get_api_call_failure_reason, steam_utils_get_api_call_result, steam_utils_set_callback_ip_country, steam_utils_set_callback_low_battery_power, steam_utils_set_callback_steam_api_call_completed, steam_utils_set_callback_app_resuming_from_suspend, steam_utils_set_callback_steam_shutdown, steam_utils_get_connected_universe, steam_utils_get_entered_gamepad_text_input, steam_utils_get_image_rgba, steam_utils_get_image_size, steam_utils_is_api_call_completed, steam_utils_filter_text, steam_utils_set_overlay_notification_position, steam_utils_show_gamepad_text_input, steam_utils_show_floating_gamepad_text_input, steam_utils_set_callback_gamepad_text_input_dismissed, steam_utils_set_callback_floating_gamepad_text_input_dismissed, steam_utils_set_callback_warning_message, steam_ugc_add_app_dependency, steam_ugc_add_dependency, steam_ugc_add_excluded_tag, steam_ugc_add_item_key_value_tag, steam_ugc_add_item_preview_file, steam_ugc_add_item_preview_video, steam_ugc_add_item_to_favorites, steam_ugc_add_required_key_value_tag, steam_ugc_add_required_tag, steam_ugc_add_required_tag_group, steam_ugc_create_item, steam_ugc_create_query_all_ugc_request, steam_ugc_create_query_ugc_details_request, steam_ugc_create_query_user_ugc_request, steam_ugc_delete_item, steam_ugc_download_item, steam_ugc_get_app_dependencies, steam_ugc_get_item_download_info, steam_ugc_get_item_install_info, steam_ugc_get_item_state, steam_ugc_get_item_update_progress, steam_ugc_get_subscribed_items, steam_ugc_get_query_ugc_result, steam_ugc_get_query_ugc_num_tags, steam_ugc_get_query_ugc_tag, steam_ugc_get_query_ugc_tag_display_name, steam_ugc_get_query_ugc_preview_url, steam_ugc_get_query_ugc_metadata, steam_ugc_get_query_ugc_children, steam_ugc_get_query_ugc_statistic, steam_ugc_get_query_ugc_num_additional_previews, steam_ugc_get_query_ugc_additional_preview, steam_ugc_get_supported_game_version_data, steam_ugc_get_query_ugc_num_key_value_tags, steam_ugc_get_query_ugc_key_value_tag, steam_ugc_get_query_ugc_content_descriptors, steam_ugc_remove_app_dependency, steam_ugc_remove_dependency, steam_ugc_remove_item_from_favorites, steam_ugc_remove_all_item_key_value_tags, steam_ugc_remove_item_key_value_tags, steam_ugc_remove_item_preview, steam_ugc_add_content_descriptor, steam_ugc_remove_content_descriptor, steam_ugc_set_required_game_versions, steam_ugc_send_query_ugc_request, steam_ugc_release_query_ugc_request, steam_ugc_set_callback_item_installed, steam_ugc_set_callback_download_item_result, steam_ugc_set_allow_cached_response, steam_ugc_set_cloud_file_name_filter, steam_ugc_set_item_content, steam_ugc_set_item_description, steam_ugc_set_item_metadata, steam_ugc_set_item_preview, steam_ugc_set_item_tags, steam_ugc_set_item_title, steam_ugc_set_item_update_language, steam_ugc_get_user_content_descriptor_preferences, steam_ugc_set_items_disabled_locally, steam_ugc_set_item_visibility, steam_ugc_set_language, steam_ugc_set_match_any_tag, steam_ugc_set_ranked_by_trend_days, steam_ugc_set_return_additional_previews, steam_ugc_set_return_children, steam_ugc_set_return_key_value_tags, steam_ugc_set_return_long_description, steam_ugc_set_return_metadata, steam_ugc_set_return_only_ids, steam_ugc_set_return_playtime_stats, steam_ugc_set_return_total_only, steam_ugc_set_search_text, steam_ugc_set_subscriptions_load_order, steam_ugc_set_user_item_vote, steam_ugc_get_user_item_vote, steam_ugc_start_item_update, steam_ugc_start_playtime_tracking, steam_ugc_stop_playtime_tracking, steam_ugc_stop_playtime_tracking_for_all_items, steam_ugc_submit_item_update, steam_ugc_subscribe_item, steam_ugc_unsubscribe_item, steam_ugc_set_callback_user_subscribed_items_list_changed, steam_ugc_update_item_preview_file, steam_ugc_update_item_preview_video, steam_ugc_get_workshop_eula_status, steam_ugc_get_num_supported_game_versions, steam_input_activate_action_set, steam_input_activate_action_set_layer, steam_input_deactivate_action_set_layer, steam_input_deactivate_all_action_set_layers, steam_input_get_active_action_set_layers, steam_input_get_action_set_handle, steam_input_get_analog_action_data, steam_input_get_analog_action_handle, steam_input_get_analog_action_origins, steam_input_get_glyph_png_for_action_origin, steam_input_get_glyph_svg_for_action_origin, steam_input_get_connected_controllers, steam_input_get_controller_for_gamepad_index, steam_input_get_current_action_set, steam_input_get_digital_action_data, steam_input_get_digital_action_handle, steam_input_get_digital_action_origins, steam_input_get_gamepad_index_for_controller, steam_input_get_input_type_for_handle, steam_input_get_motion_data, steam_input_get_string_for_action_origin, steam_input_get_string_for_digital_action_name, steam_input_get_string_for_analog_action_name, steam_input_get_glyph_for_action_origin_legacy, steam_input_get_string_for_xbox_origin, steam_input_get_glyph_for_xbox_origin, steam_input_get_session_input_configuration_settings, steam_input_set_dualsense_trigger_effect, steam_input_set_led_color, steam_input_show_binding_panel, steam_input_stop_analog_action_momentum, steam_input_trigger_vibration, steam_input_trigger_vibration_extended, steam_input_trigger_simple_haptic_event, steam_input_trigger_haptic_pulse_legacy, steam_input_trigger_repeated_haptic_pulse_legacy, steam_input_get_action_origin_from_xbox_origin, steam_input_translate_action_origin, steam_input_get_device_binding_revision, steam_input_get_remote_play_session_id, steam_input_set_callback_device_connected, steam_input_set_callback_device_disconnected, steam_input_set_callback_configuration_loaded, steam_input_set_callback_gamepad_slot_change, steam_input_set_callback_action_event, steam_userstats_get_stat_int, steam_userstats_get_stat_float, steam_userstats_get_achievement, steam_userstats_achievement_and_unlock_time, steam_userstats_request_user_stats, steam_userstats_user_stat_int, steam_userstats_user_stat_float, steam_userstats_user_achievement, steam_userstats_user_achievement_and_unlock_time, steam_userstats_find_or_create_leaderboard, steam_userstats_find_leaderboard, steam_userstats_leaderboard_name, steam_userstats_leaderboard_entry_count, steam_userstats_leaderboard_sort_method, steam_userstats_leaderboard_display_type, steam_userstats_download_leaderboard_entries, steam_userstats_download_leaderboard_entries_for_users, steam_userstats_downloaded_leaderboard_entry, steam_userstats_upload_leaderboard_score, steam_userstats_attach_leaderboard_ugc, steam_userstats_number_of_current_players, steam_userstats_request_global_achievement_percentages, steam_userstats_most_achieved_achievement_info, steam_userstats_next_most_achieved_achievement_info, steam_userstats_request_global_stats, steam_userstats_global_stat_int64, steam_userstats_global_stat_double, steam_userstats_global_stat_history_int64, steam_userstats_global_stat_history_double, steam_userstats_achievement_progress_int, steam_userstats_achievement_progress_float, steam_userstats_set_callback_user_stats_received, steam_userstats_set_callback_user_stats_stored, steam_userstats_set_callback_user_achievement_stored, steam_userstats_set_callback_user_achievement_icon_fetched, steam_userstats_set_callback_user_stats_unloaded, steam_music_get_playback_status, steam_music_set_callback_playback_status_has_changed, steam_music_set_callback_volume_has_changed, steam_timeline_add_instantaneous_timeline_event, steam_timeline_add_range_timeline_event, steam_timeline_start_range_timeline_event, steam_timeline_update_range_timeline_event, steam_timeline_end_range_timeline_event, steam_timeline_remove_timeline_event, steam_timeline_does_event_recording_exist, steam_timeline_does_game_phase_recording_exist, steam_timeline_set_timeline_game_mode, steam_timeline_open_overlay_to_timeline_event, steam_inventory_add_promo_item, steam_inventory_add_promo_items, steam_inventory_check_result_steam_id, steam_inventory_consume_item, steam_inventory_deserialize_result, steam_inventory_exchange_items, steam_inventory_generate_items, steam_inventory_get_result_items, steam_inventory_get_result_status, steam_inventory_request_eligible_promo_item_definition_ids, steam_inventory_get_eligible_promo_item_definition_ids, steam_inventory_get_item_definition_ids, steam_inventory_get_items_by_id, steam_inventory_serialize_result, steam_inventory_get_result_item_property_keys_array, steam_inventory_get_result_item_property, steam_inventory_start_purchase, steam_inventory_request_prices, steam_inventory_get_items_with_prices, steam_inventory_start_update_properties, steam_inventory_remove_property, steam_inventory_set_property_string, steam_inventory_set_property_bool, steam_inventory_set_property_int64, steam_inventory_set_property_float, steam_inventory_submit_update_properties, steam_inventory_transfer_item_quantity, steam_inventory_trigger_item_drop, steam_inventory_grant_promo_items, steam_inventory_get_item_definition_property, steam_inventory_get_item_definition_property_keys, steam_inventory_get_item_price, steam_inventory_set_callback_result_ready, steam_inventory_set_callback_full_update, steam_inventory_set_callback_definition_update, steam_remote_storage_set_callback_published_file_subscribed, steam_remote_storage_set_callback_published_file_unsubscribed, steam_remote_storage_set_callback_local_file_change, steam_remote_storage_get_local_file_change, steam_remote_storage_file_write, steam_remote_storage_file_write_async, steam_remote_storage_file_read, steam_remote_storage_get_file_timestamp, steam_remote_storage_get_file_name_and_size, steam_remote_storage_get_quota, steam_remote_storage_set_sync_platforms, steam_remote_storage_get_sync_platforms, steam_remote_storage_file_write_stream_open, steam_remote_storage_file_write_stream_write_chunk, steam_remote_storage_file_write_stream_close, steam_remote_storage_file_write_stream_cancel, steam_remote_storage_get_cached_ugc_handle, steam_remote_storage_get_ugc_details, steam_remote_storage_ugc_read, steam_remote_storage_file_share, steam_remote_storage_ugc_download, steam_remote_storage_ugc_download_to_location, steam_matchmaking_set_callback_lobby_data_update, steam_matchmaking_set_callback_lobby_chat_update, steam_matchmaking_set_callback_lobby_chat_msg, steam_matchmaking_set_callback_lobby_game_created, steam_matchmaking_set_callback_lobby_invite, steam_matchmaking_create_lobby, steam_matchmaking_join_lobby, steam_matchmaking_request_lobby_list, steam_matchmaking_add_request_lobby_list_string_filter, steam_matchmaking_add_request_lobby_list_numerical_filter, steam_matchmaking_add_request_lobby_list_distance_filter, steam_matchmaking_get_lobby_by_index, steam_matchmaking_leave_lobby, steam_matchmaking_set_lobby_owner, steam_matchmaking_get_lobby_owner, steam_matchmaking_get_num_lobby_members, steam_matchmaking_get_lobby_member_by_index, steam_matchmaking_set_lobby_data, steam_matchmaking_get_lobby_data, steam_matchmaking_delete_lobby_data, steam_matchmaking_get_lobby_data_count, steam_matchmaking_get_lobby_data_by_index, steam_matchmaking_set_lobby_member_data, steam_matchmaking_get_lobby_member_data, steam_matchmaking_send_lobby_chat_msg, steam_matchmaking_get_lobby_chat_entry, steam_matchmaking_request_lobby_data, steam_matchmaking_set_lobby_joinable, steam_matchmaking_set_lobby_member_limit, steam_matchmaking_get_lobby_member_limit, steam_matchmaking_set_lobby_type, steam_matchmaking_invite_user_to_lobby, steam_matchmaking_set_lobby_game_server, steam_matchmaking_set_linked_lobby, steam_matchmaking_get_lobby_game_server, steam_matchmaking_get_favorite_game, steam_networking_messages_set_callback_session_request, steam_networking_messages_set_callback_session_failed, steam_networking_messages_send_message_to_user, steam_networking_messages_receive_messages_on_channel, steam_networking_messages_receive_message_on_channel, steam_networking_messages_get_last_message_steam_id, steam_networking_messages_accept_session_with_user, steam_networking_messages_close_session_with_user, steam_networking_messages_close_channel_with_user, steam_networking_sockets_set_callback_connection_status_changed, steam_networking_sockets_create_listen_socket_ip, steam_networking_sockets_accept_connection, steam_networking_sockets_close_connection, steam_networking_sockets_set_connection_user_data, steam_networking_sockets_get_connection_user_data, steam_networking_sockets_send_message_to_connection, steam_networking_sockets_send_messages, steam_networking_sockets_configure_connection_lanes, steam_networking_sockets_get_connection_real_time_status, steam_networking_sockets_flush_messages_on_connection, steam_networking_sockets_receive_messages_on_connection, steam_networking_sockets_get_connection_info, steam_networking_sockets_create_socket_pair, steam_networking_sockets_connect_p2p, steam_networking_sockets_init_authentication, steam_networking_sockets_get_authentication_status, steam_networking_sockets_get_identity, steam_networking_sockets_receive_messages_on_poll_group, steam_parties_set_callback_reservation_notification, steam_parties_set_callback_available_beacon_locations_updated, steam_parties_set_callback_active_beacons_updated, steam_parties_get_num_available_beacon_locations, steam_parties_get_available_beacon_locations, steam_parties_create_beacon, steam_parties_on_reservation_completed, steam_parties_cancel_reservation, steam_parties_change_num_open_slots, steam_parties_destroy_beacon, steam_parties_get_beacon_by_index, steam_parties_get_beacon_details, steam_parties_join_party, steam_parties_get_beacon_location_data

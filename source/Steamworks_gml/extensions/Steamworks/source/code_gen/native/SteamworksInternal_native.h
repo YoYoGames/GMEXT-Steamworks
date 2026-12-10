@@ -515,6 +515,19 @@ namespace gm_enums
         TradeCooldown = 65536
     };
 
+    enum class SteamNetworkingAvailability : std::int32_t
+    {
+        CannotTry = -102,
+        Failed = -101,
+        Previously = -100,
+        Retrying = -10,
+        Unknown = 0,
+        NeverTried = 1,
+        Waiting = 2,
+        Attempting = 3,
+        Current = 100
+    };
+
     enum class SteamNetworkingIdentityType : std::int64_t
     {
         Invalid = 0,
@@ -778,6 +791,38 @@ namespace gm_enums
         Dark = 2,
         NeutralColorABXY = 16,
         SolidABXY = 32
+    };
+
+    enum class SteamInputConfigurationEnable : std::int64_t
+    {
+        None = 0,
+        Playstation = 1,
+        Xbox = 2,
+        Generic = 4,
+        Switch = 8
+    };
+
+    enum class SteamInputHapticLocation : std::int64_t
+    {
+        Left = 1,
+        Right = 2,
+        Both = 3
+    };
+
+    enum class SteamInputControllerPad : std::int64_t
+    {
+        Left = 0,
+        Right = 1,
+        Both = 2,
+        GripLeft = 3,
+        GripRight = 4,
+        GripBoth = 5
+    };
+
+    enum class SteamInputActionEventType : std::int64_t
+    {
+        DigitalAction = 0,
+        AnalogAction = 1
     };
 
     enum class SteamInputType : std::int64_t
@@ -1453,12 +1498,27 @@ namespace gm_enums
         GameManagedItem = 15
     };
 
+    enum class SteamRemoteStorageLocalFileChangeType : std::int64_t
+    {
+        Invalid = 0,
+        FileUpdated = 1,
+        FileDeleted = 2
+    };
+
+    enum class SteamRemoteStorageFilePathType : std::int64_t
+    {
+        Invalid = 0,
+        Absolute = 1,
+        APIFilename = 2
+    };
+
     enum class SteamMatchmakingLobbyType : std::int64_t
     {
         Private = 0,
         FriendsOnly = 1,
         Public = 2,
-        Invisible = 3
+        Invisible = 3,
+        PrivateUnique = 4
     };
 
     enum class SteamMatchmakingLobbyComparison : std::int64_t
@@ -1634,6 +1694,7 @@ namespace gm_structs
     struct SteamFriendsGameLobbyJoinRequested;
     struct SteamFriendsFriendRichPresenceUpdate;
     struct SteamFriendsGameServerChangeRequested;
+    struct SteamAppsOwnershipTicket;
     struct SteamAppsFileDetailsResult;
     struct SteamAppsDlcData;
     struct SteamAppsIsTimedTrialResult;
@@ -1703,6 +1764,9 @@ namespace gm_structs
     struct SteamInputTriggerEffectSlopeFeedbackParam;
     struct SteamInputTriggerEffectMultiplePositionVibrationParam;
     struct SteamInputDeviceEvent;
+    struct SteamInputConfigurationLoaded;
+    struct SteamInputGamepadSlotChange;
+    struct SteamInputActionEvent;
     struct SteamUserStatsAchievementAndUnlockTime;
     struct SteamUserStatsMostAchievedAchievementInfo;
     struct SteamUserStatsDownloadedLeaderboardEntry;
@@ -1743,6 +1807,7 @@ namespace gm_structs
     struct SteamRemoteStorageDownloadUgcResult;
     struct SteamRemoteStoragePublishedFileSubscribed;
     struct SteamRemoteStoragePublishedFileUnsubscribed;
+    struct SteamRemoteStorageLocalFileChange;
     struct SteamMatchmakingLobbyCreated;
     struct SteamMatchmakingLobbyEnter;
     struct SteamMatchmakingLobbyMatchList;
@@ -1759,6 +1824,10 @@ namespace gm_structs
     struct SteamNetworkingMessagesSessionFailed;
     struct SteamNetworkingMessage;
     struct SteamNetworkingSocketsConnectionInfo;
+    struct SteamNetworkingAuthenticationStatus;
+    struct SteamNetworkingIdentity;
+    struct SteamNetworkingSendResult;
+    struct SteamNetworkingRealTimeLaneStatus;
     struct SteamPartiesBeaconLocation;
     struct SteamPartiesCreateBeaconResult;
     struct SteamPartiesJoinPartyResult;
@@ -1767,6 +1836,7 @@ namespace gm_structs
     struct SteamPartiesBeaconDetails;
     struct SteamInputTriggerEffectCommandData;
     struct SteamNetworkingSocketsStatusChanged;
+    struct SteamNetworkingRealTimeStatus;
     struct SteamInputTriggerEffectCommand;
     struct SteamInputTriggerEffectParam;
 
@@ -1894,6 +1964,15 @@ namespace gm_structs
     {
         std::string server;
         std::string password;
+    };
+
+    struct SteamAppsOwnershipTicket
+    {
+        std::uint32_t size;
+        std::uint32_t app_id_offset;
+        std::uint32_t account_id_offset;
+        std::uint32_t signature_offset;
+        std::uint32_t signature_size;
     };
 
     struct SteamAppsFileDetailsResult
@@ -2388,6 +2467,38 @@ namespace gm_structs
         std::uint64_t controller_handle;
     };
 
+    struct SteamInputConfigurationLoaded
+    {
+        std::uint32_t app_id;
+        std::uint64_t controller_handle;
+        std::uint64_t mapping_creator;
+        std::uint32_t major_revision;
+        std::uint32_t minor_revision;
+        bool uses_steam_input_api;
+        bool uses_gamepad_api;
+    };
+
+    struct SteamInputGamepadSlotChange
+    {
+        std::uint32_t app_id;
+        std::uint64_t controller_handle;
+        gm_enums::SteamInputType device_type;
+        std::int32_t old_gamepad_slot;
+        std::int32_t new_gamepad_slot;
+    };
+
+    struct SteamInputActionEvent
+    {
+        std::uint64_t controller_handle;
+        gm_enums::SteamInputActionEventType event_type;
+        std::uint64_t action_handle;
+        bool state;
+        gm_enums::SteamInputControllerSourceMode mode;
+        float x;
+        float y;
+        bool active;
+    };
+
     struct SteamUserStatsAchievementAndUnlockTime
     {
         bool achieved;
@@ -2661,6 +2772,13 @@ namespace gm_structs
         std::uint64_t published_file_id;
     };
 
+    struct SteamRemoteStorageLocalFileChange
+    {
+        std::string file;
+        gm_enums::SteamRemoteStorageLocalFileChangeType change_type;
+        gm_enums::SteamRemoteStorageFilePathType path_type;
+    };
+
     struct SteamMatchmakingLobbyCreated
     {
         gm_enums::SteamApiResult result;
@@ -2773,6 +2891,7 @@ namespace gm_structs
         std::uint64_t usec_time_received;
         std::uint64_t message_number;
         std::uint64_t conn_user_data;
+        std::uint32_t lane;
     };
 
     struct SteamNetworkingSocketsConnectionInfo
@@ -2785,6 +2904,34 @@ namespace gm_structs
         gm_enums::SteamNetworkingConnectionState state;
         std::uint64_t steam_id_remote;
         std::string addr_remote;
+    };
+
+    struct SteamNetworkingAuthenticationStatus
+    {
+        gm_enums::SteamNetworkingAvailability availability;
+        std::string debug_message;
+    };
+
+    struct SteamNetworkingIdentity
+    {
+        gm_enums::SteamNetworkingIdentityType identity_type;
+        std::uint64_t steam_id;
+        std::string identity_string;
+    };
+
+    struct SteamNetworkingSendResult
+    {
+        std::uint32_t conn;
+        gm_enums::SteamApiResult result;
+        std::uint64_t message_number;
+    };
+
+    struct SteamNetworkingRealTimeLaneStatus
+    {
+        std::int32_t pending_unreliable;
+        std::int32_t pending_reliable;
+        std::int32_t sent_unacked_reliable;
+        std::int64_t queue_time_usec;
     };
 
     struct SteamPartiesBeaconLocation
@@ -2841,6 +2988,24 @@ namespace gm_structs
         std::uint32_t conn;
         gm_enums::SteamNetworkingConnectionState old_state;
         gm_structs::SteamNetworkingSocketsConnectionInfo info;
+    };
+
+    struct SteamNetworkingRealTimeStatus
+    {
+        gm_enums::SteamNetworkingConnectionState state;
+        std::int32_t ping;
+        float connection_quality_local;
+        float connection_quality_remote;
+        float out_packets_per_sec;
+        float out_bytes_per_sec;
+        float in_packets_per_sec;
+        float in_bytes_per_sec;
+        std::int32_t send_rate_bytes_per_sec;
+        std::int32_t pending_unreliable;
+        std::int32_t pending_reliable;
+        std::int32_t sent_unacked_reliable;
+        std::int64_t queue_time_usec;
+        std::vector<gm_structs::SteamNetworkingRealTimeLaneStatus> lanes;
     };
 
     struct SteamInputTriggerEffectCommand
@@ -3176,6 +3341,28 @@ namespace gm::wire::codec
         gm_structs::SteamFriendsGameServerChangeRequested obj;
         obj.server = gm::wire::codec::readValue<std::string>(_buf);
         obj.password = gm::wire::codec::readValue<std::string>(_buf);
+        return obj;
+    }
+
+    template<>
+    inline void writeValue<gm_structs::SteamAppsOwnershipTicket>(gm::byteio::IByteWriter& _buf, const gm_structs::SteamAppsOwnershipTicket& obj)
+    {
+        gm::wire::codec::writeValue(_buf, obj.size);
+        gm::wire::codec::writeValue(_buf, obj.app_id_offset);
+        gm::wire::codec::writeValue(_buf, obj.account_id_offset);
+        gm::wire::codec::writeValue(_buf, obj.signature_offset);
+        gm::wire::codec::writeValue(_buf, obj.signature_size);
+    }
+
+    template<>
+    inline gm_structs::SteamAppsOwnershipTicket readValue<gm_structs::SteamAppsOwnershipTicket>(gm::byteio::BufferReader& _buf)
+    {
+        gm_structs::SteamAppsOwnershipTicket obj;
+        obj.size = gm::wire::codec::readValue<std::uint32_t>(_buf);
+        obj.app_id_offset = gm::wire::codec::readValue<std::uint32_t>(_buf);
+        obj.account_id_offset = gm::wire::codec::readValue<std::uint32_t>(_buf);
+        obj.signature_offset = gm::wire::codec::readValue<std::uint32_t>(_buf);
+        obj.signature_size = gm::wire::codec::readValue<std::uint32_t>(_buf);
         return obj;
     }
 
@@ -4440,6 +4627,82 @@ namespace gm::wire::codec
     }
 
     template<>
+    inline void writeValue<gm_structs::SteamInputConfigurationLoaded>(gm::byteio::IByteWriter& _buf, const gm_structs::SteamInputConfigurationLoaded& obj)
+    {
+        gm::wire::codec::writeValue(_buf, obj.app_id);
+        gm::wire::codec::writeValue(_buf, obj.controller_handle);
+        gm::wire::codec::writeValue(_buf, obj.mapping_creator);
+        gm::wire::codec::writeValue(_buf, obj.major_revision);
+        gm::wire::codec::writeValue(_buf, obj.minor_revision);
+        gm::wire::codec::writeValue(_buf, obj.uses_steam_input_api);
+        gm::wire::codec::writeValue(_buf, obj.uses_gamepad_api);
+    }
+
+    template<>
+    inline gm_structs::SteamInputConfigurationLoaded readValue<gm_structs::SteamInputConfigurationLoaded>(gm::byteio::BufferReader& _buf)
+    {
+        gm_structs::SteamInputConfigurationLoaded obj;
+        obj.app_id = gm::wire::codec::readValue<std::uint32_t>(_buf);
+        obj.controller_handle = gm::wire::codec::readValue<std::uint64_t>(_buf);
+        obj.mapping_creator = gm::wire::codec::readValue<std::uint64_t>(_buf);
+        obj.major_revision = gm::wire::codec::readValue<std::uint32_t>(_buf);
+        obj.minor_revision = gm::wire::codec::readValue<std::uint32_t>(_buf);
+        obj.uses_steam_input_api = gm::wire::codec::readValue<bool>(_buf);
+        obj.uses_gamepad_api = gm::wire::codec::readValue<bool>(_buf);
+        return obj;
+    }
+
+    template<>
+    inline void writeValue<gm_structs::SteamInputGamepadSlotChange>(gm::byteio::IByteWriter& _buf, const gm_structs::SteamInputGamepadSlotChange& obj)
+    {
+        gm::wire::codec::writeValue(_buf, obj.app_id);
+        gm::wire::codec::writeValue(_buf, obj.controller_handle);
+        gm::wire::codec::writeValue(_buf, obj.device_type);
+        gm::wire::codec::writeValue(_buf, obj.old_gamepad_slot);
+        gm::wire::codec::writeValue(_buf, obj.new_gamepad_slot);
+    }
+
+    template<>
+    inline gm_structs::SteamInputGamepadSlotChange readValue<gm_structs::SteamInputGamepadSlotChange>(gm::byteio::BufferReader& _buf)
+    {
+        gm_structs::SteamInputGamepadSlotChange obj;
+        obj.app_id = gm::wire::codec::readValue<std::uint32_t>(_buf);
+        obj.controller_handle = gm::wire::codec::readValue<std::uint64_t>(_buf);
+        obj.device_type = gm::wire::codec::readValue<gm_enums::SteamInputType>(_buf);
+        obj.old_gamepad_slot = gm::wire::codec::readValue<std::int32_t>(_buf);
+        obj.new_gamepad_slot = gm::wire::codec::readValue<std::int32_t>(_buf);
+        return obj;
+    }
+
+    template<>
+    inline void writeValue<gm_structs::SteamInputActionEvent>(gm::byteio::IByteWriter& _buf, const gm_structs::SteamInputActionEvent& obj)
+    {
+        gm::wire::codec::writeValue(_buf, obj.controller_handle);
+        gm::wire::codec::writeValue(_buf, obj.event_type);
+        gm::wire::codec::writeValue(_buf, obj.action_handle);
+        gm::wire::codec::writeValue(_buf, obj.state);
+        gm::wire::codec::writeValue(_buf, obj.mode);
+        gm::wire::codec::writeValue(_buf, obj.x);
+        gm::wire::codec::writeValue(_buf, obj.y);
+        gm::wire::codec::writeValue(_buf, obj.active);
+    }
+
+    template<>
+    inline gm_structs::SteamInputActionEvent readValue<gm_structs::SteamInputActionEvent>(gm::byteio::BufferReader& _buf)
+    {
+        gm_structs::SteamInputActionEvent obj;
+        obj.controller_handle = gm::wire::codec::readValue<std::uint64_t>(_buf);
+        obj.event_type = gm::wire::codec::readValue<gm_enums::SteamInputActionEventType>(_buf);
+        obj.action_handle = gm::wire::codec::readValue<std::uint64_t>(_buf);
+        obj.state = gm::wire::codec::readValue<bool>(_buf);
+        obj.mode = gm::wire::codec::readValue<gm_enums::SteamInputControllerSourceMode>(_buf);
+        obj.x = gm::wire::codec::readValue<float>(_buf);
+        obj.y = gm::wire::codec::readValue<float>(_buf);
+        obj.active = gm::wire::codec::readValue<bool>(_buf);
+        return obj;
+    }
+
+    template<>
     inline void writeValue<gm_structs::SteamUserStatsAchievementAndUnlockTime>(gm::byteio::IByteWriter& _buf, const gm_structs::SteamUserStatsAchievementAndUnlockTime& obj)
     {
         gm::wire::codec::writeValue(_buf, obj.achieved);
@@ -5146,6 +5409,24 @@ namespace gm::wire::codec
     }
 
     template<>
+    inline void writeValue<gm_structs::SteamRemoteStorageLocalFileChange>(gm::byteio::IByteWriter& _buf, const gm_structs::SteamRemoteStorageLocalFileChange& obj)
+    {
+        gm::wire::codec::writeValue(_buf, obj.file);
+        gm::wire::codec::writeValue(_buf, obj.change_type);
+        gm::wire::codec::writeValue(_buf, obj.path_type);
+    }
+
+    template<>
+    inline gm_structs::SteamRemoteStorageLocalFileChange readValue<gm_structs::SteamRemoteStorageLocalFileChange>(gm::byteio::BufferReader& _buf)
+    {
+        gm_structs::SteamRemoteStorageLocalFileChange obj;
+        obj.file = gm::wire::codec::readValue<std::string>(_buf);
+        obj.change_type = gm::wire::codec::readValue<gm_enums::SteamRemoteStorageLocalFileChangeType>(_buf);
+        obj.path_type = gm::wire::codec::readValue<gm_enums::SteamRemoteStorageFilePathType>(_buf);
+        return obj;
+    }
+
+    template<>
     inline void writeValue<gm_structs::SteamMatchmakingLobbyCreated>(gm::byteio::IByteWriter& _buf, const gm_structs::SteamMatchmakingLobbyCreated& obj)
     {
         gm::wire::codec::writeValue(_buf, obj.result);
@@ -5415,6 +5696,7 @@ namespace gm::wire::codec
         gm::wire::codec::writeValue(_buf, obj.usec_time_received);
         gm::wire::codec::writeValue(_buf, obj.message_number);
         gm::wire::codec::writeValue(_buf, obj.conn_user_data);
+        gm::wire::codec::writeValue(_buf, obj.lane);
     }
 
     template<>
@@ -5430,6 +5712,7 @@ namespace gm::wire::codec
         obj.usec_time_received = gm::wire::codec::readValue<std::uint64_t>(_buf);
         obj.message_number = gm::wire::codec::readValue<std::uint64_t>(_buf);
         obj.conn_user_data = gm::wire::codec::readValue<std::uint64_t>(_buf);
+        obj.lane = gm::wire::codec::readValue<std::uint32_t>(_buf);
         return obj;
     }
 
@@ -5458,6 +5741,78 @@ namespace gm::wire::codec
         obj.state = gm::wire::codec::readValue<gm_enums::SteamNetworkingConnectionState>(_buf);
         obj.steam_id_remote = gm::wire::codec::readValue<std::uint64_t>(_buf);
         obj.addr_remote = gm::wire::codec::readValue<std::string>(_buf);
+        return obj;
+    }
+
+    template<>
+    inline void writeValue<gm_structs::SteamNetworkingAuthenticationStatus>(gm::byteio::IByteWriter& _buf, const gm_structs::SteamNetworkingAuthenticationStatus& obj)
+    {
+        gm::wire::codec::writeValue(_buf, obj.availability);
+        gm::wire::codec::writeValue(_buf, obj.debug_message);
+    }
+
+    template<>
+    inline gm_structs::SteamNetworkingAuthenticationStatus readValue<gm_structs::SteamNetworkingAuthenticationStatus>(gm::byteio::BufferReader& _buf)
+    {
+        gm_structs::SteamNetworkingAuthenticationStatus obj;
+        obj.availability = gm::wire::codec::readValue<gm_enums::SteamNetworkingAvailability>(_buf);
+        obj.debug_message = gm::wire::codec::readValue<std::string>(_buf);
+        return obj;
+    }
+
+    template<>
+    inline void writeValue<gm_structs::SteamNetworkingIdentity>(gm::byteio::IByteWriter& _buf, const gm_structs::SteamNetworkingIdentity& obj)
+    {
+        gm::wire::codec::writeValue(_buf, obj.identity_type);
+        gm::wire::codec::writeValue(_buf, obj.steam_id);
+        gm::wire::codec::writeValue(_buf, obj.identity_string);
+    }
+
+    template<>
+    inline gm_structs::SteamNetworkingIdentity readValue<gm_structs::SteamNetworkingIdentity>(gm::byteio::BufferReader& _buf)
+    {
+        gm_structs::SteamNetworkingIdentity obj;
+        obj.identity_type = gm::wire::codec::readValue<gm_enums::SteamNetworkingIdentityType>(_buf);
+        obj.steam_id = gm::wire::codec::readValue<std::uint64_t>(_buf);
+        obj.identity_string = gm::wire::codec::readValue<std::string>(_buf);
+        return obj;
+    }
+
+    template<>
+    inline void writeValue<gm_structs::SteamNetworkingSendResult>(gm::byteio::IByteWriter& _buf, const gm_structs::SteamNetworkingSendResult& obj)
+    {
+        gm::wire::codec::writeValue(_buf, obj.conn);
+        gm::wire::codec::writeValue(_buf, obj.result);
+        gm::wire::codec::writeValue(_buf, obj.message_number);
+    }
+
+    template<>
+    inline gm_structs::SteamNetworkingSendResult readValue<gm_structs::SteamNetworkingSendResult>(gm::byteio::BufferReader& _buf)
+    {
+        gm_structs::SteamNetworkingSendResult obj;
+        obj.conn = gm::wire::codec::readValue<std::uint32_t>(_buf);
+        obj.result = gm::wire::codec::readValue<gm_enums::SteamApiResult>(_buf);
+        obj.message_number = gm::wire::codec::readValue<std::uint64_t>(_buf);
+        return obj;
+    }
+
+    template<>
+    inline void writeValue<gm_structs::SteamNetworkingRealTimeLaneStatus>(gm::byteio::IByteWriter& _buf, const gm_structs::SteamNetworkingRealTimeLaneStatus& obj)
+    {
+        gm::wire::codec::writeValue(_buf, obj.pending_unreliable);
+        gm::wire::codec::writeValue(_buf, obj.pending_reliable);
+        gm::wire::codec::writeValue(_buf, obj.sent_unacked_reliable);
+        gm::wire::codec::writeValue(_buf, obj.queue_time_usec);
+    }
+
+    template<>
+    inline gm_structs::SteamNetworkingRealTimeLaneStatus readValue<gm_structs::SteamNetworkingRealTimeLaneStatus>(gm::byteio::BufferReader& _buf)
+    {
+        gm_structs::SteamNetworkingRealTimeLaneStatus obj;
+        obj.pending_unreliable = gm::wire::codec::readValue<std::int32_t>(_buf);
+        obj.pending_reliable = gm::wire::codec::readValue<std::int32_t>(_buf);
+        obj.sent_unacked_reliable = gm::wire::codec::readValue<std::int32_t>(_buf);
+        obj.queue_time_usec = gm::wire::codec::readValue<std::int64_t>(_buf);
         return obj;
     }
 
@@ -5602,6 +5957,46 @@ namespace gm::wire::codec
         obj.conn = gm::wire::codec::readValue<std::uint32_t>(_buf);
         obj.old_state = gm::wire::codec::readValue<gm_enums::SteamNetworkingConnectionState>(_buf);
         obj.info = gm::wire::codec::readValue<gm_structs::SteamNetworkingSocketsConnectionInfo>(_buf);
+        return obj;
+    }
+
+    template<>
+    inline void writeValue<gm_structs::SteamNetworkingRealTimeStatus>(gm::byteio::IByteWriter& _buf, const gm_structs::SteamNetworkingRealTimeStatus& obj)
+    {
+        gm::wire::codec::writeValue(_buf, obj.state);
+        gm::wire::codec::writeValue(_buf, obj.ping);
+        gm::wire::codec::writeValue(_buf, obj.connection_quality_local);
+        gm::wire::codec::writeValue(_buf, obj.connection_quality_remote);
+        gm::wire::codec::writeValue(_buf, obj.out_packets_per_sec);
+        gm::wire::codec::writeValue(_buf, obj.out_bytes_per_sec);
+        gm::wire::codec::writeValue(_buf, obj.in_packets_per_sec);
+        gm::wire::codec::writeValue(_buf, obj.in_bytes_per_sec);
+        gm::wire::codec::writeValue(_buf, obj.send_rate_bytes_per_sec);
+        gm::wire::codec::writeValue(_buf, obj.pending_unreliable);
+        gm::wire::codec::writeValue(_buf, obj.pending_reliable);
+        gm::wire::codec::writeValue(_buf, obj.sent_unacked_reliable);
+        gm::wire::codec::writeValue(_buf, obj.queue_time_usec);
+        gm::wire::codec::writeValue(_buf, obj.lanes);
+    }
+
+    template<>
+    inline gm_structs::SteamNetworkingRealTimeStatus readValue<gm_structs::SteamNetworkingRealTimeStatus>(gm::byteio::BufferReader& _buf)
+    {
+        gm_structs::SteamNetworkingRealTimeStatus obj;
+        obj.state = gm::wire::codec::readValue<gm_enums::SteamNetworkingConnectionState>(_buf);
+        obj.ping = gm::wire::codec::readValue<std::int32_t>(_buf);
+        obj.connection_quality_local = gm::wire::codec::readValue<float>(_buf);
+        obj.connection_quality_remote = gm::wire::codec::readValue<float>(_buf);
+        obj.out_packets_per_sec = gm::wire::codec::readValue<float>(_buf);
+        obj.out_bytes_per_sec = gm::wire::codec::readValue<float>(_buf);
+        obj.in_packets_per_sec = gm::wire::codec::readValue<float>(_buf);
+        obj.in_bytes_per_sec = gm::wire::codec::readValue<float>(_buf);
+        obj.send_rate_bytes_per_sec = gm::wire::codec::readValue<std::int32_t>(_buf);
+        obj.pending_unreliable = gm::wire::codec::readValue<std::int32_t>(_buf);
+        obj.pending_reliable = gm::wire::codec::readValue<std::int32_t>(_buf);
+        obj.sent_unacked_reliable = gm::wire::codec::readValue<std::int32_t>(_buf);
+        obj.queue_time_usec = gm::wire::codec::readValue<std::int64_t>(_buf);
+        obj.lanes = gm::wire::codec::readVector<gm_structs::SteamNetworkingRealTimeLaneStatus>(_buf);
         return obj;
     }
 
@@ -5761,948 +6156,1018 @@ namespace gm::wire::details
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamAppsFileDetailsResult>
+    struct gm_struct_traits<gm_structs::SteamAppsOwnershipTicket>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 17;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamAppsDlcData>
+    struct gm_struct_traits<gm_structs::SteamAppsFileDetailsResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 18;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamAppsIsTimedTrialResult>
+    struct gm_struct_traits<gm_structs::SteamAppsDlcData>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 19;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamAppsNumBetas>
+    struct gm_struct_traits<gm_structs::SteamAppsIsTimedTrialResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 20;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamAppsBetaInfo>
+    struct gm_struct_traits<gm_structs::SteamAppsNumBetas>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 21;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamAppsDlcDownloadProgress>
+    struct gm_struct_traits<gm_structs::SteamAppsBetaInfo>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 22;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamAppsDlcInstalled>
+    struct gm_struct_traits<gm_structs::SteamAppsDlcDownloadProgress>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 23;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamScreenshotsScreenshotReady>
+    struct gm_struct_traits<gm_structs::SteamAppsDlcInstalled>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 24;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserStoreAuthUrlResponse>
+    struct gm_struct_traits<gm_structs::SteamScreenshotsScreenshotReady>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 25;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserEncryptedAppTicketResponse>
+    struct gm_struct_traits<gm_structs::SteamUserStoreAuthUrlResponse>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 26;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserDurationControl>
+    struct gm_struct_traits<gm_structs::SteamUserEncryptedAppTicketResponse>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 27;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserMarketEligibilityResponse>
+    struct gm_struct_traits<gm_structs::SteamUserDurationControl>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 28;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserAuthSessionTicket>
+    struct gm_struct_traits<gm_structs::SteamUserMarketEligibilityResponse>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 29;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserGetAuthSessionTicketResponse>
+    struct gm_struct_traits<gm_structs::SteamUserAuthSessionTicket>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 30;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserAvailableVoice>
+    struct gm_struct_traits<gm_structs::SteamUserGetAuthSessionTicketResponse>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 31;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserGetVoiceResult>
+    struct gm_struct_traits<gm_structs::SteamUserAvailableVoice>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 32;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserDecompressVoiceResult>
+    struct gm_struct_traits<gm_structs::SteamUserGetVoiceResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 33;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserGetTicketForWebApiResponse>
+    struct gm_struct_traits<gm_structs::SteamUserDecompressVoiceResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 34;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserValidateAuthTicketResponse>
+    struct gm_struct_traits<gm_structs::SteamUserGetTicketForWebApiResponse>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 35;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserSteamServersDisconnected>
+    struct gm_struct_traits<gm_structs::SteamUserValidateAuthTicketResponse>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 36;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserSteamServerConnectFailure>
+    struct gm_struct_traits<gm_structs::SteamUserSteamServersDisconnected>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 37;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserClientGameServerDeny>
+    struct gm_struct_traits<gm_structs::SteamUserSteamServerConnectFailure>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 38;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserMicroTxnAuthorizationResponse>
+    struct gm_struct_traits<gm_structs::SteamUserClientGameServerDeny>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 39;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUtilsCheckFileSignatureResult>
+    struct gm_struct_traits<gm_structs::SteamUserMicroTxnAuthorizationResponse>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 40;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUtilsLowBatteryPower>
+    struct gm_struct_traits<gm_structs::SteamUtilsCheckFileSignatureResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 41;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUtilsSteamApiCallCompleted>
+    struct gm_struct_traits<gm_structs::SteamUtilsLowBatteryPower>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 42;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUtilsImageSize>
+    struct gm_struct_traits<gm_structs::SteamUtilsSteamApiCallCompleted>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 43;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUtilsFilterTextResult>
+    struct gm_struct_traits<gm_structs::SteamUtilsImageSize>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 44;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUtilsGamepadTextInputDismissed>
+    struct gm_struct_traits<gm_structs::SteamUtilsFilterTextResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 45;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUtilsWarningMessage>
+    struct gm_struct_traits<gm_structs::SteamUtilsGamepadTextInputDismissed>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 46;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUgcItemDownloadInfo>
+    struct gm_struct_traits<gm_structs::SteamUtilsWarningMessage>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 47;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUgcItemInstallInfo>
+    struct gm_struct_traits<gm_structs::SteamUgcItemDownloadInfo>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 48;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUgcItemUpdateProgress>
+    struct gm_struct_traits<gm_structs::SteamUgcItemInstallInfo>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 49;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUgcQueryResult>
+    struct gm_struct_traits<gm_structs::SteamUgcItemUpdateProgress>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 50;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUgcAdditionalPreview>
+    struct gm_struct_traits<gm_structs::SteamUgcQueryResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 51;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUgcKeyValueTag>
+    struct gm_struct_traits<gm_structs::SteamUgcAdditionalPreview>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 52;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUgcItemInstalled>
+    struct gm_struct_traits<gm_structs::SteamUgcKeyValueTag>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 53;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUgcUserSubscribedItemsListChanged>
+    struct gm_struct_traits<gm_structs::SteamUgcItemInstalled>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 54;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUgcQueryCompleted>
+    struct gm_struct_traits<gm_structs::SteamUgcUserSubscribedItemsListChanged>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 55;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUgcCreateItemResult>
+    struct gm_struct_traits<gm_structs::SteamUgcQueryCompleted>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 56;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUgcSubmitItemUpdateResult>
+    struct gm_struct_traits<gm_structs::SteamUgcCreateItemResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 57;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUgcSubscribeItemResult>
+    struct gm_struct_traits<gm_structs::SteamUgcSubmitItemUpdateResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 58;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUgcUnsubscribeItemResult>
+    struct gm_struct_traits<gm_structs::SteamUgcSubscribeItemResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 59;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUgcFavoriteItemsListChanged>
+    struct gm_struct_traits<gm_structs::SteamUgcUnsubscribeItemResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 60;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUgcSetUserItemVoteResult>
+    struct gm_struct_traits<gm_structs::SteamUgcFavoriteItemsListChanged>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 61;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUgcGetUserItemVoteResult>
+    struct gm_struct_traits<gm_structs::SteamUgcSetUserItemVoteResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 62;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUgcSupportedGameVersionData>
+    struct gm_struct_traits<gm_structs::SteamUgcGetUserItemVoteResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 63;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUgcDeleteItemResult>
+    struct gm_struct_traits<gm_structs::SteamUgcSupportedGameVersionData>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 64;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUgcAddAppDependencyResult>
+    struct gm_struct_traits<gm_structs::SteamUgcDeleteItemResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 65;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUgcRemoveAppDependencyResult>
+    struct gm_struct_traits<gm_structs::SteamUgcAddAppDependencyResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 66;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUgcAddUGCDependencyResult>
+    struct gm_struct_traits<gm_structs::SteamUgcRemoveAppDependencyResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 67;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUgcRemoveUGCDependencyResult>
+    struct gm_struct_traits<gm_structs::SteamUgcAddUGCDependencyResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 68;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUgcGetAppDependenciesResult>
+    struct gm_struct_traits<gm_structs::SteamUgcRemoveUGCDependencyResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 69;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUgcStartPlaytimeTrackingResult>
+    struct gm_struct_traits<gm_structs::SteamUgcGetAppDependenciesResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 70;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUgcStopPlaytimeTrackingResult>
+    struct gm_struct_traits<gm_structs::SteamUgcStartPlaytimeTrackingResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 71;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUgcDownloadItemResult>
+    struct gm_struct_traits<gm_structs::SteamUgcStopPlaytimeTrackingResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 72;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUgcWorkshopEULAStatusResult>
+    struct gm_struct_traits<gm_structs::SteamUgcDownloadItemResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 73;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInputAnalogActionData>
+    struct gm_struct_traits<gm_structs::SteamUgcWorkshopEULAStatusResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 74;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInputDigitalActionData>
+    struct gm_struct_traits<gm_structs::SteamInputAnalogActionData>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 75;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInputMotionData>
+    struct gm_struct_traits<gm_structs::SteamInputDigitalActionData>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 76;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInputActionOrigins>
+    struct gm_struct_traits<gm_structs::SteamInputMotionData>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 77;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInputDeviceBindingRevision>
+    struct gm_struct_traits<gm_structs::SteamInputActionOrigins>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 78;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectFeedbackParam>
+    struct gm_struct_traits<gm_structs::SteamInputDeviceBindingRevision>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 79;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectWeaponParam>
+    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectFeedbackParam>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 80;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectVibrationParam>
+    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectWeaponParam>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 81;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectMultiplePositionFeedbackParam>
+    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectVibrationParam>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 82;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectSlopeFeedbackParam>
+    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectMultiplePositionFeedbackParam>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 83;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectMultiplePositionVibrationParam>
+    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectSlopeFeedbackParam>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 84;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInputDeviceEvent>
+    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectMultiplePositionVibrationParam>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 85;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserStatsAchievementAndUnlockTime>
+    struct gm_struct_traits<gm_structs::SteamInputDeviceEvent>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 86;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserStatsMostAchievedAchievementInfo>
+    struct gm_struct_traits<gm_structs::SteamInputConfigurationLoaded>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 87;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserStatsDownloadedLeaderboardEntry>
+    struct gm_struct_traits<gm_structs::SteamInputGamepadSlotChange>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 88;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserStatsLeaderboardFindResult>
+    struct gm_struct_traits<gm_structs::SteamInputActionEvent>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 89;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserStatsScoresDownloadedResult>
+    struct gm_struct_traits<gm_structs::SteamUserStatsAchievementAndUnlockTime>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 90;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserStatsScoreUploadedResult>
+    struct gm_struct_traits<gm_structs::SteamUserStatsMostAchievedAchievementInfo>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 91;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserStatsNumberOfCurrentPlayersResult>
+    struct gm_struct_traits<gm_structs::SteamUserStatsDownloadedLeaderboardEntry>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 92;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserStatsGlobalAchievementPercentagesReadyResult>
+    struct gm_struct_traits<gm_structs::SteamUserStatsLeaderboardFindResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 93;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserStatsGlobalStatsReceivedResult>
+    struct gm_struct_traits<gm_structs::SteamUserStatsScoresDownloadedResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 94;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserStatsAttachLeaderboardUgcResult>
+    struct gm_struct_traits<gm_structs::SteamUserStatsScoreUploadedResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 95;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserStatsAchievementIconFetched>
+    struct gm_struct_traits<gm_structs::SteamUserStatsNumberOfCurrentPlayersResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 96;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserStatsUnloaded>
+    struct gm_struct_traits<gm_structs::SteamUserStatsGlobalAchievementPercentagesReadyResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 97;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserStatsUserStatsReceived>
+    struct gm_struct_traits<gm_structs::SteamUserStatsGlobalStatsReceivedResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 98;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserStatsUserStatsStored>
+    struct gm_struct_traits<gm_structs::SteamUserStatsAttachLeaderboardUgcResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 99;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserStatsUserAchievementStored>
+    struct gm_struct_traits<gm_structs::SteamUserStatsAchievementIconFetched>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 100;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserStatsIntMinMax>
+    struct gm_struct_traits<gm_structs::SteamUserStatsUnloaded>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 101;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamUserStatsFloatMinMax>
+    struct gm_struct_traits<gm_structs::SteamUserStatsUserStatsReceived>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 102;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamMusicPlaybackStatusHasChanged>
+    struct gm_struct_traits<gm_structs::SteamUserStatsUserStatsStored>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 103;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamMusicVolumeHasChanged>
+    struct gm_struct_traits<gm_structs::SteamUserStatsUserAchievementStored>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 104;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamTimelineGamePhaseRecordingExists>
+    struct gm_struct_traits<gm_structs::SteamUserStatsIntMinMax>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 105;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamTimelineEventRecordingExists>
+    struct gm_struct_traits<gm_structs::SteamUserStatsFloatMinMax>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 106;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInventoryItemDefQuantity>
+    struct gm_struct_traits<gm_structs::SteamMusicPlaybackStatusHasChanged>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 107;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInventoryItemInstanceQuantity>
+    struct gm_struct_traits<gm_structs::SteamMusicVolumeHasChanged>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 108;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInventoryItemWithPrice>
+    struct gm_struct_traits<gm_structs::SteamTimelineGamePhaseRecordingExists>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 109;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInventoryItemDetails>
+    struct gm_struct_traits<gm_structs::SteamTimelineEventRecordingExists>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 110;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInventoryDeserializeResult>
+    struct gm_struct_traits<gm_structs::SteamInventoryItemDefQuantity>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 111;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInventoryItemPrice>
+    struct gm_struct_traits<gm_structs::SteamInventoryItemInstanceQuantity>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 112;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInventoryResultReady>
+    struct gm_struct_traits<gm_structs::SteamInventoryItemWithPrice>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 113;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInventoryFullUpdate>
+    struct gm_struct_traits<gm_structs::SteamInventoryItemDetails>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 114;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInventoryStartPurchaseResult>
+    struct gm_struct_traits<gm_structs::SteamInventoryDeserializeResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 115;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInventoryEligiblePromoItemDefIdsResult>
+    struct gm_struct_traits<gm_structs::SteamInventoryItemPrice>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 116;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInventoryRequestPricesResult>
+    struct gm_struct_traits<gm_structs::SteamInventoryResultReady>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 117;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamRemoteStorageFileNameAndSize>
+    struct gm_struct_traits<gm_structs::SteamInventoryFullUpdate>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 118;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamRemoteStorageQuota>
+    struct gm_struct_traits<gm_structs::SteamInventoryStartPurchaseResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 119;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamRemoteStorageUgcDetails>
+    struct gm_struct_traits<gm_structs::SteamInventoryEligiblePromoItemDefIdsResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 120;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamRemoteStorageFileShareResult>
+    struct gm_struct_traits<gm_structs::SteamInventoryRequestPricesResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 121;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamRemoteStorageFileWriteAsyncResult>
+    struct gm_struct_traits<gm_structs::SteamRemoteStorageFileNameAndSize>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 122;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamRemoteStorageDownloadUgcResult>
+    struct gm_struct_traits<gm_structs::SteamRemoteStorageQuota>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 123;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamRemoteStoragePublishedFileSubscribed>
+    struct gm_struct_traits<gm_structs::SteamRemoteStorageUgcDetails>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 124;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamRemoteStoragePublishedFileUnsubscribed>
+    struct gm_struct_traits<gm_structs::SteamRemoteStorageFileShareResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 125;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamMatchmakingLobbyCreated>
+    struct gm_struct_traits<gm_structs::SteamRemoteStorageFileWriteAsyncResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 126;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamMatchmakingLobbyEnter>
+    struct gm_struct_traits<gm_structs::SteamRemoteStorageDownloadUgcResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 127;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamMatchmakingLobbyMatchList>
+    struct gm_struct_traits<gm_structs::SteamRemoteStoragePublishedFileSubscribed>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 128;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamMatchmakingLobbyDataUpdate>
+    struct gm_struct_traits<gm_structs::SteamRemoteStoragePublishedFileUnsubscribed>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 129;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamMatchmakingLobbyChatUpdate>
+    struct gm_struct_traits<gm_structs::SteamRemoteStorageLocalFileChange>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 130;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamMatchmakingLobbyChatMsg>
+    struct gm_struct_traits<gm_structs::SteamMatchmakingLobbyCreated>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 131;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamMatchmakingLobbyGameCreated>
+    struct gm_struct_traits<gm_structs::SteamMatchmakingLobbyEnter>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 132;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamMatchmakingLobbyInvite>
+    struct gm_struct_traits<gm_structs::SteamMatchmakingLobbyMatchList>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 133;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamMatchmakingLobbyDataEntry>
+    struct gm_struct_traits<gm_structs::SteamMatchmakingLobbyDataUpdate>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 134;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamMatchmakingLobbyChatEntry>
+    struct gm_struct_traits<gm_structs::SteamMatchmakingLobbyChatUpdate>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 135;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamMatchmakingLobbyGameServer>
+    struct gm_struct_traits<gm_structs::SteamMatchmakingLobbyChatMsg>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 136;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamMatchmakingFavoriteGame>
+    struct gm_struct_traits<gm_structs::SteamMatchmakingLobbyGameCreated>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 137;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamNetworkingMessagesSessionRequest>
+    struct gm_struct_traits<gm_structs::SteamMatchmakingLobbyInvite>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 138;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamNetworkingMessagesSessionFailed>
+    struct gm_struct_traits<gm_structs::SteamMatchmakingLobbyDataEntry>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 139;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamNetworkingMessage>
+    struct gm_struct_traits<gm_structs::SteamMatchmakingLobbyChatEntry>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 140;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamNetworkingSocketsConnectionInfo>
+    struct gm_struct_traits<gm_structs::SteamMatchmakingLobbyGameServer>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 141;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamPartiesBeaconLocation>
+    struct gm_struct_traits<gm_structs::SteamMatchmakingFavoriteGame>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 142;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamPartiesCreateBeaconResult>
+    struct gm_struct_traits<gm_structs::SteamNetworkingMessagesSessionRequest>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 143;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamPartiesJoinPartyResult>
+    struct gm_struct_traits<gm_structs::SteamNetworkingMessagesSessionFailed>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 144;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamPartiesChangeNumOpenSlotsResult>
+    struct gm_struct_traits<gm_structs::SteamNetworkingMessage>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 145;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamPartiesReservationNotification>
+    struct gm_struct_traits<gm_structs::SteamNetworkingSocketsConnectionInfo>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 146;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamPartiesBeaconDetails>
+    struct gm_struct_traits<gm_structs::SteamNetworkingAuthenticationStatus>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 147;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectCommandData>
+    struct gm_struct_traits<gm_structs::SteamNetworkingIdentity>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 148;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamNetworkingSocketsStatusChanged>
+    struct gm_struct_traits<gm_structs::SteamNetworkingSendResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 149;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectCommand>
+    struct gm_struct_traits<gm_structs::SteamNetworkingRealTimeLaneStatus>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 150;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectParam>
+    struct gm_struct_traits<gm_structs::SteamPartiesBeaconLocation>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 151;
+    };
+
+    template<>
+    struct gm_struct_traits<gm_structs::SteamPartiesCreateBeaconResult>
+    {
+        static constexpr bool is_gm_struct = true;
+        static constexpr std::uint32_t codec_id = 152;
+    };
+
+    template<>
+    struct gm_struct_traits<gm_structs::SteamPartiesJoinPartyResult>
+    {
+        static constexpr bool is_gm_struct = true;
+        static constexpr std::uint32_t codec_id = 153;
+    };
+
+    template<>
+    struct gm_struct_traits<gm_structs::SteamPartiesChangeNumOpenSlotsResult>
+    {
+        static constexpr bool is_gm_struct = true;
+        static constexpr std::uint32_t codec_id = 154;
+    };
+
+    template<>
+    struct gm_struct_traits<gm_structs::SteamPartiesReservationNotification>
+    {
+        static constexpr bool is_gm_struct = true;
+        static constexpr std::uint32_t codec_id = 155;
+    };
+
+    template<>
+    struct gm_struct_traits<gm_structs::SteamPartiesBeaconDetails>
+    {
+        static constexpr bool is_gm_struct = true;
+        static constexpr std::uint32_t codec_id = 156;
+    };
+
+    template<>
+    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectCommandData>
+    {
+        static constexpr bool is_gm_struct = true;
+        static constexpr std::uint32_t codec_id = 157;
+    };
+
+    template<>
+    struct gm_struct_traits<gm_structs::SteamNetworkingSocketsStatusChanged>
+    {
+        static constexpr bool is_gm_struct = true;
+        static constexpr std::uint32_t codec_id = 158;
+    };
+
+    template<>
+    struct gm_struct_traits<gm_structs::SteamNetworkingRealTimeStatus>
+    {
+        static constexpr bool is_gm_struct = true;
+        static constexpr std::uint32_t codec_id = 159;
+    };
+
+    template<>
+    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectCommand>
+    {
+        static constexpr bool is_gm_struct = true;
+        static constexpr std::uint32_t codec_id = 160;
+    };
+
+    template<>
+    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectParam>
+    {
+        static constexpr bool is_gm_struct = true;
+        static constexpr std::uint32_t codec_id = 161;
     };
 
 }
@@ -6718,7 +7183,7 @@ void steam_friends_activate_game_overlay(std::string_view dialog);
 void steam_friends_activate_game_overlay_invite_dialog(std::uint64_t steam_id_lobby);
 void steam_friends_activate_game_overlay_to_store(std::uint32_t app_id, gm_enums::SteamFriendsOverlayToStoreFlag flag);
 void steam_friends_activate_game_overlay_to_user(std::string_view dialog, std::uint64_t steam_id);
-void steam_friends_activate_game_overlay_to_web_page(std::string_view url, gm_enums::SteamFriendsOverlayToWebpageMode mode);
+void steam_friends_activate_game_overlay_to_web_page(std::string_view url, std::optional<gm_enums::SteamFriendsOverlayToWebpageMode> mode);
 void steam_friends_clear_rich_presence();
 bool steam_friends_close_clan_chat_window_in_steam(std::uint64_t steam_id_clan_chat);
 bool steam_friends_download_clan_activity_counts(const std::vector<std::uint64_t>& steam_id_clans, const gm::wire::GMFunction& callback);
@@ -6730,6 +7195,7 @@ std::optional<gm_structs::SteamFriendsClanActivityCounts> steam_friends_get_clan
 std::int32_t steam_friends_get_clan_chat_member_count(std::uint64_t steam_id_clan);
 gm_structs::SteamFriendsClanChatMessage steam_friends_get_clan_chat_message(std::uint64_t steam_id_clan_chat, std::int32_t message);
 std::int32_t steam_friends_get_clan_count();
+std::uint64_t steam_friends_get_clan_by_index(std::int32_t index);
 std::string steam_friends_get_clan_name(std::uint64_t steam_id_clan);
 std::uint64_t steam_friends_get_clan_officer_by_index(std::uint64_t steam_id_clan, std::int32_t officer);
 std::int32_t steam_friends_get_clan_officer_count(std::uint64_t steam_id_clan);
@@ -6812,6 +7278,7 @@ std::string steam_apps_get_current_game_language();
 std::int32_t steam_apps_get_dlc_count();
 std::optional<gm_structs::SteamAppsDlcDownloadProgress> steam_apps_get_dlc_download_progress(std::uint32_t app_id);
 std::uint32_t steam_apps_get_app_ownership_ticket_data(std::uint32_t app_id, gm::wire::GMBuffer ticket_buffer);
+std::optional<gm_structs::SteamAppsOwnershipTicket> steam_apps_get_app_ownership_ticket(std::uint32_t app_id, gm::wire::GMBuffer ticket_buffer);
 std::uint32_t steam_apps_get_earliest_purchase_unix_time(std::uint32_t app_id);
 void steam_apps_get_file_details(std::string_view file_name, const gm::wire::GMFunction& callback);
 std::vector<std::uint32_t> steam_apps_get_installed_depots(std::uint32_t app_id, std::uint32_t max_depots);
@@ -7050,6 +7517,15 @@ std::int32_t steam_input_get_gamepad_index_for_controller(std::uint64_t input_ha
 gm_enums::SteamInputType steam_input_get_input_type_for_handle(std::uint64_t input_handle);
 gm_structs::SteamInputMotionData steam_input_get_motion_data(std::uint64_t input_handle);
 std::optional<std::string> steam_input_get_string_for_action_origin(gm_enums::SteamInputActionOrigin origin);
+std::optional<std::string> steam_input_get_string_for_digital_action_name(std::uint64_t digital_action_handle);
+std::optional<std::string> steam_input_get_string_for_analog_action_name(std::uint64_t analog_action_handle);
+std::optional<std::string> steam_input_get_glyph_for_action_origin_legacy(gm_enums::SteamInputActionOrigin origin);
+std::optional<std::string> steam_input_get_string_for_xbox_origin(gm_enums::SteamInputXboxOrigin origin);
+std::optional<std::string> steam_input_get_glyph_for_xbox_origin(gm_enums::SteamInputXboxOrigin origin);
+bool steam_input_set_input_action_manifest_file_path(std::string_view path);
+gm_enums::SteamInputConfigurationEnable steam_input_get_session_input_configuration_settings();
+bool steam_input_wait_for_data(bool wait_forever, std::uint32_t timeout_ms);
+bool steam_input_new_data_available();
 bool steam_input_init(bool explicitly_call_run_frame);
 void steam_input_run_frame();
 bool steam_input_set_dualsense_trigger_effect(std::uint64_t input_handle, const gm_structs::SteamInputTriggerEffectParam& param);
@@ -7059,6 +7535,9 @@ bool steam_input_shutdown();
 void steam_input_stop_analog_action_momentum(std::uint64_t input_handle, std::uint64_t analog_action_handle);
 void steam_input_trigger_vibration(std::uint64_t input_handle, std::uint32_t left_speed, std::uint32_t right_speed);
 void steam_input_trigger_vibration_extended(std::uint64_t input_handle, std::uint32_t left_speed, std::uint32_t right_speed, std::uint32_t left_trigger_speed, std::uint32_t right_trigger_speed);
+void steam_input_trigger_simple_haptic_event(std::uint64_t input_handle, gm_enums::SteamInputHapticLocation location, std::uint32_t intensity, std::int32_t gain_db, std::uint32_t other_intensity, std::int32_t other_gain_db);
+void steam_input_trigger_haptic_pulse_legacy(std::uint64_t input_handle, gm_enums::SteamInputControllerPad pad, std::uint32_t duration_micro_sec);
+void steam_input_trigger_repeated_haptic_pulse_legacy(std::uint64_t input_handle, gm_enums::SteamInputControllerPad pad, std::uint32_t duration_micro_sec, std::uint32_t off_micro_sec, std::uint32_t repeat, std::uint32_t flags);
 gm_enums::SteamInputActionOrigin steam_input_get_action_origin_from_xbox_origin(std::uint64_t input_handle, gm_enums::SteamInputXboxOrigin origin);
 gm_enums::SteamInputActionOrigin steam_input_translate_action_origin(gm_enums::SteamInputType destination_input_type, gm_enums::SteamInputActionOrigin source_origin);
 std::optional<gm_structs::SteamInputDeviceBindingRevision> steam_input_get_device_binding_revision(std::uint64_t input_handle);
@@ -7067,6 +7546,12 @@ void steam_input_set_callback_device_connected(const gm::wire::GMFunction& callb
 void steam_input_clear_callback_device_connected();
 void steam_input_set_callback_device_disconnected(const gm::wire::GMFunction& callback);
 void steam_input_clear_callback_device_disconnected();
+void steam_input_set_callback_configuration_loaded(const gm::wire::GMFunction& callback);
+void steam_input_clear_callback_configuration_loaded();
+void steam_input_set_callback_gamepad_slot_change(const gm::wire::GMFunction& callback);
+void steam_input_clear_callback_gamepad_slot_change();
+void steam_input_set_callback_action_event(const gm::wire::GMFunction& callback);
+void steam_input_clear_callback_action_event();
 std::optional<std::int32_t> steam_userstats_get_stat_int(std::string_view stat_name);
 std::optional<float> steam_userstats_get_stat_float(std::string_view stat_name);
 bool steam_userstats_set_stat_int(std::string_view stat_name, std::int32_t data);
@@ -7201,6 +7686,8 @@ void steam_remote_storage_set_callback_published_file_unsubscribed(const gm::wir
 void steam_remote_storage_clear_callback_published_file_unsubscribed();
 void steam_remote_storage_set_callback_local_file_change(const gm::wire::GMFunction& callback);
 void steam_remote_storage_clear_callback_local_file_change();
+std::int32_t steam_remote_storage_get_local_file_change_count();
+std::optional<gm_structs::SteamRemoteStorageLocalFileChange> steam_remote_storage_get_local_file_change(std::int32_t index);
 bool steam_remote_storage_is_cloud_enabled_for_account();
 bool steam_remote_storage_is_cloud_enabled_for_app();
 void steam_remote_storage_set_cloud_enabled_for_app(bool enabled);
@@ -7265,6 +7752,8 @@ std::optional<gm_structs::SteamMatchmakingLobbyChatEntry> steam_matchmaking_get_
 void steam_matchmaking_add_request_lobby_list_filter_slots_available(std::int32_t slots_available);
 bool steam_matchmaking_request_lobby_data(std::uint64_t steam_id_lobby);
 bool steam_matchmaking_set_lobby_joinable(std::uint64_t steam_id_lobby, bool joinable);
+bool steam_matchmaking_set_lobby_member_limit(std::uint64_t steam_id_lobby, std::int32_t max_members);
+std::int32_t steam_matchmaking_get_lobby_member_limit(std::uint64_t steam_id_lobby);
 bool steam_matchmaking_set_lobby_type(std::uint64_t steam_id_lobby, gm_enums::SteamMatchmakingLobbyType lobby_type);
 bool steam_matchmaking_invite_user_to_lobby(std::uint64_t steam_id_lobby, std::uint64_t steam_id_invitee);
 void steam_matchmaking_set_lobby_game_server(std::uint64_t steam_id_lobby, std::uint32_t ip, std::uint32_t port, std::uint64_t steam_id_gs);
@@ -7289,7 +7778,7 @@ bool steam_networking_messages_close_session_with_user(std::uint64_t steam_id_re
 bool steam_networking_messages_close_channel_with_user(std::uint64_t steam_id_remote, std::int32_t local_channel);
 void steam_networking_sockets_set_callback_connection_status_changed(const gm::wire::GMFunction& callback);
 void steam_networking_sockets_clear_callback_connection_status_changed();
-std::uint32_t steam_networking_sockets_create_listen_socket_ip(std::uint32_t port);
+std::uint32_t steam_networking_sockets_create_listen_socket_ip(std::uint32_t port, std::optional<std::string_view> address);
 bool steam_networking_sockets_close_listen_socket(std::uint32_t listen_socket);
 std::uint32_t steam_networking_sockets_connect_by_ip_address(std::string_view ip, std::uint32_t port);
 gm_enums::SteamApiResult steam_networking_sockets_accept_connection(std::uint32_t conn);
@@ -7299,6 +7788,9 @@ std::uint64_t steam_networking_sockets_get_connection_user_data(std::uint32_t co
 void steam_networking_sockets_set_connection_name(std::uint32_t conn, std::string_view name);
 std::string steam_networking_sockets_get_connection_name(std::uint32_t conn);
 gm_enums::SteamApiResult steam_networking_sockets_send_message_to_connection(std::uint32_t conn, gm::wire::GMBuffer data, gm_enums::SteamNetworkingSendFlags send_flags, std::optional<std::uint32_t> buffer_offset, std::optional<std::uint32_t> buffer_count);
+std::vector<gm_structs::SteamNetworkingSendResult> steam_networking_sockets_send_messages(const std::vector<std::uint32_t>& conns, gm::wire::GMBuffer data, gm_enums::SteamNetworkingSendFlags send_flags, std::optional<std::uint32_t> buffer_offset, std::optional<std::uint32_t> buffer_count, std::optional<std::uint32_t> lane);
+gm_enums::SteamApiResult steam_networking_sockets_configure_connection_lanes(std::uint32_t conn, const std::vector<std::int32_t>& priorities, const std::optional<std::vector<std::uint32_t>>& weights);
+std::optional<gm_structs::SteamNetworkingRealTimeStatus> steam_networking_sockets_get_connection_real_time_status(std::uint32_t conn, std::optional<std::uint32_t> lane_count);
 gm_enums::SteamApiResult steam_networking_sockets_flush_messages_on_connection(std::uint32_t conn);
 std::vector<gm_structs::SteamNetworkingMessage> steam_networking_sockets_receive_messages_on_connection(std::uint32_t conn, gm::wire::GMBuffer out_data, std::uint32_t count);
 std::optional<gm_structs::SteamNetworkingSocketsConnectionInfo> steam_networking_sockets_get_connection_info(std::uint32_t conn);
@@ -7307,6 +7799,9 @@ void steam_networking_sockets_run_callbacks();
 std::vector<std::uint32_t> steam_networking_sockets_create_socket_pair(bool use_network_loopback);
 std::uint32_t steam_networking_sockets_create_listen_socket_p2p(std::int32_t local_virtual_port);
 std::uint32_t steam_networking_sockets_connect_p2p(std::uint64_t steam_id_remote, std::int32_t remote_virtual_port);
+gm_enums::SteamNetworkingAvailability steam_networking_sockets_init_authentication();
+gm_structs::SteamNetworkingAuthenticationStatus steam_networking_sockets_get_authentication_status();
+std::optional<gm_structs::SteamNetworkingIdentity> steam_networking_sockets_get_identity();
 std::string steam_networking_sockets_get_listen_socket_address(std::uint32_t listen_socket);
 std::uint32_t steam_networking_sockets_create_poll_group();
 bool steam_networking_sockets_destroy_poll_group(std::uint32_t poll_group);

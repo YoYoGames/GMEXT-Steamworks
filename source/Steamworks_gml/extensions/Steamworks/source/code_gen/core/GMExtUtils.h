@@ -142,10 +142,10 @@ namespace gm::details {
         void (*unused_60)(); // DsListClear
 
         // files
-        bool (*unused_61)(); // BundleFileExists
-        bool (*unused_62)(); // BundleFileName
-        bool (*unused_63)(); // SaveFileExists
-        bool (*unused_64)(); // SaveFileName
+        bool (*BundleFileExists)(const char* _pszFileName);
+        bool (*BundleFileName)(char* _name, int _size, const char* _pszFileName);
+        bool (*SaveFileExists)(const char* _pszFileName);
+        bool (*SaveFileName)(char* _name, int _size, const char* _pszFileName);
 
         // base64
         bool (*unused_65)(); // Base64Encode
@@ -202,7 +202,7 @@ namespace gm::details {
         void (*unused_95)(); // extOptGetReal
 
         // utilities (part 2)
-        void (*unused_96)(); // isRunningFromIDE
+        bool (*IsRunningFromIDE)(); // true when the game was started from the IDE
         void (*unused_97)(); // YYArrayGetLength
         void (*unused_98)(); // extGetVersion
     };
@@ -214,6 +214,18 @@ namespace gm::details {
         // platform, so the generated injection's two-field table has the same layout
         // everywhere. Null when the GMRT the game is built with doesn't have it.
         void (*AllowPath)(const char* _path, bool _isDirectory, bool _allowWrite);
+        // GMRT's ExtensionFiles_BundleFileExists, _BundleFileName, _SaveFileExists and
+        // _SaveFileName: the classic runner's file lookups, with the same signatures. Null when
+        // the GMRT the game is built with doesn't have them. Before ExtGetVersion, so the
+        // injection's table has the same layout on every platform.
+        bool (*BundleFileExists)(const char* _pszFileName);
+        bool (*BundleFileName)(char* _name, int _size, const char* _pszFileName);
+        bool (*SaveFileExists)(const char* _pszFileName);
+        bool (*SaveFileName)(char* _name, int _size, const char* _pszFileName);
+        // GMRT's Runner_IsRunningFromIDE: true when the IDE started the game (its Run or Debug),
+        // as the classic runner's IsRunningFromIDE. Null when the GMRT the game is built with
+        // doesn't have it. Before ExtGetVersion, like the lookups.
+        bool (*IsRunningFromIDE)();
 #if defined(TARGET_APPLE_MOBILE)
         // Only the Apple-mobile objc initializer currently wires this up.
         const char* (*ExtGetVersion)(const char* _ext);
@@ -259,6 +271,23 @@ namespace gm::files {
     // list), so Access::Read also allows writing there.
     GM_CORE_LOCAL void AllowFile(const char* path, Access access = Access::Read);
     GM_CORE_LOCAL void AllowDirectory(const char* path, Access access = Access::Read);
+
+    // Look up a file name the game gave the extension, such as "screenshot.png", the way
+    // GML's file functions do. The classic runner provides these lookups, and so does a GMRT
+    // with ExtensionFiles_BundleFileExists and the others; HasFileLookup says whether this
+    // runner does. Without them, the *Exists functions return false and the others "".
+    // They look up files: a folder isn't found. Call on the game thread.
+    GM_CORE_LOCAL bool HasFileLookup();
+    GM_CORE_LOCAL bool BundleFileExists(const char* name);
+    GM_CORE_LOCAL bool SaveFileExists(const char* name);
+    // The full path the runner uses for the name, or "" if there is none.
+    GM_CORE_LOCAL std::string BundleFileName(const char* name);
+    GM_CORE_LOCAL std::string SaveFileName(const char* name);
+    // The file to read for a name: the save area's if the file is there, else the bundle's
+    // (included files), as file_text_open_read does. "" if it's in neither.
+    GM_CORE_LOCAL std::string ResolveReadPath(const char* name);
+    // The file to write for a name: always in the save area. "" if there is no such name.
+    GM_CORE_LOCAL std::string ResolveWritePath(const char* name);
 
 } // namespace gm::files
 
@@ -316,6 +345,14 @@ namespace gm {
         }
 #endif
 
+        // Whether the game was started from the IDE (a Run or Debug from GameMaker), as opposed to an exported build.
+        // The classic runner reports this, and so does a GMRT with Runner_IsRunningFromIDE (desktop runs); otherwise
+        // it is always false.
+        static bool IsRunningFromIDE()
+        {
+            return s_isRunningFromIDE ? s_isRunningFromIDE() : false;
+        }
+
         static void SetInitializationCallback(InitCallbackFn fn) { s_initCallback = fn; }
 
         static void Init(const gm::details::GMS2RunnerInterface& runner)
@@ -325,6 +362,11 @@ namespace gm {
             s_addFileToBundleWhitelist = runner.AddFileToBundleWhitelist;
             s_addDirectoryToSaveWhitelist = runner.AddDirectoryToSaveWhitelist;
             s_addFileToSaveWhitelist = runner.AddFileToSaveWhitelist;
+            s_isRunningFromIDE = runner.IsRunningFromIDE;
+            s_bundleFileExists = runner.BundleFileExists;
+            s_bundleFileName = runner.BundleFileName;
+            s_saveFileExists = runner.SaveFileExists;
+            s_saveFileName = runner.SaveFileName;
 
             // Run the single registered hook once.
             gm::RunInitHookOnce();
@@ -339,6 +381,16 @@ namespace gm {
                 s_getExtensionOption = runner.ExtOptGetString;
             if (runner.AllowPath)
                 s_allowPath = runner.AllowPath;
+            if (runner.BundleFileExists)
+                s_bundleFileExists = runner.BundleFileExists;
+            if (runner.BundleFileName)
+                s_bundleFileName = runner.BundleFileName;
+            if (runner.SaveFileExists)
+                s_saveFileExists = runner.SaveFileExists;
+            if (runner.SaveFileName)
+                s_saveFileName = runner.SaveFileName;
+            if (runner.IsRunningFromIDE)
+                s_isRunningFromIDE = runner.IsRunningFromIDE;
 #if defined(TARGET_APPLE_MOBILE)
             if (runner.ExtGetVersion)
                 s_getExtensionVersion = runner.ExtGetVersion;
@@ -354,6 +406,15 @@ namespace gm {
         // Implementation of gm::files::AllowFile / AllowDirectory.
         static GM_CORE_LOCAL void AllowPath(const char* path, bool isDirectory, bool allowWrite);
 
+        // The runner's file lookups, behind gm::files::BundleFileExists and the others. Null
+        // when the runner doesn't provide them.
+        using FileExistsFn = bool (*)(const char* name);
+        using FileNameFn = bool (*)(char* name, int size, const char* filename);
+        static FileExistsFn BundleFileExistsFn() { return s_bundleFileExists; }
+        static FileNameFn BundleFileNameFn() { return s_bundleFileName; }
+        static FileExistsFn SaveFileExistsFn() { return s_saveFileExists; }
+        static FileNameFn SaveFileNameFn() { return s_saveFileName; }
+
     private:
         using WhitelistFn = void (*)(const char* path);
         using AllowPathFn = void (*)(const char* path, bool isDirectory, bool allowWrite);
@@ -365,8 +426,15 @@ namespace gm {
         inline static WhitelistFn s_addFileToSaveWhitelist = nullptr;
         // GMRT whitelist function.
         inline static AllowPathFn s_allowPath = nullptr;
+        // File lookups, from either runner.
+        inline static FileExistsFn s_bundleFileExists = nullptr;
+        inline static FileNameFn s_bundleFileName = nullptr;
+        inline static FileExistsFn s_saveFileExists = nullptr;
+        inline static FileNameFn s_saveFileName = nullptr;
 
         inline static GetExtensionOptionFn s_getExtensionOption = nullptr;
+        // YYRunnerInterface::IsRunningFromIDE, or GMRTRunnerInterface::IsRunningFromIDE on a GMRT that has it.
+        inline static bool (*s_isRunningFromIDE)() = nullptr;
 #if defined(TARGET_APPLE_MOBILE)
         inline static GetExtensionVersionFn s_getExtensionVersion = nullptr;
 #endif

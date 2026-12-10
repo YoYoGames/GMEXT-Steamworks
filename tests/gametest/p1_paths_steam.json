@@ -1,0 +1,83 @@
+{
+ "version": 1,
+ "seed": 1,
+ "total_frames": 80,
+ "fps": 60,
+ "stop_on_error": false,
+ "chunks": [
+  {
+   "id": "init",
+   "src": "if (!steam_api_is_initialized()) show_debug_message(\"gametest: Steam not initialised: \" + string(steam_api_last_error()));\nreturn steam_api_is_initialized() ? 1 : 0;"
+  },
+  {
+   "id": "make",
+   "src": "// A PNG in the save area, saved by its relative name\nvar s = surface_create(64, 36);\nsurface_set_target(s);\ndraw_clear(c_teal);\nsurface_reset_target();\nsurface_save(s, \"p1_shot.png\");\nsurface_free(s);\nreturn file_exists(game_save_id + \"p1_shot.png\") ? 1 : 0;"
+  },
+  {
+   "id": "relative",
+   "src": "// The generated wrapper looks the relative name up in the save area. Passed to Steam unchanged, it would be\n// looked for in the game's folder and not found (0 = STEAM_SCREENSHOTS_INVALID_SCREENSHOT_HANDLE)\nvar h = steam_screenshots_add_screenshot_to_library(\"p1_shot.png\", \"\", 64, 36);\nshow_debug_message(\"gametest: screenshot handle from a relative path: \" + string(h));\nreturn h != 0 ? 1 : 0;"
+  },
+  {
+   "id": "absolute",
+   "src": "// An absolute path is passed through unchanged\nvar h = steam_screenshots_add_screenshot_to_library(game_save_id + \"p1_shot.png\", \"\", 64, 36);\nreturn h != 0 ? 1 : 0;"
+  },
+  {
+   "id": "missing",
+   "src": "// A relative path found nowhere stays relative, and Steam doesn't find it\nreturn steam_screenshots_add_screenshot_to_library(\"p1_missing.png\", \"\", 64, 36) == 0 ? 1 : 0;"
+  },
+  {
+   "id": "cleanup",
+   "src": "file_delete(\"p1_shot.png\");\nreturn 1;"
+  }
+ ],
+ "timeline": [
+  {
+   "frame": 60,
+   "assert": {
+    "id": "init",
+    "name": "Steam is initialised (tier 3: needs a signed-in Steam client)",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 61,
+   "assert": {
+    "id": "make",
+    "name": "a PNG is saved in the save area",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 62,
+   "assert": {
+    "id": "relative",
+    "name": "add_screenshot_to_library with the PNG's relative name gives a screenshot handle",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 63,
+   "assert": {
+    "id": "absolute",
+    "name": "add_screenshot_to_library with its absolute path gives a screenshot handle",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 64,
+   "assert": {
+    "id": "missing",
+    "name": "a relative path to a file that doesn't exist gives no handle",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 65,
+   "assert": {
+    "id": "cleanup",
+    "name": "PNG deleted",
+    "expect": 1
+   }
+  }
+ ]
+}

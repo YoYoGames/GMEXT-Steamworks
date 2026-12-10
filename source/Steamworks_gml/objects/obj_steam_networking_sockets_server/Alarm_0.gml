@@ -13,17 +13,25 @@ if(array_length(net_connections) > 0)
 	buffer_write(b, buffer_u16, mouse_x);//2
 	buffer_write(b, buffer_u16, mouse_y);//2
 
-	for(var i = 0; i < array_length(net_connections); i++)
+	// One call sends the same message to every client, on lane 0. There's one result per connection
+	var _conns = array_map(net_connections, function(_c) { return _c.conn; });
+	var _results = steam_networking_sockets_send_messages(_conns, b, SteamNetworkingSendFlags.Reliable, 0, buffer_tell(b), 0);
+	for(var i = 0; i < array_length(_results); i++)
 	{
-		show_debug_message($"Sending to: {net_connections[i].conn}")
-		steam_networking_sockets_send_message_to_connection(
-			net_connections[i].conn,
-			b,
-			SteamNetworkingSendFlags.Reliable,
-			0,
-			buffer_tell(b)
-			)
+		if (_results[i].result != SteamApiResult.Ok)
+			show_debug_message($"Send to {_results[i].conn} failed: {_results[i].result}")
 	}
 
 	buffer_delete(b);
+
+	// Once a second, a bulk message on lane 1. It queues behind nothing on lane 0, which the status shows
+	bulk_timer += 3;
+	if (bulk_timer >= game_get_speed(gamespeed_fps))
+	{
+		bulk_timer = 0;
+		var _bulk = buffer_create(NET_BULK_SIZE, buffer_fixed, 1);
+		buffer_fill(_bulk, 0, buffer_u8, 0, NET_BULK_SIZE);
+		steam_networking_sockets_send_messages(_conns, _bulk, SteamNetworkingSendFlags.Reliable, 0, NET_BULK_SIZE, 1);
+		buffer_delete(_bulk);
+	}
 }

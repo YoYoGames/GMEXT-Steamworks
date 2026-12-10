@@ -259,7 +259,33 @@
  *
  * @param {Real} app_id The App ID to get the ownership ticket data for.
  * @param {Buffer} ticket_buffer The buffer to write the ownership ticket data into.
- * @returns {Real}
+ * @returns {Real} The size of the ticket in bytes, or 0 if there's no ticket or the buffer is too small
+ * @function_end
+ */
+
+/**
+ * @function steam_apps_get_app_ownership_ticket
+ * @description > **Steamworks Function**: [ISteamAppTicket::GetAppOwnershipTicketData](https://partner.steamgames.com/doc/api/ISteamAppTicket)
+ *
+ * This function writes the app ownership ticket for the given app ID to the start of a buffer, like ${function.steam_apps_get_app_ownership_ticket_data}, and also returns where the ticket's fields are, so you can read them or send the ticket to your server to check its signature.
+ *
+ * It returns `undefined` if Steam gives no ticket (your app must be allowed to read ownership tickets) or the buffer is too small; ${function.steam_api_last_error} says which.
+ *
+ * @param {Real} app_id The App ID to get the ownership ticket for.
+ * @param {Buffer} ticket_buffer The buffer to write the ticket into, from offset 0. 4096 bytes is more than enough.
+ * @returns {Struct.SteamAppsOwnershipTicket}
+ *
+ * @example
+ * ```gml
+ * var _buffer = buffer_create(4096, buffer_fixed, 1);
+ * var _ticket = steam_apps_get_app_ownership_ticket(steam_utils_get_app_id(), _buffer);
+ * if (_ticket != undefined)
+ * {
+ *     var _app_id = buffer_peek(_buffer, _ticket.app_id_offset, buffer_u32);
+ *     show_debug_message($"Ticket of {_ticket.size} bytes for app {_app_id}");
+ * }
+ * ```
+ * The above code gets the game's ownership ticket and reads the app ID from it.
  * @function_end
  */
 
@@ -391,6 +417,18 @@
  */
 
 // STRUCTS
+
+/**
+ * @struct SteamAppsOwnershipTicket
+ * @description This struct says where the fields of an app ownership ticket are, in the buffer passed to ${function.steam_apps_get_app_ownership_ticket}.
+ *
+ * @member {Real} size The size of the ticket in bytes, from the start of the buffer.
+ * @member {Real} app_id_offset The offset of the app ID, a `buffer_u32`.
+ * @member {Real} account_id_offset The offset of the owner's account ID, a `buffer_u32` (the lower 32 bits of their Steam ID).
+ * @member {Real} signature_offset The offset of the ticket's signature.
+ * @member {Real} signature_size The size of the signature in bytes.
+ * @struct_end
+ */
 
 /**
  * @struct SteamAppsFileDetailsResult

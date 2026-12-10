@@ -4,7 +4,8 @@
   "root": "./",
   "gamemaker": {
     "wrappers": {
-      "outputFile": "../../../scripts/Steamworks_API/Steamworks_API.gml"
+      "outputFile": "../../../scripts/Steamworks_API/Steamworks_API.gml",
+      "allowGmlAttributes": true
     },
     "extension": {
       "outputFile": "../../../extensions/Steamworks/Steamworks.yy",

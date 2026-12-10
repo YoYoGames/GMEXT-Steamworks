@@ -9,41 +9,44 @@
   Friends, Matchmaking, Remote Storage, User Stats, ...). Function names and signatures differ from
   2.x, and results are delivered to a GML callback function instead of the Steam Async Event, so
   moving an existing project across is a migration rather than a drop-in upgrade. Projects that need
-  the old API should stay on the final 2.2.2 release. Check the documentation for the current API.
-- Games built with **GMRT** need **GMRT v0.23** or newer for 3.0.2, including the glyph and Workshop file access below.
-- When running from the IDE, set the extension's **Debug** option to `Enabled`. On `Auto`, an IDE run can restart through Steam and exit.
+  the old API should stay on the final 2.2.x release. The migration guide in the documentation maps
+  every 2.x function to its 3.x replacement.
+- Games built with **GMRT** need **GMRT v0.23** or newer.
+- **Steam Input needs in-game actions.** A game without an official Steam Input configuration published on the Steamworks partner site must give Steam an action manifest with `steam_input_set_input_action_manifest_file_path` (new in 3.1.0). Without one, Steam has no actions for the player's controller: action names are empty, no action events arrive and DualSense trigger effects aren't felt. This includes testing with app 480. The demo shows how.
+- **Debug on `Auto` now covers runs from the IDE** (#274). Leave **Debug** on `Auto`: a game run from the IDE uses Steam directly, and an exported build is still started through Steam, which checks the user owns the game. On GMRT this needs a GMRT release that reports IDE runs to extensions; with an older one, set **Debug** to `Enabled` while developing and back to `Auto` before publishing.
+- The Windows DLL is signed by YoYo Games (#258).
 
-## FIXES IN 3.0.2
+## NEW IN 3.1.0
 
-3.0.1 wasn't published on its own, so these are all the fixes since 3.0.0.
+- **Steam Input** (back from 2.x):
+  - `steam_input_set_input_action_manifest_file_path`, the action-name strings, `steam_input_get_string_for_xbox_origin`, `steam_input_get_glyph_for_xbox_origin`, `steam_input_get_glyph_for_action_origin_legacy`, `steam_input_get_session_input_configuration_settings`, `steam_input_wait_for_data` and `steam_input_new_data_available`.
+  - Haptics: `steam_input_trigger_simple_haptic_event`, `steam_input_trigger_haptic_pulse_legacy` and `steam_input_trigger_repeated_haptic_pulse_legacy`.
+  - Callbacks for configuration loaded, gamepad slot change and action events. Device connected and disconnected events now come from Steam's own callbacks, so a game no longer has to call `steam_input_run_frame` to get them. Set the connected callback before `steam_input_init` to hear about controllers that are already connected.
+  - A new **Steam Input** extension option. On `Auto`, Steam Input is initialised as soon as the Steam API is. The default is `Manual`, as in 3.0.x.
+- **Networking Sockets** (back from 2.x):
+  - `steam_networking_sockets_send_messages` sends the same message to several connections in one call, optionally on a lane.
+  - Lanes: `steam_networking_sockets_configure_connection_lanes`, and a `lane` field on received messages.
+  - `steam_networking_sockets_get_connection_real_time_status`, with per-lane status.
+  - `steam_networking_sockets_create_listen_socket_ip` takes an optional local address to bind to.
+  - `steam_networking_sockets_get_identity`.
+  - `steam_networking_sockets_init_authentication` and `steam_networking_sockets_get_authentication_status`. Call them before connecting by IP address, or the handshake can fail with "Bad cert".
+- **Remote Storage:** `steam_remote_storage_get_local_file_change_count` and `steam_remote_storage_get_local_file_change` are back. The local file change callback now receives the changes as an array.
+- **Also back:** `steam_apps_get_app_ownership_ticket` (with the ticket's offsets), `steam_friends_get_clan_by_index`, the lobby member limit functions and `SteamMatchmakingLobbyType.PrivateUnique`.
+- **Relative file paths are looked up as in 2.x** (#201). The seven functions that take a path on disk (Workshop item content and previews, screenshots, and `steam_remote_storage_ugc_download_to_location`) look up a relative path in the save area, then in the game's bundle. An absolute path is used as given, so a full path into the save area works as a download destination.
 
-- **Behaviour change: Cloud writes without a count** (`steam_remote_storage_file_write`, `_file_write_async`, `_file_write_stream_write_chunk`) write the bytes written to the buffer past the offset (its `buffer_tell` position), not its whole allocated size. If the position isn't past the offset, as for a buffer from `buffer_load`, the whole buffer from the offset is written as before. Reading from a buffer moves its position too, so pass the count if you have read from it.
-- **Async callbacks always arrive.** Every function that takes a callback now calls it, also when the call can't go ahead:
-  - with `SteamApiResult.Fail` if Steam isn't initialised, Steam won't dispatch the call, or an argument is rejected;
-  - with `SteamApiResult.IoFailure` if Steam can't deliver the result.
+## FIXES IN 3.1.0
 
-  Before, these cases returned without a callback, so a game waiting on it waited forever. A result that's a success flag gets `false`. The one exception is `steam_utils_check_file_signature`, whose result has no failure value.
-- **Received network messages are no longer lost.** Networking Sockets and Networking Messages receives keep any message that doesn't fit the buffer and return it first next time, instead of releasing it.
-  - A message bigger than the whole buffer sets `steam_api_last_error()` with the size needed.
-  - In a poll group, one connection's oversized message doesn't hold up the others.
-- **Callback payloads have a `result`.** 11 payloads that had no `result` field now have one.
-  - A refused lobby join calls back with `Fail`.
-  - Results of UGC calls with an invalid handle report `Fail`.
-- **Other fixes:**
-  - `steam_utils_is_api_call_completed` returns whether the call has completed. It used to return the SDK's failed flag.
-  - A connection status callback set before Steam is initialised is registered once it is. Connection status callbacks need `steam_networking_sockets_run_callbacks()` each step.
-  - `steam_remote_storage_file_read` sets `steam_api_last_error()` when it returns 0 for an empty buffer, a missing file or a failed read.
-  - An empty **App ID** option now says why Steam isn't initialised.
-- **Added and restored:**
-  - `steam_networking_messages_receive_message_on_channel` receives one message at a time into your buffer, with no allocation per call.
-  - `steam_input_set_dualsense_trigger_effect` is implemented.
-- **Platform files:**
-  - macOS and Linux games can load the extension. 3.0.0 didn't list `libSteamworks.dylib` and `libSteamworks.so` as the extension's files for those platforms, so they weren't found.
-  - macOS VM games exported as an `.app` load the extension. GameMaker moves `libsteam_api.dylib` into `Contents/MacOS` when it makes the `.app`, while `libSteamworks.dylib` stays in `Contents/Resources`, and the extension only looked for it next to itself, so it failed to load (2.2.x and 3.0.0 too). It now looks next to itself first, then next to the game's executable.
-  - `libSteamworks.so` loads in the Steam Linux Runtime 1.0 (scout) and on older distributions. 3.0.0's needed glibc 2.38 and a recent libstdc++. It's now built in the scout SDK with libstdc++ linked in, as 2.2.x was, so it needs glibc 2.14 at most.
-  - Games built with GMRT include the Steam API library. 3.0.0 copied it into a folder current GMRT builds don't have, so the game shipped without it.
-- **Files Steam returns can be opened.** The glyph images from `steam_input_get_glyph_png_for_action_origin` and `_svg_`, and the folders of installed Workshop items, are added to the runner's file whitelist again, as in 2.x, so `sprite_add`, `buffer_load` and `file_*` can read them. 3.0.0 didn't add them, so those reads were refused. On macOS and Linux the glyph paths are also returned as plain absolute paths: Steam's have backslashes on macOS, which `sprite_add` can't open, and go through `..` on Linux, which GMRT refuses. The paths are read-only, except on the classic runner on Linux (including the Steam Deck), where they are also writable. On GMRT this needs GMRT v0.23 or newer.
-- **Demo:** it no longer calls functions that don't exist.
+- **Debug option:** its description says what `Auto` and `Enabled` do. When `Auto` closes a game that wasn't started by Steam, so Steam can launch its own installed copy, the extension prints a warning saying why. Before, the game just vanished. An init failure now asks whether Steam is running and signed in.
+- `steam_friends_activate_game_overlay_to_web_page` works without `mode`, as documented (#275).
+- Struct-returning functions no longer leave an `_inst` variable on the calling instance (#266).
+- **Demo:**
+  - "Join Game" from the Steam friends list joins the friend's lobby, whether the demo is running or Steam starts it (#277).
+  - Creating a Workshop item uploads its files (#276).
+  - It no longer calls `steam_api_restart_app_if_necessary` after init, which relaunched IDE runs through Steam and could start Steam itself (#283).
+  - It gives Steam an action manifest, so the Steam Input room has actions, and it loads each glyph sprite once instead of every frame.
+- **Docs:** `include_locally_disabled` is required in `steam_ugc_get_num_subscribed_items` and `steam_ugc_get_subscribed_items` (the docs said it was optional).
+
+For the fixes in 3.0.2, see that release's notes.
 
 ## CHANGES SINCE ${releaseOldVersion}
 

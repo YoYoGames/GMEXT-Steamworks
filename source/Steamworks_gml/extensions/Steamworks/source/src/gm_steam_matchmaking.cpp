@@ -321,6 +321,22 @@ std::uint64_t steam_matchmaking_get_lobby_owner(std::uint64_t lobby_id)
     return (std::uint64_t)id.ConvertToUint64();
 }
 
+bool steam_matchmaking_set_lobby_member_limit(std::uint64_t steam_id_lobby, std::int32_t max_members)
+{
+    STEAM_GUARD_RET(false);
+    ISteamMatchmaking* mm = steam_matchmaking_iface();
+    if (!mm) return false;
+    return mm->SetLobbyMemberLimit(steam_id_from_u64(steam_id_lobby), (int)max_members);
+}
+
+std::int32_t steam_matchmaking_get_lobby_member_limit(std::uint64_t steam_id_lobby)
+{
+    STEAM_GUARD_RET(0);
+    ISteamMatchmaking* mm = steam_matchmaking_iface();
+    if (!mm) return 0;
+    return (std::int32_t)mm->GetLobbyMemberLimit(steam_id_from_u64(steam_id_lobby));
+}
+
 bool steam_matchmaking_set_lobby_type(std::uint64_t steam_id_lobby, gm_enums::SteamMatchmakingLobbyType lobby_type)
 {
     STEAM_GUARD_RET(false);

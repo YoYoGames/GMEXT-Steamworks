@@ -453,7 +453,7 @@ function steam_friends_activate_game_overlay_to_store(app_id: uint32, [type_hint
 function steam_friends_activate_game_overlay_to_user(dialog: string, [type_hint=uint64] steam_id: gmval): unit;
 
 [global, bind = typed_gml]
-function steam_friends_activate_game_overlay_to_web_page(url: string, [type_hint=`SteamFriendsOverlayToWebpageMode`] mode: gmval): unit;
+function steam_friends_activate_game_overlay_to_web_page(url: string, [type_hint=`SteamFriendsOverlayToWebpageMode?`, gml_default=`SteamFriendsOverlayToWebpageMode.Default`] mode: gmval): unit;
 
 [global, bind = typed_gml]
 function steam_friends_clear_rich_presence(): unit;
@@ -530,6 +530,10 @@ function steam_friends_get_clan_chat_message([type_hint=uint64] steam_id_clan_ch
 // GetClanCount
 [global, bind = typed_gml]
 function steam_friends_get_clan_count(): int32;
+
+// GetClanByIndex: the Steam ID of one of the user's groups, 0 <= index < steam_friends_get_clan_count()
+[global, bind = typed_gml, type_hint=uint64]
+function steam_friends_get_clan_by_index(index: int32): gmval;
 
 // GetClanName
 [global, bind = typed_gml]
@@ -1070,6 +1074,26 @@ function steam_apps_get_app_ownership_ticket_data(
     [type_hint=buffer] ticket_buffer: gmval
 ): uint32;
 
+// An app ownership ticket written to a buffer, with where its fields are (GetAppOwnershipTicketData)
+[global]
+class `[[SteamAppsOwnershipTicket]]` prototype Object
+{
+    // The ticket's size in bytes, from the start of the buffer
+    [field] property size : uint32 { get; set; }
+    // Offsets into the ticket of the app ID (uint32), the account ID (uint32) and the signature
+    [field] property app_id_offset : uint32 { get; set; }
+    [field] property account_id_offset : uint32 { get; set; }
+    [field] property signature_offset : uint32 { get; set; }
+    [field] property signature_size : uint32 { get; set; }
+}
+
+// GetAppOwnershipTicketData, with the offsets of the ticket's fields; undefined on failure
+[global, bind = typed_gml, type_hint=`SteamAppsOwnershipTicket?`]
+function steam_apps_get_app_ownership_ticket(
+    app_id: uint32,
+    [type_hint=buffer] ticket_buffer: gmval
+): gmval;
+
 [global]
 class `[[SteamAppsFileDetailsResult]]` prototype Object
 {
@@ -1215,8 +1239,8 @@ const STEAM_SCREENSHOTS_THUMB_WIDTH : int32 = 200;
 const STEAM_SCREENSHOTS_INTERFACE_VERSION : string = "STEAMSCREENSHOTS_INTERFACE_VERSION003";
 [global, bind = typed_gml]
 function steam_screenshots_add_screenshot_to_library(
-    filename: string,
-    thumbnail_filename: string,
+    [file_path=read] filename: string,
+    [file_path=read] thumbnail_filename: string,
     width: int32,
     height: int32
 ): uint32;
@@ -1225,8 +1249,8 @@ function steam_screenshots_add_screenshot_to_library(
 [global, bind = typed_gml]
 function steam_screenshots_add_vr_screenshot_to_library(
     [type_hint=`SteamScreenshotsVrScreenshotType`] type: gmval,
-    filename: string,
-    vr_filename: string
+    [file_path=read] filename: string,
+    [file_path=read] vr_filename: string
 ): uint32;
 
 // HookScreenshots
@@ -1459,6 +1483,22 @@ function steam_user_decompress_voice(
 [global, bind = typed_gml]
 function steam_user_end_auth_session([type_hint=uint64] steam_id: gmval): unit;
 
+
+// Whether a networking resource, such as the certificates for authenticated connections, is ready
+// (ESteamNetworkingAvailability). Negative values are problems
+[global, bind = typed_gml]
+enum SteamNetworkingAvailability : int32
+{
+    CannotTry = -102,
+    Failed = -101,
+    Previously = -100,
+    Retrying = -10,
+    Unknown = 0,
+    NeverTried = 1,
+    Waiting = 2,
+    Attempting = 3,
+    Current = 100,
+}
 
 [global, bind = typed_gml]
 enum SteamNetworkingIdentityType
@@ -2317,7 +2357,7 @@ function steam_ugc_add_item_key_value_tag(
 [global, bind = typed_gml]
 function steam_ugc_add_item_preview_file(
     [type_hint=uint64] update_handle: gmval,
-    preview_file_path: string,
+    [file_path=read] preview_file_path: string,
     [type_hint=`SteamUgcItemPreviewType`] preview_type: gmval
 ): bool;
 
@@ -2889,7 +2929,7 @@ function steam_ugc_set_cloud_file_name_filter(
 [global, bind = typed_gml]
 function steam_ugc_set_item_content(
     [type_hint=uint64] update_handle: gmval,
-    content_folder: string
+    [file_path=read] content_folder: string
 ): bool;
 
 
@@ -2912,7 +2952,7 @@ function steam_ugc_set_item_metadata(
 [global, bind = typed_gml]
 function steam_ugc_set_item_preview(
     [type_hint=uint64] update_handle: gmval,
-    preview_file: string
+    [file_path=read] preview_file: string
 ): bool;
 
 
@@ -3131,7 +3171,7 @@ class `[[SteamUgcUserSubscribedItemsListChanged]]` prototype Object
 function steam_ugc_update_item_preview_file(
     [type_hint=uint64] update_handle: gmval,
     index: uint32,
-    preview_file: string
+    [file_path=read] preview_file: string
 ): bool;
 
 // UpdateItemPreviewVideo
@@ -3374,6 +3414,46 @@ enum SteamInputGlyphStyle
     Dark = 2,
     NeutralColorABXY = 16,
     SolidABXY = 32,
+}
+
+// From ESteamInputConfigurationEnableType - bits of steam_input_get_session_input_configuration_settings
+[global, bind = typed_gml]
+enum SteamInputConfigurationEnable
+{
+    None = 0,
+    Playstation = 1,
+    Xbox = 2,
+    Generic = 4,
+    Switch = 8,
+}
+
+// From EControllerHapticLocation - used by steam_input_trigger_simple_haptic_event
+[global, bind = typed_gml]
+enum SteamInputHapticLocation
+{
+    Left = 1,
+    Right = 2,
+    Both = 3,
+}
+
+// From ESteamControllerPad - used by the legacy haptic pulse functions
+[global, bind = typed_gml]
+enum SteamInputControllerPad
+{
+    Left = 0,
+    Right = 1,
+    Both = 2,
+    GripLeft = 3,
+    GripRight = 4,
+    GripBoth = 5,
+}
+
+// From ESteamInputActionEventType - the kind of SteamInputActionEvent
+[global, bind = typed_gml]
+enum SteamInputActionEventType
+{
+    DigitalAction = 0,
+    AnalogAction = 1,
 }
 
 // From ESteamInputType - returned by steam_input_get_input_type_for_handle
@@ -4237,6 +4317,42 @@ function steam_input_get_motion_data([type_hint=uint64] input_handle: gmval): gm
 [global, bind = typed_gml, type_hint=`string?`]
 function steam_input_get_string_for_action_origin([type_hint=`SteamInputActionOrigin`] origin: gmval): gmval;
 
+// GetStringForDigitalActionName
+[global, bind = typed_gml, type_hint=`string?`]
+function steam_input_get_string_for_digital_action_name([type_hint=uint64] digital_action_handle: gmval): gmval;
+
+// GetStringForAnalogActionName
+[global, bind = typed_gml, type_hint=`string?`]
+function steam_input_get_string_for_analog_action_name([type_hint=uint64] analog_action_handle: gmval): gmval;
+
+// GetGlyphForActionOrigin_Legacy
+[global, bind = typed_gml, type_hint=`string?`]
+function steam_input_get_glyph_for_action_origin_legacy([type_hint=`SteamInputActionOrigin`] origin: gmval): gmval;
+
+// GetStringForXboxOrigin
+[global, bind = typed_gml, type_hint=`string?`]
+function steam_input_get_string_for_xbox_origin([type_hint=`SteamInputXboxOrigin`] origin: gmval): gmval;
+
+// GetGlyphForXboxOrigin
+[global, bind = typed_gml, type_hint=`string?`]
+function steam_input_get_glyph_for_xbox_origin([type_hint=`SteamInputXboxOrigin`] origin: gmval): gmval;
+
+// SetInputActionManifestFilePath
+[global, bind = typed_gml]
+function steam_input_set_input_action_manifest_file_path(path: string): bool;
+
+// GetSessionInputConfigurationSettings
+[global, bind = typed_gml, type_hint=`SteamInputConfigurationEnable`]
+function steam_input_get_session_input_configuration_settings(): gmval;
+
+// BWaitForData
+[global, bind = typed_gml]
+function steam_input_wait_for_data(wait_forever: bool, timeout_ms: uint32): bool;
+
+// BNewDataAvailable
+[global, bind = typed_gml]
+function steam_input_new_data_available(): bool;
+
 // Init
 [global, bind = typed_gml]
 function steam_input_init(explicitly_call_run_frame: bool): bool;
@@ -4274,6 +4390,18 @@ function steam_input_trigger_vibration([type_hint=uint64] input_handle: gmval, l
 [global, bind = typed_gml]
 function steam_input_trigger_vibration_extended([type_hint=uint64] input_handle: gmval, left_speed: uint32, right_speed: uint32, left_trigger_speed: uint32, right_trigger_speed: uint32): unit;
 
+// TriggerSimpleHapticEvent
+[global, bind = typed_gml]
+function steam_input_trigger_simple_haptic_event([type_hint=uint64] input_handle: gmval, [type_hint=`SteamInputHapticLocation`] location: gmval, intensity: uint32, gain_db: int32, other_intensity: uint32, other_gain_db: int32): unit;
+
+// Legacy_TriggerHapticPulse
+[global, bind = typed_gml]
+function steam_input_trigger_haptic_pulse_legacy([type_hint=uint64] input_handle: gmval, [type_hint=`SteamInputControllerPad`] pad: gmval, duration_micro_sec: uint32): unit;
+
+// Legacy_TriggerRepeatedHapticPulse
+[global, bind = typed_gml]
+function steam_input_trigger_repeated_haptic_pulse_legacy([type_hint=uint64] input_handle: gmval, [type_hint=`SteamInputControllerPad`] pad: gmval, duration_micro_sec: uint32, off_micro_sec: uint32, repeat: uint32, flags: uint32): unit;
+
 // GetActionOriginFromXboxOrigin
 [global, bind = typed_gml, type_hint=`SteamInputActionOrigin`]
 function steam_input_get_action_origin_from_xbox_origin([type_hint=uint64] input_handle: gmval, [type_hint=`SteamInputXboxOrigin`] origin: gmval): gmval;
@@ -4308,6 +4436,97 @@ class `[[SteamInputDeviceEvent]]` prototype Object
     [field, type_hint=uint64]
     property controller_handle : gmval { get; set; }
 }
+
+// SteamInputConfigurationLoaded_t
+class `[[SteamInputConfigurationLoaded]]` prototype Object
+{
+    [field]
+    property app_id : uint32 { get; set; }
+
+    [field, type_hint=uint64]
+    property controller_handle : gmval { get; set; }
+
+    [field, type_hint=uint64]
+    property mapping_creator : gmval { get; set; } // Steam ID of the configuration's author
+
+    [field]
+    property major_revision : uint32 { get; set; }
+
+    [field]
+    property minor_revision : uint32 { get; set; }
+
+    [field]
+    property uses_steam_input_api : bool { get; set; }
+
+    [field]
+    property uses_gamepad_api : bool { get; set; }
+}
+
+// SteamInputGamepadSlotChange_t
+class `[[SteamInputGamepadSlotChange]]` prototype Object
+{
+    [field]
+    property app_id : uint32 { get; set; }
+
+    [field, type_hint=uint64]
+    property controller_handle : gmval { get; set; }
+
+    [field, type_hint=`SteamInputType`]
+    property device_type : gmval { get; set; }
+
+    [field]
+    property old_gamepad_slot : int32 { get; set; } // -1 if the controller doesn't use gamepad bindings
+
+    [field]
+    property new_gamepad_slot : int32 { get; set; }
+}
+
+// SteamInputActionEvent_t
+class `[[SteamInputActionEvent]]` prototype Object
+{
+    [field, type_hint=uint64]
+    property controller_handle : gmval { get; set; }
+
+    [field, type_hint=`SteamInputActionEventType`]
+    property event_type : gmval { get; set; }
+
+    [field, type_hint=uint64]
+    property action_handle : gmval { get; set; } // the digital or analog action's handle
+
+    [field]
+    property state : bool { get; set; } // digital actions: bState
+
+    [field, type_hint=`SteamInputControllerSourceMode`]
+    property mode : gmval { get; set; } // analog actions: eMode
+
+    [field]
+    property x : float { get; set; } // analog actions
+
+    [field]
+    property y : float { get; set; } // analog actions
+
+    [field]
+    property active : bool { get; set; } // bActive
+}
+
+[global, bind = typed_gml]
+function steam_input_set_callback_configuration_loaded(callback:func): unit;
+
+[global, bind = typed_gml]
+function steam_input_clear_callback_configuration_loaded(): unit;
+
+[global, bind = typed_gml]
+function steam_input_set_callback_gamepad_slot_change(callback:func): unit;
+
+[global, bind = typed_gml]
+function steam_input_clear_callback_gamepad_slot_change(): unit;
+
+// EnableActionEventCallbacks
+[global, bind = typed_gml]
+function steam_input_set_callback_action_event(callback:func): unit;
+
+[global, bind = typed_gml]
+function steam_input_clear_callback_action_event(): unit;
 
 } // end group SteamInput
 
@@ -5504,6 +5723,42 @@ function steam_remote_storage_set_callback_local_file_change(callback:func): uni
 [global, bind = typed_gml]
 function steam_remote_storage_clear_callback_local_file_change(): unit;
 
+// From ERemoteStorageLocalFileChange
+[global, bind = typed_gml]
+enum SteamRemoteStorageLocalFileChangeType
+{
+    Invalid = 0,
+    FileUpdated = 1,
+    FileDeleted = 2,
+}
+
+// From ERemoteStorageFilePathType
+[global, bind = typed_gml]
+enum SteamRemoteStorageFilePathType
+{
+    Invalid = 0,
+    Absolute = 1,
+    APIFilename = 2,
+}
+
+// One file Steam changed on disk (GetLocalFileChange)
+[global]
+class `[[SteamRemoteStorageLocalFileChange]]` prototype Object
+{
+    // The file's name in the cloud, or its absolute path, as path_type says
+    [field] property file : string { get; set; }
+    [field, type_hint=`SteamRemoteStorageLocalFileChangeType`] property change_type : gmval { get; set; }
+    [field, type_hint=`SteamRemoteStorageFilePathType`] property path_type : gmval { get; set; }
+}
+
+// GetLocalFileChangeCount: how many files Steam changed in the last sync
+[global, bind = typed_gml]
+function steam_remote_storage_get_local_file_change_count(): int32;
+
+// GetLocalFileChange: one of them, 0 <= index < the count; undefined for a bad index
+[global, bind = typed_gml, type_hint=`SteamRemoteStorageLocalFileChange?`]
+function steam_remote_storage_get_local_file_change(index: int32): gmval;
+
 [global, bind = typed_gml]
 function steam_remote_storage_is_cloud_enabled_for_account(): bool;
 
@@ -5593,7 +5848,7 @@ function steam_remote_storage_file_share(file_name: string, callback:func): unit
 function steam_remote_storage_ugc_download([type_hint=uint64] ugc_handle: gmval, priority: uint32, callback:func): unit;
 
 [global, bind = typed_gml]
-function steam_remote_storage_ugc_download_to_location([type_hint=uint64] ugc_handle: gmval, location: string, priority: uint32, callback:func): unit;
+function steam_remote_storage_ugc_download_to_location([type_hint=uint64] ugc_handle: gmval, [file_path=write] location: string, priority: uint32, callback:func): unit;
 
 
 } // end group SteamRemoteStorage
@@ -5617,6 +5872,7 @@ enum SteamMatchmakingLobbyType
     FriendsOnly = 1,
     Public = 2,
     Invisible = 3,
+    PrivateUnique = 4,
 }
 
 [global, bind = typed_gml]
@@ -5875,6 +6131,14 @@ function steam_matchmaking_request_lobby_data([type_hint=uint64] steam_id_lobby:
 [global, bind = typed_gml]
 function steam_matchmaking_set_lobby_joinable([type_hint=uint64] steam_id_lobby: gmval, joinable: bool): bool;
 
+// SetLobbyMemberLimit
+[global, bind = typed_gml]
+function steam_matchmaking_set_lobby_member_limit([type_hint=uint64] steam_id_lobby: gmval, max_members: int32): bool;
+
+// GetLobbyMemberLimit: 0 if there's no limit or the lobby's data isn't known
+[global, bind = typed_gml]
+function steam_matchmaking_get_lobby_member_limit([type_hint=uint64] steam_id_lobby: gmval): int32;
+
 // SetLobbyType
 [global, bind = typed_gml]
 function steam_matchmaking_set_lobby_type([type_hint=uint64] steam_id_lobby: gmval, [type_hint=`SteamMatchmakingLobbyType`] lobby_type: gmval): bool;
@@ -5988,6 +6252,10 @@ class `[[SteamNetworkingMessage]]` prototype Object
 
     [field, type_hint=uint64]
     property conn_user_data : gmval { get; set; }
+
+    // The lane the message was sent on (Networking Sockets; 0 for Networking Messages)
+    [field]
+    property lane : uint32 { get; set; }
 }
 
 [global, bind = typed_gml]
@@ -6175,6 +6443,67 @@ class `[[SteamNetworkingSocketsConnectionInfo]]` prototype Object
     [field] property addr_remote : string { get; set; }
 }
 
+// Whether this machine is ready for authenticated connections (steam_networking_sockets_get_authentication_status)
+[global]
+class `[[SteamNetworkingAuthenticationStatus]]` prototype Object
+{
+    [field, type_hint=`SteamNetworkingAvailability`] property availability : gmval { get; set; }
+    // What Steam is doing or what went wrong, in English. For debugging only
+    [field] property debug_message : string { get; set; }
+}
+
+// An identity on the network (steam_networking_sockets_get_identity)
+[global]
+class `[[SteamNetworkingIdentity]]` prototype Object
+{
+    [field, type_hint=`SteamNetworkingIdentityType`] property identity_type : gmval { get; set; }
+    // The Steam ID, or 0 if the identity isn't a Steam ID
+    [field, type_hint=uint64] property steam_id : gmval { get; set; }
+    // The identity as text, for example "steamid:76561197960287930"
+    [field] property identity_string : string { get; set; }
+}
+
+// The outcome of one message of steam_networking_sockets_send_messages
+[global]
+class `[[SteamNetworkingSendResult]]` prototype Object
+{
+    [field] property conn : uint32 { get; set; }
+    [field, type_hint=`SteamApiResult`] property result : gmval { get; set; }
+    // The message number given to the message when result is OK, 0 otherwise
+    [field, type_hint=uint64] property message_number : gmval { get; set; }
+}
+
+// The queue of one lane of a connection (SteamNetConnectionRealTimeLaneStatus_t)
+[global]
+class `[[SteamNetworkingRealTimeLaneStatus]]` prototype Object
+{
+    [field] property pending_unreliable : int32 { get; set; }
+    [field] property pending_reliable : int32 { get; set; }
+    [field] property sent_unacked_reliable : int32 { get; set; }
+    [field, type_hint=int64] property queue_time_usec : gmval { get; set; }
+}
+
+// The real-time state of a connection (SteamNetConnectionRealTimeStatus_t)
+[global]
+class `[[SteamNetworkingRealTimeStatus]]` prototype Object
+{
+    [field, type_hint=`SteamNetworkingConnectionState`] property state : gmval { get; set; }
+    [field] property ping : int32 { get; set; }
+    [field] property connection_quality_local : float { get; set; }
+    [field] property connection_quality_remote : float { get; set; }
+    [field] property out_packets_per_sec : float { get; set; }
+    [field] property out_bytes_per_sec : float { get; set; }
+    [field] property in_packets_per_sec : float { get; set; }
+    [field] property in_bytes_per_sec : float { get; set; }
+    [field] property send_rate_bytes_per_sec : int32 { get; set; }
+    [field] property pending_unreliable : int32 { get; set; }
+    [field] property pending_reliable : int32 { get; set; }
+    [field] property sent_unacked_reliable : int32 { get; set; }
+    [field, type_hint=int64] property queue_time_usec : gmval { get; set; }
+    // One entry per lane asked for, from lane 0
+    [field, type_hint=`SteamNetworkingRealTimeLaneStatus[]`] property lanes : gmval { get; set; }
+}
+
 [global]
 class `[[SteamNetworkingSocketsStatusChanged]]` prototype Object
 {
@@ -6191,7 +6520,11 @@ function steam_networking_sockets_set_callback_connection_status_changed(callbac
 function steam_networking_sockets_clear_callback_connection_status_changed(): unit;
 
 [global, bind = typed_gml]
-function steam_networking_sockets_create_listen_socket_ip(port: uint32): uint32;
+function steam_networking_sockets_create_listen_socket_ip(
+    port: uint32,
+    // A local IPv4 or IPv6 address to bind to, without a port. Omitted or "", all local addresses
+    [type_hint=`string?`] address: gmval
+): uint32;
 
 [global, bind = typed_gml]
 function steam_networking_sockets_close_listen_socket(listen_socket: uint32): bool;
@@ -6226,6 +6559,36 @@ function steam_networking_sockets_send_message_to_connection(
     [type_hint=`uint32?`] buffer_count: gmval
 ): gmval;
 
+// Send the same bytes to each connection in one call (ISteamNetworkingSockets::SendMessages).
+// One result per connection, in the order given.
+[global, bind = typed_gml, type_hint=`SteamNetworkingSendResult[]`]
+function steam_networking_sockets_send_messages(
+    [type_hint=`uint32[]`] conns: gmval,
+    [type_hint=buffer] data: gmval,
+    [type_hint=`SteamNetworkingSendFlags`] send_flags: gmval,
+    [type_hint=`uint32?`] buffer_offset: gmval,
+    [type_hint=`uint32?`] buffer_count: gmval,
+    // The lane to send on (steam_networking_sockets_configure_connection_lanes). Defaults to 0
+    [type_hint=`uint32?`] lane: gmval
+): gmval;
+
+// Set up lanes on a connection (ISteamNetworkingSockets::ConfigureConnectionLanes): one lane per priority.
+// Weights share bandwidth between lanes of the same priority; omit them to share it equally.
+[global, bind = typed_gml, type_hint=`SteamApiResult`]
+function steam_networking_sockets_configure_connection_lanes(
+    conn: uint32,
+    [type_hint=`int32[]`] priorities: gmval,
+    [type_hint=`uint32[]?`] weights: gmval
+): gmval;
+
+// Ping, quality, rates and queues of a connection (ISteamNetworkingSockets::GetConnectionRealTimeStatus),
+// with the queues of its first lane_count lanes. undefined if the connection is invalid or closed
+[global, bind = typed_gml, type_hint=`SteamNetworkingRealTimeStatus?`]
+function steam_networking_sockets_get_connection_real_time_status(
+    conn: uint32,
+    [type_hint=`uint32?`] lane_count: gmval
+): gmval;
+
 [global, bind = typed_gml, type_hint=`SteamApiResult`]
 function steam_networking_sockets_flush_messages_on_connection(conn: uint32): gmval;
 
@@ -6257,6 +6620,19 @@ function steam_networking_sockets_connect_p2p(
     [type_hint=uint64] steam_id_remote: gmval,
     remote_virtual_port: int32
 ): uint32;
+
+// Get ready for authenticated connections (ISteamNetworkingSockets::InitAuthentication): fetch the certificates
+// connections by IP address and P2P need. Returns the status now; it changes to Current when ready
+[global, bind = typed_gml, type_hint=`SteamNetworkingAvailability`]
+function steam_networking_sockets_init_authentication(): gmval;
+
+// Whether this machine is ready for authenticated connections (ISteamNetworkingSockets::GetAuthenticationStatus)
+[global, bind = typed_gml, type_hint=`SteamNetworkingAuthenticationStatus`]
+function steam_networking_sockets_get_authentication_status(): gmval;
+
+// This machine's identity (ISteamNetworkingSockets::GetIdentity); undefined until Steam knows it
+[global, bind = typed_gml, type_hint=`SteamNetworkingIdentity?`]
+function steam_networking_sockets_get_identity(): gmval;
 
 [global, bind = typed_gml]
 function steam_networking_sockets_get_listen_socket_address(listen_socket: uint32): string;

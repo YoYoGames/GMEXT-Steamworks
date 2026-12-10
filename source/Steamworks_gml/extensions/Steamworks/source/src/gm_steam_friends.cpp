@@ -128,7 +128,7 @@ void steam_friends_activate_game_overlay_to_user(std::string_view dialog, std::u
 }
 
 void steam_friends_activate_game_overlay_to_web_page(
-    std::string_view url, gm_enums::SteamFriendsOverlayToWebpageMode mode
+    std::string_view url, std::optional<gm_enums::SteamFriendsOverlayToWebpageMode> mode
 )
 {
     STEAM_GUARD();
@@ -137,7 +137,7 @@ void steam_friends_activate_game_overlay_to_web_page(
         return;
 
     std::string _url(url);
-    f->ActivateGameOverlayToWebPage(_url.c_str(), (EActivateGameOverlayToWebPageMode)(int)mode);
+    f->ActivateGameOverlayToWebPage(_url.c_str(), (EActivateGameOverlayToWebPageMode)(int)mode.value_or(gm_enums::SteamFriendsOverlayToWebpageMode::Default));
 }
 
 void steam_friends_clear_rich_presence()
@@ -249,6 +249,20 @@ std::int32_t steam_friends_get_clan_count()
         return 0;
 
     return (std::int32_t)f->GetClanCount();
+}
+
+std::uint64_t steam_friends_get_clan_by_index(std::int32_t index)
+{
+    STEAM_GUARD_RET(0);
+    ISteamFriends* f = steam_friends_iface();
+    if (!f)
+        return 0;
+
+    if (index < 0 || index >= f->GetClanCount()) {
+        steam_set_last_error("steam_friends_get_clan_by_index: index out of range (0 to steam_friends_get_clan_count() - 1).");
+        return 0;
+    }
+    return (std::uint64_t)f->GetClanByIndex((int)index).ConvertToUint64();
 }
 
 std::string steam_friends_get_clan_name(std::uint64_t steam_id_clan)

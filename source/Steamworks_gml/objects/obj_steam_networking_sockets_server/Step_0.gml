@@ -10,7 +10,12 @@ var _array_of_messages = steam_networking_sockets_receive_messages_on_poll_group
 for(var _i = 0 ; _i < array_length(_array_of_messages) ; _i++)
 {
 	var _msg = _array_of_messages[_i]
-	if(_msg.size)
+	if(_msg.size && _msg.lane == 1)
+	{
+		// The client's bulk data: count it, there's nothing to draw
+		bulk_received++;
+	}
+	else if(_msg.size)
 	{
 		show_debug_message(_msg)
 		

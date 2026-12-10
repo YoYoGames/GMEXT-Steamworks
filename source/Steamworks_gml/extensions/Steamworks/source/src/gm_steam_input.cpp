@@ -8,6 +8,7 @@
 #include <unordered_map>
 
 #include <algorithm>
+#include <atomic>
 #include <climits>
 #include <cstdint>
 #include <cstdlib>
@@ -52,8 +53,168 @@ static std::string steam_input_glyph_path(const char* p)
 static gm::wire::GMFunction g_cb_input_device_connected = nullptr;
 static gm::wire::GMFunction g_cb_input_device_disconnected = nullptr;
 
-// Internal state for diffing connected controller list
-static std::vector<InputHandle_t> g_prev_connected;
+static gm::wire::GMFunction g_cb_input_configuration_loaded = nullptr;
+static gm::wire::GMFunction g_cb_input_gamepad_slot_change = nullptr;
+static gm::wire::GMFunction g_cb_input_action_event = nullptr;
+
+// Set once steam_input_init succeeds, so callbacks set later can switch Steam's event delivery on straight away.
+// Steam delivers these events during SteamAPI_RunCallbacks (steam_api_run_callbacks) or SteamInput()->RunFrame
+static std::atomic<bool> g_input_initialized{ false };
+
+template <typename T>
+static void steam_input_dispatch(gm::wire::GMFunction& slot, const T& payload)
+{
+    gm::wire::GMFunction cb;
+    {
+        std::lock_guard<std::mutex> lock(g_callbacks_mtx);
+        cb = slot;
+    }
+    if (cb)
+        cb.call(payload);
+}
+
+class SteamInput_Callbacks
+{
+public:
+    STEAM_CALLBACK(SteamInput_Callbacks, OnDeviceConnected, SteamInputDeviceConnected_t);
+    STEAM_CALLBACK(SteamInput_Callbacks, OnDeviceDisconnected, SteamInputDeviceDisconnected_t);
+    STEAM_CALLBACK(SteamInput_Callbacks, OnConfigurationLoaded, SteamInputConfigurationLoaded_t);
+    STEAM_CALLBACK(SteamInput_Callbacks, OnGamepadSlotChange, SteamInputGamepadSlotChange_t);
+};
+
+void SteamInput_Callbacks::OnDeviceConnected(SteamInputDeviceConnected_t* p)
+{
+    if (!p) return;
+    gm_structs::SteamInputDeviceEvent ev{};
+    ev.controller_handle = (std::uint64_t)p->m_ulConnectedDeviceHandle;
+    steam_input_dispatch(g_cb_input_device_connected, ev);
+}
+
+void SteamInput_Callbacks::OnDeviceDisconnected(SteamInputDeviceDisconnected_t* p)
+{
+    if (!p) return;
+    gm_structs::SteamInputDeviceEvent ev{};
+    ev.controller_handle = (std::uint64_t)p->m_ulDisconnectedDeviceHandle;
+    steam_input_dispatch(g_cb_input_device_disconnected, ev);
+}
+
+void SteamInput_Callbacks::OnConfigurationLoaded(SteamInputConfigurationLoaded_t* p)
+{
+    if (!p) return;
+    gm_structs::SteamInputConfigurationLoaded out{};
+    out.app_id = (std::uint32_t)p->m_unAppID;
+    out.controller_handle = (std::uint64_t)p->m_ulDeviceHandle;
+    out.mapping_creator = (std::uint64_t)p->m_ulMappingCreator.ConvertToUint64();
+    out.major_revision = (std::uint32_t)p->m_unMajorRevision;
+    out.minor_revision = (std::uint32_t)p->m_unMinorRevision;
+    out.uses_steam_input_api = p->m_bUsesSteamInputAPI;
+    out.uses_gamepad_api = p->m_bUsesGamepadAPI;
+    steam_input_dispatch(g_cb_input_configuration_loaded, out);
+}
+
+void SteamInput_Callbacks::OnGamepadSlotChange(SteamInputGamepadSlotChange_t* p)
+{
+    if (!p) return;
+    gm_structs::SteamInputGamepadSlotChange out{};
+    out.app_id = (std::uint32_t)p->m_unAppID;
+    out.controller_handle = (std::uint64_t)p->m_ulDeviceHandle;
+    out.device_type = (gm_enums::SteamInputType)(int)p->m_eDeviceType;
+    out.old_gamepad_slot = (std::int32_t)p->m_nOldGamepadSlot;
+    out.new_gamepad_slot = (std::int32_t)p->m_nNewGamepadSlot;
+    steam_input_dispatch(g_cb_input_gamepad_slot_change, out);
+}
+
+static SteamInput_Callbacks g_steam_input_callbacks;
+
+void steam_input_reset_state()
+{
+    g_input_initialized.store(false);
+}
+
+// Steam calls this directly (not through the callback queue), during steam_api_run_callbacks or steam_input_run_frame
+static void steam_input_action_event_trampoline(SteamInputActionEvent_t* e)
+{
+    if (!e) return;
+    gm_structs::SteamInputActionEvent out{};
+    out.controller_handle = (std::uint64_t)e->controllerHandle;
+    out.event_type = (gm_enums::SteamInputActionEventType)(int)e->eEventType;
+    if (e->eEventType == ESteamInputActionEventType_DigitalAction)
+    {
+        out.action_handle = (std::uint64_t)e->digitalAction.actionHandle;
+        out.state = e->digitalAction.digitalActionData.bState;
+        out.active = e->digitalAction.digitalActionData.bActive;
+    }
+    else
+    {
+        out.action_handle = (std::uint64_t)e->analogAction.actionHandle;
+        out.mode = (gm_enums::SteamInputControllerSourceMode)(int)e->analogAction.analogActionData.eMode;
+        out.x = e->analogAction.analogActionData.x;
+        out.y = e->analogAction.analogActionData.y;
+        out.active = e->analogAction.analogActionData.bActive;
+    }
+    steam_input_dispatch(g_cb_input_action_event, out);
+}
+
+// Turns Steam's delivery of action events on or off to match whether a callback is set. Needs Steam Input initialised
+static void steam_input_sync_action_events()
+{
+    if (!g_input_initialized.load() || !steam_api_is_initialized() || !SteamInput())
+        return;
+    bool want;
+    {
+        std::lock_guard<std::mutex> lock(g_callbacks_mtx);
+        want = (bool)g_cb_input_action_event;
+    }
+    SteamInput()->EnableActionEventCallbacks(want ? &steam_input_action_event_trampoline : nullptr);
+}
+
+void steam_input_set_callback_configuration_loaded(const gm::wire::GMFunction& callback)
+{
+    steam_clear_last_error();
+    std::lock_guard<std::mutex> lock(g_callbacks_mtx);
+    g_cb_input_configuration_loaded = callback;
+}
+
+void steam_input_clear_callback_configuration_loaded()
+{
+    steam_clear_last_error();
+    std::lock_guard<std::mutex> lock(g_callbacks_mtx);
+    g_cb_input_configuration_loaded = nullptr;
+}
+
+void steam_input_set_callback_gamepad_slot_change(const gm::wire::GMFunction& callback)
+{
+    steam_clear_last_error();
+    std::lock_guard<std::mutex> lock(g_callbacks_mtx);
+    g_cb_input_gamepad_slot_change = callback;
+}
+
+void steam_input_clear_callback_gamepad_slot_change()
+{
+    steam_clear_last_error();
+    std::lock_guard<std::mutex> lock(g_callbacks_mtx);
+    g_cb_input_gamepad_slot_change = nullptr;
+}
+
+void steam_input_set_callback_action_event(const gm::wire::GMFunction& callback)
+{
+    steam_clear_last_error();
+    {
+        std::lock_guard<std::mutex> lock(g_callbacks_mtx);
+        g_cb_input_action_event = callback;
+    }
+    steam_input_sync_action_events();
+}
+
+void steam_input_clear_callback_action_event()
+{
+    steam_clear_last_error();
+    {
+        std::lock_guard<std::mutex> lock(g_callbacks_mtx);
+        g_cb_input_action_event = nullptr;
+    }
+    steam_input_sync_action_events();
+}
 
 void steam_input_set_callback_device_connected( const gm::wire::GMFunction& callback)
 {
@@ -443,6 +604,133 @@ std::optional<std::string> steam_input_get_string_for_action_origin(gm_enums::St
     return p ? std::optional<std::string>(p) : std::nullopt;
 }
 
+std::optional<std::string> steam_input_get_string_for_digital_action_name(std::uint64_t digital_action_handle)
+{
+    STEAM_GUARD_RET(std::nullopt);
+
+    ISteamInput* s = steam_input_iface();
+    if (!s)
+        return std::nullopt;
+
+    const char* p = s->GetStringForDigitalActionName((InputDigitalActionHandle_t)digital_action_handle);
+    return p ? std::optional<std::string>(p) : std::nullopt;
+}
+
+std::optional<std::string> steam_input_get_string_for_analog_action_name(std::uint64_t analog_action_handle)
+{
+    STEAM_GUARD_RET(std::nullopt);
+
+    ISteamInput* s = steam_input_iface();
+    if (!s)
+        return std::nullopt;
+
+    const char* p = s->GetStringForAnalogActionName((InputAnalogActionHandle_t)analog_action_handle);
+    return p ? std::optional<std::string>(p) : std::nullopt;
+}
+
+std::optional<std::string> steam_input_get_glyph_for_action_origin_legacy(gm_enums::SteamInputActionOrigin origin)
+{
+    STEAM_GUARD_RET(std::nullopt);
+
+    ISteamInput* s = steam_input_iface();
+    if (!s)
+        return std::nullopt;
+
+    const char* p = s->GetGlyphForActionOrigin_Legacy((EInputActionOrigin)(int)origin);
+    if (!p || !*p)
+        return std::nullopt;
+    // A file in the Steam install, outside the sandbox, as for the PNG and SVG glyphs
+    std::string path = steam_input_glyph_path(p);
+    gm::files::AllowFile(path.c_str(), gm::files::Access::Read);
+    return path;
+}
+
+std::optional<std::string> steam_input_get_string_for_xbox_origin(gm_enums::SteamInputXboxOrigin origin)
+{
+    STEAM_GUARD_RET(std::nullopt);
+
+    ISteamInput* s = steam_input_iface();
+    if (!s)
+        return std::nullopt;
+
+    const char* p = s->GetStringForXboxOrigin((EXboxOrigin)(int)origin);
+    return p ? std::optional<std::string>(p) : std::nullopt;
+}
+
+std::optional<std::string> steam_input_get_glyph_for_xbox_origin(gm_enums::SteamInputXboxOrigin origin)
+{
+    STEAM_GUARD_RET(std::nullopt);
+
+    ISteamInput* s = steam_input_iface();
+    if (!s)
+        return std::nullopt;
+
+    const char* p = s->GetGlyphForXboxOrigin((EXboxOrigin)(int)origin);
+    if (!p || !*p)
+        return std::nullopt;
+    std::string path = steam_input_glyph_path(p);
+    gm::files::AllowFile(path.c_str(), gm::files::Access::Read);
+    return path;
+}
+
+bool steam_input_set_input_action_manifest_file_path(std::string_view path)
+{
+    STEAM_GUARD_RET(false);
+
+    ISteamInput* s = steam_input_iface();
+    if (!s)
+        return false;
+
+    std::string p(path);
+    if (p.empty())
+    {
+        steam_set_last_error("steam_input_set_input_action_manifest_file_path: the path is empty.");
+        return false;
+    }
+    if (!s->SetInputActionManifestFilePath(p.c_str()))
+    {
+        steam_set_last_error("steam_input_set_input_action_manifest_file_path: Steam didn't accept '" + p
+                             + "' (it needs the absolute path of an existing action manifest file).");
+        return false;
+    }
+    steam_clear_last_error();
+    return true;
+}
+
+gm_enums::SteamInputConfigurationEnable steam_input_get_session_input_configuration_settings()
+{
+    STEAM_GUARD_RET(gm_enums::SteamInputConfigurationEnable::None);
+
+    ISteamInput* s = steam_input_iface();
+    if (!s)
+        return gm_enums::SteamInputConfigurationEnable::None;
+
+    // A bitmask of ESteamInputConfigurationEnableType values
+    return static_cast<gm_enums::SteamInputConfigurationEnable>((int)s->GetSessionInputConfigurationSettings());
+}
+
+bool steam_input_wait_for_data(bool wait_forever, std::uint32_t timeout_ms)
+{
+    STEAM_GUARD_RET(false);
+
+    ISteamInput* s = steam_input_iface();
+    if (!s)
+        return false;
+
+    return s->BWaitForData(wait_forever, (uint32)timeout_ms);
+}
+
+bool steam_input_new_data_available()
+{
+    STEAM_GUARD_RET(false);
+
+    ISteamInput* s = steam_input_iface();
+    if (!s)
+        return false;
+
+    return s->BNewDataAvailable();
+}
+
 bool steam_input_init(bool explicitly_call_run_frame)
 {
     STEAM_GUARD_RET(false);
@@ -450,7 +738,21 @@ bool steam_input_init(bool explicitly_call_run_frame)
     ISteamInput* s = steam_input_iface();
     if (!s)
         return false;
-    return s->Init(explicitly_call_run_frame);
+    // Already initialised, by an earlier call or by the steamInput option on Auto: Steam doesn't document what a
+    // second Init does, so don't call it again. The argument is ignored; the mode from the first call stays
+    if (g_input_initialized.load()) {
+        TRACE("Steam Input: already initialised, so this call does nothing (explicitly_call_run_frame = %d ignored)",
+              explicitly_call_run_frame ? 1 : 0);
+        return true;
+    }
+    if (!s->Init(explicitly_call_run_frame))
+        return false;
+    g_input_initialized.store(true);
+    // Device connected/disconnected events come from Steam from now on, during steam_api_run_callbacks or
+    // steam_input_run_frame. Steam sends a connected event for each controller that is already connected
+    s->EnableDeviceCallbacks();
+    steam_input_sync_action_events();
+    return true;
 }
 
 void steam_input_run_frame()
@@ -461,77 +763,6 @@ void steam_input_run_frame()
     if (!s)
         return;
     s->RunFrame();
-
-    {
-        InputHandle_t cur[STEAM_INPUT_MAX_COUNT] = {};
-        int cur_count = s->GetConnectedControllers(cur);
-        cur_count = std::max(0, std::min(cur_count, (int)STEAM_INPUT_MAX_COUNT));
-
-        std::vector<InputHandle_t> now;
-        now.reserve((size_t)cur_count);
-        for (int i = 0; i < cur_count; ++i)
-            now.push_back(cur[i]);
-        
-        std::sort(now.begin(), now.end());
-        std::sort(g_prev_connected.begin(), g_prev_connected.end());
-        
-        gm::wire::GMFunction cb_connected;
-        gm::wire::GMFunction cb_disconnected;
-        {
-            std::lock_guard<std::mutex> lock(g_callbacks_mtx);
-            cb_connected = g_cb_input_device_connected;
-            cb_disconnected = g_cb_input_device_disconnected;
-        }
-
-        if (cb_connected)
-        {
-            size_t a = 0, b = 0;
-            while (a < now.size())
-            {
-                if (b >= g_prev_connected.size() || now[a] < g_prev_connected[b])
-                {
-                    gm_structs::SteamInputDeviceEvent ev{};
-                    ev.controller_handle = (std::uint64_t)now[a];
-                    cb_connected.call(ev);
-                    ++a;
-                }
-                else if (g_prev_connected[b] < now[a])
-                {
-                    ++b;
-                }
-                else
-                {
-                    ++a; ++b;
-                }
-            }
-        }
-        
-        if (cb_disconnected)
-        {
-            size_t a = 0, b = 0;
-            while (b < g_prev_connected.size())
-            {
-                if (a >= now.size() || g_prev_connected[b] < now[a])
-                {
-                    gm_structs::SteamInputDeviceEvent ev{};
-                    ev.controller_handle = (std::uint64_t)g_prev_connected[b];
-                    cb_disconnected.call(ev);
-                    ++b;
-                }
-                else if (now[a] < g_prev_connected[b])
-                {
-                    ++a;
-                }
-                else
-                {
-                    ++a; ++b;
-                }
-            }
-        }
-
-        g_prev_connected = std::move(now);
-    }
-
 }
 
 bool steam_input_set_dualsense_trigger_effect(
@@ -693,6 +924,7 @@ bool steam_input_shutdown()
     ISteamInput* s = steam_input_iface();
     if (!s)
         return false;
+    g_input_initialized.store(false);
     return s->Shutdown();
 }
 
@@ -741,6 +973,55 @@ void steam_input_trigger_vibration_extended(
     std::uint16_t rt = (std::uint16_t)clamp_u32(right_trigger_speed, 0, 65535);
 
     s->TriggerVibrationExtended((InputHandle_t)input_handle, l, r, lt, rt);
+}
+
+static inline std::int8_t clamp_gain_db(std::int32_t v)
+{
+    return (std::int8_t)(v < -128 ? -128 : (v > 127 ? 127 : v));
+}
+
+void steam_input_trigger_simple_haptic_event(std::uint64_t input_handle, gm_enums::SteamInputHapticLocation location,
+                                             std::uint32_t intensity, std::int32_t gain_db,
+                                             std::uint32_t other_intensity, std::int32_t other_gain_db)
+{
+    STEAM_GUARD();
+
+    ISteamInput* s = steam_input_iface();
+    if (!s)
+        return;
+
+    s->TriggerSimpleHapticEvent((InputHandle_t)input_handle, (EControllerHapticLocation)(int)location,
+                                (uint8)clamp_u32(intensity, 0, 255), (char)clamp_gain_db(gain_db),
+                                (uint8)clamp_u32(other_intensity, 0, 255), (char)clamp_gain_db(other_gain_db));
+}
+
+void steam_input_trigger_haptic_pulse_legacy(std::uint64_t input_handle, gm_enums::SteamInputControllerPad pad,
+                                             std::uint32_t duration_micro_sec)
+{
+    STEAM_GUARD();
+
+    ISteamInput* s = steam_input_iface();
+    if (!s)
+        return;
+
+    s->Legacy_TriggerHapticPulse((InputHandle_t)input_handle, (ESteamControllerPad)(int)pad,
+                                 (unsigned short)clamp_u32(duration_micro_sec, 0, 65535));
+}
+
+void steam_input_trigger_repeated_haptic_pulse_legacy(std::uint64_t input_handle, gm_enums::SteamInputControllerPad pad,
+                                                      std::uint32_t duration_micro_sec, std::uint32_t off_micro_sec,
+                                                      std::uint32_t repeat, std::uint32_t flags)
+{
+    STEAM_GUARD();
+
+    ISteamInput* s = steam_input_iface();
+    if (!s)
+        return;
+
+    s->Legacy_TriggerRepeatedHapticPulse((InputHandle_t)input_handle, (ESteamControllerPad)(int)pad,
+                                         (unsigned short)clamp_u32(duration_micro_sec, 0, 65535),
+                                         (unsigned short)clamp_u32(off_micro_sec, 0, 65535),
+                                         (unsigned short)clamp_u32(repeat, 0, 65535), (unsigned int)flags);
 }
 
 gm_enums::SteamInputActionOrigin steam_input_get_action_origin_from_xbox_origin(std::uint64_t input_handle, gm_enums::SteamInputXboxOrigin origin)

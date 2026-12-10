@@ -9,6 +9,9 @@ GMEXPORT double __EXT_NATIVE__Steamworks_invocation_handler(char* __ret_buffer, 
 // Internal function used for queueing buffers to native code
 GMEXPORT double __EXT_NATIVE__Steamworks_queue_buffer(char* __arg_buffer, double __arg_buffer_length);
 
+// Internal function the file_path resolvers call first: the runner's lookup for a relative path
+GMEXPORT const char* __EXT_NATIVE__Steamworks_resolve_path(const char* path, double mode);
+
 GMEXPORT char* __EXT_NATIVE__steam_api_last_error();
 GMEXPORT double __EXT_NATIVE__steam_api_is_initialized();
 GMEXPORT double __EXT_NATIVE__steam_api_init(double own_app_id);
@@ -32,6 +35,7 @@ GMEXPORT double __EXT_NATIVE__steam_friends_get_clan_activity_counts(char* __arg
 GMEXPORT double __EXT_NATIVE__steam_friends_get_clan_chat_member_count(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_friends_get_clan_chat_message(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_friends_get_clan_count();
+GMEXPORT double __EXT_NATIVE__steam_friends_get_clan_by_index(double index, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT char* __EXT_NATIVE__steam_friends_get_clan_name(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_friends_get_clan_officer_by_index(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_friends_get_clan_officer_count(char* __arg_buffer, double __arg_buffer_length);
@@ -114,6 +118,7 @@ GMEXPORT char* __EXT_NATIVE__steam_apps_get_current_game_language();
 GMEXPORT double __EXT_NATIVE__steam_apps_get_dlc_count();
 GMEXPORT double __EXT_NATIVE__steam_apps_get_dlc_download_progress(double app_id, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_apps_get_app_ownership_ticket_data(char* __arg_buffer, double __arg_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_apps_get_app_ownership_ticket(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_apps_get_earliest_purchase_unix_time(double app_id);
 GMEXPORT double __EXT_NATIVE__steam_apps_get_file_details(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_apps_get_installed_depots(double app_id, double max_depots, char* __ret_buffer, double __ret_buffer_length);
@@ -124,7 +129,7 @@ GMEXPORT double __EXT_NATIVE__steam_apps_mark_content_corrupt(double missing_fil
 GMEXPORT double __EXT_NATIVE__steam_apps_uninstall_dlc(double app_id);
 GMEXPORT double __EXT_NATIVE__steam_apps_set_callback_dlc_installed(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_apps_clear_callback_dlc_installed();
-GMEXPORT double __EXT_NATIVE__steam_screenshots_add_screenshot_to_library(char* filename, char* thumbnail_filename, double width, double height);
+GMEXPORT double __EXT_NATIVE__steam_screenshots_add_screenshot_to_library(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_screenshots_add_vr_screenshot_to_library(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_screenshots_hook_screenshots(double hook);
 GMEXPORT double __EXT_NATIVE__steam_screenshots_is_screenshots_hooked();
@@ -352,6 +357,15 @@ GMEXPORT double __EXT_NATIVE__steam_input_get_gamepad_index_for_controller(char*
 GMEXPORT double __EXT_NATIVE__steam_input_get_input_type_for_handle(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_input_get_motion_data(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_input_get_string_for_action_origin(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_input_get_string_for_digital_action_name(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_input_get_string_for_analog_action_name(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_input_get_glyph_for_action_origin_legacy(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_input_get_string_for_xbox_origin(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_input_get_glyph_for_xbox_origin(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_input_set_input_action_manifest_file_path(char* path);
+GMEXPORT double __EXT_NATIVE__steam_input_get_session_input_configuration_settings(char* __ret_buffer, double __ret_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_input_wait_for_data(double wait_forever, double timeout_ms);
+GMEXPORT double __EXT_NATIVE__steam_input_new_data_available();
 GMEXPORT double __EXT_NATIVE__steam_input_init(double explicitly_call_run_frame);
 GMEXPORT double __EXT_NATIVE__steam_input_run_frame();
 GMEXPORT double __EXT_NATIVE__steam_input_set_dualsense_trigger_effect(char* __arg_buffer, double __arg_buffer_length);
@@ -361,6 +375,9 @@ GMEXPORT double __EXT_NATIVE__steam_input_shutdown();
 GMEXPORT double __EXT_NATIVE__steam_input_stop_analog_action_momentum(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_input_trigger_vibration(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_input_trigger_vibration_extended(char* __arg_buffer, double __arg_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_input_trigger_simple_haptic_event(char* __arg_buffer, double __arg_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_input_trigger_haptic_pulse_legacy(char* __arg_buffer, double __arg_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_input_trigger_repeated_haptic_pulse_legacy(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_input_get_action_origin_from_xbox_origin(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_input_translate_action_origin(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_input_get_device_binding_revision(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
@@ -369,6 +386,12 @@ GMEXPORT double __EXT_NATIVE__steam_input_set_callback_device_connected(char* __
 GMEXPORT double __EXT_NATIVE__steam_input_clear_callback_device_connected();
 GMEXPORT double __EXT_NATIVE__steam_input_set_callback_device_disconnected(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_input_clear_callback_device_disconnected();
+GMEXPORT double __EXT_NATIVE__steam_input_set_callback_configuration_loaded(char* __arg_buffer, double __arg_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_input_clear_callback_configuration_loaded();
+GMEXPORT double __EXT_NATIVE__steam_input_set_callback_gamepad_slot_change(char* __arg_buffer, double __arg_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_input_clear_callback_gamepad_slot_change();
+GMEXPORT double __EXT_NATIVE__steam_input_set_callback_action_event(char* __arg_buffer, double __arg_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_input_clear_callback_action_event();
 GMEXPORT double __EXT_NATIVE__steam_userstats_get_stat_int(char* stat_name, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_userstats_get_stat_float(char* stat_name, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_userstats_set_stat_int(char* stat_name, double data);
@@ -503,6 +526,8 @@ GMEXPORT double __EXT_NATIVE__steam_remote_storage_set_callback_published_file_u
 GMEXPORT double __EXT_NATIVE__steam_remote_storage_clear_callback_published_file_unsubscribed();
 GMEXPORT double __EXT_NATIVE__steam_remote_storage_set_callback_local_file_change(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_remote_storage_clear_callback_local_file_change();
+GMEXPORT double __EXT_NATIVE__steam_remote_storage_get_local_file_change_count();
+GMEXPORT double __EXT_NATIVE__steam_remote_storage_get_local_file_change(double index, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_remote_storage_is_cloud_enabled_for_account();
 GMEXPORT double __EXT_NATIVE__steam_remote_storage_is_cloud_enabled_for_app();
 GMEXPORT double __EXT_NATIVE__steam_remote_storage_set_cloud_enabled_for_app(double enabled);
@@ -567,6 +592,8 @@ GMEXPORT double __EXT_NATIVE__steam_matchmaking_get_lobby_chat_entry(char* __arg
 GMEXPORT double __EXT_NATIVE__steam_matchmaking_add_request_lobby_list_filter_slots_available(double slots_available);
 GMEXPORT double __EXT_NATIVE__steam_matchmaking_request_lobby_data(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_matchmaking_set_lobby_joinable(char* __arg_buffer, double __arg_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_matchmaking_set_lobby_member_limit(char* __arg_buffer, double __arg_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_matchmaking_get_lobby_member_limit(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_matchmaking_set_lobby_type(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_matchmaking_invite_user_to_lobby(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_matchmaking_set_lobby_game_server(char* __arg_buffer, double __arg_buffer_length);
@@ -591,7 +618,7 @@ GMEXPORT double __EXT_NATIVE__steam_networking_messages_close_session_with_user(
 GMEXPORT double __EXT_NATIVE__steam_networking_messages_close_channel_with_user(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_set_callback_connection_status_changed(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_clear_callback_connection_status_changed();
-GMEXPORT double __EXT_NATIVE__steam_networking_sockets_create_listen_socket_ip(double port);
+GMEXPORT double __EXT_NATIVE__steam_networking_sockets_create_listen_socket_ip(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_close_listen_socket(double listen_socket);
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_connect_by_ip_address(char* ip, double port);
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_accept_connection(double conn, char* __ret_buffer, double __ret_buffer_length);
@@ -601,6 +628,9 @@ GMEXPORT double __EXT_NATIVE__steam_networking_sockets_get_connection_user_data(
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_set_connection_name(double conn, char* name);
 GMEXPORT char* __EXT_NATIVE__steam_networking_sockets_get_connection_name(double conn);
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_send_message_to_connection(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_networking_sockets_send_messages(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_networking_sockets_configure_connection_lanes(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_networking_sockets_get_connection_real_time_status(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_flush_messages_on_connection(double conn, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_receive_messages_on_connection(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_get_connection_info(double conn, char* __ret_buffer, double __ret_buffer_length);
@@ -609,6 +639,9 @@ GMEXPORT double __EXT_NATIVE__steam_networking_sockets_run_callbacks();
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_create_socket_pair(double use_network_loopback, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_create_listen_socket_p2p(double local_virtual_port);
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_connect_p2p(char* __arg_buffer, double __arg_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_networking_sockets_init_authentication(char* __ret_buffer, double __ret_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_networking_sockets_get_authentication_status(char* __ret_buffer, double __ret_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_networking_sockets_get_identity(char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT char* __EXT_NATIVE__steam_networking_sockets_get_listen_socket_address(double listen_socket);
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_create_poll_group();
 GMEXPORT double __EXT_NATIVE__steam_networking_sockets_destroy_poll_group(double poll_group);

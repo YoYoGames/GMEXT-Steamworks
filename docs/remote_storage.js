@@ -68,10 +68,48 @@
  *
  * Called after a Steam Cloud sync changed one or more local files while the game was running.
  *
- * This callback receives no arguments.
+ * From 3.1.0 the callback receives an array of ${struct.SteamRemoteStorageLocalFileChange}, one for each file that changed. A callback that takes no arguments still works.
+ *
+ * @member {Array[Struct.SteamRemoteStorageLocalFileChange]} result The files that changed.
  *
  * @event_end
+ *
+ * @example
+ * ```gml
+ * steam_remote_storage_set_callback_local_file_change(function(_changes)
+ * {
+ *     for (var i = 0; i < array_length(_changes); i++)
+ *     {
+ *         if (_changes[i].change_type == SteamRemoteStorageLocalFileChangeType.FileUpdated)
+ *         {
+ *             reload_save(_changes[i].file);
+ *         }
+ *     }
+ * });
+ * ```
+ * The above code reloads each file a Steam Cloud sync updated while the game was running.
  * @function_end 
+ */
+
+/**
+ * @function steam_remote_storage_get_local_file_change_count
+ * @description > **Steamworks Function**: [ISteamRemoteStorage::GetLocalFileChangeCount](https://partner.steamgames.com/doc/api/ISteamRemoteStorage#GetLocalFileChangeCount)
+ *
+ * This function gets the number of files that the last Steam Cloud sync changed while the game was running. Use it with ${function.steam_remote_storage_get_local_file_change} from the ${function.steam_remote_storage_set_callback_local_file_change} callback; the callback also receives the changes as an array.
+ *
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function steam_remote_storage_get_local_file_change
+ * @description > **Steamworks Function**: [ISteamRemoteStorage::GetLocalFileChange](https://partner.steamgames.com/doc/api/ISteamRemoteStorage#GetLocalFileChange)
+ *
+ * This function gets one of the files that the last Steam Cloud sync changed, by its index from 0 to ${function.steam_remote_storage_get_local_file_change_count} - 1. An index out of range returns `undefined`.
+ *
+ * @param {Real} index The index of the change.
+ * @returns {Struct.SteamRemoteStorageLocalFileChange}
+ * @function_end
  */
 
 /**
@@ -455,7 +493,7 @@
  * This function downloads the UGC content referred to by the given handle to the given location.
  *
  * @param {Real} ugc_handle The handle of the UGC content to download.
- * @param {String} location The absolute file path to download the content to.
+ * @param {String} location The file path to download the content to. A relative path is in the game's save area; an absolute path is used as it is.
  * @param {Real} priority The download priority, where a lower value indicates a higher priority.
  * @param {Function} callback The function to call upon completion.
  *
@@ -567,6 +605,40 @@
  */
 
 // CONSTANTS
+
+/**
+ * @struct SteamRemoteStorageLocalFileChange
+ * @description This struct describes a file that a Steam Cloud sync changed on disk.
+ *
+ * @member {String} file The file's name in the Steam Cloud, or its absolute path, as `path_type` says.
+ * @member {Enum.SteamRemoteStorageLocalFileChangeType} change_type Whether the file was updated or deleted.
+ * @member {Enum.SteamRemoteStorageFilePathType} path_type Whether `file` is a Steam Cloud file name or an absolute path.
+ * @struct_end
+ */
+
+/**
+ * @enum SteamRemoteStorageLocalFileChangeType
+ * @description > **Steamworks Enum**: [ISteamRemoteStorage::ERemoteStorageLocalFileChange](https://partner.steamgames.com/doc/api/ISteamRemoteStorage#ERemoteStorageLocalFileChange)
+ *
+ * This enum says how a Steam Cloud sync changed a local file.
+ *
+ * @member Invalid The change is invalid.
+ * @member FileUpdated The file was updated from another device.
+ * @member FileDeleted The file was deleted by another device.
+ * @enum_end
+ */
+
+/**
+ * @enum SteamRemoteStorageFilePathType
+ * @description > **Steamworks Enum**: [ISteamRemoteStorage::ERemoteStorageFilePathType](https://partner.steamgames.com/doc/api/ISteamRemoteStorage#ERemoteStorageFilePathType)
+ *
+ * This enum says what kind of path a ${struct.SteamRemoteStorageLocalFileChange} gives.
+ *
+ * @member Invalid The path is invalid.
+ * @member Absolute The file is an absolute path.
+ * @member APIFilename The file is a Steam Cloud file name, as used with the `steam_remote_storage_file_*` functions.
+ * @enum_end
+ */
 
 /**
  * @enum SteamRemoteStoragePublishedFileVisibility

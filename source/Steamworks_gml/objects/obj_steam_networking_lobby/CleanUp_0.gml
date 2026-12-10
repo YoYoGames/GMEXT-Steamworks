@@ -1,3 +1,3 @@
 
-steam_matchmaking_leave_lobby(global.lobby_id);
+steam_matchmaking_leave_lobby(my_lobby_id);
 

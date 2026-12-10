@@ -48,7 +48,7 @@
   },
   {
    "id": "find",
-   "src": "// A legacy item's file is already known (folder chunk); otherwise list the folder\nif (global.ugc_file == \"\") {\n  global.ugc_file = (global.ugc_folder == \"\") ? \"\" : file_find_first(global.ugc_folder + \"/*\", fa_none);\n  file_find_close();\n}\nshow_debug_message(\"allow_steam_paths: file \" + global.ugc_file);\nreturn global.ugc_file != \"\" ? 1 : 0;"
+   "src": "// A legacy item's file is already known (folder chunk). Otherwise search the item's folder breadth-first: items\n// often keep everything in subfolders, at any depth. Stop at the first file, or after 50 folders\nif (global.ugc_file == \"\" && global.ugc_folder != \"\") {\n  var queue = [\"\"];\n  var visited = 0;\n  while (array_length(queue) > 0 && global.ugc_file == \"\" && visited < 50) {\n    var rel = array_shift(queue);\n    visited++;\n    var dir = (rel == \"\") ? global.ugc_folder : global.ugc_folder + \"/\" + rel;\n    var f = file_find_first(dir + \"/*\", fa_none);\n    file_find_close();\n    if (f != \"\") { global.ugc_file = (rel == \"\") ? f : rel + \"/\" + f; break; }\n    var n = file_find_first(dir + \"/*\", fa_directory);\n    while (n != \"\") {\n      if (n != \".\" && n != \"..\" && directory_exists(dir + \"/\" + n)) array_push(queue, (rel == \"\") ? n : rel + \"/\" + n);\n      n = file_find_next();\n    }\n    file_find_close();\n  }\n}\nshow_debug_message(\"allow_steam_paths: file \" + global.ugc_file);\nreturn global.ugc_file != \"\" ? 1 : 0;"
   },
   {
    "id": "file",
@@ -212,7 +212,7 @@
    "frame": 7202,
    "assert": {
     "id": "find",
-    "name": "a file in the item's folder is found (file_find_first, or a legacy item's own file)",
+    "name": "a file in the item's folder, or in a folder below it, is found (file_find_first, or a legacy item's own file)",
     "expect": 1
    }
   },
@@ -220,7 +220,7 @@
    "frame": 7203,
    "assert": {
     "id": "file",
-    "name": "file_exists on a file in the item's folder",
+    "name": "file_exists on that file (in the item's folder or a folder below it)",
     "expect": 1
    }
   },

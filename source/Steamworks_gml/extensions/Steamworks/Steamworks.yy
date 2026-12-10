@@ -15,7 +15,7 @@
   "copyToTargets": 194,
   "description": "",
   "exportToGame": true,
-  "extensionVersion": "3.0.2",
+  "extensionVersion": "3.1.0",
   "files": [
     {
       "$GMExtensionFile": "v1",
@@ -414,6 +414,25 @@
           "hidden": false,
           "kind": 4,
           "name": "steam_friends_get_clan_count",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_friends_get_clan_by_index",
+          "argCount": 3,
+          "args": [
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Real} index\n@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_friends_get_clan_by_index",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_friends_get_clan_by_index",
           "resourceType": "GMExtensionFunction",
           "resourceVersion": "2.0",
           "returnType": 2
@@ -1857,6 +1876,26 @@
         },
         {
           "$GMExtensionFunction": "",
+          "%Name": "__steam_apps_get_app_ownership_ticket",
+          "argCount": 4,
+          "args": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_apps_get_app_ownership_ticket",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_apps_get_app_ownership_ticket",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
           "%Name": "steam_apps_get_earliest_purchase_unix_time",
           "argCount": 1,
           "args": [
@@ -2031,20 +2070,18 @@
         },
         {
           "$GMExtensionFunction": "",
-          "%Name": "steam_screenshots_add_screenshot_to_library",
-          "argCount": 4,
+          "%Name": "__steam_screenshots_add_screenshot_to_library",
+          "argCount": 2,
           "args": [
             1,
-            1,
-            2,
             2
           ],
-          "documentation": "@param {String} filename\r\n@param {String} thumbnail_filename\r\n@param {Real} width\r\n@param {Real} height\r\n@returns {Real}",
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
           "externalName": "__EXT_NATIVE__steam_screenshots_add_screenshot_to_library",
           "help": "",
-          "hidden": false,
+          "hidden": true,
           "kind": 4,
-          "name": "steam_screenshots_add_screenshot_to_library",
+          "name": "__steam_screenshots_add_screenshot_to_library",
           "resourceType": "GMExtensionFunction",
           "resourceVersion": "2.0",
           "returnType": 2
@@ -6056,6 +6093,174 @@
         },
         {
           "$GMExtensionFunction": "",
+          "%Name": "__steam_input_get_string_for_digital_action_name",
+          "argCount": 4,
+          "args": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\r\n@param {Real} _arg_buffer_length\r\n@param {Pointer} _ret_buffer\r\n@param {Real} _ret_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_get_string_for_digital_action_name",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_input_get_string_for_digital_action_name",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_input_get_string_for_analog_action_name",
+          "argCount": 4,
+          "args": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\r\n@param {Real} _arg_buffer_length\r\n@param {Pointer} _ret_buffer\r\n@param {Real} _ret_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_get_string_for_analog_action_name",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_input_get_string_for_analog_action_name",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_input_get_glyph_for_action_origin_legacy",
+          "argCount": 4,
+          "args": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\r\n@param {Real} _arg_buffer_length\r\n@param {Pointer} _ret_buffer\r\n@param {Real} _ret_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_get_glyph_for_action_origin_legacy",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_input_get_glyph_for_action_origin_legacy",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_input_get_string_for_xbox_origin",
+          "argCount": 4,
+          "args": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\r\n@param {Real} _arg_buffer_length\r\n@param {Pointer} _ret_buffer\r\n@param {Real} _ret_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_get_string_for_xbox_origin",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_input_get_string_for_xbox_origin",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_input_get_glyph_for_xbox_origin",
+          "argCount": 4,
+          "args": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\r\n@param {Real} _arg_buffer_length\r\n@param {Pointer} _ret_buffer\r\n@param {Real} _ret_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_get_glyph_for_xbox_origin",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_input_get_glyph_for_xbox_origin",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_input_set_input_action_manifest_file_path",
+          "argCount": 1,
+          "args": [
+            1
+          ],
+          "documentation": "@param {String} path\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_set_input_action_manifest_file_path",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_input_set_input_action_manifest_file_path",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_input_get_session_input_configuration_settings",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _ret_buffer\r\n@param {Real} _ret_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_get_session_input_configuration_settings",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_input_get_session_input_configuration_settings",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_input_wait_for_data",
+          "argCount": 2,
+          "args": [
+            2,
+            2
+          ],
+          "documentation": "@param {Real} wait_forever\r\n@param {Real} timeout_ms\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_wait_for_data",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_input_wait_for_data",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_input_new_data_available",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_new_data_available",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_input_new_data_available",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
           "%Name": "steam_input_init",
           "argCount": 1,
           "args": [
@@ -6211,6 +6416,60 @@
         },
         {
           "$GMExtensionFunction": "",
+          "%Name": "__steam_input_trigger_simple_haptic_event",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\r\n@param {Real} _arg_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_trigger_simple_haptic_event",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_input_trigger_simple_haptic_event",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_input_trigger_haptic_pulse_legacy",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\r\n@param {Real} _arg_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_trigger_haptic_pulse_legacy",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_input_trigger_haptic_pulse_legacy",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_input_trigger_repeated_haptic_pulse_legacy",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\r\n@param {Real} _arg_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_trigger_repeated_haptic_pulse_legacy",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_input_trigger_repeated_haptic_pulse_legacy",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
           "%Name": "__steam_input_get_action_origin_from_xbox_origin",
           "argCount": 4,
           "args": [
@@ -6349,6 +6608,105 @@
           "hidden": false,
           "kind": 4,
           "name": "steam_input_clear_callback_device_disconnected",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_input_set_callback_configuration_loaded",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\r\n@param {Real} _arg_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_set_callback_configuration_loaded",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_input_set_callback_configuration_loaded",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_input_clear_callback_configuration_loaded",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_clear_callback_configuration_loaded",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_input_clear_callback_configuration_loaded",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_input_set_callback_gamepad_slot_change",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\r\n@param {Real} _arg_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_set_callback_gamepad_slot_change",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_input_set_callback_gamepad_slot_change",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_input_clear_callback_gamepad_slot_change",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_clear_callback_gamepad_slot_change",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_input_clear_callback_gamepad_slot_change",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_input_set_callback_action_event",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\r\n@param {Real} _arg_buffer_length\r\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_set_callback_action_event",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_input_set_callback_action_event",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_input_clear_callback_action_event",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_input_clear_callback_action_event",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_input_clear_callback_action_event",
           "resourceType": "GMExtensionFunction",
           "resourceVersion": "2.0",
           "returnType": 2
@@ -8726,6 +9084,40 @@
         },
         {
           "$GMExtensionFunction": "",
+          "%Name": "steam_remote_storage_get_local_file_change_count",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_storage_get_local_file_change_count",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_storage_get_local_file_change_count",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_remote_storage_get_local_file_change",
+          "argCount": 3,
+          "args": [
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Real} index\n@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_storage_get_local_file_change",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_remote_storage_get_local_file_change",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
           "%Name": "steam_remote_storage_is_cloud_enabled_for_account",
           "argCount": 0,
           "args": [],
@@ -9859,6 +10251,42 @@
         },
         {
           "$GMExtensionFunction": "",
+          "%Name": "__steam_matchmaking_set_lobby_member_limit",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_matchmaking_set_lobby_member_limit",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_matchmaking_set_lobby_member_limit",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_matchmaking_get_lobby_member_limit",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_matchmaking_get_lobby_member_limit",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_matchmaking_get_lobby_member_limit",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
           "%Name": "__steam_matchmaking_set_lobby_type",
           "argCount": 2,
           "args": [
@@ -10287,17 +10715,18 @@
         },
         {
           "$GMExtensionFunction": "",
-          "%Name": "steam_networking_sockets_create_listen_socket_ip",
-          "argCount": 1,
+          "%Name": "__steam_networking_sockets_create_listen_socket_ip",
+          "argCount": 2,
           "args": [
+            1,
             2
           ],
-          "documentation": "@param {Real} port\r\n@returns {Real}",
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
           "externalName": "__EXT_NATIVE__steam_networking_sockets_create_listen_socket_ip",
           "help": "",
-          "hidden": false,
+          "hidden": true,
           "kind": 4,
-          "name": "steam_networking_sockets_create_listen_socket_ip",
+          "name": "__steam_networking_sockets_create_listen_socket_ip",
           "resourceType": "GMExtensionFunction",
           "resourceVersion": "2.0",
           "returnType": 2
@@ -10468,6 +10897,66 @@
         },
         {
           "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_sockets_send_messages",
+          "argCount": 4,
+          "args": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_sockets_send_messages",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_sockets_send_messages",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_sockets_configure_connection_lanes",
+          "argCount": 4,
+          "args": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_sockets_configure_connection_lanes",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_sockets_configure_connection_lanes",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_sockets_get_connection_real_time_status",
+          "argCount": 4,
+          "args": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_sockets_get_connection_real_time_status",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_sockets_get_connection_real_time_status",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
           "%Name": "__steam_networking_sockets_flush_messages_on_connection",
           "argCount": 3,
           "args": [
@@ -10606,6 +11095,60 @@
           "hidden": true,
           "kind": 4,
           "name": "__steam_networking_sockets_connect_p2p",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_sockets_init_authentication",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_sockets_init_authentication",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_sockets_init_authentication",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_sockets_get_authentication_status",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_sockets_get_authentication_status",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_sockets_get_authentication_status",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_sockets_get_identity",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_sockets_get_identity",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_sockets_get_identity",
           "resourceType": "GMExtensionFunction",
           "resourceVersion": "2.0",
           "returnType": 2
@@ -11047,6 +11590,24 @@
           "resourceType": "GMExtensionFunction",
           "resourceVersion": "2.0",
           "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__Steamworks_resolve_path",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {String} _path\r\n@param {Real} _mode\r\n@returns {String}",
+          "externalName": "__EXT_NATIVE__Steamworks_resolve_path",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__Steamworks_resolve_path",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 1
         }
       ],
       "init": "",
@@ -11194,7 +11755,7 @@
       "$GMExtensionOption": "",
       "%Name": "debug",
       "defaultValue": "Auto",
-      "description": "Auto - automatically sets debug to false on export;\nEnabled - will always keep debug mode on (USE AT OWN RISK);",
+      "description": "Auto - runs from the IDE use your local build; an exported build that wasn't started by Steam is closed and Steam starts its own installed copy instead (the default);\nEnabled - the game always runs where you launched it, even outside Steam, and Steam never checks that the user owns it (USE AT OWN RISK);",
       "displayName": "Debug",
       "exportToINI": true,
       "extensionId": null,
@@ -11205,6 +11766,25 @@
         "Enabled"
       ],
       "name": "debug",
+      "optType": 6,
+      "resourceType": "GMExtensionOption",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMExtensionOption": "",
+      "%Name": "steamInput",
+      "defaultValue": "Manual",
+      "description": "Manual - call steam_input_init() yourself (the default);\nAuto - initialises Steam Input once the Steam API is initialised. With Steam Input on, Steam can take over controllers that GameMaker\u0027s gamepad_ functions would otherwise read.",
+      "displayName": "Steam Input",
+      "exportToINI": true,
+      "extensionId": null,
+      "guid": "4c5b82b3-12ab-48ef-a510-6722fcb9cb55",
+      "hidden": false,
+      "listItems": [
+        "Manual",
+        "Auto"
+      ],
+      "name": "steamInput",
       "optType": 6,
       "resourceType": "GMExtensionOption",
       "resourceVersion": "2.0"
