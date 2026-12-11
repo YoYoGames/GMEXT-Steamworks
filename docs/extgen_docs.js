@@ -4473,6 +4473,29 @@
  */
 
 /**
+ * @function_partial steam_networking_utils_init_relay_network_access
+ * @returns {Enum.SteamNetworkingAvailability}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_get_relay_network_status
+ * @returns {Struct.SteamNetworkingRelayNetworkStatus}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_set_callback_relay_network_status_changed
+ * @param {Function} callback
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_clear_callback_relay_network_status_changed
+ * @function_end
+ */
+
+/**
  * @function_partial steam_parties_set_callback_reservation_notification
  * @param {Function} callback
  * @function_end
@@ -4595,6 +4618,80 @@
  * @param {Real} beacon_location_id
  * @param {Enum.SteamPartiesBeaconLocationData} data_kind
  * @returns {String}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_get_session_count
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_get_session_id
+ * @param {Real} index
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_get_session_info
+ * @param {Real} session_id
+ * @returns {Struct.SteamRemotePlaySessionInfo}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_get_small_session_avatar
+ * @param {Real} session_id
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_get_medium_session_avatar
+ * @param {Real} session_id
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_get_large_session_avatar
+ * @param {Real} session_id
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_set_callback_session_connected
+ * @param {Function} callback
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_clear_callback_session_connected
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_set_callback_session_disconnected
+ * @param {Function} callback
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_clear_callback_session_disconnected
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_set_callback_session_avatar_loaded
+ * @param {Function} callback
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_clear_callback_session_avatar_loaded
  * @function_end
  */
 
@@ -5844,6 +5941,16 @@
  */
 
 /**
+ * @struct_partial SteamNetworkingRelayNetworkStatus
+ * @member {Enum.SteamNetworkingAvailability} availability
+ * @member {Bool} ping_measurement_in_progress
+ * @member {Enum.SteamNetworkingAvailability} availability_network_config
+ * @member {Enum.SteamNetworkingAvailability} availability_any_relay
+ * @member {String} debug_message
+ * @struct_end
+ */
+
+/**
  * @struct_partial SteamPartiesBeaconLocation
  * @member {Real} location_id
  * @member {Enum.SteamPartiesBeaconLocationType} location_type
@@ -5885,6 +5992,34 @@
  * @member {Enum.SteamPartiesBeaconLocationType} location_type
  * @member {Real} location_id
  * @member {String} metadata
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamRemotePlaySessionInfo
+ * @member {Real} session_id
+ * @member {Real} steam_id
+ * @member {Real} guest_id
+ * @member {Bool} remote_play_together
+ * @member {String} client_name
+ * @member {Enum.SteamRemotePlayFormFactor} client_form_factor
+ * @member {Real} client_resolution_width
+ * @member {Real} client_resolution_height
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamRemotePlaySessionChanged
+ * @member {Real} session_id
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamRemotePlaySessionAvatarLoaded
+ * @member {Real} session_id
+ * @member {Real} image
+ * @member {Real} width
+ * @member {Real} height
  * @struct_end
  */
 
@@ -7575,6 +7710,17 @@
  * @member IconURLSmall
  * @member IconURLMedium
  * @member IconURLLarge
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamRemotePlayFormFactor
+ * @member Unknown
+ * @member Phone
+ * @member Tablet
+ * @member Computer
+ * @member TV
+ * @member VRHeadset
  * @enum_end
  */
 

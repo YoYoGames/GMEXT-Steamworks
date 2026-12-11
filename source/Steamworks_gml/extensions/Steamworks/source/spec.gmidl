@@ -6659,6 +6659,44 @@ function steam_networking_sockets_receive_messages_on_poll_group(
 
 } // end group SteamNetworkingSockets
 
+group{ // SteamNetworkingUtils
+
+// The relay network's status (steam_networking_utils_get_relay_network_status, and the relay network status callback)
+[global]
+class `[[SteamNetworkingRelayNetworkStatus]]` prototype Object
+{
+    // Current once the relay network can be used; anything else means it isn't ready yet, or there's a problem
+    [field, type_hint=`SteamNetworkingAvailability`] property availability : gmval { get; set; }
+    // Whether ping times to the relays are being measured, or are waiting to be
+    [field] property ping_measurement_in_progress : bool { get; set; }
+    // Getting the network configuration, which relay access needs first. A failure here almost always means a
+    // problem with the local internet connection
+    [field, type_hint=`SteamNetworkingAvailability`] property availability_network_config : gmval { get; set; }
+    // Whether any relay could be reached. A failure here usually means a firewall is blocking the relays
+    [field, type_hint=`SteamNetworkingAvailability`] property availability_any_relay : gmval { get; set; }
+    // What Steam is doing or what went wrong, in English. For debugging only
+    [field] property debug_message : string { get; set; }
+}
+
+// Start getting access to the relay network now (ISteamNetworkingUtils::InitRelayNetworkAccess), so that the first
+// P2P connection or message doesn't wait for it. Returns the relay network's availability now; it changes to Current
+// when ready, usually within a few seconds
+[global, bind = typed_gml, type_hint=`SteamNetworkingAvailability`]
+function steam_networking_utils_init_relay_network_access(): gmval;
+
+// The relay network's status (ISteamNetworkingUtils::GetRelayNetworkStatus)
+[global, bind = typed_gml, type_hint=`SteamNetworkingRelayNetworkStatus`]
+function steam_networking_utils_get_relay_network_status(): gmval;
+
+// Call a function with a SteamNetworkingRelayNetworkStatus each time the relay network's status changes
+[global, bind = typed_gml]
+function steam_networking_utils_set_callback_relay_network_status_changed(callback:func): unit;
+
+[global, bind = typed_gml]
+function steam_networking_utils_clear_callback_relay_network_status_changed(): unit;
+
+} // end group SteamNetworkingUtils
+
 group{ // SteamParties
 
 
@@ -6792,6 +6830,105 @@ enum SteamPartiesBeaconLocationData {
 }
 
 } // SteamParties
+
+group{ // SteamRemotePlay
+
+// The kind of device a Remote Play client is (ESteamDeviceFormFactor)
+[global, bind = typed_gml]
+enum SteamRemotePlayFormFactor
+{
+    Unknown = 0,
+    Phone = 1,
+    Tablet = 2,
+    Computer = 3,
+    TV = 4,
+    VRHeadset = 5,
+}
+
+// A Remote Play session: a player streaming the game to another device (steam_remote_play_get_session_info)
+[global]
+class `[[SteamRemotePlaySessionInfo]]` prototype Object
+{
+    [field] property session_id : uint32 { get; set; }
+    // The Steam ID of the player in the session
+    [field, type_hint=uint64] property steam_id : gmval { get; set; }
+    // The player's guest ID if they joined with a Remote Play Together invite, otherwise 0
+    [field] property guest_id : uint32 { get; set; }
+    // Whether the player joined with a Remote Play Together invitation
+    [field] property remote_play_together : bool { get; set; }
+    // The name of the device the player is on
+    [field] property client_name : string { get; set; }
+    [field, type_hint=`SteamRemotePlayFormFactor`] property client_form_factor : gmval { get; set; }
+    // The device's resolution in pixels; 0 by 0 if Steam doesn't know it
+    [field] property client_resolution_width : int32 { get; set; }
+    [field] property client_resolution_height : int32 { get; set; }
+}
+
+// A Remote Play session connected or disconnected (steam_remote_play_set_callback_session_connected and _disconnected)
+[global]
+class `[[SteamRemotePlaySessionChanged]]` prototype Object
+{
+    [field] property session_id : uint32 { get; set; }
+}
+
+// A session's avatar has loaded (steam_remote_play_set_callback_session_avatar_loaded)
+[global]
+class `[[SteamRemotePlaySessionAvatarLoaded]]` prototype Object
+{
+    [field] property session_id : uint32 { get; set; }
+    // The image handle, for steam_utils_get_image_size and steam_utils_get_image_rgba
+    [field] property image : int32 { get; set; }
+    [field] property width : int32 { get; set; }
+    [field] property height : int32 { get; set; }
+}
+
+// GetSessionCount: the number of Remote Play sessions connected now
+[global, bind = typed_gml]
+function steam_remote_play_get_session_count(): uint32;
+
+// GetSessionID: the ID of the session at an index, from 0 to the session count - 1; 0 if the index is out of range
+[global, bind = typed_gml]
+function steam_remote_play_get_session_id(index: uint32): uint32;
+
+// A session's player and device (BSessionRemotePlayTogether, GetSessionSteamID, GetSessionGuestID,
+// GetSessionClientName, GetSessionClientFormFactor, BGetSessionClientResolution); undefined if there's no such session
+[global, bind = typed_gml, type_hint=`SteamRemotePlaySessionInfo?`]
+function steam_remote_play_get_session_info(session_id: uint32): gmval;
+
+// GetSmallSessionAvatar (32x32): an image handle, 0 if there's no such session, -1 while it loads
+[global, bind = typed_gml]
+function steam_remote_play_get_small_session_avatar(session_id: uint32): int32;
+
+// GetMediumSessionAvatar (64x64): an image handle, 0 if there's no such session, -1 while it loads
+[global, bind = typed_gml]
+function steam_remote_play_get_medium_session_avatar(session_id: uint32): int32;
+
+// GetLargeSessionAvatar (184x184): an image handle, 0 if there's no such session, -1 while it loads
+[global, bind = typed_gml]
+function steam_remote_play_get_large_session_avatar(session_id: uint32): int32;
+
+// SteamRemotePlaySessionConnected_t
+[global, bind = typed_gml]
+function steam_remote_play_set_callback_session_connected(callback:func): unit;
+
+[global, bind = typed_gml]
+function steam_remote_play_clear_callback_session_connected(): unit;
+
+// SteamRemotePlaySessionDisconnected_t
+[global, bind = typed_gml]
+function steam_remote_play_set_callback_session_disconnected(callback:func): unit;
+
+[global, bind = typed_gml]
+function steam_remote_play_clear_callback_session_disconnected(): unit;
+
+// SteamRemotePlaySessionAvatarLoaded_t
+[global, bind = typed_gml]
+function steam_remote_play_set_callback_session_avatar_loaded(callback:func): unit;
+
+[global, bind = typed_gml]
+function steam_remote_play_clear_callback_session_avatar_loaded(): unit;
+
+} // end group SteamRemotePlay
 
 
 

@@ -670,9 +670,9 @@ std::uint32_t steam_networking_sockets_connect_p2p(std::uint64_t steam_id_remote
     return (std::uint32_t)c;
 }
 
-static gm_enums::SteamNetworkingAvailability sn_availability(ESteamNetworkingAvailability a)
+gm_enums::SteamNetworkingAvailability steam_networking_availability(int availability)
 {
-    switch (a) {
+    switch ((ESteamNetworkingAvailability)availability) {
     case k_ESteamNetworkingAvailability_CannotTry:  return gm_enums::SteamNetworkingAvailability::CannotTry;
     case k_ESteamNetworkingAvailability_Failed:     return gm_enums::SteamNetworkingAvailability::Failed;
     case k_ESteamNetworkingAvailability_Previously: return gm_enums::SteamNetworkingAvailability::Previously;
@@ -692,7 +692,7 @@ gm_enums::SteamNetworkingAvailability steam_networking_sockets_init_authenticati
     ISteamNetworkingSockets* s = steam_networking_sockets_iface();
     if (!s) return gm_enums::SteamNetworkingAvailability::Unknown;
 
-    return sn_availability(s->InitAuthentication());
+    return steam_networking_availability(s->InitAuthentication());
 }
 
 gm_structs::SteamNetworkingAuthenticationStatus steam_networking_sockets_get_authentication_status()
@@ -705,7 +705,7 @@ gm_structs::SteamNetworkingAuthenticationStatus steam_networking_sockets_get_aut
     if (!s) return out;
 
     SteamNetAuthenticationStatus_t details{};
-    out.availability = sn_availability(s->GetAuthenticationStatus(&details));
+    out.availability = steam_networking_availability(s->GetAuthenticationStatus(&details));
     details.m_debugMsg[sizeof(details.m_debugMsg) - 1] = '\0';
     out.debug_message = details.m_debugMsg;
     return out;
