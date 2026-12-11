@@ -65,7 +65,8 @@ gm_structs::SteamNetworkingRelayNetworkStatus steam_networking_utils_get_relay_n
 // ----------------------------------------------------------------------------
 // Relay network status callback. A Steam callback object rather than SetGlobalCallback_SteamRelayNetworkStatusChanged:
 // Steam reads that global pointer only when relay access starts, so one set later (or after anything that starts
-// relay access, such as a P2P call) is never called. Steam calls it from SteamAPI_RunCallbacks, on the game thread
+// relay access, such as a P2P call) is never called. Steam dispatches it from ISteamNetworkingSockets::RunCallbacks
+// (which steam_api_run_callbacks runs; SteamAPI_RunCallbacks alone doesn't), on the game thread
 static std::mutex g_relay_cb_mtx;
 static gm::wire::GMFunction g_cb_relay_status_changed = nullptr;
 
