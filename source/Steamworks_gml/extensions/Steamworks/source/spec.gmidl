@@ -6831,6 +6831,105 @@ enum SteamPartiesBeaconLocationData {
 
 } // SteamParties
 
+group{ // SteamRemotePlay
+
+// The kind of device a Remote Play client is (ESteamDeviceFormFactor)
+[global, bind = typed_gml]
+enum SteamRemotePlayFormFactor
+{
+    Unknown = 0,
+    Phone = 1,
+    Tablet = 2,
+    Computer = 3,
+    TV = 4,
+    VRHeadset = 5,
+}
+
+// A Remote Play session: a player streaming the game to another device (steam_remote_play_get_session_info)
+[global]
+class `[[SteamRemotePlaySessionInfo]]` prototype Object
+{
+    [field] property session_id : uint32 { get; set; }
+    // The Steam ID of the player in the session
+    [field, type_hint=uint64] property steam_id : gmval { get; set; }
+    // The player's guest ID if they joined with a Remote Play Together invite, otherwise 0
+    [field] property guest_id : uint32 { get; set; }
+    // Whether the player joined with a Remote Play Together invitation
+    [field] property remote_play_together : bool { get; set; }
+    // The name of the device the player is on
+    [field] property client_name : string { get; set; }
+    [field, type_hint=`SteamRemotePlayFormFactor`] property client_form_factor : gmval { get; set; }
+    // The device's resolution in pixels; 0 by 0 if Steam doesn't know it
+    [field] property client_resolution_width : int32 { get; set; }
+    [field] property client_resolution_height : int32 { get; set; }
+}
+
+// A Remote Play session connected or disconnected (steam_remote_play_set_callback_session_connected and _disconnected)
+[global]
+class `[[SteamRemotePlaySessionChanged]]` prototype Object
+{
+    [field] property session_id : uint32 { get; set; }
+}
+
+// A session's avatar has loaded (steam_remote_play_set_callback_session_avatar_loaded)
+[global]
+class `[[SteamRemotePlaySessionAvatarLoaded]]` prototype Object
+{
+    [field] property session_id : uint32 { get; set; }
+    // The image handle, for steam_utils_get_image_size and steam_utils_get_image_rgba
+    [field] property image : int32 { get; set; }
+    [field] property width : int32 { get; set; }
+    [field] property height : int32 { get; set; }
+}
+
+// GetSessionCount: the number of Remote Play sessions connected now
+[global, bind = typed_gml]
+function steam_remote_play_get_session_count(): uint32;
+
+// GetSessionID: the ID of the session at an index, from 0 to the session count - 1; 0 if the index is out of range
+[global, bind = typed_gml]
+function steam_remote_play_get_session_id(index: uint32): uint32;
+
+// A session's player and device (BSessionRemotePlayTogether, GetSessionSteamID, GetSessionGuestID,
+// GetSessionClientName, GetSessionClientFormFactor, BGetSessionClientResolution); undefined if there's no such session
+[global, bind = typed_gml, type_hint=`SteamRemotePlaySessionInfo?`]
+function steam_remote_play_get_session_info(session_id: uint32): gmval;
+
+// GetSmallSessionAvatar (32x32): an image handle, 0 if there's no such session, -1 while it loads
+[global, bind = typed_gml]
+function steam_remote_play_get_small_session_avatar(session_id: uint32): int32;
+
+// GetMediumSessionAvatar (64x64): an image handle, 0 if there's no such session, -1 while it loads
+[global, bind = typed_gml]
+function steam_remote_play_get_medium_session_avatar(session_id: uint32): int32;
+
+// GetLargeSessionAvatar (184x184): an image handle, 0 if there's no such session, -1 while it loads
+[global, bind = typed_gml]
+function steam_remote_play_get_large_session_avatar(session_id: uint32): int32;
+
+// SteamRemotePlaySessionConnected_t
+[global, bind = typed_gml]
+function steam_remote_play_set_callback_session_connected(callback:func): unit;
+
+[global, bind = typed_gml]
+function steam_remote_play_clear_callback_session_connected(): unit;
+
+// SteamRemotePlaySessionDisconnected_t
+[global, bind = typed_gml]
+function steam_remote_play_set_callback_session_disconnected(callback:func): unit;
+
+[global, bind = typed_gml]
+function steam_remote_play_clear_callback_session_disconnected(): unit;
+
+// SteamRemotePlaySessionAvatarLoaded_t
+[global, bind = typed_gml]
+function steam_remote_play_set_callback_session_avatar_loaded(callback:func): unit;
+
+[global, bind = typed_gml]
+function steam_remote_play_clear_callback_session_avatar_loaded(): unit;
+
+} // end group SteamRemotePlay
+
 
 
 
