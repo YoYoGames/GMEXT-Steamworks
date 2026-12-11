@@ -9,6 +9,8 @@
 
 #include "GMSteamworks.h"
 
+#include <steam/isteamnetworkingsockets.h>
+
 #include <cstdint>
 #include <string>
 #include <string_view>
@@ -337,6 +339,11 @@ void steam_api_run_callbacks()
 {
     STEAM_GUARD();
     SteamAPI_RunCallbacks();
+
+    // The networking callbacks (connection status, relay network status, Networking Messages sessions) are queued
+    // for ISteamNetworkingSockets::RunCallbacks, which SteamAPI_RunCallbacks doesn't run
+    if (ISteamNetworkingSockets* s = SteamNetworkingSockets())
+        s->RunCallbacks();
 }
 
 // SteamAPI_Shutdown
