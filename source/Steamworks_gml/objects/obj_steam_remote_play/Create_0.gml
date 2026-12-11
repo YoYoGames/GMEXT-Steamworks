@@ -34,7 +34,10 @@ steam_remote_play_set_callback_session_disconnected(function(_data)
 steam_remote_play_set_callback_session_avatar_loaded(function(_data)
 {
 	add_event($"avatar loaded for session {_data.session_id} ({_data.width}x{_data.height})");
-	variable_struct_remove(avatars, string(_data.session_id));
+	var _key = string(_data.session_id);
+	if (variable_struct_exists(avatars, _key) && avatars[$ _key] >= 0)
+		sprite_delete(avatars[$ _key]);
+	variable_struct_remove(avatars, _key);
 });
 
 // Makes a sprite from a Steam image handle, or returns -1

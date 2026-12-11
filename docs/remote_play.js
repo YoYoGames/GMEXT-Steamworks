@@ -24,6 +24,7 @@
  * for (var i = 0; i < steam_remote_play_get_session_count(); i++)
  * {
  *     var _info = steam_remote_play_get_session_info(steam_remote_play_get_session_id(i));
+ *     if (is_undefined(_info)) continue; // it disconnected
  *     show_debug_message($"{_info.client_name}: {_info.client_resolution_width}x{_info.client_resolution_height}");
  * }
  * ```
