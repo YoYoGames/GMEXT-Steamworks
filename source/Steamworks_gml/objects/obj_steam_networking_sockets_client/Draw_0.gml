@@ -18,6 +18,10 @@ var _auth = steam_networking_sockets_get_authentication_status();
 var _auth_text = _auth.availability == SteamNetworkingAvailability.Current ? "ready" : $"not ready ({_auth.availability}) {_auth.debug_message}";
 draw_text(_x, _y, "Authentication: " + _auth_text);
 _y += 16;
+var _relay = steam_networking_utils_get_relay_network_status();
+var _relay_text = _relay.availability == SteamNetworkingAvailability.Current ? "ready" : $"not ready ({_relay.availability}) {_relay.debug_message}";
+draw_text(_x, _y, "Relay network: " + _relay_text);
+_y += 16;
 
 if (net_connection <= 0)
 {

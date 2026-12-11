@@ -11242,6 +11242,75 @@
         },
         {
           "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_utils_init_relay_network_access",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_init_relay_network_access",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_utils_init_relay_network_access",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_utils_get_relay_network_status",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_get_relay_network_status",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_utils_get_relay_network_status",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_utils_set_callback_relay_network_status_changed",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_set_callback_relay_network_status_changed",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_utils_set_callback_relay_network_status_changed",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_networking_utils_clear_callback_relay_network_status_changed",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_clear_callback_relay_network_status_changed",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_networking_utils_clear_callback_relay_network_status_changed",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
           "%Name": "__steam_parties_set_callback_reservation_notification",
           "argCount": 2,
           "args": [

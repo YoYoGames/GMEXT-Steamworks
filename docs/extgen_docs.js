@@ -4473,6 +4473,29 @@
  */
 
 /**
+ * @function_partial steam_networking_utils_init_relay_network_access
+ * @returns {Enum.SteamNetworkingAvailability}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_get_relay_network_status
+ * @returns {Struct.SteamNetworkingRelayNetworkStatus}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_set_callback_relay_network_status_changed
+ * @param {Function} callback
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_clear_callback_relay_network_status_changed
+ * @function_end
+ */
+
+/**
  * @function_partial steam_parties_set_callback_reservation_notification
  * @param {Function} callback
  * @function_end
@@ -5840,6 +5863,16 @@
  * @member {Real} pending_reliable
  * @member {Real} sent_unacked_reliable
  * @member {Real} queue_time_usec
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamNetworkingRelayNetworkStatus
+ * @member {Enum.SteamNetworkingAvailability} availability
+ * @member {Bool} ping_measurement_in_progress
+ * @member {Enum.SteamNetworkingAvailability} availability_network_config
+ * @member {Enum.SteamNetworkingAvailability} availability_any_relay
+ * @member {String} debug_message
  * @struct_end
  */
 
