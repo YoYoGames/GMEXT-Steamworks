@@ -1,0 +1,136 @@
+{
+ "version": 1,
+ "seed": 1,
+ "total_frames": 200,
+ "fps": 60,
+ "pacing": "realtime",
+ "stop_on_error": false,
+ "chunks": [
+  {
+   "id": "init",
+   "src": "if (!steam_api_is_initialized()) show_debug_message(\"gametest: Steam not initialised: \" + string(steam_api_last_error()));\nreturn steam_api_is_initialized() ? 1 : 0;"
+  },
+  {
+   "id": "count",
+   "src": "// Nobody is streaming the game in a test run\nvar n = steam_remote_play_get_session_count();\nshow_debug_message(\"gametest: steam_remote_play_get_session_count: \" + string(n));\nreturn (n == 0 && steam_api_last_error() == \"\") ? 1 : 0;"
+  },
+  {
+   "id": "id_out_of_range",
+   "src": "// An index past the end gives session ID 0\nreturn (steam_remote_play_get_session_id(0) == 0 && steam_remote_play_get_session_id(4294967295) == 0) ? 1 : 0;"
+  },
+  {
+   "id": "info_none",
+   "src": "// No session has that ID: undefined, with the reason in steam_api_last_error\nvar info = steam_remote_play_get_session_info(12345);\nvar err = steam_api_last_error();\nshow_debug_message(\"gametest: steam_remote_play_get_session_info(12345): \" + string(info) + \", \" + err);\nreturn (is_undefined(info) && err != \"\") ? 1 : 0;"
+  },
+  {
+   "id": "avatars_none",
+   "src": "// No session: the avatar handles are 0\nreturn (steam_remote_play_get_small_session_avatar(12345) == 0 && steam_remote_play_get_medium_session_avatar(12345) == 0 && steam_remote_play_get_large_session_avatar(12345) == 0) ? 1 : 0;"
+  },
+  {
+   "id": "callbacks",
+   "src": "steam_remote_play_set_callback_session_connected(gametest_event_counter(\"rp_connected\"));\nsteam_remote_play_set_callback_session_disconnected(gametest_event_counter(\"rp_disconnected\"));\nsteam_remote_play_set_callback_session_avatar_loaded(gametest_event_counter(\"rp_avatar\"));\nreturn steam_api_last_error() == \"\" ? 1 : 0;"
+  },
+  {
+   "id": "no_events",
+   "src": "// Nothing connected, so no callback ran\nreturn (gametest_event_count(\"rp_connected\") + gametest_event_count(\"rp_disconnected\") + gametest_event_count(\"rp_avatar\") == 0) ? 1 : 0;"
+  },
+  {
+   "id": "clear",
+   "src": "steam_remote_play_clear_callback_session_connected();\nsteam_remote_play_clear_callback_session_disconnected();\nsteam_remote_play_clear_callback_session_avatar_loaded();\nreturn steam_api_last_error() == \"\" ? 1 : 0;"
+  },
+  {
+   "id": "room",
+   "src": "// The demo room draws with no sessions\nroom_goto(rm_steam_remote_play);\nreturn 1;"
+  },
+  {
+   "id": "room_ok",
+   "src": "return (room == rm_steam_remote_play && instance_exists(obj_steam_remote_play)) ? 1 : 0;"
+  }
+ ],
+ "timeline": [
+  {
+   "frame": 60,
+   "assert": {
+    "id": "init",
+    "name": "Steam is initialised (tier 3: needs a signed-in Steam client)",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 61,
+   "assert": {
+    "id": "count",
+    "name": "steam_remote_play_get_session_count is 0",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 62,
+   "assert": {
+    "id": "id_out_of_range",
+    "name": "steam_remote_play_get_session_id past the end is 0",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 63,
+   "assert": {
+    "id": "info_none",
+    "name": "steam_remote_play_get_session_info for an ID with no session is undefined, with an error",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 64,
+   "assert": {
+    "id": "avatars_none",
+    "name": "the session avatar functions return 0 for an ID with no session",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 65,
+   "assert": {
+    "id": "callbacks",
+    "name": "the three callbacks can be set",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 120,
+   "assert": {
+    "id": "no_events",
+    "name": "no Remote Play callback ran",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 121,
+   "assert": {
+    "id": "clear",
+    "name": "the three callbacks can be cleared",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 122,
+   "assert": {
+    "id": "room",
+    "name": "the demo room opens",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 180,
+   "assert": {
+    "id": "room_ok",
+    "name": "the demo room is running",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 190,
+   "screenshot": "remote_play.png"
+  }
+ ]
+}

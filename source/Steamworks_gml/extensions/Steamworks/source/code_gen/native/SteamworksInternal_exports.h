@@ -669,4 +669,16 @@ GMEXPORT double __EXT_NATIVE__steam_parties_get_beacon_by_index(double index, ch
 GMEXPORT double __EXT_NATIVE__steam_parties_get_beacon_details(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_parties_join_party(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT char* __EXT_NATIVE__steam_parties_get_beacon_location_data(char* __arg_buffer, double __arg_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_remote_play_get_session_count();
+GMEXPORT double __EXT_NATIVE__steam_remote_play_get_session_id(double index);
+GMEXPORT double __EXT_NATIVE__steam_remote_play_get_session_info(double session_id, char* __ret_buffer, double __ret_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_remote_play_get_small_session_avatar(double session_id);
+GMEXPORT double __EXT_NATIVE__steam_remote_play_get_medium_session_avatar(double session_id);
+GMEXPORT double __EXT_NATIVE__steam_remote_play_get_large_session_avatar(double session_id);
+GMEXPORT double __EXT_NATIVE__steam_remote_play_set_callback_session_connected(char* __arg_buffer, double __arg_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_remote_play_clear_callback_session_connected();
+GMEXPORT double __EXT_NATIVE__steam_remote_play_set_callback_session_disconnected(char* __arg_buffer, double __arg_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_remote_play_clear_callback_session_disconnected();
+GMEXPORT double __EXT_NATIVE__steam_remote_play_set_callback_session_avatar_loaded(char* __arg_buffer, double __arg_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_remote_play_clear_callback_session_avatar_loaded();
 

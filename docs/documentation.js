@@ -40,6 +40,7 @@
  * @ref module.matchmaking
  * @ref module.networking
  * @ref module.parties
+ * @ref module.remote_play
  * @section_end
  * 
  * @module_end

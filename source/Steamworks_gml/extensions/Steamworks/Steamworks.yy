@@ -11626,6 +11626,207 @@
         },
         {
           "$GMExtensionFunction": "",
+          "%Name": "steam_remote_play_get_session_count",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_get_session_count",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_play_get_session_count",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_remote_play_get_session_id",
+          "argCount": 1,
+          "args": [
+            2
+          ],
+          "documentation": "@param {Real} index\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_get_session_id",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_play_get_session_id",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_remote_play_get_session_info",
+          "argCount": 3,
+          "args": [
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Real} session_id\n@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_get_session_info",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_remote_play_get_session_info",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_remote_play_get_small_session_avatar",
+          "argCount": 1,
+          "args": [
+            2
+          ],
+          "documentation": "@param {Real} session_id\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_get_small_session_avatar",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_play_get_small_session_avatar",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_remote_play_get_medium_session_avatar",
+          "argCount": 1,
+          "args": [
+            2
+          ],
+          "documentation": "@param {Real} session_id\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_get_medium_session_avatar",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_play_get_medium_session_avatar",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_remote_play_get_large_session_avatar",
+          "argCount": 1,
+          "args": [
+            2
+          ],
+          "documentation": "@param {Real} session_id\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_get_large_session_avatar",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_play_get_large_session_avatar",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_remote_play_set_callback_session_connected",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_set_callback_session_connected",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_remote_play_set_callback_session_connected",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_remote_play_clear_callback_session_connected",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_clear_callback_session_connected",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_play_clear_callback_session_connected",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_remote_play_set_callback_session_disconnected",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_set_callback_session_disconnected",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_remote_play_set_callback_session_disconnected",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_remote_play_clear_callback_session_disconnected",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_clear_callback_session_disconnected",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_play_clear_callback_session_disconnected",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_remote_play_set_callback_session_avatar_loaded",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_set_callback_session_avatar_loaded",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_remote_play_set_callback_session_avatar_loaded",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_remote_play_clear_callback_session_avatar_loaded",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_clear_callback_session_avatar_loaded",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_play_clear_callback_session_avatar_loaded",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
           "%Name": "__Steamworks_invocation_handler",
           "argCount": 2,
           "args": [
