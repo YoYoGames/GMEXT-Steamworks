@@ -7476,6 +7476,43 @@ GMEXPORT double __EXT_NATIVE__steam_networking_sockets_receive_messages_on_poll_
     return 0;
 }
 
+GMEXPORT double __EXT_NATIVE__steam_networking_utils_init_relay_network_access(char* __ret_buffer, double __ret_buffer_length)
+{
+    auto&& __result = steam_networking_utils_init_relay_network_access();
+    gm::byteio::BufferWriter __bw{__ret_buffer, static_cast<size_t>(__ret_buffer_length)};
+
+    // return: __result, type: enum SteamNetworkingAvailability
+    gm::wire::codec::writeValue(__bw, __result);
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_networking_utils_get_relay_network_status(char* __ret_buffer, double __ret_buffer_length)
+{
+    auto&& __result = steam_networking_utils_get_relay_network_status();
+    gm::byteio::BufferWriter __bw{__ret_buffer, static_cast<size_t>(__ret_buffer_length)};
+
+    // return: __result, type: struct SteamNetworkingRelayNetworkStatus
+    gm::wire::codec::writeValue(__bw, __result);
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_networking_utils_set_callback_relay_network_status_changed(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: callback, type: Function
+    gm::wire::GMFunction callback = gm::wire::codec::readFunction(__br, &__dispatch_queue);
+
+    steam_networking_utils_set_callback_relay_network_status_changed(callback);
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_networking_utils_clear_callback_relay_network_status_changed()
+{
+    steam_networking_utils_clear_callback_relay_network_status_changed();
+    return 0;
+}
+
 GMEXPORT double __EXT_NATIVE__steam_parties_set_callback_reservation_notification(char* __arg_buffer, double __arg_buffer_length)
 {
     gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};

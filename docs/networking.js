@@ -691,6 +691,85 @@
 // STRUCTS
 
 /**
+ * @function steam_networking_utils_init_relay_network_access
+ * @description > **Steamworks Function**: [ISteamNetworkingUtils::InitRelayNetworkAccess](https://partner.steamgames.com/doc/api/ISteamNetworkingUtils#InitRelayNetworkAccess)
+ *
+ * This function tells Steam to start getting access to the relay network (the Steam Datagram Relay) now. P2P connections and messages go through it: ${function.steam_networking_messages_send_message_to_user}, and ${function.steam_networking_sockets_create_listen_socket_p2p} and ${function.steam_networking_sockets_connect_p2p}.
+ *
+ * Steam doesn't do this until something needs it, so without this call the game's first P2P message or connection waits several seconds while Steam fetches the network configuration and measures its ping to the relays. Call it early, for example straight after ${function.steam_api_init}, in any game that uses P2P networking.
+ *
+ * It returns straight away with the relay network's availability at that moment, which is usually not `SteamNetworkingAvailability.Current` yet. Use ${function.steam_networking_utils_get_relay_network_status}, or the callback set with ${function.steam_networking_utils_set_callback_relay_network_status_changed}, to see when it's ready. Calling it again is harmless.
+ *
+ * [[Note: Connections by IP address don't use the relay network. They need ${function.steam_networking_sockets_init_authentication} instead, which P2P connections also need.]]
+ *
+ * @returns {Enum.SteamNetworkingAvailability} The relay network's availability now
+ *
+ * @example
+ * ```gml
+ * // Create event, once Steam is initialised
+ * steam_networking_utils_init_relay_network_access();
+ * steam_networking_sockets_init_authentication();
+ *
+ * // Step event
+ * var _relay = steam_networking_utils_get_relay_network_status();
+ * relay_ready = (_relay.availability == SteamNetworkingAvailability.Current);
+ * ```
+ * The above code starts relay network access and authentication as soon as the game starts, and checks each step whether the relay network is ready.
+ * @function_end
+ */
+
+/**
+ * @function steam_networking_utils_get_relay_network_status
+ * @description > **Steamworks Function**: [ISteamNetworkingUtils::GetRelayNetworkStatus](https://partner.steamgames.com/doc/api/ISteamNetworkingUtils#GetRelayNetworkStatus)
+ *
+ * This function returns the status of this machine's access to the relay network. See ${function.steam_networking_utils_init_relay_network_access}.
+ *
+ * The `availability` is `SteamNetworkingAvailability.Current` when the relay network is ready. Before ${function.steam_networking_utils_init_relay_network_access} or a P2P call, it's usually `SteamNetworkingAvailability.NeverTried`. A negative value means a problem: `availability_network_config` and `availability_any_relay` say which step failed.
+ *
+ * @returns {Struct.SteamNetworkingRelayNetworkStatus}
+ * @function_end
+ */
+
+/**
+ * @function steam_networking_utils_set_callback_relay_network_status_changed
+ * @description > **Steamworks Function**: N / A
+ *
+ * This function sets the function to be called whenever the status of this machine's access to the relay network changes.
+ *
+ * The callback can be set before ${function.steam_api_init}; it starts being called once Steam is initialised.
+ *
+ * @param {Function} callback The function to be called when the relay network's status changes.
+ *
+ * @event callback
+ * @desc > **Steamworks Callback**: [ISteamNetworkingUtils::SteamRelayNetworkStatus_t](https://partner.steamgames.com/doc/api/ISteamNetworkingUtils#SteamRelayNetworkStatus_t)
+ *
+ * Called whenever the relay network's status changes.
+ *
+ * @member {Struct.SteamNetworkingRelayNetworkStatus} result The new status.
+ * @event_end
+ *
+ * @example
+ * ```gml
+ * steam_networking_utils_set_callback_relay_network_status_changed(function(_status)
+ * {
+ *     show_debug_message($"Relay network: {_status.availability} ({_status.debug_message})");
+ * });
+ * steam_networking_utils_init_relay_network_access();
+ * ```
+ * The above code prints a message each time the relay network's status changes, then starts relay network access.
+ * @function_end
+ */
+
+/**
+ * @function steam_networking_utils_clear_callback_relay_network_status_changed
+ * @description > **Steamworks Function**: N / A
+ *
+ * This function clears the callback function previously set using ${function.steam_networking_utils_set_callback_relay_network_status_changed}.
+ *
+ * @function_end
+ */
+
+/**
  * @struct SteamNetworkingMessagesSessionRequest
  * @description > **Steamworks Struct**: [ISteamNetworkingMessages::SteamNetworkingMessagesSessionRequest_t](https://partner.steamgames.com/doc/api/ISteamNetworkingMessages#SteamNetworkingMessagesSessionRequest_t)
  *
@@ -813,6 +892,20 @@
  * This struct says whether this machine is ready for authenticated connections, as returned by ${function.steam_networking_sockets_get_authentication_status}.
  *
  * @member {Enum.SteamNetworkingAvailability} availability `SteamNetworkingAvailability.Current` when ready.
+ * @member {String} debug_message What Steam is doing, or what went wrong, in English. For debugging only.
+ * @struct_end
+ */
+
+/**
+ * @struct SteamNetworkingRelayNetworkStatus
+ * @description > **Steamworks Struct**: [SteamRelayNetworkStatus_t](https://partner.steamgames.com/doc/api/ISteamNetworkingUtils#SteamRelayNetworkStatus_t)
+ *
+ * This struct describes this machine's access to the relay network, as returned by ${function.steam_networking_utils_get_relay_network_status} and passed to the callback set with ${function.steam_networking_utils_set_callback_relay_network_status_changed}.
+ *
+ * @member {Enum.SteamNetworkingAvailability} availability `SteamNetworkingAvailability.Current` when the relay network can be used. Anything else means it isn't ready yet, or there's a problem.
+ * @member {Bool} ping_measurement_in_progress Whether ping times to the relays are being measured, or are waiting to be.
+ * @member {Enum.SteamNetworkingAvailability} availability_network_config Getting the network configuration, which relay access needs first. A failure here almost always means a problem with the local internet connection.
+ * @member {Enum.SteamNetworkingAvailability} availability_any_relay Whether any relay could be reached. A failure here usually means a firewall is blocking the relays.
  * @member {String} debug_message What Steam is doing, or what went wrong, in English. For debugging only.
  * @struct_end
  */
@@ -985,7 +1078,7 @@
 /**
  * @module networking
  * @title Networking
- * @desc > **Steamworks Interfaces**: [ISteamNetworking](https://partner.steamgames.com/doc/api/ISteamNetworking), [ISteamNetworkingMessages](https://partner.steamgames.com/doc/api/ISteamNetworkingMessages), [ISteamNetworkingSockets](https://partner.steamgames.com/doc/api/ISteamNetworkingSockets)
+ * @desc > **Steamworks Interfaces**: [ISteamNetworking](https://partner.steamgames.com/doc/api/ISteamNetworking), [ISteamNetworkingMessages](https://partner.steamgames.com/doc/api/ISteamNetworkingMessages), [ISteamNetworkingSockets](https://partner.steamgames.com/doc/api/ISteamNetworkingSockets), [ISteamNetworkingUtils](https://partner.steamgames.com/doc/api/ISteamNetworkingUtils)
  * 
  * This module contains networking functions for making connections and sending data between clients, traversing NATs when possible.
  * 
@@ -999,6 +1092,11 @@
  * @section_func Networking Sockets
  * @desc These are the functions available when using the Sockets module:
  * @ref steam_networking_sockets_*
+ * @section_end
+ * 
+ * @section_func Networking Utils
+ * @desc These are the functions for the relay network that P2P connections and messages use:
+ * @ref steam_networking_utils_*
  * @section_end
  * 
  * @section_const Constants

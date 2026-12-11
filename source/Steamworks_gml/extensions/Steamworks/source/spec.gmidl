@@ -6659,6 +6659,44 @@ function steam_networking_sockets_receive_messages_on_poll_group(
 
 } // end group SteamNetworkingSockets
 
+group{ // SteamNetworkingUtils
+
+// The relay network's status (steam_networking_utils_get_relay_network_status, and the relay network status callback)
+[global]
+class `[[SteamNetworkingRelayNetworkStatus]]` prototype Object
+{
+    // Current once the relay network can be used; anything else means it isn't ready yet, or there's a problem
+    [field, type_hint=`SteamNetworkingAvailability`] property availability : gmval { get; set; }
+    // Whether ping times to the relays are being measured, or are waiting to be
+    [field] property ping_measurement_in_progress : bool { get; set; }
+    // Getting the network configuration, which relay access needs first. A failure here almost always means a
+    // problem with the local internet connection
+    [field, type_hint=`SteamNetworkingAvailability`] property availability_network_config : gmval { get; set; }
+    // Whether any relay could be reached. A failure here usually means a firewall is blocking the relays
+    [field, type_hint=`SteamNetworkingAvailability`] property availability_any_relay : gmval { get; set; }
+    // What Steam is doing or what went wrong, in English. For debugging only
+    [field] property debug_message : string { get; set; }
+}
+
+// Start getting access to the relay network now (ISteamNetworkingUtils::InitRelayNetworkAccess), so that the first
+// P2P connection or message doesn't wait for it. Returns the relay network's availability now; it changes to Current
+// when ready, usually within a few seconds
+[global, bind = typed_gml, type_hint=`SteamNetworkingAvailability`]
+function steam_networking_utils_init_relay_network_access(): gmval;
+
+// The relay network's status (ISteamNetworkingUtils::GetRelayNetworkStatus)
+[global, bind = typed_gml, type_hint=`SteamNetworkingRelayNetworkStatus`]
+function steam_networking_utils_get_relay_network_status(): gmval;
+
+// Call a function with a SteamNetworkingRelayNetworkStatus each time the relay network's status changes
+[global, bind = typed_gml]
+function steam_networking_utils_set_callback_relay_network_status_changed(callback:func): unit;
+
+[global, bind = typed_gml]
+function steam_networking_utils_clear_callback_relay_network_status_changed(): unit;
+
+} // end group SteamNetworkingUtils
+
 group{ // SteamParties
 
 
