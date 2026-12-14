@@ -5,6 +5,8 @@
 #include <steam/steamnetworkingtypes.h>
 
 #include <algorithm>
+#include <climits>
+#include <cmath>
 #include <cstring>
 #include <mutex>
 #include <string>
@@ -253,4 +255,245 @@ std::int32_t steam_networking_utils_get_direct_ping_to_pop(std::string_view pop)
         return k_nSteamNetworkingPing_Unknown;
     }
     return u->GetDirectPingToPOP(id);
+}
+
+// ----------------------------------------------------------------------------
+// Config values
+
+namespace
+{
+    ESteamNetworkingConfigValue config_id(gm_enums::SteamNetworkingConfigValue v)
+    {
+        return static_cast<ESteamNetworkingConfigValue>(static_cast<int>(v));
+    }
+
+    // The value's type and narrowest scope, or false if Steam doesn't know it. Callback (Ptr) values can't be set from GML
+    bool config_info(ISteamNetworkingUtils* u, gm_enums::SteamNetworkingConfigValue v, ESteamNetworkingConfigDataType& type,
+        ESteamNetworkingConfigScope& scope)
+    {
+        return u->GetConfigValueInfo(config_id(v), &type, &scope) != nullptr;
+    }
+
+    bool fits_int32(double v) { return v >= (double)INT32_MIN && v <= (double)INT32_MAX; }
+
+    bool set_config(const char* where, ESteamNetworkingConfigScope scope, intptr_t obj, gm_enums::SteamNetworkingConfigValue config,
+        ESteamNetworkingConfigDataType want, const void* value)
+    {
+        ISteamNetworkingUtils* u = steam_networking_utils_iface();
+        if (!u) return false;
+        ESteamNetworkingConfigDataType type{};
+        ESteamNetworkingConfigScope narrowest{};
+        if (!config_info(u, config, type, narrowest)) {
+            steam_set_last_error(std::string(where) + ": Steam doesn't have that config value.");
+            return false;
+        }
+        if (value && type != want) {
+            static const char* names[] = { "", "Int32", "Int64", "Float", "String", "Ptr" };
+            const int t = (int)type;
+            steam_set_last_error(std::string(where) + ": that config value's type is " + (t >= 1 && t <= 5 ? names[t] : "unknown")
+                + "; use the matching function.");
+            return false;
+        }
+        if (type == k_ESteamNetworkingConfig_Ptr) {
+            steam_set_last_error(std::string(where) + ": callback config values can't be set from GML.");
+            return false;
+        }
+        if (!u->SetConfigValue(config_id(config), scope, obj, type, value)) {
+            steam_set_last_error(std::string(where) + ": Steam didn't accept the value (check the value, and that the connection exists).");
+            return false;
+        }
+        return true;
+    }
+}
+
+bool steam_networking_config_options(const std::optional<std::vector<gm_structs::SteamNetworkingConfigOption>>& options,
+    std::vector<SteamNetworkingConfigValue_t>& out, const char* where)
+{
+    out.clear();
+    if (!options.has_value() || options->empty()) return true;
+
+    ISteamNetworkingUtils* u = SteamNetworkingUtils();
+    if (!u) {
+        steam_set_last_error(std::string(where) + ": SteamNetworkingUtils() returned NULL, so the options can't be checked.");
+        return false;
+    }
+    constexpr size_t kMaxOptions = 64;
+    if (options->size() > kMaxOptions) {
+        steam_set_last_error(std::string(where) + ": more than 64 options.");
+        return false;
+    }
+    out.reserve(options->size());
+    for (const auto& o : *options) {
+        ESteamNetworkingConfigDataType type{};
+        ESteamNetworkingConfigScope scope{};
+        if (!config_info(u, o.config, type, scope)) {
+            steam_set_last_error(std::string(where) + ": option " + std::to_string((long long)o.config) + " isn't a config value Steam has.");
+            return false;
+        }
+        SteamNetworkingConfigValue_t v{};
+        switch (type) {
+        case k_ESteamNetworkingConfig_Int32:
+            if (!fits_int32(o.value)) {
+                steam_set_last_error(std::string(where) + ": option " + std::to_string((long long)o.config) + "'s value doesn't fit a 32-bit integer.");
+                return false;
+            }
+            v.SetInt32(config_id(o.config), (int32_t)std::llround(o.value));
+            break;
+        case k_ESteamNetworkingConfig_Int64:
+            v.SetInt64(config_id(o.config), (int64_t)std::llround(o.value));
+            break;
+        case k_ESteamNetworkingConfig_Float:
+            v.SetFloat(config_id(o.config), (float)o.value);
+            break;
+        default:
+            steam_set_last_error(std::string(where) + ": option " + std::to_string((long long)o.config)
+                + " is a text or callback config value, which can't be an option; set a text value with steam_networking_utils_set_global_config_value_string.");
+            return false;
+        }
+        out.push_back(v);
+    }
+    return true;
+}
+
+bool steam_networking_utils_set_global_config_value_int32(gm_enums::SteamNetworkingConfigValue config, std::int32_t value)
+{
+    STEAM_GUARD_RET(false);
+    const int32 v = value;
+    return set_config("steam_networking_utils_set_global_config_value_int32", k_ESteamNetworkingConfig_Global, 0, config, k_ESteamNetworkingConfig_Int32, &v);
+}
+
+bool steam_networking_utils_set_global_config_value_float(gm_enums::SteamNetworkingConfigValue config, double value)
+{
+    STEAM_GUARD_RET(false);
+    const float v = (float)value;
+    return set_config("steam_networking_utils_set_global_config_value_float", k_ESteamNetworkingConfig_Global, 0, config, k_ESteamNetworkingConfig_Float, &v);
+}
+
+bool steam_networking_utils_set_global_config_value_string(gm_enums::SteamNetworkingConfigValue config, std::string_view value)
+{
+    STEAM_GUARD_RET(false);
+    const std::string v(value);
+    return set_config("steam_networking_utils_set_global_config_value_string", k_ESteamNetworkingConfig_Global, 0, config, k_ESteamNetworkingConfig_String, v.c_str());
+}
+
+bool steam_networking_utils_reset_global_config_value(gm_enums::SteamNetworkingConfigValue config)
+{
+    STEAM_GUARD_RET(false);
+    // No value: the global value goes back to Steam's default. The type passed must still be the value's own
+    ISteamNetworkingUtils* u = steam_networking_utils_iface();
+    if (!u) return false;
+    ESteamNetworkingConfigDataType type{};
+    ESteamNetworkingConfigScope scope{};
+    if (!config_info(u, config, type, scope)) {
+        steam_set_last_error("steam_networking_utils_reset_global_config_value: Steam doesn't have that config value.");
+        return false;
+    }
+    return set_config("steam_networking_utils_reset_global_config_value", k_ESteamNetworkingConfig_Global, 0, config, type, nullptr);
+}
+
+bool steam_networking_utils_set_connection_config_value_int32(std::uint32_t conn, gm_enums::SteamNetworkingConfigValue config, std::int32_t value)
+{
+    STEAM_GUARD_RET(false);
+    const int32 v = value;
+    return set_config("steam_networking_utils_set_connection_config_value_int32", k_ESteamNetworkingConfig_Connection, (intptr_t)conn, config, k_ESteamNetworkingConfig_Int32, &v);
+}
+
+bool steam_networking_utils_set_connection_config_value_float(std::uint32_t conn, gm_enums::SteamNetworkingConfigValue config, double value)
+{
+    STEAM_GUARD_RET(false);
+    const float v = (float)value;
+    return set_config("steam_networking_utils_set_connection_config_value_float", k_ESteamNetworkingConfig_Connection, (intptr_t)conn, config, k_ESteamNetworkingConfig_Float, &v);
+}
+
+bool steam_networking_utils_set_connection_config_value_string(std::uint32_t conn, gm_enums::SteamNetworkingConfigValue config, std::string_view value)
+{
+    STEAM_GUARD_RET(false);
+    const std::string v(value);
+    return set_config("steam_networking_utils_set_connection_config_value_string", k_ESteamNetworkingConfig_Connection, (intptr_t)conn, config, k_ESteamNetworkingConfig_String, v.c_str());
+}
+
+gm_structs::SteamNetworkingConfigValueResult steam_networking_utils_get_config_value(gm_enums::SteamNetworkingConfigValue config,
+    std::optional<gm_enums::SteamNetworkingConfigScope> scope, std::optional<std::uint32_t> scope_object)
+{
+    gm_structs::SteamNetworkingConfigValueResult out{};
+    out.result = gm_enums::SteamNetworkingGetConfigValueResult::BadValue;
+    out.data_type = gm_enums::SteamNetworkingConfigDataType::Int32;
+    STEAM_GUARD_RET(out);
+    ISteamNetworkingUtils* u = steam_networking_utils_iface();
+    if (!u) return out;
+
+    const auto sc = static_cast<ESteamNetworkingConfigScope>((int)scope.value_or(gm_enums::SteamNetworkingConfigScope::Global));
+    intptr_t obj = 0;
+    switch (sc) {
+    case k_ESteamNetworkingConfig_Global: break;
+    case k_ESteamNetworkingConfig_SocketsInterface: obj = (intptr_t)SteamNetworkingSockets(); break;
+    case k_ESteamNetworkingConfig_ListenSocket:
+    case k_ESteamNetworkingConfig_Connection: obj = (intptr_t)scope_object.value_or(0); break;
+    default:
+        steam_set_last_error("steam_networking_utils_get_config_value: scope isn't a SteamNetworkingConfigScope.");
+        return out;
+    }
+
+    ESteamNetworkingConfigDataType type{};
+    ESteamNetworkingConfigScope narrowest{};
+    if (!config_info(u, config, type, narrowest)) {
+        steam_set_last_error("steam_networking_utils_get_config_value: Steam doesn't have that config value.");
+        return out;
+    }
+    out.data_type = static_cast<gm_enums::SteamNetworkingConfigDataType>((int)type);
+
+    // Big enough for every number type; strings are asked for their size first
+    union { int32 i32; int64 i64; float f; void* p; } num{};
+    std::string text;
+    size_t size = sizeof(num);
+    ESteamNetworkingGetConfigValueResult r;
+    if (type == k_ESteamNetworkingConfig_String) {
+        size = 0;
+        r = u->GetConfigValue(config_id(config), sc, obj, &type, nullptr, &size);
+        if (r == k_ESteamNetworkingGetConfigValue_BufferTooSmall && size > 0 && size <= 4096) {
+            text.resize(size);
+            r = u->GetConfigValue(config_id(config), sc, obj, &type, text.data(), &size);
+            text.resize(strnlen(text.data(), text.size()));
+        }
+        else if (size > 4096) {
+            out.result = gm_enums::SteamNetworkingGetConfigValueResult::BufferTooSmall;
+            steam_set_last_error("steam_networking_utils_get_config_value: the text value is longer than 4096 bytes.");
+            return out;
+        }
+    }
+    else {
+        r = u->GetConfigValue(config_id(config), sc, obj, &type, &num, &size);
+    }
+    out.result = static_cast<gm_enums::SteamNetworkingGetConfigValueResult>((int)r);
+    if (r < 0) {
+        steam_set_last_error("steam_networking_utils_get_config_value: Steam couldn't read it (see the result).");
+        return out;
+    }
+    switch (type) {
+    case k_ESteamNetworkingConfig_Int32: out.value = num.i32; break;
+    case k_ESteamNetworkingConfig_Int64: out.value = (double)num.i64; break;
+    case k_ESteamNetworkingConfig_Float: out.value = num.f; break;
+    case k_ESteamNetworkingConfig_String: out.string_value = text; break;
+    default: break;
+    }
+    return out;
+}
+
+std::optional<gm_structs::SteamNetworkingConfigValueInfo> steam_networking_utils_get_config_value_info(gm_enums::SteamNetworkingConfigValue config)
+{
+    STEAM_GUARD_RET(std::nullopt);
+    ISteamNetworkingUtils* u = steam_networking_utils_iface();
+    if (!u) return std::nullopt;
+    ESteamNetworkingConfigDataType type{};
+    ESteamNetworkingConfigScope scope{};
+    const char* name = u->GetConfigValueInfo(config_id(config), &type, &scope);
+    if (!name) {
+        steam_set_last_error("steam_networking_utils_get_config_value_info: Steam doesn't have that config value.");
+        return std::nullopt;
+    }
+    gm_structs::SteamNetworkingConfigValueInfo out{};
+    out.name = name;
+    out.data_type = static_cast<gm_enums::SteamNetworkingConfigDataType>((int)type);
+    out.scope = static_cast<gm_enums::SteamNetworkingConfigScope>((int)scope);
+    return out;
 }

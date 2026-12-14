@@ -249,6 +249,7 @@
  *
  * @param {Real} port The local port to bind the listen socket to.
  * @param {String} [address] The local IPv4 or IPv6 address to bind to, without a port. Omit it, or pass `""`, to listen on all local addresses.
+ * @param {Array[Struct.SteamNetworkingConfigOption]} [options] Config values for the new listen socket and the connections it accepts, which override the global ones (see ${struct.SteamNetworkingConfigOption}). If one can't be used, nothing is created and the function returns 0, with the reason in ${function.steam_api_last_error}.
  * @returns {Real} The handle to the listen socket, or 0 if it couldn't be created
  * @function_end 
  */
@@ -278,6 +279,7 @@
  *
  * @param {String} ip The IPv4 or IPv6 address of the server to connect to.
  * @param {Real} port The port of the server to connect to.
+ * @param {Array[Struct.SteamNetworkingConfigOption]} [options] Config values for the new connection, which override the global ones (see ${struct.SteamNetworkingConfigOption}). If one can't be used, nothing is created and the function returns 0, with the reason in ${function.steam_api_last_error}.
  * @returns {Real}
  * 
  * @function_end 
@@ -548,6 +550,7 @@
  * This function works like ${function.steam_networking_sockets_create_listen_socket_ip}, but the clients connect using ${function.steam_networking_sockets_connect_p2p}, with the traffic relayed through the Valve network.
  *
  * @param {Real} local_virtual_port The local virtual port that specifies how clients can connect to this socket using ConnectP2P; use zero for a single socket.
+ * @param {Array[Struct.SteamNetworkingConfigOption]} [options] Config values for the new listen socket and the connections it accepts, which override the global ones (see ${struct.SteamNetworkingConfigOption}). If one can't be used, nothing is created and the function returns 0, with the reason in ${function.steam_api_last_error}.
  * @returns {Real} 
  * @function_end 
  */
@@ -560,6 +563,7 @@
  *
  * @param {Real} steam_id_remote The platform-specific identity of the remote peer to connect to.
  * @param {Real} remote_virtual_port The remote virtual port on the peer to connect to.
+ * @param {Array[Struct.SteamNetworkingConfigOption]} [options] Config values for the new connection, which override the global ones (see ${struct.SteamNetworkingConfigOption}). If one can't be used, nothing is created and the function returns 0, with the reason in ${function.steam_api_last_error}.
  * @returns {Real} 
  * @function_end 
  */
@@ -901,6 +905,148 @@
  */
 
 /**
+ * @function steam_networking_utils_set_global_config_value_int32
+ * @description > **Steamworks Function**: [ISteamNetworkingUtils::SetGlobalConfigValueInt32](https://partner.steamgames.com/doc/api/ISteamNetworkingUtils#SetGlobalConfigValueInt32)
+ *
+ * This function sets a whole-number networking config value globally: for every listen socket and connection that doesn't set its own, including ones that already exist. ${function.steam_networking_utils_get_config_value_info} gives a value's type.
+ *
+ * It returns `false`, with the reason in ${function.steam_api_last_error}, if Steam doesn't have the value, the value isn't an `Int32` one, or Steam doesn't accept it.
+ *
+ * @param {Enum.SteamNetworkingConfigValue} config The config value to set.
+ * @param {Real} value The value.
+ * @returns {Bool}
+ *
+ * @example
+ * ```gml
+ * steam_networking_utils_set_global_config_value_int32(SteamNetworkingConfigValue.TimeoutConnected, 30000);
+ * ```
+ * The above code lets connections go 30 seconds without hearing from the other end before they time out.
+ * @function_end
+ */
+
+/**
+ * @function steam_networking_utils_set_global_config_value_float
+ * @description > **Steamworks Function**: [ISteamNetworkingUtils::SetGlobalConfigValueFloat](https://partner.steamgames.com/doc/api/ISteamNetworkingUtils#SetGlobalConfigValueFloat)
+ *
+ * This function sets a decimal networking config value globally, like ${function.steam_networking_utils_set_global_config_value_int32}. The `Float` values include the fake network conditions for testing, such as `FakePacketLossSend`.
+ *
+ * It returns `false`, with the reason in ${function.steam_api_last_error}, if Steam doesn't have the value, the value isn't a `Float` one, or Steam doesn't accept it.
+ *
+ * @param {Enum.SteamNetworkingConfigValue} config The config value to set.
+ * @param {Real} value The value.
+ * @returns {Bool}
+ *
+ * @example
+ * ```gml
+ * steam_networking_utils_set_global_config_value_float(SteamNetworkingConfigValue.FakePacketLossSend, 5);
+ * steam_networking_utils_set_global_config_value_int32(SteamNetworkingConfigValue.FakePacketLagSend, 100);
+ * ```
+ * The above code, for testing, drops 5% of the packets this machine sends and delays the rest by 100 ms. ${function.steam_networking_utils_reset_global_config_value} turns them off again.
+ * @function_end
+ */
+
+/**
+ * @function steam_networking_utils_set_global_config_value_string
+ * @description > **Steamworks Function**: [ISteamNetworkingUtils::SetGlobalConfigValueString](https://partner.steamgames.com/doc/api/ISteamNetworkingUtils#SetGlobalConfigValueString)
+ *
+ * This function sets a text networking config value globally, like ${function.steam_networking_utils_set_global_config_value_int32}, for example `P2PSTUNServerList`.
+ *
+ * It returns `false`, with the reason in ${function.steam_api_last_error}, if Steam doesn't have the value, the value isn't a `String` one, or Steam doesn't accept it.
+ *
+ * @param {Enum.SteamNetworkingConfigValue} config The config value to set.
+ * @param {String} value The value.
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function steam_networking_utils_reset_global_config_value
+ * @description > **Steamworks Function**: [ISteamNetworkingUtils::SetConfigValue](https://partner.steamgames.com/doc/api/ISteamNetworkingUtils#SetConfigValue)
+ *
+ * This function puts a global networking config value back to Steam's default.
+ *
+ * It returns `false`, with the reason in ${function.steam_api_last_error}, if Steam doesn't have the value.
+ *
+ * @param {Enum.SteamNetworkingConfigValue} config The config value to reset.
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function steam_networking_utils_set_connection_config_value_int32
+ * @description > **Steamworks Function**: [ISteamNetworkingUtils::SetConnectionConfigValueInt32](https://partner.steamgames.com/doc/api/ISteamNetworkingUtils#SetConnectionConfigValueInt32)
+ *
+ * This function sets a whole-number networking config value on one connection, which then no longer uses the global value. To set it from the moment the connection is made, pass it in the `options` of ${function.steam_networking_sockets_connect_by_ip_address} or ${function.steam_networking_sockets_connect_p2p} instead.
+ *
+ * It returns `false`, with the reason in ${function.steam_api_last_error}, if Steam doesn't have the value, the value isn't an `Int32` one, or Steam doesn't accept it, for example because the connection doesn't exist.
+ *
+ * @param {Real} conn The connection.
+ * @param {Enum.SteamNetworkingConfigValue} config The config value to set.
+ * @param {Real} value The value.
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function steam_networking_utils_set_connection_config_value_float
+ * @description > **Steamworks Function**: [ISteamNetworkingUtils::SetConnectionConfigValueFloat](https://partner.steamgames.com/doc/api/ISteamNetworkingUtils#SetConnectionConfigValueFloat)
+ *
+ * This function sets a decimal networking config value on one connection, like ${function.steam_networking_utils_set_connection_config_value_int32}.
+ *
+ * @param {Real} conn The connection.
+ * @param {Enum.SteamNetworkingConfigValue} config The config value to set.
+ * @param {Real} value The value.
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function steam_networking_utils_set_connection_config_value_string
+ * @description > **Steamworks Function**: [ISteamNetworkingUtils::SetConnectionConfigValueString](https://partner.steamgames.com/doc/api/ISteamNetworkingUtils#SetConnectionConfigValueString)
+ *
+ * This function sets a text networking config value on one connection, like ${function.steam_networking_utils_set_connection_config_value_int32}.
+ *
+ * @param {Real} conn The connection.
+ * @param {Enum.SteamNetworkingConfigValue} config The config value to set.
+ * @param {String} value The value.
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function steam_networking_utils_get_config_value
+ * @description > **Steamworks Function**: [ISteamNetworkingUtils::GetConfigValue](https://partner.steamgames.com/doc/api/ISteamNetworkingUtils#GetConfigValue)
+ *
+ * This function reads a networking config value: globally by default, or for a listen socket or a connection. The `result` is `SteamNetworkingGetConfigValueResult.OKInherited` when the listen socket or connection doesn't set the value itself, and `value` (or `string_value` for text) is the one it inherits.
+ *
+ * If the value can't be read, `result` is negative (for example `BadScopeObj` for a connection that doesn't exist), with the reason in ${function.steam_api_last_error}.
+ *
+ * @param {Enum.SteamNetworkingConfigValue} config The config value to read.
+ * @param {Enum.SteamNetworkingConfigScope} [scope] Where to read it. The default is `SteamNetworkingConfigScope.Global`.
+ * @param {Real} [scope_object] The listen socket or connection, for those scopes.
+ * @returns {Struct.SteamNetworkingConfigValueResult}
+ *
+ * @example
+ * ```gml
+ * var _v = steam_networking_utils_get_config_value(SteamNetworkingConfigValue.SendBufferSize, SteamNetworkingConfigScope.Connection, conn);
+ * show_debug_message($"Send buffer: {_v.value} bytes");
+ * ```
+ * The above code shows a connection's send buffer size.
+ * @function_end
+ */
+
+/**
+ * @function steam_networking_utils_get_config_value_info
+ * @description > **Steamworks Function**: [ISteamNetworkingUtils::GetConfigValueInfo](https://partner.steamgames.com/doc/api/ISteamNetworkingUtils#GetConfigValueInfo)
+ *
+ * This function returns a networking config value's name, type and the narrowest scope it can be set at, or `undefined`, with the reason in ${function.steam_api_last_error}, if Steam doesn't have it.
+ *
+ * @param {Enum.SteamNetworkingConfigValue} config The config value.
+ * @returns {Struct.SteamNetworkingConfigValueInfo}
+ * @function_end
+ */
+
+/**
  * @struct SteamNetworkingMessagesSessionRequest
  * @description > **Steamworks Struct**: [ISteamNetworkingMessages::SteamNetworkingMessagesSessionRequest_t](https://partner.steamgames.com/doc/api/ISteamNetworkingMessages#SteamNetworkingMessagesSessionRequest_t)
  *
@@ -1064,6 +1210,53 @@
  */
 
 /**
+ * @struct SteamNetworkingConfigOption
+ * @description > **Steamworks Struct**: [SteamNetworkingConfigValue_t](https://partner.steamgames.com/doc/api/steamnetworkingtypes#SteamNetworkingConfigValue_t)
+ *
+ * This struct is a networking config value to set on a new listen socket or connection, in the `options` of ${function.steam_networking_sockets_create_listen_socket_ip}, ${function.steam_networking_sockets_connect_by_ip_address}, ${function.steam_networking_sockets_create_listen_socket_p2p} and ${function.steam_networking_sockets_connect_p2p}. Create it with `new`, then set both members.
+ *
+ * Options are for number config values: the extension sets each one with its own type (`Int32`, `Int64` or `Float`). A text config value can't be an option; set it with ${function.steam_networking_utils_set_global_config_value_string} before creating the socket or connection.
+ *
+ * @member {Enum.SteamNetworkingConfigValue} config The config value.
+ * @member {Real} value The value. It's rounded to a whole number for an `Int32` or `Int64` config value.
+ *
+ * @example
+ * ```gml
+ * var _timeout = new SteamNetworkingConfigOption();
+ * _timeout.config = SteamNetworkingConfigValue.TimeoutInitial;
+ * _timeout.value = 5000;
+ * conn = steam_networking_sockets_connect_by_ip_address("192.168.1.20", 27020, [_timeout]);
+ * ```
+ * The above code connects and gives up after 5 seconds if the server doesn't answer, instead of the default 10.
+ * @struct_end
+ */
+
+/**
+ * @struct SteamNetworkingConfigValueResult
+ * @description > **Steamworks Struct**: N / A
+ *
+ * This struct is a networking config value read with ${function.steam_networking_utils_get_config_value}.
+ *
+ * @member {Enum.SteamNetworkingGetConfigValueResult} result Whether it could be read, and whether it's set at this scope or inherited.
+ * @member {Enum.SteamNetworkingConfigDataType} data_type The value's type.
+ * @member {Real} value The value, for an `Int32`, `Int64` or `Float` config value. Otherwise 0.
+ * @member {String} string_value The value, for a `String` config value. Otherwise `""`.
+ * @struct_end
+ */
+
+/**
+ * @struct SteamNetworkingConfigValueInfo
+ * @description > **Steamworks Struct**: N / A
+ *
+ * This struct describes a networking config value, as returned by ${function.steam_networking_utils_get_config_value_info}.
+ *
+ * @member {String} name The value's name in the Steamworks SDK, for example `"TimeoutInitial"`.
+ * @member {Enum.SteamNetworkingConfigDataType} data_type The value's type.
+ * @member {Enum.SteamNetworkingConfigScope} scope The narrowest scope it can be set at.
+ * @struct_end
+ */
+
+/**
  * @struct SteamNetworkingIdentity
  * @description > **Steamworks Struct**: [SteamNetworkingIdentity](https://partner.steamgames.com/doc/api/steamnetworkingtypes#SteamNetworkingIdentity)
  *
@@ -1213,27 +1406,125 @@
  */
 
 /**
+ * @enum SteamNetworkingConfigScope
+ * @description > **Steamworks Enum**: [ESteamNetworkingConfigScope](https://partner.steamgames.com/doc/api/steamnetworkingtypes#ESteamNetworkingConfigScope)
+ *
+ * This enum is where a networking config value applies. A value set at one scope is inherited by the scopes below it: global, then the sockets interface, then listen sockets, then connections.
+ *
+ * @member Global Everything.
+ * @member SocketsInterface The sockets interface.
+ * @member ListenSocket One listen socket, and the connections it accepts.
+ * @member Connection One connection.
+ * @enum_end
+ */
+
+/**
+ * @enum SteamNetworkingConfigDataType
+ * @description > **Steamworks Enum**: [ESteamNetworkingConfigDataType](https://partner.steamgames.com/doc/api/steamnetworkingtypes#ESteamNetworkingConfigDataType)
+ *
+ * This enum is the type of a networking config value.
+ *
+ * @member Int32 A whole number: set it with the `_int32` functions.
+ * @member Int64 A large whole number.
+ * @member Float A decimal number: set it with the `_float` functions.
+ * @member String Text: set it with the `_string` functions.
+ * @member Ptr A callback, which can't be set from GML.
+ * @enum_end
+ */
+
+/**
+ * @enum SteamNetworkingGetConfigValueResult
+ * @description > **Steamworks Enum**: [ESteamNetworkingGetConfigValueResult](https://partner.steamgames.com/doc/api/steamnetworkingtypes#ESteamNetworkingGetConfigValueResult)
+ *
+ * This enum is the outcome of ${function.steam_networking_utils_get_config_value}.
+ *
+ * @member BadValue Steam doesn't have that config value.
+ * @member BadScopeObj The listen socket or connection doesn't exist.
+ * @member BufferTooSmall The value didn't fit. The extension reads text values of up to 4096 bytes.
+ * @member OK The value, set at this scope.
+ * @member OKInherited The value isn't set at this scope, so it's the one inherited from the scope above.
+ * @enum_end
+ */
+
+/**
  * @enum SteamNetworkingConfigValue
- * @description > **Steamworks Flags**: [ESteamNetworkingConfigValue](https://partner.steamgames.com/doc/api/steamnetworkingtypes#ESteamNetworkingConfigValue)
- * 
- * This enumeration holds named identifiers for various config values.
- * 
- * @member Invalid Invalid.
- * @member TimeoutInitial The timeout value to use when first connecting (in ms).
- * @member TimeoutConnected The timeout value to use after the connection is established (in ms).
- * @member SendBufferSize Upper limit of buffered pending bytes to be sent, if this is reached SendMessage will return `SteamApiResult.LimitExceeded`)
- * @member RecvBufferSize Upper limit of buffer used for receiving bytes.
- * @member RecvBufferMessages Upper limit on the number of received messages that will be buffered waiting to be processed by the application. If this limit is exceeded, packets will be dropped.  This protects against a malicious peer flooding the local side with messages faster than they can be pulled off the wire.
- * @member RecvMaxMessageSize The maximum message size the local side is willing to receive. If a client attempts to send a message larger than this, the connection is immediately closed.
- * @member RecvMaxSegmentsPerPacket Max number of segments per packet.
- * @member ConnectionUserData Get/set userdata as a configuration option.
- * @member SendRateMin Minimum send rate clamp, 0 is no limit.
- * @member SendRateMax Maximum send rate clamp, 0 is no limit.
- * @member NagleTime Nagle time, in microseconds.
- * @member IPAllowWithoutAuth Don't automatically fail IP connections that don't have strong auth.
- * @member MTUSize Maximum Transmission Unit size.
- * @member LogLevelAcknowledged Log level for RTT acknowledged.
- * @member LogLevelAlerts Log level for alerts.
+ * @description > **Steamworks Enum**: [ESteamNetworkingConfigValue](https://partner.steamgames.com/doc/api/steamnetworkingtypes#ESteamNetworkingConfigValue)
+ *
+ * This enum names the networking config values. Each member says its type (which setter to use, see ${constant.SteamNetworkingConfigDataType}) and the narrowest scope it can be set at (see ${constant.SteamNetworkingConfigScope}). Set them with ${function.steam_networking_utils_set_global_config_value_int32} and the other setters, read them with ${function.steam_networking_utils_get_config_value}, or pass number ones as options when creating a listen socket or connection (see ${struct.SteamNetworkingConfigOption}).
+ *
+ * The `Fake` values simulate a bad network, for testing.
+ *
+ * @member Invalid Not a config value.
+ * @member TimeoutInitial Int32, connection: how long to wait for a new connection to answer, in milliseconds.
+ * @member TimeoutConnected Int32, connection: how long a connection can go without hearing from the other end before it times out, in milliseconds.
+ * @member SendBufferSize Int32, connection: the most bytes that can wait to be sent. Sending more fails with `SteamApiResult.LimitExceeded`.
+ * @member RecvBufferSize Int32, connection: the most bytes of received messages that can wait to be read.
+ * @member RecvBufferMessages Int32, connection: the most received messages that can wait to be read. Past it, packets are dropped.
+ * @member RecvMaxMessageSize Int32, connection: the largest message this end accepts. A bigger one closes the connection.
+ * @member RecvMaxSegmentsPerPacket Int32, connection: the most message segments accepted in one packet.
+ * @member ConnectionUserData Int64, connection: the connection's user data (see ${function.steam_networking_sockets_set_connection_user_data}).
+ * @member SendRateMin Int32, connection: the lowest send rate, in bytes per second.
+ * @member SendRateMax Int32, connection: the highest send rate, in bytes per second.
+ * @member NagleTime Int32, connection: how long small messages are held to be sent together, in microseconds.
+ * @member IPAllowWithoutAuth Int32, connection: 1 to allow IP connections without strong authentication, 2 to also not warn about them.
+ * @member IPLocalHostAllowWithoutAuth Int32, connection: like `IPAllowWithoutAuth`, for connections on this machine only.
+ * @member MTUSize Int32, connection: the largest UDP packet payload to send, in bytes.
+ * @member MTUDataSize Int32, connection, read only: the largest message that fits in one packet.
+ * @member Unencrypted Int32, connection: whether to allow unencrypted, unauthenticated connections. For testing only.
+ * @member SymmetricConnect Int32, connection: 1 for symmetric connect mode, where two peers connecting to each other at once get one connection.
+ * @member LocalVirtualPort Int32, connection: the local virtual port of a P2P connection.
+ * @member DualWifiEnable Int32, connection: whether to use both Wi-Fi bands at once, where the device can.
+ * @member EnableDiagnosticsUI Int32, connection: whether to report diagnostics to the Steam client UI.
+ * @member SendTimeSincePreviousPacket Int32, connection: whether to send timing data in each packet, to help measure jitter.
+ * @member FakePacketLossSend Float, global: the percentage of sent packets to drop, for testing.
+ * @member FakePacketLossRecv Float, global: the percentage of received packets to drop, for testing.
+ * @member FakePacketLagSend Int32, global: how long to delay sent packets, in milliseconds, for testing.
+ * @member FakePacketLagRecv Int32, global: how long to delay received packets, in milliseconds, for testing.
+ * @member FakePacketJitterSendAvg Float, global: the average extra random delay of sent packets, in milliseconds, for testing.
+ * @member FakePacketJitterSendMax Float, global: the most extra random delay of sent packets, in milliseconds, for testing.
+ * @member FakePacketJitterSendPct Float, global: the percentage of sent packets that get the random delay, for testing.
+ * @member FakePacketJitterRecvAvg Float, global: the average extra random delay of received packets, in milliseconds, for testing.
+ * @member FakePacketJitterRecvMax Float, global: the most extra random delay of received packets, in milliseconds, for testing.
+ * @member FakePacketJitterRecvPct Float, global: the percentage of received packets that get the random delay, for testing.
+ * @member FakePacketReorderSend Float, global: the percentage of sent packets to send out of order, for testing.
+ * @member FakePacketReorderRecv Float, global: the percentage of received packets to deliver out of order, for testing.
+ * @member FakePacketReorderTime Int32, global: how much later a reordered packet arrives, in milliseconds.
+ * @member FakePacketDupSend Float, global: the percentage of sent packets to send twice, for testing.
+ * @member FakePacketDupRecv Float, global: the percentage of received packets to deliver twice, for testing.
+ * @member FakePacketDupTimeMax Int32, global: the most a duplicate packet is delayed, in milliseconds.
+ * @member PacketTraceMaxBytes Int32, global: how many bytes of each UDP packet to write to the debug output, for tracing. -1 turns it off.
+ * @member FakeRateLimitSendRate Int32, global: a fake send bandwidth limit, in bytes per second, for testing.
+ * @member FakeRateLimitSendBurst Int32, global: the burst allowed above the fake send limit, in bytes.
+ * @member FakeRateLimitRecvRate Int32, global: a fake receive bandwidth limit, in bytes per second, for testing.
+ * @member FakeRateLimitRecvBurst Int32, global: the burst allowed above the fake receive limit, in bytes.
+ * @member OutOfOrderCorrectionWindowMicroseconds Int32, connection: how long to wait for a missing packet before handling the ones after it, in microseconds.
+ * @member P2PSTUNServerList String, connection: the STUN servers for P2P connections, separated by commas.
+ * @member P2PTransportICEEnable Int32, connection: which kinds of ICE (direct connection) candidates to share with the peer.
+ * @member P2PTransportICEPenalty Int32, connection: a ping penalty, in milliseconds, for direct (ICE) routes when picking a P2P route.
+ * @member P2PTransportSDRPenalty Int32, connection: a ping penalty, in milliseconds, for relayed routes when picking a P2P route.
+ * @member P2PTURNServerList String, connection: the TURN servers for P2P connections, separated by commas.
+ * @member P2PTURNUserList String, connection: the TURN user names, in the same order as the servers.
+ * @member P2PTURNPassList String, connection: the TURN passwords, in the same order as the servers.
+ * @member P2PTransportICEImplementation Int32, connection: which ICE implementation to use.
+ * @member SDRClientConsecutitivePingTimeoutsFailInitial Int32, global: how many first pings to a relay port can fail before it's marked unavailable. (The SDK's spelling.)
+ * @member SDRClientConsecutitivePingTimeoutsFail Int32, global: how many pings in a row can fail, after some succeeded, before a relay port is marked unavailable. (The SDK's spelling.)
+ * @member SDRClientMinPingsBeforePingAccurate Int32, global: how many pings to send before trusting the ping estimate.
+ * @member SDRClientSingleSocket Int32, global: whether to send all relay traffic from one local port.
+ * @member SDRClientForceRelayCluster String, global: the code of a data center whose relays to always use. For testing.
+ * @member SDRClientDevTicket String, connection: a development ticket for testing on the relay network. For development only.
+ * @member SDRClientForceProxyAddr String, global: relay addresses to use instead of the configuration's. For debugging.
+ * @member SDRClientFakeClusterPing String, global: fake ping times to data centers. For debugging.
+ * @member SDRClientLimitPingProbesToNearestN Int32, global: how many of the nearest data centers to probe.
+ * @member LogLevelAckRTT Int32, connection: the debug output detail for round-trip time measurements.
+ * @member LogLevelPacketDecode Int32, connection: the debug output detail for packets sent and received.
+ * @member LogLevelMessage Int32, connection: the debug output detail for messages sent and received.
+ * @member LogLevelPacketGaps Int32, connection: the debug output detail for dropped packets.
+ * @member LogLevelP2PRendezvous Int32, connection: the debug output detail for P2P rendezvous messages.
+ * @member LogLevelSDRRelayPings Int32, global: the debug output detail for pings to the relays.
+ * @member ECN Int32, global: the ECN value to send in every packet.
+ * @member SDRClientEnableTOSProbes Int32, global: whether to send different TOS values in probes to the relays.
+ * @member LogLevelAcknowledged The old name of `LogLevelAckRTT`, kept so existing code still compiles.
+ * @member LogLevelAlerts The old name of `LogLevelPacketDecode`, kept so existing code still compiles.
  * @enum_end
  */
 
@@ -1259,7 +1550,7 @@
  * @section_end
  * 
  * @section_func Networking Utils
- * @desc These are the functions for the relay network that P2P connections and messages use, and for ping estimates between players and to Valve's data centers:
+ * @desc These are the functions for the relay network that P2P connections and messages use, for ping estimates between players and to Valve's data centers, and for the networking config values:
  * @ref steam_networking_utils_*
  * @section_end
  * 

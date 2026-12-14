@@ -10750,18 +10750,18 @@
         },
         {
           "$GMExtensionFunction": "",
-          "%Name": "steam_networking_sockets_connect_by_ip_address",
+          "%Name": "__steam_networking_sockets_connect_by_ip_address",
           "argCount": 2,
           "args": [
             1,
             2
           ],
-          "documentation": "@param {String} ip\r\n@param {Real} port\r\n@returns {Real}",
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
           "externalName": "__EXT_NATIVE__steam_networking_sockets_connect_by_ip_address",
           "help": "",
-          "hidden": false,
+          "hidden": true,
           "kind": 4,
-          "name": "steam_networking_sockets_connect_by_ip_address",
+          "name": "__steam_networking_sockets_connect_by_ip_address",
           "resourceType": "GMExtensionFunction",
           "resourceVersion": "2.0",
           "returnType": 2
@@ -11066,17 +11066,18 @@
         },
         {
           "$GMExtensionFunction": "",
-          "%Name": "steam_networking_sockets_create_listen_socket_p2p",
-          "argCount": 1,
+          "%Name": "__steam_networking_sockets_create_listen_socket_p2p",
+          "argCount": 2,
           "args": [
+            1,
             2
           ],
-          "documentation": "@param {Real} local_virtual_port\r\n@returns {Real}",
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
           "externalName": "__EXT_NATIVE__steam_networking_sockets_create_listen_socket_p2p",
           "help": "",
-          "hidden": false,
+          "hidden": true,
           "kind": 4,
-          "name": "steam_networking_sockets_create_listen_socket_p2p",
+          "name": "__steam_networking_sockets_create_listen_socket_p2p",
           "resourceType": "GMExtensionFunction",
           "resourceVersion": "2.0",
           "returnType": 2
@@ -11444,6 +11445,172 @@
           "hidden": false,
           "kind": 4,
           "name": "steam_networking_utils_get_direct_ping_to_pop",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_utils_set_global_config_value_int32",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_set_global_config_value_int32",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_utils_set_global_config_value_int32",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_utils_set_global_config_value_float",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_set_global_config_value_float",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_utils_set_global_config_value_float",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_utils_set_global_config_value_string",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_set_global_config_value_string",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_utils_set_global_config_value_string",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_utils_reset_global_config_value",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_reset_global_config_value",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_utils_reset_global_config_value",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_utils_set_connection_config_value_int32",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_set_connection_config_value_int32",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_utils_set_connection_config_value_int32",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_utils_set_connection_config_value_float",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_set_connection_config_value_float",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_utils_set_connection_config_value_float",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_utils_set_connection_config_value_string",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_set_connection_config_value_string",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_utils_set_connection_config_value_string",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_utils_get_config_value",
+          "argCount": 4,
+          "args": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_get_config_value",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_utils_get_config_value",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_utils_get_config_value_info",
+          "argCount": 4,
+          "args": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_get_config_value_info",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_utils_get_config_value_info",
           "resourceType": "GMExtensionFunction",
           "resourceVersion": "2.0",
           "returnType": 2

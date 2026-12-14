@@ -7133,7 +7133,10 @@ GMEXPORT double __EXT_NATIVE__steam_networking_sockets_create_listen_socket_ip(c
     // field: address, type: optional<String>
     std::optional<std::string_view> address = gm::wire::codec::readOptional<std::string_view>(__br);
 
-    auto&& __result = steam_networking_sockets_create_listen_socket_ip(port, address);
+    // field: options, type: optional<struct SteamNetworkingConfigOption[]>
+    std::optional<std::vector<gm_structs::SteamNetworkingConfigOption>> options = gm::wire::codec::readOptional<std::vector<gm_structs::SteamNetworkingConfigOption>>(__br);
+
+    auto&& __result = steam_networking_sockets_create_listen_socket_ip(port, address, options);
     return static_cast<double>(__result);
 }
 
@@ -7143,9 +7146,20 @@ GMEXPORT double __EXT_NATIVE__steam_networking_sockets_close_listen_socket(doubl
     return static_cast<double>(__result);
 }
 
-GMEXPORT double __EXT_NATIVE__steam_networking_sockets_connect_by_ip_address(char* ip, double port)
+GMEXPORT double __EXT_NATIVE__steam_networking_sockets_connect_by_ip_address(char* __arg_buffer, double __arg_buffer_length)
 {
-    auto&& __result = steam_networking_sockets_connect_by_ip_address(ip, static_cast<std::uint32_t>(port));
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: ip, type: String
+    std::string_view ip = gm::wire::codec::readValue<std::string_view>(__br);
+
+    // field: port, type: UInt32
+    std::uint32_t port = gm::wire::codec::readValue<std::uint32_t>(__br);
+
+    // field: options, type: optional<struct SteamNetworkingConfigOption[]>
+    std::optional<std::vector<gm_structs::SteamNetworkingConfigOption>> options = gm::wire::codec::readOptional<std::vector<gm_structs::SteamNetworkingConfigOption>>(__br);
+
+    auto&& __result = steam_networking_sockets_connect_by_ip_address(ip, port, options);
     return static_cast<double>(__result);
 }
 
@@ -7379,9 +7393,17 @@ GMEXPORT double __EXT_NATIVE__steam_networking_sockets_create_socket_pair(double
     return 0;
 }
 
-GMEXPORT double __EXT_NATIVE__steam_networking_sockets_create_listen_socket_p2p(double local_virtual_port)
+GMEXPORT double __EXT_NATIVE__steam_networking_sockets_create_listen_socket_p2p(char* __arg_buffer, double __arg_buffer_length)
 {
-    auto&& __result = steam_networking_sockets_create_listen_socket_p2p(static_cast<std::int32_t>(local_virtual_port));
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: local_virtual_port, type: Int32
+    std::int32_t local_virtual_port = gm::wire::codec::readValue<std::int32_t>(__br);
+
+    // field: options, type: optional<struct SteamNetworkingConfigOption[]>
+    std::optional<std::vector<gm_structs::SteamNetworkingConfigOption>> options = gm::wire::codec::readOptional<std::vector<gm_structs::SteamNetworkingConfigOption>>(__br);
+
+    auto&& __result = steam_networking_sockets_create_listen_socket_p2p(local_virtual_port, options);
     return static_cast<double>(__result);
 }
 
@@ -7395,7 +7417,10 @@ GMEXPORT double __EXT_NATIVE__steam_networking_sockets_connect_p2p(char* __arg_b
     // field: remote_virtual_port, type: Int32
     std::int32_t remote_virtual_port = gm::wire::codec::readValue<std::int32_t>(__br);
 
-    auto&& __result = steam_networking_sockets_connect_p2p(steam_id_remote, remote_virtual_port);
+    // field: options, type: optional<struct SteamNetworkingConfigOption[]>
+    std::optional<std::vector<gm_structs::SteamNetworkingConfigOption>> options = gm::wire::codec::readOptional<std::vector<gm_structs::SteamNetworkingConfigOption>>(__br);
+
+    auto&& __result = steam_networking_sockets_connect_p2p(steam_id_remote, remote_virtual_port, options);
     return static_cast<double>(__result);
 }
 
@@ -7571,6 +7596,146 @@ GMEXPORT double __EXT_NATIVE__steam_networking_utils_get_direct_ping_to_pop(char
 {
     auto&& __result = steam_networking_utils_get_direct_ping_to_pop(pop);
     return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_networking_utils_set_global_config_value_int32(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: config, type: enum SteamNetworkingConfigValue
+    gm_enums::SteamNetworkingConfigValue config = gm::wire::codec::readValue<gm_enums::SteamNetworkingConfigValue>(__br);
+
+    // field: value, type: Int32
+    std::int32_t value = gm::wire::codec::readValue<std::int32_t>(__br);
+
+    auto&& __result = steam_networking_utils_set_global_config_value_int32(config, value);
+    return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_networking_utils_set_global_config_value_float(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: config, type: enum SteamNetworkingConfigValue
+    gm_enums::SteamNetworkingConfigValue config = gm::wire::codec::readValue<gm_enums::SteamNetworkingConfigValue>(__br);
+
+    // field: value, type: Float64
+    double value = gm::wire::codec::readValue<double>(__br);
+
+    auto&& __result = steam_networking_utils_set_global_config_value_float(config, value);
+    return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_networking_utils_set_global_config_value_string(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: config, type: enum SteamNetworkingConfigValue
+    gm_enums::SteamNetworkingConfigValue config = gm::wire::codec::readValue<gm_enums::SteamNetworkingConfigValue>(__br);
+
+    // field: value, type: String
+    std::string_view value = gm::wire::codec::readValue<std::string_view>(__br);
+
+    auto&& __result = steam_networking_utils_set_global_config_value_string(config, value);
+    return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_networking_utils_reset_global_config_value(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: config, type: enum SteamNetworkingConfigValue
+    gm_enums::SteamNetworkingConfigValue config = gm::wire::codec::readValue<gm_enums::SteamNetworkingConfigValue>(__br);
+
+    auto&& __result = steam_networking_utils_reset_global_config_value(config);
+    return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_networking_utils_set_connection_config_value_int32(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: conn, type: UInt32
+    std::uint32_t conn = gm::wire::codec::readValue<std::uint32_t>(__br);
+
+    // field: config, type: enum SteamNetworkingConfigValue
+    gm_enums::SteamNetworkingConfigValue config = gm::wire::codec::readValue<gm_enums::SteamNetworkingConfigValue>(__br);
+
+    // field: value, type: Int32
+    std::int32_t value = gm::wire::codec::readValue<std::int32_t>(__br);
+
+    auto&& __result = steam_networking_utils_set_connection_config_value_int32(conn, config, value);
+    return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_networking_utils_set_connection_config_value_float(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: conn, type: UInt32
+    std::uint32_t conn = gm::wire::codec::readValue<std::uint32_t>(__br);
+
+    // field: config, type: enum SteamNetworkingConfigValue
+    gm_enums::SteamNetworkingConfigValue config = gm::wire::codec::readValue<gm_enums::SteamNetworkingConfigValue>(__br);
+
+    // field: value, type: Float64
+    double value = gm::wire::codec::readValue<double>(__br);
+
+    auto&& __result = steam_networking_utils_set_connection_config_value_float(conn, config, value);
+    return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_networking_utils_set_connection_config_value_string(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: conn, type: UInt32
+    std::uint32_t conn = gm::wire::codec::readValue<std::uint32_t>(__br);
+
+    // field: config, type: enum SteamNetworkingConfigValue
+    gm_enums::SteamNetworkingConfigValue config = gm::wire::codec::readValue<gm_enums::SteamNetworkingConfigValue>(__br);
+
+    // field: value, type: String
+    std::string_view value = gm::wire::codec::readValue<std::string_view>(__br);
+
+    auto&& __result = steam_networking_utils_set_connection_config_value_string(conn, config, value);
+    return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_networking_utils_get_config_value(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: config, type: enum SteamNetworkingConfigValue
+    gm_enums::SteamNetworkingConfigValue config = gm::wire::codec::readValue<gm_enums::SteamNetworkingConfigValue>(__br);
+
+    // field: scope, type: optional<enum SteamNetworkingConfigScope>
+    std::optional<gm_enums::SteamNetworkingConfigScope> scope = gm::wire::codec::readOptional<gm_enums::SteamNetworkingConfigScope>(__br);
+
+    // field: scope_object, type: optional<UInt32>
+    std::optional<std::uint32_t> scope_object = gm::wire::codec::readOptional<std::uint32_t>(__br);
+
+    auto&& __result = steam_networking_utils_get_config_value(config, scope, scope_object);
+    gm::byteio::BufferWriter __bw{__ret_buffer, static_cast<size_t>(__ret_buffer_length)};
+
+    // return: __result, type: struct SteamNetworkingConfigValueResult
+    gm::wire::codec::writeValue(__bw, __result);
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_networking_utils_get_config_value_info(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: config, type: enum SteamNetworkingConfigValue
+    gm_enums::SteamNetworkingConfigValue config = gm::wire::codec::readValue<gm_enums::SteamNetworkingConfigValue>(__br);
+
+    auto&& __result = steam_networking_utils_get_config_value_info(config);
+    gm::byteio::BufferWriter __bw{__ret_buffer, static_cast<size_t>(__ret_buffer_length)};
+
+    // return: __result, type: optional<struct SteamNetworkingConfigValueInfo>
+    gm::wire::codec::writeValue(__bw, __result);
+    return 0;
 }
 
 GMEXPORT double __EXT_NATIVE__steam_parties_set_callback_reservation_notification(char* __arg_buffer, double __arg_buffer_length)

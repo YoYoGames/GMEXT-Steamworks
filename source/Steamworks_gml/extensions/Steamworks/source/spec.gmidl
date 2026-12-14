@@ -6397,6 +6397,9 @@ enum SteamNetworkingSendFlags
     AutoRestartBrokenSession = 32,
 }
 
+// A networking configuration value (ESteamNetworkingConfigValue): see steam_networking_utils_set_global_config_value_*,
+// steam_networking_utils_set_connection_config_value_*, steam_networking_utils_get_config_value, and the options of the
+// sockets functions that create listen sockets and connections
 [global, bind = typed_gml]
 enum SteamNetworkingConfigValue
 {
@@ -6413,7 +6416,63 @@ enum SteamNetworkingConfigValue
     SendRateMax = 11,
     NagleTime = 12,
     IPAllowWithoutAuth = 23,
+    IPLocalHostAllowWithoutAuth = 52,
     MTUSize = 32,
+    MTUDataSize = 33,
+    Unencrypted = 34,
+    SymmetricConnect = 37,
+    LocalVirtualPort = 38,
+    DualWifiEnable = 39,
+    EnableDiagnosticsUI = 46,
+    SendTimeSincePreviousPacket = 59,
+    FakePacketLossSend = 2,
+    FakePacketLossRecv = 3,
+    FakePacketLagSend = 4,
+    FakePacketLagRecv = 5,
+    FakePacketJitterSendAvg = 53,
+    FakePacketJitterSendMax = 54,
+    FakePacketJitterSendPct = 55,
+    FakePacketJitterRecvAvg = 56,
+    FakePacketJitterRecvMax = 57,
+    FakePacketJitterRecvPct = 58,
+    FakePacketReorderSend = 6,
+    FakePacketReorderRecv = 7,
+    FakePacketReorderTime = 8,
+    FakePacketDupSend = 26,
+    FakePacketDupRecv = 27,
+    FakePacketDupTimeMax = 28,
+    PacketTraceMaxBytes = 41,
+    FakeRateLimitSendRate = 42,
+    FakeRateLimitSendBurst = 43,
+    FakeRateLimitRecvRate = 44,
+    FakeRateLimitRecvBurst = 45,
+    OutOfOrderCorrectionWindowMicroseconds = 51,
+    P2PSTUNServerList = 103,
+    P2PTransportICEEnable = 104,
+    P2PTransportICEPenalty = 105,
+    P2PTransportSDRPenalty = 106,
+    P2PTURNServerList = 107,
+    P2PTURNUserList = 108,
+    P2PTURNPassList = 109,
+    P2PTransportICEImplementation = 110,
+    SDRClientConsecutitivePingTimeoutsFailInitial = 19,
+    SDRClientConsecutitivePingTimeoutsFail = 20,
+    SDRClientMinPingsBeforePingAccurate = 21,
+    SDRClientSingleSocket = 22,
+    SDRClientForceRelayCluster = 29,
+    SDRClientDevTicket = 30,
+    SDRClientForceProxyAddr = 31,
+    SDRClientFakeClusterPing = 36,
+    SDRClientLimitPingProbesToNearestN = 60,
+    LogLevelAckRTT = 13,
+    LogLevelPacketDecode = 14,
+    LogLevelMessage = 15,
+    LogLevelPacketGaps = 16,
+    LogLevelP2PRendezvous = 17,
+    LogLevelSDRRelayPings = 18,
+    ECN = 999,
+    SDRClientEnableTOSProbes = 998,
+    // Old names for LogLevelAckRTT and LogLevelPacketDecode, kept so games using them still compile
     LogLevelAcknowledged = 13,
     LogLevelAlerts = 14,
 }
@@ -6523,14 +6582,21 @@ function steam_networking_sockets_clear_callback_connection_status_changed(): un
 function steam_networking_sockets_create_listen_socket_ip(
     port: uint32,
     // A local IPv4 or IPv6 address to bind to, without a port. Omitted or "", all local addresses
-    [type_hint=`string?`] address: gmval
+    [type_hint=`string?`] address: gmval,
+    // Config values for the new listen socket and the connections it accepts (SteamNetworkingConfigOption). Omitted, the global values
+    [type_hint=`SteamNetworkingConfigOption[]?`] options: gmval
 ): uint32;
 
 [global, bind = typed_gml]
 function steam_networking_sockets_close_listen_socket(listen_socket: uint32): bool;
 
 [global, bind = typed_gml]
-function steam_networking_sockets_connect_by_ip_address(ip: string, port: uint32): uint32;
+function steam_networking_sockets_connect_by_ip_address(
+    ip: string,
+    port: uint32,
+    // Config values for the new connection (SteamNetworkingConfigOption). Omitted, the global values
+    [type_hint=`SteamNetworkingConfigOption[]?`] options: gmval
+): uint32;
 
 [global, bind = typed_gml, type_hint=`SteamApiResult`]
 function steam_networking_sockets_accept_connection(conn: uint32): gmval;
@@ -6613,12 +6679,18 @@ function steam_networking_sockets_run_callbacks(): unit;
 function steam_networking_sockets_create_socket_pair(use_network_loopback: bool): gmval;
 
 [global, bind = typed_gml]
-function steam_networking_sockets_create_listen_socket_p2p(local_virtual_port: int32): uint32;
+function steam_networking_sockets_create_listen_socket_p2p(
+    local_virtual_port: int32,
+    // Config values for the new listen socket and the connections it accepts (SteamNetworkingConfigOption). Omitted, the global values
+    [type_hint=`SteamNetworkingConfigOption[]?`] options: gmval
+): uint32;
 
 [global, bind = typed_gml]
 function steam_networking_sockets_connect_p2p(
     [type_hint=uint64] steam_id_remote: gmval,
-    remote_virtual_port: int32
+    remote_virtual_port: int32,
+    // Config values for the new connection (SteamNetworkingConfigOption). Omitted, the global values
+    [type_hint=`SteamNetworkingConfigOption[]?`] options: gmval
 ): uint32;
 
 // Get ready for authenticated connections (ISteamNetworkingSockets::InitAuthentication): fetch the certificates
@@ -6762,6 +6834,116 @@ function steam_networking_utils_get_ping_to_data_center(pop: string): gmval;
 // GetDirectPingToPOP: the direct ping in milliseconds to a data center's relays by code, or a SteamNetworkingPing value
 [global, bind = typed_gml]
 function steam_networking_utils_get_direct_ping_to_pop(pop: string): int32;
+
+// Where a config value applies (ESteamNetworkingConfigScope)
+[global, bind = typed_gml]
+enum SteamNetworkingConfigScope
+{
+    Global = 1,
+    SocketsInterface = 2,
+    ListenSocket = 3,
+    Connection = 4,
+}
+
+// The type of a config value (ESteamNetworkingConfigDataType)
+[global, bind = typed_gml]
+enum SteamNetworkingConfigDataType
+{
+    Int32 = 1,
+    Int64 = 2,
+    Float = 3,
+    String = 4,
+    Ptr = 5,
+}
+
+// The outcome of steam_networking_utils_get_config_value (ESteamNetworkingGetConfigValueResult)
+[global, bind = typed_gml]
+enum SteamNetworkingGetConfigValueResult
+{
+    // There's no such config value
+    BadValue = -1,
+    // The listen socket or connection doesn't exist
+    BadScopeObj = -2,
+    BufferTooSmall = -3,
+    OK = 1,
+    // The value isn't set at this scope, so it's the one inherited from the scope above
+    OKInherited = 2,
+}
+
+// A number config value to set on a new listen socket or connection (the options of
+// steam_networking_sockets_create_listen_socket_ip, _connect_by_ip_address, _create_listen_socket_p2p and _connect_p2p).
+// Text config values can't be options: set them with steam_networking_utils_set_global_config_value_string first
+[global]
+class `[[SteamNetworkingConfigOption]]` prototype Object
+{
+    [field, type_hint=`SteamNetworkingConfigValue`] property config : gmval { get; set; }
+    // The value. Rounded to a whole number for an Int32 or Int64 config value
+    [field] property value : real { get; set; }
+}
+
+// A config value read with steam_networking_utils_get_config_value
+[global]
+class `[[SteamNetworkingConfigValueResult]]` prototype Object
+{
+    [field, type_hint=`SteamNetworkingGetConfigValueResult`] property result : gmval { get; set; }
+    [field, type_hint=`SteamNetworkingConfigDataType`] property data_type : gmval { get; set; }
+    // The value, for an Int32, Int64 or Float config value; 0 otherwise
+    [field] property value : real { get; set; }
+    // The value, for a String config value; "" otherwise
+    [field] property string_value : string { get; set; }
+}
+
+// What a config value is (steam_networking_utils_get_config_value_info)
+[global]
+class `[[SteamNetworkingConfigValueInfo]]` prototype Object
+{
+    // The value's name, for example "TimeoutInitial"
+    [field] property name : string { get; set; }
+    [field, type_hint=`SteamNetworkingConfigDataType`] property data_type : gmval { get; set; }
+    // The narrowest scope it can be set at
+    [field, type_hint=`SteamNetworkingConfigScope`] property scope : gmval { get; set; }
+}
+
+// SetGlobalConfigValueInt32: sets a whole-number config value for everything that doesn't set its own
+[global, bind = typed_gml]
+function steam_networking_utils_set_global_config_value_int32([type_hint=`SteamNetworkingConfigValue`] config: gmval, value: int32): bool;
+
+// SetGlobalConfigValueFloat: sets a decimal config value, for example FakePacketLossSend, for everything
+[global, bind = typed_gml]
+function steam_networking_utils_set_global_config_value_float([type_hint=`SteamNetworkingConfigValue`] config: gmval, value: real): bool;
+
+// SetGlobalConfigValueString: sets a text config value for everything that doesn't set its own
+[global, bind = typed_gml]
+function steam_networking_utils_set_global_config_value_string([type_hint=`SteamNetworkingConfigValue`] config: gmval, value: string): bool;
+
+// SetConfigValue with no value: puts a global config value back to Steam's default
+[global, bind = typed_gml]
+function steam_networking_utils_reset_global_config_value([type_hint=`SteamNetworkingConfigValue`] config: gmval): bool;
+
+// SetConnectionConfigValueInt32: sets a whole-number config value on one connection
+[global, bind = typed_gml]
+function steam_networking_utils_set_connection_config_value_int32(conn: uint32, [type_hint=`SteamNetworkingConfigValue`] config: gmval, value: int32): bool;
+
+// SetConnectionConfigValueFloat: sets a decimal config value on one connection
+[global, bind = typed_gml]
+function steam_networking_utils_set_connection_config_value_float(conn: uint32, [type_hint=`SteamNetworkingConfigValue`] config: gmval, value: real): bool;
+
+// SetConnectionConfigValueString: sets a text config value on one connection
+[global, bind = typed_gml]
+function steam_networking_utils_set_connection_config_value_string(conn: uint32, [type_hint=`SteamNetworkingConfigValue`] config: gmval, value: string): bool;
+
+// GetConfigValue: a config value at a scope (default Global); scope_object is the listen socket or connection for
+// those scopes
+[global, bind = typed_gml, type_hint=`SteamNetworkingConfigValueResult`]
+function steam_networking_utils_get_config_value(
+    [type_hint=`SteamNetworkingConfigValue`] config: gmval,
+    [type_hint=`SteamNetworkingConfigScope?`] scope: gmval,
+    [type_hint=`uint32?`] scope_object: gmval
+): gmval;
+
+// GetConfigValueInfo: a config value's name, type and scope; undefined if there's no such value
+[global, bind = typed_gml, type_hint=`SteamNetworkingConfigValueInfo?`]
+function steam_networking_utils_get_config_value_info([type_hint=`SteamNetworkingConfigValue`] config: gmval): gmval;
 
 } // end group SteamNetworkingUtils
 

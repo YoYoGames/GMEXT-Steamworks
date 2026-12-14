@@ -4255,6 +4255,7 @@
  * @function_partial steam_networking_sockets_create_listen_socket_ip
  * @param {Real} port
  * @param {String} [address]
+ * @param {Array[Struct.SteamNetworkingConfigOption]} [options]
  * @returns {Real}
  * @function_end
  */
@@ -4270,6 +4271,7 @@
  * @function_partial steam_networking_sockets_connect_by_ip_address
  * @param {String} ip
  * @param {Real} port
+ * @param {Array[Struct.SteamNetworkingConfigOption]} [options]
  * @returns {Real}
  * @function_end
  */
@@ -4405,6 +4407,7 @@
 /**
  * @function_partial steam_networking_sockets_create_listen_socket_p2p
  * @param {Real} local_virtual_port
+ * @param {Array[Struct.SteamNetworkingConfigOption]} [options]
  * @returns {Real}
  * @function_end
  */
@@ -4413,6 +4416,7 @@
  * @function_partial steam_networking_sockets_connect_p2p
  * @param {Real} steam_id_remote
  * @param {Real} remote_virtual_port
+ * @param {Array[Struct.SteamNetworkingConfigOption]} [options]
  * @returns {Real}
  * @function_end
  */
@@ -4546,6 +4550,80 @@
  * @function_partial steam_networking_utils_get_direct_ping_to_pop
  * @param {String} pop
  * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_set_global_config_value_int32
+ * @param {Enum.SteamNetworkingConfigValue} config
+ * @param {Real} value
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_set_global_config_value_float
+ * @param {Enum.SteamNetworkingConfigValue} config
+ * @param {Real} value
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_set_global_config_value_string
+ * @param {Enum.SteamNetworkingConfigValue} config
+ * @param {String} value
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_reset_global_config_value
+ * @param {Enum.SteamNetworkingConfigValue} config
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_set_connection_config_value_int32
+ * @param {Real} conn
+ * @param {Enum.SteamNetworkingConfigValue} config
+ * @param {Real} value
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_set_connection_config_value_float
+ * @param {Real} conn
+ * @param {Enum.SteamNetworkingConfigValue} config
+ * @param {Real} value
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_set_connection_config_value_string
+ * @param {Real} conn
+ * @param {Enum.SteamNetworkingConfigValue} config
+ * @param {String} value
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_get_config_value
+ * @param {Enum.SteamNetworkingConfigValue} config
+ * @param {Enum.SteamNetworkingConfigScope} [scope]
+ * @param {Real} [scope_object]
+ * @returns {Struct.SteamNetworkingConfigValueResult}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_get_config_value_info
+ * @param {Enum.SteamNetworkingConfigValue} config
+ * @returns {Struct.SteamNetworkingConfigValueInfo}
  * @function_end
  */
 
@@ -6091,6 +6169,30 @@
  * @struct_partial SteamNetworkingDataCenterPing
  * @member {Real} ping
  * @member {String} via_relay_pop
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamNetworkingConfigOption
+ * @member {Enum.SteamNetworkingConfigValue} config
+ * @member {Real} value
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamNetworkingConfigValueResult
+ * @member {Enum.SteamNetworkingGetConfigValueResult} result
+ * @member {Enum.SteamNetworkingConfigDataType} data_type
+ * @member {Real} value
+ * @member {String} string_value
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamNetworkingConfigValueInfo
+ * @member {String} name
+ * @member {Enum.SteamNetworkingConfigDataType} data_type
+ * @member {Enum.SteamNetworkingConfigScope} scope
  * @struct_end
  */
 
@@ -7846,7 +7948,62 @@
  * @member SendRateMax
  * @member NagleTime
  * @member IPAllowWithoutAuth
+ * @member IPLocalHostAllowWithoutAuth
  * @member MTUSize
+ * @member MTUDataSize
+ * @member Unencrypted
+ * @member SymmetricConnect
+ * @member LocalVirtualPort
+ * @member DualWifiEnable
+ * @member EnableDiagnosticsUI
+ * @member SendTimeSincePreviousPacket
+ * @member FakePacketLossSend
+ * @member FakePacketLossRecv
+ * @member FakePacketLagSend
+ * @member FakePacketLagRecv
+ * @member FakePacketJitterSendAvg
+ * @member FakePacketJitterSendMax
+ * @member FakePacketJitterSendPct
+ * @member FakePacketJitterRecvAvg
+ * @member FakePacketJitterRecvMax
+ * @member FakePacketJitterRecvPct
+ * @member FakePacketReorderSend
+ * @member FakePacketReorderRecv
+ * @member FakePacketReorderTime
+ * @member FakePacketDupSend
+ * @member FakePacketDupRecv
+ * @member FakePacketDupTimeMax
+ * @member PacketTraceMaxBytes
+ * @member FakeRateLimitSendRate
+ * @member FakeRateLimitSendBurst
+ * @member FakeRateLimitRecvRate
+ * @member FakeRateLimitRecvBurst
+ * @member OutOfOrderCorrectionWindowMicroseconds
+ * @member P2PSTUNServerList
+ * @member P2PTransportICEEnable
+ * @member P2PTransportICEPenalty
+ * @member P2PTransportSDRPenalty
+ * @member P2PTURNServerList
+ * @member P2PTURNUserList
+ * @member P2PTURNPassList
+ * @member P2PTransportICEImplementation
+ * @member SDRClientConsecutitivePingTimeoutsFailInitial
+ * @member SDRClientConsecutitivePingTimeoutsFail
+ * @member SDRClientMinPingsBeforePingAccurate
+ * @member SDRClientSingleSocket
+ * @member SDRClientForceRelayCluster
+ * @member SDRClientDevTicket
+ * @member SDRClientForceProxyAddr
+ * @member SDRClientFakeClusterPing
+ * @member SDRClientLimitPingProbesToNearestN
+ * @member LogLevelAckRTT
+ * @member LogLevelPacketDecode
+ * @member LogLevelMessage
+ * @member LogLevelPacketGaps
+ * @member LogLevelP2PRendezvous
+ * @member LogLevelSDRRelayPings
+ * @member ECN
+ * @member SDRClientEnableTOSProbes
  * @member LogLevelAcknowledged
  * @member LogLevelAlerts
  * @enum_end
@@ -7867,6 +8024,35 @@
  * @enum_partial SteamNetworkingPing
  * @member Failed
  * @member Unknown
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamNetworkingConfigScope
+ * @member Global
+ * @member SocketsInterface
+ * @member ListenSocket
+ * @member Connection
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamNetworkingConfigDataType
+ * @member Int32
+ * @member Int64
+ * @member Float
+ * @member String
+ * @member Ptr
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamNetworkingGetConfigValueResult
+ * @member BadValue
+ * @member BadScopeObj
+ * @member BufferTooSmall
+ * @member OK
+ * @member OKInherited
  * @enum_end
  */
 
