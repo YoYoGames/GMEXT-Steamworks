@@ -7513,6 +7513,66 @@ GMEXPORT double __EXT_NATIVE__steam_networking_utils_clear_callback_relay_networ
     return 0;
 }
 
+GMEXPORT double __EXT_NATIVE__steam_networking_utils_get_local_ping_location(char* __ret_buffer, double __ret_buffer_length)
+{
+    auto&& __result = steam_networking_utils_get_local_ping_location();
+    gm::byteio::BufferWriter __bw{__ret_buffer, static_cast<size_t>(__ret_buffer_length)};
+
+    // return: __result, type: optional<struct SteamNetworkingPingLocation>
+    gm::wire::codec::writeValue(__bw, __result);
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_networking_utils_estimate_ping_time_between_two_locations(char* location1, char* location2)
+{
+    auto&& __result = steam_networking_utils_estimate_ping_time_between_two_locations(location1, location2);
+    return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_networking_utils_estimate_ping_time_from_local_host(char* location)
+{
+    auto&& __result = steam_networking_utils_estimate_ping_time_from_local_host(location);
+    return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_networking_utils_check_ping_data_up_to_date(double max_age_seconds)
+{
+    auto&& __result = steam_networking_utils_check_ping_data_up_to_date(static_cast<double>(max_age_seconds));
+    return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_networking_utils_get_pop_count()
+{
+    auto&& __result = steam_networking_utils_get_pop_count();
+    return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_networking_utils_get_pop_list(char* __ret_buffer, double __ret_buffer_length)
+{
+    auto&& __result = steam_networking_utils_get_pop_list();
+    gm::byteio::BufferWriter __bw{__ret_buffer, static_cast<size_t>(__ret_buffer_length)};
+
+    // return: __result, type: String[]
+    gm::wire::codec::writeValue(__bw, __result);
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_networking_utils_get_ping_to_data_center(char* pop, char* __ret_buffer, double __ret_buffer_length)
+{
+    auto&& __result = steam_networking_utils_get_ping_to_data_center(pop);
+    gm::byteio::BufferWriter __bw{__ret_buffer, static_cast<size_t>(__ret_buffer_length)};
+
+    // return: __result, type: struct SteamNetworkingDataCenterPing
+    gm::wire::codec::writeValue(__bw, __result);
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_networking_utils_get_direct_ping_to_pop(char* pop)
+{
+    auto&& __result = steam_networking_utils_get_direct_ping_to_pop(pop);
+    return static_cast<double>(__result);
+}
+
 GMEXPORT double __EXT_NATIVE__steam_parties_set_callback_reservation_notification(char* __arg_buffer, double __arg_buffer_length)
 {
     gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};

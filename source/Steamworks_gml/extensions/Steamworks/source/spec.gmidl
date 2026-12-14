@@ -6695,6 +6695,74 @@ function steam_networking_utils_set_callback_relay_network_status_changed(callba
 [global, bind = typed_gml]
 function steam_networking_utils_clear_callback_relay_network_status_changed(): unit;
 
+// The ping estimates return these when they can't give a time (k_nSteamNetworkingPing_Failed and _Unknown)
+[global, bind = typed_gml]
+enum SteamNetworkingPing
+{
+    // A networking problem, for example the relays couldn't be pinged
+    Failed = -1,
+    // No estimate for another reason, for example the ping data isn't ready yet
+    Unknown = -2,
+}
+
+// This machine's place on the relay network (steam_networking_utils_get_local_ping_location)
+[global]
+class `[[SteamNetworkingPingLocation]]` prototype Object
+{
+    // The location as text, to send to other players for steam_networking_utils_estimate_ping_time_from_local_host.
+    // Don't parse it: the format can change
+    [field] property location : string { get; set; }
+    // How old the ping data behind it is, in seconds
+    [field] property age : real { get; set; }
+}
+
+// The ping to a Valve data center (steam_networking_utils_get_ping_to_data_center)
+[global]
+class `[[SteamNetworkingDataCenterPing]]` prototype Object
+{
+    // The ping in milliseconds of the best route, or a SteamNetworkingPing value if there isn't one
+    [field] property ping : int32 { get; set; }
+    // The data center whose relay the best route goes through, "" if there isn't a route
+    [field] property via_relay_pop : string { get; set; }
+}
+
+// GetLocalPingLocation: this machine's ping location; undefined while there's no ping data yet (relay network access
+// must have started: steam_networking_utils_init_relay_network_access)
+[global, bind = typed_gml, type_hint=`SteamNetworkingPingLocation?`]
+function steam_networking_utils_get_local_ping_location(): gmval;
+
+// EstimatePingTimeBetweenTwoLocations: the round-trip time in milliseconds between two ping locations, through the
+// relays; a SteamNetworkingPing value if there's no estimate, or Unknown with an error if a location can't be read
+[global, bind = typed_gml]
+function steam_networking_utils_estimate_ping_time_between_two_locations(location1: string, location2: string): int32;
+
+// EstimatePingTimeFromLocalHost: the round-trip time in milliseconds from this machine to a ping location; a
+// SteamNetworkingPing value if there's no estimate, or Unknown with an error if the location can't be read
+[global, bind = typed_gml]
+function steam_networking_utils_estimate_ping_time_from_local_host(location: string): int32;
+
+// CheckPingDataUpToDate: true if the ping data is at most max_age_seconds old. If it's older, Steam starts measuring
+// again, and the relay network status callback says when it's done. Only for a refresh the player asked for: Steam
+// keeps the data fresh by itself
+[global, bind = typed_gml]
+function steam_networking_utils_check_ping_data_up_to_date(max_age_seconds: real): bool;
+
+// GetPOPCount: how many Valve data centers (points of presence) the network configuration lists
+[global, bind = typed_gml]
+function steam_networking_utils_get_pop_count(): int32;
+
+// GetPOPList: the data centers' codes, for example "fra" or "iad"
+[global, bind = typed_gml, type_hint=`string[]`]
+function steam_networking_utils_get_pop_list(): gmval;
+
+// GetPingToDataCenter: the ping of the best route, through the relays, to a data center by code
+[global, bind = typed_gml, type_hint=`SteamNetworkingDataCenterPing`]
+function steam_networking_utils_get_ping_to_data_center(pop: string): gmval;
+
+// GetDirectPingToPOP: the direct ping in milliseconds to a data center's relays by code, or a SteamNetworkingPing value
+[global, bind = typed_gml]
+function steam_networking_utils_get_direct_ping_to_pop(pop: string): int32;
+
 } // end group SteamNetworkingUtils
 
 group{ // SteamParties

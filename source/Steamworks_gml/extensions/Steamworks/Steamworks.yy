@@ -11311,6 +11311,145 @@
         },
         {
           "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_utils_get_local_ping_location",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_get_local_ping_location",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_utils_get_local_ping_location",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_networking_utils_estimate_ping_time_between_two_locations",
+          "argCount": 2,
+          "args": [
+            1,
+            1
+          ],
+          "documentation": "@param {String} location1\n@param {String} location2\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_estimate_ping_time_between_two_locations",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_networking_utils_estimate_ping_time_between_two_locations",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_networking_utils_estimate_ping_time_from_local_host",
+          "argCount": 1,
+          "args": [
+            1
+          ],
+          "documentation": "@param {String} location\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_estimate_ping_time_from_local_host",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_networking_utils_estimate_ping_time_from_local_host",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_networking_utils_check_ping_data_up_to_date",
+          "argCount": 1,
+          "args": [
+            2
+          ],
+          "documentation": "@param {Real} max_age_seconds\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_check_ping_data_up_to_date",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_networking_utils_check_ping_data_up_to_date",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_networking_utils_get_pop_count",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_get_pop_count",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_networking_utils_get_pop_count",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_utils_get_pop_list",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_get_pop_list",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_utils_get_pop_list",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_utils_get_ping_to_data_center",
+          "argCount": 3,
+          "args": [
+            1,
+            1,
+            2
+          ],
+          "documentation": "@param {String} pop\n@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_get_ping_to_data_center",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_utils_get_ping_to_data_center",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_networking_utils_get_direct_ping_to_pop",
+          "argCount": 1,
+          "args": [
+            1
+          ],
+          "documentation": "@param {String} pop\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_get_direct_ping_to_pop",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_networking_utils_get_direct_ping_to_pop",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
           "%Name": "__steam_parties_set_callback_reservation_notification",
           "argCount": 2,
           "args": [

@@ -770,6 +770,137 @@
  */
 
 /**
+ * @function steam_networking_utils_get_local_ping_location
+ * @description > **Steamworks Function**: [ISteamNetworkingUtils::GetLocalPingLocation](https://partner.steamgames.com/doc/api/ISteamNetworkingUtils#GetLocalPingLocation), [ConvertPingLocationToString](https://partner.steamgames.com/doc/api/ISteamNetworkingUtils#ConvertPingLocationToString)
+ *
+ * This function returns this machine's ping location: where it is on the relay network, from its ping times to Valve's data centers. Send the `location` text to other players (for example in lobby data), and they can estimate their ping to this machine with ${function.steam_networking_utils_estimate_ping_time_from_local_host} without sending any packets. This is useful for matchmaking: pick the players or host with the lowest ping.
+ *
+ * It returns `undefined`, with the reason in ${function.steam_api_last_error}, while there's no ping data yet. The ping data needs the relay network: call ${function.steam_networking_utils_init_relay_network_access} early, and the data is usually there a few seconds after the relay network is ready.
+ *
+ * [[Note: Don't parse the `location` text yourself: its format can change.]]
+ *
+ * @returns {Struct.SteamNetworkingPingLocation}
+ *
+ * @example
+ * ```gml
+ * var _loc = steam_networking_utils_get_local_ping_location();
+ * if (!is_undefined(_loc))
+ * {
+ *     steam_matchmaking_set_lobby_data(lobby_id, "ping_location", _loc.location);
+ * }
+ * ```
+ * The above code puts this machine's ping location in the lobby data, for the other players to estimate their ping to it.
+ * @function_end
+ */
+
+/**
+ * @function steam_networking_utils_estimate_ping_time_between_two_locations
+ * @description > **Steamworks Function**: [ISteamNetworkingUtils::EstimatePingTimeBetweenTwoLocations](https://partner.steamgames.com/doc/api/ISteamNetworkingUtils#EstimatePingTimeBetweenTwoLocations)
+ *
+ * This function estimates the round-trip time, in milliseconds, between two ping locations from ${function.steam_networking_utils_get_local_ping_location}, through the relay network. It doesn't send any packets. The estimate is a safe upper bound: a direct connection can be faster.
+ *
+ * It returns a negative ${constant.SteamNetworkingPing} value when there's no estimate. If a location isn't a ping location, it returns `SteamNetworkingPing.Unknown` with the reason in ${function.steam_api_last_error}.
+ *
+ * @param {String} location1 The first ping location.
+ * @param {String} location2 The second ping location.
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function steam_networking_utils_estimate_ping_time_from_local_host
+ * @description > **Steamworks Function**: [ISteamNetworkingUtils::EstimatePingTimeFromLocalHost](https://partner.steamgames.com/doc/api/ISteamNetworkingUtils#EstimatePingTimeFromLocalHost)
+ *
+ * This function estimates the round-trip time, in milliseconds, from this machine to another player's ping location (from their ${function.steam_networking_utils_get_local_ping_location}). It's a little faster and more accurate than ${function.steam_networking_utils_estimate_ping_time_between_two_locations} with this machine's own location, so use it when checking many players.
+ *
+ * It returns a negative ${constant.SteamNetworkingPing} value when there's no estimate. If the location isn't a ping location, it returns `SteamNetworkingPing.Unknown` with the reason in ${function.steam_api_last_error}.
+ *
+ * @param {String} location The other player's ping location.
+ * @returns {Real}
+ *
+ * @example
+ * ```gml
+ * var _ping = steam_networking_utils_estimate_ping_time_from_local_host(steam_matchmaking_get_lobby_data(lobby_id, "ping_location"));
+ * if (_ping >= 0) show_debug_message($"About {_ping} ms to the host");
+ * ```
+ * The above code estimates the ping to a lobby's host from the location the host put in the lobby data.
+ * @function_end
+ */
+
+/**
+ * @function steam_networking_utils_check_ping_data_up_to_date
+ * @description > **Steamworks Function**: [ISteamNetworkingUtils::CheckPingDataUpToDate](https://partner.steamgames.com/doc/api/ISteamNetworkingUtils#CheckPingDataUpToDate)
+ *
+ * This function returns `true` if the ping data is at most `max_age_seconds` old. If it's older, it returns `false` and Steam starts measuring again; ${function.steam_networking_utils_get_relay_network_status} or the callback set with ${function.steam_networking_utils_set_callback_relay_network_status_changed} says when it's done.
+ *
+ * Steam keeps the ping data fresh by itself. Only call this for a refresh the player asked for, not before every connection, as it sends extra traffic.
+ *
+ * @param {Real} max_age_seconds How old the data can be, in seconds.
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function steam_networking_utils_get_pop_count
+ * @description > **Steamworks Function**: [ISteamNetworkingUtils::GetPOPCount](https://partner.steamgames.com/doc/api/ISteamNetworkingUtils#GetPOPCount)
+ *
+ * This function returns the number of Valve data centers (points of presence, or POPs) in the network configuration. It's 0 until the relay network has its configuration; see ${function.steam_networking_utils_init_relay_network_access}.
+ *
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function steam_networking_utils_get_pop_list
+ * @description > **Steamworks Function**: [ISteamNetworkingUtils::GetPOPList](https://partner.steamgames.com/doc/api/ISteamNetworkingUtils#GetPOPList)
+ *
+ * This function returns the codes of the Valve data centers in the network configuration, for example `"fra"` or `"iad"`, as an array of strings. Codes are 3 or 4 characters. Pass them to ${function.steam_networking_utils_get_ping_to_data_center} and ${function.steam_networking_utils_get_direct_ping_to_pop}.
+ *
+ * [[Note: The Steamworks SDK packs each code into a number (SteamNetworkingPOPID). The extension uses the codes as strings instead.]]
+ *
+ * @returns {Array[String]}
+ *
+ * @example
+ * ```gml
+ * var _pops = steam_networking_utils_get_pop_list();
+ * var _best = undefined;
+ * for (var i = 0; i < array_length(_pops); i++)
+ * {
+ *     var _p = steam_networking_utils_get_ping_to_data_center(_pops[i]);
+ *     if (_p.ping >= 0 && (is_undefined(_best) || _p.ping < _best.ping)) _best = { pop: _pops[i], ping: _p.ping };
+ * }
+ * ```
+ * The above code finds the data center with the lowest ping.
+ * @function_end
+ */
+
+/**
+ * @function steam_networking_utils_get_ping_to_data_center
+ * @description > **Steamworks Function**: [ISteamNetworkingUtils::GetPingToDataCenter](https://partner.steamgames.com/doc/api/ISteamNetworkingUtils#GetPingToDataCenter)
+ *
+ * This function returns the ping, in milliseconds, of the best route from this machine to a Valve data center through the relay network, and the data center whose relay that route goes through.
+ *
+ * The `ping` is a negative ${constant.SteamNetworkingPing} value if there's no route. If `pop` isn't a code of 1 to 4 characters, it's `SteamNetworkingPing.Unknown`, with the reason in ${function.steam_api_last_error}.
+ *
+ * @param {String} pop The data center's code, from ${function.steam_networking_utils_get_pop_list}.
+ * @returns {Struct.SteamNetworkingDataCenterPing}
+ * @function_end
+ */
+
+/**
+ * @function steam_networking_utils_get_direct_ping_to_pop
+ * @description > **Steamworks Function**: [ISteamNetworkingUtils::GetDirectPingToPOP](https://partner.steamgames.com/doc/api/ISteamNetworkingUtils#GetDirectPingToPOP)
+ *
+ * This function returns the direct ping, in milliseconds, from this machine to a Valve data center's relays, not through another relay.
+ *
+ * It returns a negative ${constant.SteamNetworkingPing} value if there's no ping. If `pop` isn't a code of 1 to 4 characters, it returns `SteamNetworkingPing.Unknown`, with the reason in ${function.steam_api_last_error}.
+ *
+ * @param {String} pop The data center's code, from ${function.steam_networking_utils_get_pop_list}.
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
  * @struct SteamNetworkingMessagesSessionRequest
  * @description > **Steamworks Struct**: [ISteamNetworkingMessages::SteamNetworkingMessagesSessionRequest_t](https://partner.steamgames.com/doc/api/ISteamNetworkingMessages#SteamNetworkingMessagesSessionRequest_t)
  *
@@ -911,6 +1042,28 @@
  */
 
 /**
+ * @struct SteamNetworkingPingLocation
+ * @description > **Steamworks Struct**: [SteamNetworkPingLocation_t](https://partner.steamgames.com/doc/api/steamnetworkingtypes#SteamNetworkPingLocation_t)
+ *
+ * This struct is this machine's ping location, as returned by ${function.steam_networking_utils_get_local_ping_location}.
+ *
+ * @member {String} location The location as text, to send to other players. Don't parse it: the format can change.
+ * @member {Real} age How old the ping data behind it is, in seconds.
+ * @struct_end
+ */
+
+/**
+ * @struct SteamNetworkingDataCenterPing
+ * @description > **Steamworks Struct**: N / A
+ *
+ * This struct is the ping to a Valve data center, as returned by ${function.steam_networking_utils_get_ping_to_data_center}.
+ *
+ * @member {Real} ping The ping in milliseconds of the best route, or a negative ${constant.SteamNetworkingPing} value if there isn't one.
+ * @member {String} via_relay_pop The code of the data center whose relay the route goes through, or `""` if there isn't a route.
+ * @struct_end
+ */
+
+/**
  * @struct SteamNetworkingIdentity
  * @description > **Steamworks Struct**: [SteamNetworkingIdentity](https://partner.steamgames.com/doc/api/steamnetworkingtypes#SteamNetworkingIdentity)
  *
@@ -923,6 +1076,17 @@
  */
 
 // CONSTANTS
+
+/**
+ * @enum SteamNetworkingPing
+ * @description > **Steamworks Constants**: k_nSteamNetworkingPing_Failed, k_nSteamNetworkingPing_Unknown
+ *
+ * This enum is the values the ping functions return instead of a time, when they can't give one.
+ *
+ * @member Failed A networking problem, for example the relays couldn't be pinged.
+ * @member Unknown No estimate for another reason, for example the ping data isn't ready yet, or a location or data center code couldn't be read.
+ * @enum_end
+ */
 
 /**
  * @enum SteamNetworkingAvailability
@@ -1095,7 +1259,7 @@
  * @section_end
  * 
  * @section_func Networking Utils
- * @desc These are the functions for the relay network that P2P connections and messages use:
+ * @desc These are the functions for the relay network that P2P connections and messages use, and for ping estimates between players and to Valve's data centers:
  * @ref steam_networking_utils_*
  * @section_end
  * 
