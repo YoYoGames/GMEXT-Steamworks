@@ -2544,6 +2544,21 @@ function steam_ugc_get_subscribed_items(
     include_locally_disabled: bool
 ): gmval;
 
+// GetNumDownloadedItems: how many Workshop items are downloaded on this machine, subscribed or not (for example
+// items fetched with steam_ugc_download_item)
+[global, bind = typed_gml]
+function steam_ugc_get_num_downloaded_items(): uint32;
+
+// GetDownloadedItems: the IDs of the Workshop items downloaded on this machine. At most 1000 (the return buffer's
+// limit); if there are more, the first 1000 with an error
+[global, bind = typed_gml, type_hint = `uint64[]`]
+function steam_ugc_get_downloaded_items(): gmval;
+
+// MarkDownloadedItemAsUnused: lets Steam remove a downloaded item that isn't subscribed when it needs the space.
+// Items other users on this machine are subscribed to are kept
+[global, bind = typed_gml]
+function steam_ugc_mark_downloaded_item_as_unused([type_hint=uint64] published_file_id: gmval): bool;
+
 [global]
 class `[[SteamUgcItemDownloadInfo]]` prototype Object
 {
@@ -3125,6 +3140,32 @@ function steam_ugc_set_return_total_only(
 function steam_ugc_set_search_text(
     [type_hint=uint64] query_handle: gmval,
     search_text: string
+): bool;
+
+// SetTimeCreatedDateRange: only items created between start and end (Unix times in seconds, UTC). For
+// steam_ugc_create_query_all_ugc_request queries
+[global, bind = typed_gml]
+function steam_ugc_set_time_created_date_range(
+    [type_hint=uint64] query_handle: gmval,
+    start_time: uint32,
+    end_time: uint32
+): bool;
+
+// SetTimeUpdatedDateRange: only items updated between start and end (Unix times in seconds, UTC). For
+// steam_ugc_create_query_all_ugc_request queries
+[global, bind = typed_gml]
+function steam_ugc_set_time_updated_date_range(
+    [type_hint=uint64] query_handle: gmval,
+    start_time: uint32,
+    end_time: uint32
+): bool;
+
+// SetAdminQuery: an admin query can also return hidden items. Steam checks that the user has the rights to the app;
+// for developer tools
+[global, bind = typed_gml]
+function steam_ugc_set_admin_query(
+    [type_hint=uint64] query_handle: gmval,
+    admin_query: bool
 ): bool;
 
 // SetSubscriptionsLoadOrder

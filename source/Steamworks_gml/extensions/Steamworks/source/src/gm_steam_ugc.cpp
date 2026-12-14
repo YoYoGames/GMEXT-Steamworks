@@ -384,6 +384,52 @@ std::uint32_t steam_ugc_get_num_subscribed_items(bool include_locally_disabled)
     return (std::uint32_t)ugc_get_num_subscribed_items_impl(ugc, include_locally_disabled, 0);
 }
 
+std::uint32_t steam_ugc_get_num_downloaded_items()
+{
+    STEAM_GUARD_RET(0);
+    ISteamUGC* ugc = steam_ugc_iface();
+    if (!ugc)
+        return 0;
+    return (std::uint32_t)ugc->GetNumDownloadedItems();
+}
+
+std::vector<std::uint64_t> steam_ugc_get_downloaded_items()
+{
+    STEAM_GUARD_RET({});
+
+    std::vector<std::uint64_t> out;
+    ISteamUGC* ugc = steam_ugc_iface();
+    if (!ugc)
+        return out;
+
+    // A uint64[] is a 4-byte count and 8 bytes per ID, and the return buffer is 8192 bytes
+    constexpr uint32 kMaxDownloadedItems = 1000;
+    static_assert(4 + kMaxDownloadedItems * 8 <= 8192, "the downloaded items must fit the return buffer");
+
+    const uint32 count = ugc->GetNumDownloadedItems();
+    if (count == 0)
+        return out;
+
+    std::vector<PublishedFileId_t> ids((size_t)std::min(count, kMaxDownloadedItems));
+    const uint32 n = ugc->GetDownloadedItems(ids.data(), (uint32)ids.size());
+    if (count > kMaxDownloadedItems)
+        steam_set_last_error("steam_ugc_get_downloaded_items: more than 1000 items are downloaded; returning the first 1000.");
+
+    out.reserve((size_t)n);
+    for (uint32 i = 0; i < n && i < (uint32)ids.size(); ++i)
+        out.push_back(pubid_to_u64(ids[(size_t)i]));
+    return out;
+}
+
+bool steam_ugc_mark_downloaded_item_as_unused(std::uint64_t published_file_id)
+{
+    STEAM_GUARD_RET(false);
+    ISteamUGC* ugc = steam_ugc_iface();
+    if (!ugc)
+        return false;
+    return ugc->MarkDownloadedItemAsUnused(pubid_from_u64(published_file_id));
+}
+
 std::vector<std::uint64_t> steam_ugc_get_subscribed_items(std::uint32_t max_entries, bool include_locally_disabled)
 {
     STEAM_GUARD_RET({});
@@ -1129,6 +1175,36 @@ bool steam_ugc_set_ranked_by_trend_days(std::uint64_t query_handle, std::uint32_
         return false;
 
     return ugc->SetRankedByTrendDays(qh_from_u64(query_handle), (uint32)days);
+}
+
+bool steam_ugc_set_time_created_date_range(std::uint64_t query_handle, std::uint32_t start_time, std::uint32_t end_time)
+{
+    STEAM_GUARD_RET(false);
+    ISteamUGC* ugc = steam_ugc_iface();
+    if (!ugc)
+        return false;
+
+    return ugc->SetTimeCreatedDateRange(qh_from_u64(query_handle), (RTime32)start_time, (RTime32)end_time);
+}
+
+bool steam_ugc_set_time_updated_date_range(std::uint64_t query_handle, std::uint32_t start_time, std::uint32_t end_time)
+{
+    STEAM_GUARD_RET(false);
+    ISteamUGC* ugc = steam_ugc_iface();
+    if (!ugc)
+        return false;
+
+    return ugc->SetTimeUpdatedDateRange(qh_from_u64(query_handle), (RTime32)start_time, (RTime32)end_time);
+}
+
+bool steam_ugc_set_admin_query(std::uint64_t query_handle, bool admin_query)
+{
+    STEAM_GUARD_RET(false);
+    ISteamUGC* ugc = steam_ugc_iface();
+    if (!ugc)
+        return false;
+
+    return ugc->SetAdminQuery(qh_from_u64(query_handle), admin_query);
 }
 
 bool steam_ugc_set_return_additional_previews(std::uint64_t query_handle, bool return_additional_previews)
