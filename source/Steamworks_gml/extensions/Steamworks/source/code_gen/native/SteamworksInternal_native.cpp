@@ -7820,3 +7820,109 @@ GMEXPORT double __EXT_NATIVE__steam_remote_play_clear_callback_session_avatar_lo
     return 0;
 }
 
+GMEXPORT double __EXT_NATIVE__steam_remote_play_show_remote_play_together_ui()
+{
+    auto&& __result = steam_remote_play_show_remote_play_together_ui();
+    return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_remote_play_send_remote_play_together_invite(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: steam_id, type: UInt64
+    std::uint64_t steam_id = gm::wire::codec::readValue<std::uint64_t>(__br);
+
+    auto&& __result = steam_remote_play_send_remote_play_together_invite(steam_id);
+    return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_remote_play_set_callback_remote_play_together_guest_invite(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: callback, type: Function
+    gm::wire::GMFunction callback = gm::wire::codec::readFunction(__br, &__dispatch_queue);
+
+    steam_remote_play_set_callback_remote_play_together_guest_invite(callback);
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_remote_play_clear_callback_remote_play_together_guest_invite()
+{
+    steam_remote_play_clear_callback_remote_play_together_guest_invite();
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_remote_play_enable_remote_play_together_direct_input()
+{
+    auto&& __result = steam_remote_play_enable_remote_play_together_direct_input();
+    return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_remote_play_disable_remote_play_together_direct_input()
+{
+    steam_remote_play_disable_remote_play_together_direct_input();
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_remote_play_get_input(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: max_events, type: optional<UInt32>
+    std::optional<std::uint32_t> max_events = gm::wire::codec::readOptional<std::uint32_t>(__br);
+
+    auto&& __result = steam_remote_play_get_input(max_events);
+    gm::byteio::BufferWriter __bw{__ret_buffer, static_cast<size_t>(__ret_buffer_length)};
+
+    // return: __result, type: struct SteamRemotePlayInput[]
+    gm::wire::codec::writeValue(__bw, __result);
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_remote_play_set_mouse_visibility(double session_id, double visible)
+{
+    steam_remote_play_set_mouse_visibility(static_cast<std::uint32_t>(session_id), static_cast<bool>(visible));
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_remote_play_set_mouse_position(double session_id, double x, double y)
+{
+    steam_remote_play_set_mouse_position(static_cast<std::uint32_t>(session_id), static_cast<double>(x), static_cast<double>(y));
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_remote_play_create_mouse_cursor(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: width, type: Int32
+    std::int32_t width = gm::wire::codec::readValue<std::int32_t>(__br);
+
+    // field: height, type: Int32
+    std::int32_t height = gm::wire::codec::readValue<std::int32_t>(__br);
+
+    // field: hot_x, type: Int32
+    std::int32_t hot_x = gm::wire::codec::readValue<std::int32_t>(__br);
+
+    // field: hot_y, type: Int32
+    std::int32_t hot_y = gm::wire::codec::readValue<std::int32_t>(__br);
+
+    // field: pixels, type: Buffer
+    gm::wire::GMBuffer pixels = __buffer_queue.front();
+    __buffer_queue.pop();
+
+    // field: buffer_offset, type: optional<UInt32>
+    std::optional<std::uint32_t> buffer_offset = gm::wire::codec::readOptional<std::uint32_t>(__br);
+
+    auto&& __result = steam_remote_play_create_mouse_cursor(width, height, hot_x, hot_y, pixels, buffer_offset);
+    return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_remote_play_set_mouse_cursor(double session_id, double cursor_id)
+{
+    steam_remote_play_set_mouse_cursor(static_cast<std::uint32_t>(session_id), static_cast<std::uint32_t>(cursor_id));
+    return 0;
+}
+

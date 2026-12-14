@@ -11827,6 +11827,195 @@
         },
         {
           "$GMExtensionFunction": "",
+          "%Name": "steam_remote_play_show_remote_play_together_ui",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_show_remote_play_together_ui",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_play_show_remote_play_together_ui",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_remote_play_send_remote_play_together_invite",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_send_remote_play_together_invite",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_remote_play_send_remote_play_together_invite",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_remote_play_set_callback_remote_play_together_guest_invite",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_set_callback_remote_play_together_guest_invite",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_remote_play_set_callback_remote_play_together_guest_invite",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_remote_play_clear_callback_remote_play_together_guest_invite",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_clear_callback_remote_play_together_guest_invite",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_play_clear_callback_remote_play_together_guest_invite",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_remote_play_enable_remote_play_together_direct_input",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_enable_remote_play_together_direct_input",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_play_enable_remote_play_together_direct_input",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_remote_play_disable_remote_play_together_direct_input",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_disable_remote_play_together_direct_input",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_play_disable_remote_play_together_direct_input",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_remote_play_get_input",
+          "argCount": 4,
+          "args": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_get_input",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_remote_play_get_input",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_remote_play_set_mouse_visibility",
+          "argCount": 2,
+          "args": [
+            2,
+            2
+          ],
+          "documentation": "@param {Real} session_id\n@param {Real} visible\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_set_mouse_visibility",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_play_set_mouse_visibility",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_remote_play_set_mouse_position",
+          "argCount": 3,
+          "args": [
+            2,
+            2,
+            2
+          ],
+          "documentation": "@param {Real} session_id\n@param {Real} x\n@param {Real} y\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_set_mouse_position",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_play_set_mouse_position",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_remote_play_create_mouse_cursor",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_create_mouse_cursor",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_remote_play_create_mouse_cursor",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_remote_play_set_mouse_cursor",
+          "argCount": 2,
+          "args": [
+            2,
+            2
+          ],
+          "documentation": "@param {Real} session_id\n@param {Real} cursor_id\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_set_mouse_cursor",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_play_set_mouse_cursor",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
           "%Name": "__Steamworks_invocation_handler",
           "argCount": 2,
           "args": [

@@ -6928,6 +6928,262 @@ function steam_remote_play_set_callback_session_avatar_loaded(callback:func): un
 [global, bind = typed_gml]
 function steam_remote_play_clear_callback_session_avatar_loaded(): unit;
 
+// The kind of a Remote Play Together input event (ERemotePlayInputType)
+[global, bind = typed_gml]
+enum SteamRemotePlayInputType
+{
+    Unknown = 0,
+    MouseMotion = 1,
+    MouseButtonDown = 2,
+    MouseButtonUp = 3,
+    MouseWheel = 4,
+    KeyDown = 5,
+    KeyUp = 6,
+}
+
+// A mouse button in a Remote Play Together input event (ERemotePlayMouseButton)
+[global, bind = typed_gml]
+enum SteamRemotePlayMouseButton
+{
+    None = 0,
+    Left = 1,
+    Right = 2,
+    Middle = 16,
+    X1 = 32,
+    X2 = 64,
+}
+
+// The direction of a mouse wheel event (ERemotePlayMouseWheelDirection)
+[global, bind = typed_gml]
+enum SteamRemotePlayMouseWheelDirection
+{
+    None = 0,
+    Up = 1,
+    Down = 2,
+    Left = 3,
+    Right = 4,
+}
+
+// The modifier keys held during a key event, as bit flags (ERemotePlayKeyModifier)
+[global, bind = typed_gml]
+enum SteamRemotePlayKeyModifier
+{
+    None = 0,
+    LeftShift = 1,
+    RightShift = 2,
+    LeftControl = 64,
+    RightControl = 128,
+    LeftAlt = 256,
+    RightAlt = 512,
+    LeftGUI = 1024,
+    RightGUI = 2048,
+    NumLock = 4096,
+    CapsLock = 8192,
+}
+
+// The commonest USB keyboard scancodes (ERemotePlayScancode). A key event's scancode can be any USB HID
+// Keyboard/Keypad page (0x07) usage, not only these
+[global, bind = typed_gml]
+enum SteamRemotePlayScancode
+{
+    Unknown = 0,
+    A = 4,
+    B = 5,
+    C = 6,
+    D = 7,
+    E = 8,
+    F = 9,
+    G = 10,
+    H = 11,
+    I = 12,
+    J = 13,
+    K = 14,
+    L = 15,
+    M = 16,
+    N = 17,
+    O = 18,
+    P = 19,
+    Q = 20,
+    R = 21,
+    S = 22,
+    T = 23,
+    U = 24,
+    V = 25,
+    W = 26,
+    X = 27,
+    Y = 28,
+    Z = 29,
+    Num1 = 30,
+    Num2 = 31,
+    Num3 = 32,
+    Num4 = 33,
+    Num5 = 34,
+    Num6 = 35,
+    Num7 = 36,
+    Num8 = 37,
+    Num9 = 38,
+    Num0 = 39,
+    Return = 40,
+    Escape = 41,
+    Backspace = 42,
+    Tab = 43,
+    Space = 44,
+    Minus = 45,
+    Equals = 46,
+    LeftBracket = 47,
+    RightBracket = 48,
+    Backslash = 49,
+    Semicolon = 51,
+    Apostrophe = 52,
+    Grave = 53,
+    Comma = 54,
+    Period = 55,
+    Slash = 56,
+    CapsLock = 57,
+    F1 = 58,
+    F2 = 59,
+    F3 = 60,
+    F4 = 61,
+    F5 = 62,
+    F6 = 63,
+    F7 = 64,
+    F8 = 65,
+    F9 = 66,
+    F10 = 67,
+    F11 = 68,
+    F12 = 69,
+    Insert = 73,
+    Home = 74,
+    PageUp = 75,
+    Delete = 76,
+    End = 77,
+    PageDown = 78,
+    Right = 79,
+    Left = 80,
+    Down = 81,
+    Up = 82,
+    KeypadDivide = 84,
+    KeypadMultiply = 85,
+    KeypadMinus = 86,
+    KeypadPlus = 87,
+    KeypadEnter = 88,
+    Keypad1 = 89,
+    Keypad2 = 90,
+    Keypad3 = 91,
+    Keypad4 = 92,
+    Keypad5 = 93,
+    Keypad6 = 94,
+    Keypad7 = 95,
+    Keypad8 = 96,
+    Keypad9 = 97,
+    Keypad0 = 98,
+    KeypadPeriod = 99,
+    LeftControl = 224,
+    LeftShift = 225,
+    LeftAlt = 226,
+    LeftGUI = 227,
+    RightControl = 228,
+    RightShift = 229,
+    RightAlt = 230,
+    RightGUI = 231,
+}
+
+// One Remote Play Together input event (RemotePlayInput_t, from steam_remote_play_get_input). Only the fields for
+// the event's type are set; the others are 0 or false
+[global]
+class `[[SteamRemotePlayInput]]` prototype Object
+{
+    // The session the input came from
+    [field] property session_id : uint32 { get; set; }
+    [field, type_hint=`SteamRemotePlayInputType`] property type : gmval { get; set; }
+    // MouseMotion: whether mouse_x and mouse_y are set
+    [field] property mouse_absolute : bool { get; set; }
+    // MouseMotion: the position, from 0 to 1 across the game window, if mouse_absolute is true
+    [field] property mouse_x : real { get; set; }
+    [field] property mouse_y : real { get; set; }
+    // MouseMotion: how far the mouse moved
+    [field] property mouse_delta_x : int32 { get; set; }
+    [field] property mouse_delta_y : int32 { get; set; }
+    // MouseButtonDown and MouseButtonUp
+    [field, type_hint=`SteamRemotePlayMouseButton`] property mouse_button : gmval { get; set; }
+    // MouseWheel
+    [field, type_hint=`SteamRemotePlayMouseWheelDirection`] property wheel_direction : gmval { get; set; }
+    // MouseWheel: 1 is one click of the wheel
+    [field] property wheel_amount : real { get; set; }
+    // KeyDown and KeyUp: a USB scancode (SteamRemotePlayScancode has the common ones)
+    [field] property key_scancode : int32 { get; set; }
+    // KeyDown and KeyUp: the SteamRemotePlayKeyModifier flags held
+    [field] property key_modifiers : uint32 { get; set; }
+    // KeyDown and KeyUp: the character the key typed (a Unicode code point), or 0 if it isn't a character key
+    [field] property key_code : uint32 { get; set; }
+}
+
+// A Remote Play Together guest invite was created (steam_remote_play_set_callback_remote_play_together_guest_invite)
+[global]
+class `[[SteamRemotePlayTogetherGuestInvite]]` prototype Object
+{
+    // The link the guest opens to join
+    [field] property connect_url : string { get; set; }
+}
+
+// ShowRemotePlayTogetherUI: opens the Remote Play Together invite UI in the overlay. false if the game isn't set up for
+// Remote Play Together
+[global, bind = typed_gml]
+function steam_remote_play_show_remote_play_together_ui(): bool;
+
+// BSendRemotePlayTogetherInvite: invites a friend to Remote Play Together. With steam_id 0 it creates a guest invite
+// instead, and the guest invite callback gets its link. false if the invite can't be sent or the game isn't set up
+// for Remote Play Together
+[global, bind = typed_gml]
+function steam_remote_play_send_remote_play_together_invite([type_hint=uint64] steam_id: gmval): bool;
+
+// SteamRemotePlayTogetherGuestInvite_t
+[global, bind = typed_gml]
+function steam_remote_play_set_callback_remote_play_together_guest_invite(callback:func): unit;
+
+[global, bind = typed_gml]
+function steam_remote_play_clear_callback_remote_play_together_guest_invite(): unit;
+
+// BEnableRemotePlayTogetherDirectInput: Remote Play Together guests' mouse and keyboard input stops being merged with
+// the local player's, and comes from steam_remote_play_get_input instead. false if Steam can't do it
+[global, bind = typed_gml]
+function steam_remote_play_enable_remote_play_together_direct_input(): bool;
+
+// DisableRemotePlayTogetherDirectInput: guests' mouse and keyboard input is merged with the local player's again
+[global, bind = typed_gml]
+function steam_remote_play_disable_remote_play_together_direct_input(): unit;
+
+// GetInput: the Remote Play Together input events waiting, oldest first, up to max_events (default 256, at most 4096).
+// Empty unless direct input is enabled
+[global, bind = typed_gml, type_hint=`SteamRemotePlayInput[]`]
+function steam_remote_play_get_input([type_hint=`uint32?`] max_events: gmval): gmval;
+
+// SetMouseVisibility: shows or hides a guest's mouse cursor (direct input only)
+[global, bind = typed_gml]
+function steam_remote_play_set_mouse_visibility(session_id: uint32, visible: bool): unit;
+
+// SetMousePosition: moves a guest's mouse cursor, from 0,0 (top left of the game window) to 1,1 (bottom right).
+// Only needed to warp the cursor (direct input only)
+[global, bind = typed_gml]
+function steam_remote_play_set_mouse_position(session_id: uint32, x: real, y: real): unit;
+
+// CreateMouseCursor: makes a cursor for steam_remote_play_set_mouse_cursor from width x height pixels in a buffer,
+// 4 bytes a pixel (red, green, blue, alpha), rows packed, from buffer_offset (default 0). hot_x and hot_y are the
+// cursor's hot spot. Returns the cursor ID, or 0 if it couldn't be made (direct input only)
+[global, bind = typed_gml]
+function steam_remote_play_create_mouse_cursor(
+    width: int32,
+    height: int32,
+    hot_x: int32,
+    hot_y: int32,
+    [type_hint=buffer] pixels: gmval,
+    [type_hint=`uint32?`] buffer_offset: gmval
+): uint32;
+
+// SetMouseCursor: gives a guest a cursor made with steam_remote_play_create_mouse_cursor (direct input only)
+[global, bind = typed_gml]
+function steam_remote_play_set_mouse_cursor(session_id: uint32, cursor_id: uint32): unit;
+
 } // end group SteamRemotePlay
 
 

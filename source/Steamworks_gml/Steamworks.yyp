@@ -114,6 +114,7 @@
     {"id":{"name":"obj_steam_music_set_volume","path":"objects/obj_steam_music_set_volume/obj_steam_music_set_volume.yy",},},
     {"id":{"name":"obj_steam_music","path":"objects/obj_steam_music/obj_steam_music.yy",},},
     {"id":{"name":"obj_steam_remote_play","path":"objects/obj_steam_remote_play/obj_steam_remote_play.yy",},},
+    {"id":{"name":"obj_steam_remote_play_button","path":"objects/obj_steam_remote_play_button/obj_steam_remote_play_button.yy",},},
     {"id":{"name":"obj_steam_networking_circle","path":"objects/obj_steam_networking_circle/obj_steam_networking_circle.yy",},},
     {"id":{"name":"obj_steam_networking_lobby_chat","path":"objects/obj_steam_networking_lobby_chat/obj_steam_networking_lobby_chat.yy",},},
     {"id":{"name":"obj_steam_networking_lobby_set_owner","path":"objects/obj_steam_networking_lobby_set_owner/obj_steam_networking_lobby_set_owner.yy",},},

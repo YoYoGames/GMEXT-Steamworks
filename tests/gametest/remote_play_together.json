@@ -1,0 +1,184 @@
+{
+ "version": 1,
+ "seed": 1,
+ "total_frames": 260,
+ "fps": 60,
+ "pacing": "realtime",
+ "stop_on_error": false,
+ "chunks": [
+  {
+   "id": "init",
+   "src": "if (!steam_api_is_initialized()) show_debug_message(\"gametest: Steam not initialised: \" + string(steam_api_last_error()));\nreturn steam_api_is_initialized() ? 1 : 0;"
+  },
+  {
+   "id": "guest_cb",
+   "src": "// Nothing makes a guest invite here: the Guest link button and steam_remote_play_send_remote_play_together_invite(0) are tried by hand\nsteam_remote_play_set_callback_remote_play_together_guest_invite(gametest_event_counter(\"rp_guest_invite\"));\nreturn steam_api_last_error() == \"\" ? 1 : 0;"
+  },
+  {
+   "id": "enable",
+   "src": "var r = steam_remote_play_enable_remote_play_together_direct_input();\nshow_debug_message(\"gametest: steam_remote_play_enable_remote_play_together_direct_input: \" + string(r) + \" \" + steam_api_last_error());\nglobal.rp2_direct = (r == true);\n// Steam returns a bool, which arrives as 1 or 0\nreturn (r == true || r == false) ? 1 : 0;"
+  },
+  {
+   "id": "input_none",
+   "src": "// No guest is connected, so there's no input\nvar a = steam_remote_play_get_input();\nvar b = steam_remote_play_get_input(1);\nreturn (is_array(a) && array_length(a) == 0 && is_array(b) && array_length(b) == 0 && steam_api_last_error() == \"\") ? 1 : 0;"
+  },
+  {
+   "id": "input_too_many",
+   "src": "var a = steam_remote_play_get_input(5000);\nreturn (is_array(a) && array_length(a) == 0 && steam_api_last_error() != \"\") ? 1 : 0;"
+  },
+  {
+   "id": "cursor_bad",
+   "src": "var b = buffer_create(16, buffer_fixed, 1);\nvar r1 = steam_remote_play_create_mouse_cursor(16, 16, 0, 0, b);\nvar e1 = steam_api_last_error();\nvar r2 = steam_remote_play_create_mouse_cursor(0, 16, 0, 0, b);\nvar e2 = steam_api_last_error();\nvar r3 = steam_remote_play_create_mouse_cursor(2, 2, 2, 0, b);\nvar e3 = steam_api_last_error();\nbuffer_delete(b);\nshow_debug_message(\"gametest: bad cursors: \" + e1 + \" | \" + e2 + \" | \" + e3);\nreturn (r1 == 0 && r2 == 0 && r3 == 0 && e1 != \"\" && e2 != \"\" && e3 != \"\") ? 1 : 0;"
+  },
+  {
+   "id": "cursor",
+   "src": "var b = buffer_create(16 * 16 * 4 + 8, buffer_fixed, 1);\nbuffer_fill(b, 0, buffer_u8, 255, buffer_get_size(b));\nvar r = steam_remote_play_create_mouse_cursor(16, 16, 1, 1, b, 8);\nshow_debug_message(\"gametest: steam_remote_play_create_mouse_cursor: \" + string(r) + \" \" + steam_api_last_error());\nbuffer_delete(b);\nglobal.rp2_cursor = r;\nreturn (is_numeric(r) && (r != 0 || steam_api_last_error() != \"\")) ? 1 : 0;"
+  },
+  {
+   "id": "no_session",
+   "src": "// Session 0 isn't connected: these do nothing, without an error\nsteam_remote_play_set_mouse_visibility(0, true);\nsteam_remote_play_set_mouse_position(0, 0.5, 0.5);\nsteam_remote_play_set_mouse_cursor(0, global.rp2_cursor);\nreturn steam_api_last_error() == \"\" ? 1 : 0;"
+  },
+  {
+   "id": "disable",
+   "src": "steam_remote_play_disable_remote_play_together_direct_input();\nvar a = steam_remote_play_get_input();\nreturn (steam_api_last_error() == \"\" && is_array(a) && array_length(a) == 0) ? 1 : 0;"
+  },
+  {
+   "id": "no_events",
+   "src": "return gametest_event_count(\"rp_guest_invite\") == 0 ? 1 : 0;"
+  },
+  {
+   "id": "clear",
+   "src": "steam_remote_play_clear_callback_remote_play_together_guest_invite();\nreturn steam_api_last_error() == \"\" ? 1 : 0;"
+  },
+  {
+   "id": "room",
+   "src": "room_goto(rm_steam_remote_play);\nreturn 1;"
+  },
+  {
+   "id": "room_direct",
+   "src": "// The Direct input button's action\nif (!(room == rm_steam_remote_play && instance_exists(obj_steam_remote_play) && instance_number(obj_steam_remote_play_button) == 3)) return 0;\nobj_steam_remote_play.toggle_direct_input();\nreturn (obj_steam_remote_play.direct_input == global.rp2_direct) ? 1 : 0;"
+  },
+  {
+   "id": "room_direct_off",
+   "src": "if (!obj_steam_remote_play.direct_input) return 1;\nobj_steam_remote_play.toggle_direct_input();\nreturn obj_steam_remote_play.direct_input ? 0 : 1;"
+  }
+ ],
+ "timeline": [
+  {
+   "frame": 60,
+   "assert": {
+    "id": "init",
+    "name": "Steam is initialised (tier 3: needs a signed-in Steam client)",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 63,
+   "assert": {
+    "id": "guest_cb",
+    "name": "the guest invite callback can be set",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 64,
+   "assert": {
+    "id": "enable",
+    "name": "steam_remote_play_enable_remote_play_together_direct_input returns true or false",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 65,
+   "assert": {
+    "id": "input_none",
+    "name": "steam_remote_play_get_input is an empty array with no guests",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 66,
+   "assert": {
+    "id": "input_too_many",
+    "name": "steam_remote_play_get_input with max_events over 4096 is empty, with an error",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 67,
+   "assert": {
+    "id": "cursor_bad",
+    "name": "steam_remote_play_create_mouse_cursor rejects a short buffer, a zero size and a hot spot outside, with errors",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 68,
+   "assert": {
+    "id": "cursor",
+    "name": "steam_remote_play_create_mouse_cursor with a full buffer at an offset returns an ID, or 0 with an error",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 69,
+   "assert": {
+    "id": "no_session",
+    "name": "the mouse functions for a session that isn't connected run without an error",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 70,
+   "assert": {
+    "id": "disable",
+    "name": "direct input can be disabled",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 120,
+   "assert": {
+    "id": "no_events",
+    "name": "the guest invite callback didn't run",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 121,
+   "assert": {
+    "id": "clear",
+    "name": "the guest invite callback can be cleared",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 122,
+   "assert": {
+    "id": "room",
+    "name": "the demo room opens",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 180,
+   "assert": {
+    "id": "room_direct",
+    "name": "the demo room has its three buttons, and Direct input turns direct input on",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 200,
+   "screenshot": "remote_play_together.png"
+  },
+  {
+   "frame": 240,
+   "assert": {
+    "id": "room_direct_off",
+    "name": "Direct input turns it off again",
+    "expect": 1
+   }
+  }
+ ]
+}

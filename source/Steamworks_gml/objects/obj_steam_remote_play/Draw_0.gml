@@ -41,14 +41,35 @@ for (var i = 0; i < _count; i++)
 	var _rpt = _info.remote_play_together ? $"Remote Play Together guest {_info.guest_id}" : "Remote Play";
 	draw_text(_tx, _y, $"Session {_info.session_id}: {_who} ({_rpt})");
 	draw_text(_tx, _y + 16, $"On {_info.client_name}, a {form_factor_name(_info.client_form_factor)}, {_info.client_resolution_width}x{_info.client_resolution_height}");
+	var _g = guests[$ _key];
+	if (!is_undefined(_g))
+		draw_text(_tx, _y + 32, $"Cursor {round(_g.x * 100)}%, {round(_g.y * 100)}%, buttons {_g.buttons}, last key {_g.key}");
 	_y += 72;
 }
 
 _y += 8;
+draw_text(_x, _y, direct_input ? "Direct input is on: each guest has their own cursor" : "Direct input is off: guests share your mouse and keyboard");
+_y += 24;
 draw_text(_x, _y, "Events:");
 _y += 16;
 for (var i = 0; i < array_length(events); i++)
 {
 	draw_text(_x + 16, _y, events[i]);
 	_y += 16;
+}
+
+// Each guest's cursor with direct input, in the room
+if (direct_input)
+{
+	var _names = variable_struct_get_names(guests);
+	for (var i = 0; i < array_length(_names); i++)
+	{
+		var _g = guests[$ _names[i]];
+		var _gx = _g.x * room_width;
+		var _gy = _g.y * room_height;
+		draw_set_color(_g.buttons != 0 ? c_lime : c_yellow);
+		draw_circle(_gx, _gy, 8, true);
+		draw_text(_gx + 12, _gy - 8, _names[i]);
+	}
+	draw_set_color(c_white);
 }

@@ -4696,6 +4696,82 @@
  */
 
 /**
+ * @function_partial steam_remote_play_show_remote_play_together_ui
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_send_remote_play_together_invite
+ * @param {Real} steam_id
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_set_callback_remote_play_together_guest_invite
+ * @param {Function} callback
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_clear_callback_remote_play_together_guest_invite
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_enable_remote_play_together_direct_input
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_disable_remote_play_together_direct_input
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_get_input
+ * @param {Real} [max_events]
+ * @returns {Array[Struct.SteamRemotePlayInput]}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_set_mouse_visibility
+ * @param {Real} session_id
+ * @param {Bool} visible
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_set_mouse_position
+ * @param {Real} session_id
+ * @param {Real} x
+ * @param {Real} y
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_create_mouse_cursor
+ * @param {Real} width
+ * @param {Real} height
+ * @param {Real} hot_x
+ * @param {Real} hot_y
+ * @param {Buffer} pixels
+ * @param {Real} [buffer_offset]
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_set_mouse_cursor
+ * @param {Real} session_id
+ * @param {Real} cursor_id
+ * @function_end
+ */
+
+/**
  * @struct_partial SteamId
  * @member {Real} id64
  * @member {Real} account_id
@@ -6020,6 +6096,30 @@
  * @member {Real} image
  * @member {Real} width
  * @member {Real} height
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamRemotePlayInput
+ * @member {Real} session_id
+ * @member {Enum.SteamRemotePlayInputType} type
+ * @member {Bool} mouse_absolute
+ * @member {Real} mouse_x
+ * @member {Real} mouse_y
+ * @member {Real} mouse_delta_x
+ * @member {Real} mouse_delta_y
+ * @member {Enum.SteamRemotePlayMouseButton} mouse_button
+ * @member {Enum.SteamRemotePlayMouseWheelDirection} wheel_direction
+ * @member {Real} wheel_amount
+ * @member {Real} key_scancode
+ * @member {Real} key_modifiers
+ * @member {Real} key_code
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamRemotePlayTogetherGuestInvite
+ * @member {String} connect_url
  * @struct_end
  */
 
@@ -7721,6 +7821,160 @@
  * @member Computer
  * @member TV
  * @member VRHeadset
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamRemotePlayInputType
+ * @member Unknown
+ * @member MouseMotion
+ * @member MouseButtonDown
+ * @member MouseButtonUp
+ * @member MouseWheel
+ * @member KeyDown
+ * @member KeyUp
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamRemotePlayMouseButton
+ * @member None
+ * @member Left
+ * @member Right
+ * @member Middle
+ * @member X1
+ * @member X2
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamRemotePlayMouseWheelDirection
+ * @member None
+ * @member Up
+ * @member Down
+ * @member Left
+ * @member Right
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamRemotePlayKeyModifier
+ * @member None
+ * @member LeftShift
+ * @member RightShift
+ * @member LeftControl
+ * @member RightControl
+ * @member LeftAlt
+ * @member RightAlt
+ * @member LeftGUI
+ * @member RightGUI
+ * @member NumLock
+ * @member CapsLock
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamRemotePlayScancode
+ * @member Unknown
+ * @member A
+ * @member B
+ * @member C
+ * @member D
+ * @member E
+ * @member F
+ * @member G
+ * @member H
+ * @member I
+ * @member J
+ * @member K
+ * @member L
+ * @member M
+ * @member N
+ * @member O
+ * @member P
+ * @member Q
+ * @member R
+ * @member S
+ * @member T
+ * @member U
+ * @member V
+ * @member W
+ * @member X
+ * @member Y
+ * @member Z
+ * @member Num1
+ * @member Num2
+ * @member Num3
+ * @member Num4
+ * @member Num5
+ * @member Num6
+ * @member Num7
+ * @member Num8
+ * @member Num9
+ * @member Num0
+ * @member Return
+ * @member Escape
+ * @member Backspace
+ * @member Tab
+ * @member Space
+ * @member Minus
+ * @member Equals
+ * @member LeftBracket
+ * @member RightBracket
+ * @member Backslash
+ * @member Semicolon
+ * @member Apostrophe
+ * @member Grave
+ * @member Comma
+ * @member Period
+ * @member Slash
+ * @member CapsLock
+ * @member F1
+ * @member F2
+ * @member F3
+ * @member F4
+ * @member F5
+ * @member F6
+ * @member F7
+ * @member F8
+ * @member F9
+ * @member F10
+ * @member F11
+ * @member F12
+ * @member Insert
+ * @member Home
+ * @member PageUp
+ * @member Delete
+ * @member End
+ * @member PageDown
+ * @member Right
+ * @member Left
+ * @member Down
+ * @member Up
+ * @member KeypadDivide
+ * @member KeypadMultiply
+ * @member KeypadMinus
+ * @member KeypadPlus
+ * @member KeypadEnter
+ * @member Keypad1
+ * @member Keypad2
+ * @member Keypad3
+ * @member Keypad4
+ * @member Keypad5
+ * @member Keypad6
+ * @member Keypad7
+ * @member Keypad8
+ * @member Keypad9
+ * @member Keypad0
+ * @member KeypadPeriod
+ * @member LeftControl
+ * @member LeftShift
+ * @member LeftAlt
+ * @member LeftGUI
+ * @member RightControl
+ * @member RightShift
+ * @member RightAlt
+ * @member RightGUI
  * @enum_end
  */
 
