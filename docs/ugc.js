@@ -396,9 +396,25 @@
  * 
  * By default, the items are returned in the order that the user subscribed to them. Users can change the ordering in the Steam Client, or you can do so via the ${function.steam_ugc_set_subscriptions_load_order} call.
  *
- * @param {Real} max_entries The maximum number of items to return. This typically matches the value returned by ${function.steam_ugc_get_num_subscribed_items}.
+ * It returns at most 1000 IDs per call. If the user is subscribed to more items than that, call it again with a higher `start_index` for the rest, as in the example below. A `max_entries` over 1000 is treated as 1000, and ${function.steam_api_last_error} says so.
+ *
+ * @param {Real} max_entries The maximum number of items to return, up to 1000. This typically matches the value returned by ${function.steam_ugc_get_num_subscribed_items}.
  * @param {Bool} include_locally_disabled Whether to include locally disabled items in the return value or not. This argument is required: pass `false` to leave them out.
+ * @param {Real} [start_index] The position in the subscribed items list of the first item to return. The default is 0.
  * @returns {Array[Real]} 
+ *
+ * @example
+ * ```gml
+ * // All the subscribed items, 1000 at a time
+ * var _count = steam_ugc_get_num_subscribed_items(false);
+ * var _items = [];
+ * while (array_length(_items) < _count)
+ * {
+ *     var _page = steam_ugc_get_subscribed_items(1000, false, array_length(_items));
+ *     if (array_length(_page) == 0) break;
+ *     _items = array_concat(_items, _page);
+ * }
+ * ```
  * @function_end 
  */
 
@@ -418,8 +434,9 @@
  *
  * This function returns the IDs of the Workshop items for the game that are downloaded on this machine, subscribed or not. Use ${function.steam_ugc_get_item_install_info} to find where an item is installed.
  *
- * It returns at most 1000 IDs. If more items than that are downloaded, it returns the first 1000 and ${function.steam_api_last_error} says so.
+ * It returns at most 1000 IDs per call. If more items than that are downloaded (see ${function.steam_ugc_get_num_downloaded_items}), call it again with a higher `start_index` for the rest.
  *
+ * @param {Real} [start_index] The position in the downloaded items list of the first item to return. The default is 0.
  * @returns {Array[Real]}
  *
  * @example

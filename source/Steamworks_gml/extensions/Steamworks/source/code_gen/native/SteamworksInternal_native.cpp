@@ -2765,9 +2765,20 @@ GMEXPORT double __EXT_NATIVE__steam_ugc_get_num_subscribed_items(double include_
     return static_cast<double>(__result);
 }
 
-GMEXPORT double __EXT_NATIVE__steam_ugc_get_subscribed_items(double max_entries, double include_locally_disabled, char* __ret_buffer, double __ret_buffer_length)
+GMEXPORT double __EXT_NATIVE__steam_ugc_get_subscribed_items(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length)
 {
-    auto&& __result = steam_ugc_get_subscribed_items(static_cast<std::uint32_t>(max_entries), static_cast<bool>(include_locally_disabled));
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: max_entries, type: UInt32
+    std::uint32_t max_entries = gm::wire::codec::readValue<std::uint32_t>(__br);
+
+    // field: include_locally_disabled, type: Bool
+    bool include_locally_disabled = gm::wire::codec::readValue<bool>(__br);
+
+    // field: start_index, type: optional<UInt32>
+    std::optional<std::uint32_t> start_index = gm::wire::codec::readOptional<std::uint32_t>(__br);
+
+    auto&& __result = steam_ugc_get_subscribed_items(max_entries, include_locally_disabled, start_index);
     gm::byteio::BufferWriter __bw{__ret_buffer, static_cast<size_t>(__ret_buffer_length)};
 
     // return: __result, type: UInt64[]
@@ -2781,9 +2792,14 @@ GMEXPORT double __EXT_NATIVE__steam_ugc_get_num_downloaded_items()
     return static_cast<double>(__result);
 }
 
-GMEXPORT double __EXT_NATIVE__steam_ugc_get_downloaded_items(char* __ret_buffer, double __ret_buffer_length)
+GMEXPORT double __EXT_NATIVE__steam_ugc_get_downloaded_items(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length)
 {
-    auto&& __result = steam_ugc_get_downloaded_items();
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: start_index, type: optional<UInt32>
+    std::optional<std::uint32_t> start_index = gm::wire::codec::readOptional<std::uint32_t>(__br);
+
+    auto&& __result = steam_ugc_get_downloaded_items(start_index);
     gm::byteio::BufferWriter __bw{__ret_buffer, static_cast<size_t>(__ret_buffer_length)};
 
     // return: __result, type: UInt64[]
