@@ -456,6 +456,7 @@ gm_structs::SteamNetworkingConfigValueResult steam_networking_utils_get_config_v
             text.resize(strnlen(text.data(), text.size()));
         }
         else if (size > 4096) {
+            out.result = gm_enums::SteamNetworkingGetConfigValueResult::BufferTooSmall;
             steam_set_last_error("steam_networking_utils_get_config_value: the text value is longer than 4096 bytes.");
             return out;
         }
