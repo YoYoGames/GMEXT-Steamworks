@@ -1,0 +1,108 @@
+{
+ "version": 1,
+ "seed": 1,
+ "total_frames": 860,
+ "fps": 60,
+ "pacing": "realtime",
+ "stop_on_error": false,
+ "chunks": [
+  {
+   "id": "init",
+   "src": "if (!steam_api_is_initialized()) show_debug_message(\"gametest: Steam not initialised: \" + string(steam_api_last_error()));\nreturn steam_api_is_initialized() ? 1 : 0;"
+  },
+  {
+   "id": "start",
+   "src": "// Ping data comes from the relay network\nsteam_networking_utils_init_relay_network_access();\nreturn 1;"
+  },
+  {
+   "id": "bad_args",
+   "src": "// -2 = SteamNetworkingPing.Unknown (extension enums aren't available in a chunk)\nvar a = steam_networking_utils_estimate_ping_time_from_local_host(\"not a location\");\nvar ea = steam_api_last_error();\nvar b = steam_networking_utils_estimate_ping_time_between_two_locations(\"\", \"\");\nvar eb = steam_api_last_error();\nvar c = steam_networking_utils_get_ping_to_data_center(\"\");\nvar ec = steam_api_last_error();\nvar d = steam_networking_utils_get_direct_ping_to_pop(\"toolong\");\nvar ed = steam_api_last_error();\nshow_debug_message($\"gametest: bad args: {a} {b} {c} {d}\");\nreturn (a == -2 && ea != \"\" && b == -2 && eb != \"\" && c.ping == -2 && c.via_relay_pop == \"\" && ec != \"\" && d == -2 && ed != \"\") ? 1 : 0;"
+  },
+  {
+   "id": "location",
+   "src": "var l = steam_networking_utils_get_local_ping_location();\nshow_debug_message(\"gametest: local ping location: \" + string(l));\nif (is_undefined(l)) return 0;\nglobal.ping_location = l.location;\nreturn (is_string(l.location) && string_length(l.location) > 0 && l.age >= 0) ? 1 : 0;"
+  },
+  {
+   "id": "estimate",
+   "src": "var a = steam_networking_utils_estimate_ping_time_from_local_host(global.ping_location);\nvar b = steam_networking_utils_estimate_ping_time_between_two_locations(global.ping_location, global.ping_location);\nshow_debug_message($\"gametest: estimates to this machine's own location: {a} ms from here, {b} ms between\");\nreturn (a >= 0 && b >= 0 && steam_api_last_error() == \"\") ? 1 : 0;"
+  },
+  {
+   "id": "pops",
+   "src": "var n = steam_networking_utils_get_pop_count();\nvar l = steam_networking_utils_get_pop_list();\nshow_debug_message($\"gametest: {n} data centers: {l}\");\nif (n <= 0 || !is_array(l) || array_length(l) != min(n, 256)) return 0;\nfor (var i = 0; i < array_length(l); i++)\n    if (!is_string(l[i]) || string_length(l[i]) < 1 || string_length(l[i]) > 4) return 0;\nglobal.pops = l;\nreturn 1;"
+  },
+  {
+   "id": "dc_ping",
+   "src": "// At least one data center has a route, and the relay it goes through is a listed data center\nvar best = undefined;\nfor (var i = 0; i < array_length(global.pops); i++)\n{\n    var p = steam_networking_utils_get_ping_to_data_center(global.pops[i]);\n    if (p.ping >= 0 && (is_undefined(best) || p.ping < best.ping)) best = { pop: global.pops[i], ping: p.ping, via: p.via_relay_pop };\n}\nshow_debug_message(\"gametest: nearest data center: \" + string(best));\nif (is_undefined(best)) return 0;\nvar direct = steam_networking_utils_get_direct_ping_to_pop(best.pop);\nshow_debug_message($\"gametest: direct ping to {best.pop}: {direct}\");\nreturn (array_contains(global.pops, best.via) && (direct >= 0 || direct == -1 || direct == -2) && steam_api_last_error() == \"\") ? 1 : 0;"
+  },
+  {
+   "id": "up_to_date",
+   "src": "// The data was measured in the last few seconds, so it's at most an hour old\nreturn steam_networking_utils_check_ping_data_up_to_date(3600) ? 1 : 0;"
+  }
+ ],
+ "timeline": [
+  {
+   "frame": 60,
+   "assert": {
+    "id": "init",
+    "name": "Steam is initialised (tier 3: needs a signed-in Steam client)",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 61,
+   "assert": {
+    "id": "start",
+    "name": "relay network access started",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 62,
+   "assert": {
+    "id": "bad_args",
+    "name": "the ping functions give Unknown, with an error, for a location or data center code they can't read",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 840,
+   "assert": {
+    "id": "location",
+    "name": "steam_networking_utils_get_local_ping_location gives a location and its age once the relay network is ready",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 841,
+   "assert": {
+    "id": "estimate",
+    "name": "the two ping estimates give a time for this machine's own location",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 842,
+   "assert": {
+    "id": "pops",
+    "name": "steam_networking_utils_get_pop_list lists the data center codes steam_networking_utils_get_pop_count counts",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 843,
+   "assert": {
+    "id": "dc_ping",
+    "name": "steam_networking_utils_get_ping_to_data_center gives a route to at least one data center, through a listed one",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 844,
+   "assert": {
+    "id": "up_to_date",
+    "name": "steam_networking_utils_check_ping_data_up_to_date(3600) is true",
+    "expect": 1
+   }
+  }
+ ]
+}

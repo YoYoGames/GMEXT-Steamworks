@@ -4496,6 +4496,60 @@
  */
 
 /**
+ * @function_partial steam_networking_utils_get_local_ping_location
+ * @returns {Struct.SteamNetworkingPingLocation}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_estimate_ping_time_between_two_locations
+ * @param {String} location1
+ * @param {String} location2
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_estimate_ping_time_from_local_host
+ * @param {String} location
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_check_ping_data_up_to_date
+ * @param {Real} max_age_seconds
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_get_pop_count
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_get_pop_list
+ * @returns {Array[String]}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_get_ping_to_data_center
+ * @param {String} pop
+ * @returns {Struct.SteamNetworkingDataCenterPing}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_get_direct_ping_to_pop
+ * @param {String} pop
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
  * @function_partial steam_parties_set_callback_reservation_notification
  * @param {Function} callback
  * @function_end
@@ -6023,6 +6077,20 @@
  * @member {Enum.SteamNetworkingAvailability} availability_network_config
  * @member {Enum.SteamNetworkingAvailability} availability_any_relay
  * @member {String} debug_message
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamNetworkingPingLocation
+ * @member {String} location
+ * @member {Real} age
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamNetworkingDataCenterPing
+ * @member {Real} ping
+ * @member {String} via_relay_pop
  * @struct_end
  */
 
@@ -7792,6 +7860,13 @@
  * @member Fast
  * @member Relayed
  * @member DualWifi
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamNetworkingPing
+ * @member Failed
+ * @member Unknown
  * @enum_end
  */
 
