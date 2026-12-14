@@ -19825,16 +19825,39 @@ function steam_ugc_get_item_update_progress(_update_handle)
 /**
  * @param {Real} _max_entries
  * @param {Bool} _include_locally_disabled
+ * @param {Real} _start_index
  * @returns {Array[Real]}
  */
-function steam_ugc_get_subscribed_items(_max_entries, _include_locally_disabled)
+function steam_ugc_get_subscribed_items(_max_entries, _include_locally_disabled, _start_index)
 {
     var __available__ = __Steamworks_is_available();
     if (!__available__) return;
 
+    var __args_buffer__ = __ext_core_get_args_buffer();
+
+    // param: _max_entries, type: UInt32
+    if (!is_numeric(_max_entries)) show_error($"{_GMFUNCTION_} :: _max_entries expected number", true);
+    buffer_write(__args_buffer__, buffer_u32, _max_entries);
+
+    // param: _include_locally_disabled, type: Bool
+    if (!is_bool(_include_locally_disabled)) show_error($"{_GMFUNCTION_} :: _include_locally_disabled expected bool", true);
+    buffer_write(__args_buffer__, buffer_bool, _include_locally_disabled);
+
+    // param: _start_index, type: optional<UInt32>
+    if (is_undefined(_start_index))
+    {
+        buffer_write(__args_buffer__, buffer_bool, false);
+    }
+    else
+    {
+        buffer_write(__args_buffer__, buffer_bool, true);
+        if (!is_numeric(_start_index)) show_error($"{_GMFUNCTION_} :: _start_index expected number", true);
+        buffer_write(__args_buffer__, buffer_u32, _start_index);
+    }
+
     var __ret_buffer__ = __ext_core_get_ret_buffer();
 
-    var __return_value__ = __steam_ugc_get_subscribed_items(_max_entries, _include_locally_disabled, buffer_get_address(__ret_buffer__), buffer_get_size(__ret_buffer__));
+    var __return_value__ = __steam_ugc_get_subscribed_items(buffer_get_address(__args_buffer__), buffer_tell(__args_buffer__), buffer_get_address(__ret_buffer__), buffer_get_size(__ret_buffer__));
 
     var __result__ = undefined;
     var __length__ = buffer_read(__ret_buffer__, buffer_u32);
@@ -19850,16 +19873,31 @@ function steam_ugc_get_subscribed_items(_max_entries, _include_locally_disabled)
 
 
 /**
+ * @param {Real} _start_index
  * @returns {Array[Real]}
  */
-function steam_ugc_get_downloaded_items()
+function steam_ugc_get_downloaded_items(_start_index)
 {
     var __available__ = __Steamworks_is_available();
     if (!__available__) return;
 
+    var __args_buffer__ = __ext_core_get_args_buffer();
+
+    // param: _start_index, type: optional<UInt32>
+    if (is_undefined(_start_index))
+    {
+        buffer_write(__args_buffer__, buffer_bool, false);
+    }
+    else
+    {
+        buffer_write(__args_buffer__, buffer_bool, true);
+        if (!is_numeric(_start_index)) show_error($"{_GMFUNCTION_} :: _start_index expected number", true);
+        buffer_write(__args_buffer__, buffer_u32, _start_index);
+    }
+
     var __ret_buffer__ = __ext_core_get_ret_buffer();
 
-    var __return_value__ = __steam_ugc_get_downloaded_items(buffer_get_address(__ret_buffer__), buffer_get_size(__ret_buffer__));
+    var __return_value__ = __steam_ugc_get_downloaded_items(buffer_get_address(__args_buffer__), buffer_tell(__args_buffer__), buffer_get_address(__ret_buffer__), buffer_get_size(__ret_buffer__));
 
     var __result__ = undefined;
     var __length__ = buffer_read(__ret_buffer__, buffer_u32);

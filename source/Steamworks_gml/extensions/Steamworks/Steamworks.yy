@@ -4432,12 +4432,12 @@
           "%Name": "__steam_ugc_get_subscribed_items",
           "argCount": 4,
           "args": [
-            2,
+            1,
             2,
             1,
             2
           ],
-          "documentation": "@param {Real} max_entries\r\n@param {Real} include_locally_disabled\r\n@param {Pointer} _ret_buffer\r\n@param {Real} _ret_buffer_length\r\n@returns {Real}",
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
           "externalName": "__EXT_NATIVE__steam_ugc_get_subscribed_items",
           "help": "",
           "hidden": true,
@@ -4465,12 +4465,14 @@
         {
           "$GMExtensionFunction": "",
           "%Name": "__steam_ugc_get_downloaded_items",
-          "argCount": 2,
+          "argCount": 4,
           "args": [
+            1,
+            2,
             1,
             2
           ],
-          "documentation": "@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
           "externalName": "__EXT_NATIVE__steam_ugc_get_downloaded_items",
           "help": "",
           "hidden": true,

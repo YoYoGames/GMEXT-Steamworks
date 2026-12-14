@@ -1,0 +1,84 @@
+{
+ "version": 1,
+ "seed": 1,
+ "total_frames": 120,
+ "fps": 60,
+ "pacing": "realtime",
+ "stop_on_error": false,
+ "chunks": [
+  {
+   "id": "init",
+   "src": "if (!steam_api_is_initialized()) show_debug_message(\"gametest: Steam not initialised: \" + string(steam_api_last_error()));\nreturn steam_api_is_initialized() ? 1 : 0;"
+  },
+  {
+   "id": "subscribed_pages",
+   "src": "var n = steam_ugc_get_num_subscribed_items(true);\nvar ids = steam_ugc_get_subscribed_items(1000, true);\nvar paged = [];\nwhile (array_length(paged) < n)\n{\n    var p = steam_ugc_get_subscribed_items(1, true, array_length(paged));\n    if (array_length(p) != 1) break;\n    paged = array_concat(paged, p);\n}\nshow_debug_message($\"gametest: {n} subscribed: {ids}, paged {paged}\");\nreturn (array_length(ids) == min(n, 1000) && array_equals(ids, paged) && steam_api_last_error() == \"\") ? 1 : 0;"
+  },
+  {
+   "id": "subscribed_default_start",
+   "src": "var a = steam_ugc_get_subscribed_items(1000, true);\nvar b = steam_ugc_get_subscribed_items(1000, true, 0);\nreturn array_equals(a, b) ? 1 : 0;"
+  },
+  {
+   "id": "subscribed_past_end",
+   "src": "var n = steam_ugc_get_num_subscribed_items(true);\nvar r = steam_ugc_get_subscribed_items(10, true, n);\nvar e = steam_api_last_error();\nshow_debug_message($\"gametest: past end: {r} \\\"{e}\\\"\");\nreturn (is_array(r) && array_length(r) == 0 && e == \"\") ? 1 : 0;"
+  },
+  {
+   "id": "subscribed_over_cap",
+   "src": "var n = steam_ugc_get_num_subscribed_items(true);\nvar r = steam_ugc_get_subscribed_items(5000, true);\nvar e = steam_api_last_error();\nshow_debug_message($\"gametest: over cap: {array_length(r)} \\\"{e}\\\"\");\nreturn (array_length(r) == min(n, 1000) && e != \"\") ? 1 : 0;"
+  },
+  {
+   "id": "downloaded_pages",
+   "src": "var n = steam_ugc_get_num_downloaded_items();\nvar ids = steam_ugc_get_downloaded_items();\nvar tail = steam_ugc_get_downloaded_items(1);\nshow_debug_message($\"gametest: {n} downloaded: {ids}, from 1: {tail}\");\nif (array_length(ids) != min(n, 1000)) return 0;\nif (n == 0) return (array_length(tail) == 0) ? 1 : 0;\nvar rest = array_create(array_length(ids) - 1);\narray_copy(rest, 0, ids, 1, array_length(ids) - 1);\nreturn array_equals(tail, rest) ? 1 : 0;"
+  }
+ ],
+ "timeline": [
+  {
+   "frame": 60,
+   "assert": {
+    "id": "init",
+    "name": "Steam is initialised (tier 3: needs a signed-in Steam client)",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 61,
+   "assert": {
+    "id": "subscribed_pages",
+    "name": "subscribed items read one at a time match a single call",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 62,
+   "assert": {
+    "id": "subscribed_default_start",
+    "name": "leaving out start_index starts at 0",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 63,
+   "assert": {
+    "id": "subscribed_past_end",
+    "name": "a start_index past the end gives an empty array and no error",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 64,
+   "assert": {
+    "id": "subscribed_over_cap",
+    "name": "a max_entries over 1000 is capped, with an error",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 65,
+   "assert": {
+    "id": "downloaded_pages",
+    "name": "downloaded items from start_index 1 are the tail of the full list",
+    "expect": 1
+   }
+  }
+ ]
+}

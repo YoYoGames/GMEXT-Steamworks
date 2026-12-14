@@ -1713,6 +1713,7 @@
  * @function_partial steam_ugc_get_subscribed_items
  * @param {Real} max_entries
  * @param {Bool} include_locally_disabled
+ * @param {Real} [start_index]
  * @returns {Array[Real]}
  * @function_end
  */
@@ -1725,6 +1726,7 @@
 
 /**
  * @function_partial steam_ugc_get_downloaded_items
+ * @param {Real} [start_index]
  * @returns {Array[Real]}
  * @function_end
  */

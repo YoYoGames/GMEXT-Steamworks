@@ -8085,9 +8085,9 @@ std::optional<gm_structs::SteamUgcItemInstallInfo> steam_ugc_get_item_install_in
 gm_enums::SteamUgcItemState steam_ugc_get_item_state(std::uint64_t published_file_id);
 gm_structs::SteamUgcItemUpdateProgress steam_ugc_get_item_update_progress(std::uint64_t update_handle);
 std::uint32_t steam_ugc_get_num_subscribed_items(bool include_locally_disabled);
-std::vector<std::uint64_t> steam_ugc_get_subscribed_items(std::uint32_t max_entries, bool include_locally_disabled);
+std::vector<std::uint64_t> steam_ugc_get_subscribed_items(std::uint32_t max_entries, bool include_locally_disabled, std::optional<std::uint32_t> start_index);
 std::uint32_t steam_ugc_get_num_downloaded_items();
-std::vector<std::uint64_t> steam_ugc_get_downloaded_items();
+std::vector<std::uint64_t> steam_ugc_get_downloaded_items(std::optional<std::uint32_t> start_index);
 bool steam_ugc_mark_downloaded_item_as_unused(std::uint64_t published_file_id);
 std::optional<gm_structs::SteamUgcQueryResult> steam_ugc_get_query_ugc_result(std::uint64_t query_handle, std::uint32_t index);
 std::uint32_t steam_ugc_get_query_ugc_num_tags(std::uint64_t query_handle, std::uint32_t index);

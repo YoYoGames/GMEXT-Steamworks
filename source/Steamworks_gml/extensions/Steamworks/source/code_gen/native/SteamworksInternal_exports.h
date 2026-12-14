@@ -267,9 +267,9 @@ GMEXPORT double __EXT_NATIVE__steam_ugc_get_item_install_info(char* __arg_buffer
 GMEXPORT double __EXT_NATIVE__steam_ugc_get_item_state(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_ugc_get_item_update_progress(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_ugc_get_num_subscribed_items(double include_locally_disabled);
-GMEXPORT double __EXT_NATIVE__steam_ugc_get_subscribed_items(double max_entries, double include_locally_disabled, char* __ret_buffer, double __ret_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_ugc_get_subscribed_items(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_ugc_get_num_downloaded_items();
-GMEXPORT double __EXT_NATIVE__steam_ugc_get_downloaded_items(char* __ret_buffer, double __ret_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_ugc_get_downloaded_items(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_ugc_mark_downloaded_item_as_unused(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_ugc_get_query_ugc_result(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_ugc_get_query_ugc_num_tags(char* __arg_buffer, double __arg_buffer_length);
