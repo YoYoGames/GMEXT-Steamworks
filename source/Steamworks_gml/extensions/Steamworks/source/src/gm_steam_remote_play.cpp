@@ -138,10 +138,16 @@ std::vector<gm_structs::SteamRemotePlayInput> steam_remote_play_get_input(std::o
     ISteamRemotePlay* r = steam_remote_play_iface();
     if (!r) return out;
 
-    constexpr std::uint32_t kMaxEvents = 4096;
-    const std::uint32_t want = max_events.value_or(256);
+    // The result goes back through the extension's return buffer (EXT_CORE_GM_BUFFER_RETURN_SIZE, 8192 bytes),
+    // which the GML wrapper doesn't resize. Each SteamRemotePlayInput is serialised as 73 bytes (u32 session_id,
+    // u64 type, bool, 2 x f64 position, 2 x s32 delta, u64 button, u64 wheel direction, f64 amount, s32 + 2 x u32
+    // key), after a u32 array length, so 100 events (7304 bytes) fit. Events past max_events stay in Steam's queue
+    constexpr std::uint32_t kInputEventBytes = 73;
+    constexpr std::uint32_t kMaxEvents = 100;
+    static_assert(4 + kMaxEvents * kInputEventBytes <= 8192, "steam_remote_play_get_input must fit the return buffer");
+    const std::uint32_t want = max_events.value_or(kMaxEvents);
     if (want > kMaxEvents) {
-        steam_set_last_error("steam_remote_play_get_input: max_events is more than 4096.");
+        steam_set_last_error("steam_remote_play_get_input: max_events is more than 100.");
         return out;
     }
     if (want == 0) return out;

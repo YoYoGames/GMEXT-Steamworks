@@ -267,9 +267,9 @@
  *
  * This function returns the Remote Play Together mouse and keyboard events waiting, oldest first, as an array of ${struct.SteamRemotePlayInput}. Call it every step while direct input is on (see ${function.steam_remote_play_enable_remote_play_together_direct_input}); the array is empty when it's off or nothing is waiting.
  *
- * It returns at most `max_events` events (256 if you leave it out); the rest stay for the next call. `max_events` can be up to 4096: more than that returns an empty array, with the reason in ${function.steam_api_last_error}.
+ * It returns at most `max_events` events (100 if you leave it out); the rest stay for the next call. `max_events` can be up to 100: more than that returns an empty array, with the reason in ${function.steam_api_last_error}.
  *
- * @param {Real} [max_events] The most events to return. The default is 256.
+ * @param {Real} [max_events] The most events to return, up to 100. The default is 100.
  * @returns {Array[Struct.SteamRemotePlayInput]}
  *
  * @example

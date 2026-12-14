@@ -20,11 +20,11 @@
   },
   {
    "id": "input_none",
-   "src": "// No guest is connected, so there's no input\nvar a = steam_remote_play_get_input();\nvar b = steam_remote_play_get_input(1);\nreturn (is_array(a) && array_length(a) == 0 && is_array(b) && array_length(b) == 0 && steam_api_last_error() == \"\") ? 1 : 0;"
+   "src": "// No guest is connected, so there's no input\nvar a = steam_remote_play_get_input();\nvar b = steam_remote_play_get_input(100);\nreturn (is_array(a) && array_length(a) == 0 && is_array(b) && array_length(b) == 0 && steam_api_last_error() == \"\") ? 1 : 0;"
   },
   {
    "id": "input_too_many",
-   "src": "var a = steam_remote_play_get_input(5000);\nreturn (is_array(a) && array_length(a) == 0 && steam_api_last_error() != \"\") ? 1 : 0;"
+   "src": "// 100 events is all the return buffer holds\nvar a = steam_remote_play_get_input(101);\nreturn (is_array(a) && array_length(a) == 0 && steam_api_last_error() != \"\") ? 1 : 0;"
   },
   {
    "id": "cursor_bad",
@@ -92,7 +92,7 @@
    "frame": 65,
    "assert": {
     "id": "input_none",
-    "name": "steam_remote_play_get_input is an empty array with no guests",
+    "name": "steam_remote_play_get_input is an empty array with no guests, with the default and with max_events 100",
     "expect": 1
    }
   },
@@ -100,7 +100,7 @@
    "frame": 66,
    "assert": {
     "id": "input_too_many",
-    "name": "steam_remote_play_get_input with max_events over 4096 is empty, with an error",
+    "name": "steam_remote_play_get_input with max_events over 100 is empty, with an error",
     "expect": 1
    }
   },

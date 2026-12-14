@@ -7153,8 +7153,8 @@ function steam_remote_play_enable_remote_play_together_direct_input(): bool;
 [global, bind = typed_gml]
 function steam_remote_play_disable_remote_play_together_direct_input(): unit;
 
-// GetInput: the Remote Play Together input events waiting, oldest first, up to max_events (default 256, at most 4096).
-// Empty unless direct input is enabled
+// GetInput: the Remote Play Together input events waiting, oldest first, up to max_events (default and most 100; the
+// rest wait for the next call). Empty unless direct input is enabled
 [global, bind = typed_gml, type_hint=`SteamRemotePlayInput[]`]
 function steam_remote_play_get_input([type_hint=`uint32?`] max_events: gmval): gmval;
 
