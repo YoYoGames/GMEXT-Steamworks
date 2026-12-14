@@ -1,0 +1,96 @@
+{
+ "version": 1,
+ "seed": 1,
+ "total_frames": 620,
+ "fps": 60,
+ "pacing": "realtime",
+ "stop_on_error": false,
+ "chunks": [
+  {
+   "id": "init",
+   "src": "if (!steam_api_is_initialized()) show_debug_message(\"gametest: Steam not initialised: \" + string(steam_api_last_error()));\nreturn steam_api_is_initialized() ? 1 : 0;"
+  },
+  {
+   "id": "ipv6_bad",
+   "src": "// 0 isn't a SteamIPv6ConnectivityProtocol; Unknown = 0 (extension enums aren't available in a chunk)\nvar s = steam_utils_get_ipv6_connectivity_state(0);\nvar e = steam_api_last_error();\nshow_debug_message($\"gametest: ipv6 protocol 0: {s} \\\"{e}\\\"\");\nreturn (s == 0 && e != \"\") ? 1 : 0;"
+  },
+  {
+   "id": "ipv6",
+   "src": "// HTTP = 1, UDP = 2; states Unknown 0, Good 1, Bad 2\nvar h = steam_utils_get_ipv6_connectivity_state(1);\nvar eh = steam_api_last_error();\nvar u = steam_utils_get_ipv6_connectivity_state(2);\nvar eu = steam_api_last_error();\nshow_debug_message($\"gametest: ipv6 http {h}, udp {u}\");\nreturn (h >= 0 && h <= 2 && eh == \"\" && u >= 0 && u <= 2 && eu == \"\") ? 1 : 0;"
+  },
+  {
+   "id": "proton",
+   "src": "var p = steam_utils_is_running_under_proton();\nshow_debug_message($\"gametest: under proton: {p}\");\nreturn (p == false && steam_api_last_error() == \"\") ? 1 : 0;"
+  },
+  {
+   "id": "user_data_folder",
+   "src": "var f = steam_user_get_user_data_folder();\nshow_debug_message(\"gametest: user data folder: \" + f);\nreturn (string_length(f) > 0 && string_pos(\"480\", f) > 0 && steam_api_last_error() == \"\") ? 1 : 0;"
+  },
+  {
+   "id": "compatible_filter",
+   "src": "steam_matchmaking_add_request_lobby_list_compatible_members_filter(0);\nvar e = steam_api_last_error();\nsteam_matchmaking_request_lobby_list(gametest_async_recorder(\"lobbies\"));\nshow_debug_message($\"gametest: compatible filter: \\\"{e}\\\"\");\nreturn (e == \"\") ? 1 : 0;"
+  },
+  {
+   "id": "lobby_list",
+   "src": "// The recorder keeps the callback's result: 1 = OK\nvar r = gametest_async_result(\"lobbies\");\nshow_debug_message(\"gametest: lobby list result: \" + string(r));\nreturn (r == 1) ? 1 : 0;"
+  }
+ ],
+ "timeline": [
+  {
+   "frame": 60,
+   "assert": {
+    "id": "init",
+    "name": "Steam is initialised (tier 3: needs a signed-in Steam client)",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 61,
+   "assert": {
+    "id": "ipv6_bad",
+    "name": "an unknown protocol gives Unknown and an error",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 62,
+   "assert": {
+    "id": "ipv6",
+    "name": "HTTP and UDP give a SteamIPv6ConnectivityState",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 63,
+   "assert": {
+    "id": "proton",
+    "name": "not running under Proton (native build)",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 64,
+   "assert": {
+    "id": "user_data_folder",
+    "name": "the user data folder is a path for app 480",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 65,
+   "assert": {
+    "id": "compatible_filter",
+    "name": "the compatible-members filter can be added before a lobby list request",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 600,
+   "assert": {
+    "id": "lobby_list",
+    "name": "the lobby list request still succeeds",
+    "expect": 1
+   }
+  }
+ ]
+}

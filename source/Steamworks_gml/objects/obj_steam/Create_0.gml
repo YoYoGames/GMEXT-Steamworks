@@ -10,6 +10,15 @@ var steam_app_id = extension_get_option_value("Steamworks","appID")
 
 show_debug_message(steam_api_init(steam_app_id))
 
+// Start getting access to the relay network now, so that the networking demos' first P2P message or connection
+// doesn't wait several seconds for it (#257). A game that uses P2P networking should do this once Steam is initialised
+steam_networking_utils_set_callback_relay_network_status_changed(function(_status)
+{
+	show_debug_message($"Relay network: {_status.availability} {_status.debug_message}");
+});
+if (steam_api_is_initialized())
+	steam_networking_utils_init_relay_network_access();
+
 // Don't call steam_api_restart_app_if_necessary here. The extension already makes that check when it initialises,
 // and skips it when the Debug option allows a run outside Steam (such as from the IDE). Calling it again ignores
 // Debug: Steam would relaunch the game as the app's installed copy, and start Steam if it wasn't running (#283)

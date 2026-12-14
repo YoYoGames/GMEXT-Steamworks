@@ -18,6 +18,35 @@ var _auth = steam_networking_sockets_get_authentication_status();
 var _auth_text = _auth.availability == SteamNetworkingAvailability.Current ? "ready" : $"not ready ({_auth.availability}) {_auth.debug_message}";
 draw_text(_x, _y, "Authentication: " + _auth_text);
 _y += 16;
+var _relay = steam_networking_utils_get_relay_network_status();
+var _relay_text = _relay.availability == SteamNetworkingAvailability.Current ? "ready" : $"not ready ({_relay.availability}) {_relay.debug_message}";
+draw_text(_x, _y, "Relay network: " + _relay_text);
+_y += 16;
+if (_relay.availability == SteamNetworkingAvailability.Current)
+{
+	// The nearest Valve data center, from the relay network's ping data. Worked out every few seconds, not every frame
+	if (!variable_instance_exists(id, "nearest_dc_time") || current_time - nearest_dc_time > 5000)
+	{
+		nearest_dc_time = current_time;
+		nearest_dc_text = "measuring";
+		var _pops = steam_networking_utils_get_pop_list();
+		var _best = -1;
+		for (var i = 0; i < array_length(_pops); i++)
+		{
+			var _p = steam_networking_utils_get_ping_to_data_center(_pops[i]);
+			if (_p.ping >= 0 && (_best < 0 || _p.ping < _best))
+			{
+				_best = _p.ping;
+				nearest_dc_text = $"{_pops[i]}, {_p.ping} ms (through {_p.via_relay_pop})";
+			}
+		}
+		var _loc = steam_networking_utils_get_local_ping_location();
+		if (!is_undefined(_loc))
+			nearest_dc_text += $"; ping data {round(_loc.age)} s old";
+	}
+	draw_text(_x, _y, $"Nearest data center: {nearest_dc_text}");
+	_y += 16;
+}
 
 if (net_connection <= 0)
 {

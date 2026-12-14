@@ -2560,6 +2560,21 @@
         },
         {
           "$GMExtensionFunction": "",
+          "%Name": "steam_user_get_user_data_folder",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {String}",
+          "externalName": "__EXT_NATIVE__steam_user_get_user_data_folder",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_user_get_user_data_folder",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 1
+        },
+        {
+          "$GMExtensionFunction": "",
           "%Name": "__steam_user_decode_steam_id",
           "argCount": 4,
           "args": [
@@ -3632,6 +3647,41 @@
         },
         {
           "$GMExtensionFunction": "",
+          "%Name": "__steam_utils_get_ipv6_connectivity_state",
+          "argCount": 4,
+          "args": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_utils_get_ipv6_connectivity_state",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_utils_get_ipv6_connectivity_state",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_utils_is_running_under_proton",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_utils_is_running_under_proton",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_utils_is_running_under_proton",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
           "%Name": "__steam_utils_is_api_call_completed",
           "argCount": 4,
           "args": [
@@ -4382,17 +4432,70 @@
           "%Name": "__steam_ugc_get_subscribed_items",
           "argCount": 4,
           "args": [
-            2,
+            1,
             2,
             1,
             2
           ],
-          "documentation": "@param {Real} max_entries\r\n@param {Real} include_locally_disabled\r\n@param {Pointer} _ret_buffer\r\n@param {Real} _ret_buffer_length\r\n@returns {Real}",
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
           "externalName": "__EXT_NATIVE__steam_ugc_get_subscribed_items",
           "help": "",
           "hidden": true,
           "kind": 4,
           "name": "__steam_ugc_get_subscribed_items",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_ugc_get_num_downloaded_items",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_ugc_get_num_downloaded_items",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_ugc_get_num_downloaded_items",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_ugc_get_downloaded_items",
+          "argCount": 4,
+          "args": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_ugc_get_downloaded_items",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_ugc_get_downloaded_items",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_ugc_mark_downloaded_item_as_unused",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_ugc_mark_downloaded_item_as_unused",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_ugc_mark_downloaded_item_as_unused",
           "resourceType": "GMExtensionFunction",
           "resourceVersion": "2.0",
           "returnType": 2
@@ -5364,6 +5467,60 @@
           "hidden": true,
           "kind": 4,
           "name": "__steam_ugc_set_search_text",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_ugc_set_time_created_date_range",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_ugc_set_time_created_date_range",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_ugc_set_time_created_date_range",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_ugc_set_time_updated_date_range",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_ugc_set_time_updated_date_range",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_ugc_set_time_updated_date_range",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_ugc_set_admin_query",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_ugc_set_admin_query",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_ugc_set_admin_query",
           "resourceType": "GMExtensionFunction",
           "resourceVersion": "2.0",
           "returnType": 2
@@ -9919,6 +10076,24 @@
         },
         {
           "$GMExtensionFunction": "",
+          "%Name": "__steam_matchmaking_add_request_lobby_list_compatible_members_filter",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_matchmaking_add_request_lobby_list_compatible_members_filter",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_matchmaking_add_request_lobby_list_compatible_members_filter",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
           "%Name": "__steam_matchmaking_get_lobby_by_index",
           "argCount": 3,
           "args": [
@@ -10750,18 +10925,18 @@
         },
         {
           "$GMExtensionFunction": "",
-          "%Name": "steam_networking_sockets_connect_by_ip_address",
+          "%Name": "__steam_networking_sockets_connect_by_ip_address",
           "argCount": 2,
           "args": [
             1,
             2
           ],
-          "documentation": "@param {String} ip\r\n@param {Real} port\r\n@returns {Real}",
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
           "externalName": "__EXT_NATIVE__steam_networking_sockets_connect_by_ip_address",
           "help": "",
-          "hidden": false,
+          "hidden": true,
           "kind": 4,
-          "name": "steam_networking_sockets_connect_by_ip_address",
+          "name": "__steam_networking_sockets_connect_by_ip_address",
           "resourceType": "GMExtensionFunction",
           "resourceVersion": "2.0",
           "returnType": 2
@@ -11066,17 +11241,18 @@
         },
         {
           "$GMExtensionFunction": "",
-          "%Name": "steam_networking_sockets_create_listen_socket_p2p",
-          "argCount": 1,
+          "%Name": "__steam_networking_sockets_create_listen_socket_p2p",
+          "argCount": 2,
           "args": [
+            1,
             2
           ],
-          "documentation": "@param {Real} local_virtual_port\r\n@returns {Real}",
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
           "externalName": "__EXT_NATIVE__steam_networking_sockets_create_listen_socket_p2p",
           "help": "",
-          "hidden": false,
+          "hidden": true,
           "kind": 4,
-          "name": "steam_networking_sockets_create_listen_socket_p2p",
+          "name": "__steam_networking_sockets_create_listen_socket_p2p",
           "resourceType": "GMExtensionFunction",
           "resourceVersion": "2.0",
           "returnType": 2
@@ -11236,6 +11412,380 @@
           "hidden": true,
           "kind": 4,
           "name": "__steam_networking_sockets_receive_messages_on_poll_group",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_utils_init_relay_network_access",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_init_relay_network_access",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_utils_init_relay_network_access",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_utils_get_relay_network_status",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_get_relay_network_status",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_utils_get_relay_network_status",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_utils_set_callback_relay_network_status_changed",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_set_callback_relay_network_status_changed",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_utils_set_callback_relay_network_status_changed",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_networking_utils_clear_callback_relay_network_status_changed",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_clear_callback_relay_network_status_changed",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_networking_utils_clear_callback_relay_network_status_changed",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_utils_get_local_ping_location",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_get_local_ping_location",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_utils_get_local_ping_location",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_networking_utils_estimate_ping_time_between_two_locations",
+          "argCount": 2,
+          "args": [
+            1,
+            1
+          ],
+          "documentation": "@param {String} location1\n@param {String} location2\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_estimate_ping_time_between_two_locations",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_networking_utils_estimate_ping_time_between_two_locations",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_networking_utils_estimate_ping_time_from_local_host",
+          "argCount": 1,
+          "args": [
+            1
+          ],
+          "documentation": "@param {String} location\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_estimate_ping_time_from_local_host",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_networking_utils_estimate_ping_time_from_local_host",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_networking_utils_check_ping_data_up_to_date",
+          "argCount": 1,
+          "args": [
+            2
+          ],
+          "documentation": "@param {Real} max_age_seconds\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_check_ping_data_up_to_date",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_networking_utils_check_ping_data_up_to_date",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_networking_utils_get_pop_count",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_get_pop_count",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_networking_utils_get_pop_count",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_utils_get_pop_list",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_get_pop_list",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_utils_get_pop_list",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_utils_get_ping_to_data_center",
+          "argCount": 3,
+          "args": [
+            1,
+            1,
+            2
+          ],
+          "documentation": "@param {String} pop\n@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_get_ping_to_data_center",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_utils_get_ping_to_data_center",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_networking_utils_get_direct_ping_to_pop",
+          "argCount": 1,
+          "args": [
+            1
+          ],
+          "documentation": "@param {String} pop\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_get_direct_ping_to_pop",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_networking_utils_get_direct_ping_to_pop",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_utils_set_global_config_value_int32",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_set_global_config_value_int32",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_utils_set_global_config_value_int32",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_utils_set_global_config_value_float",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_set_global_config_value_float",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_utils_set_global_config_value_float",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_utils_set_global_config_value_string",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_set_global_config_value_string",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_utils_set_global_config_value_string",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_utils_reset_global_config_value",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_reset_global_config_value",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_utils_reset_global_config_value",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_utils_set_connection_config_value_int32",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_set_connection_config_value_int32",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_utils_set_connection_config_value_int32",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_utils_set_connection_config_value_float",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_set_connection_config_value_float",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_utils_set_connection_config_value_float",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_utils_set_connection_config_value_string",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_set_connection_config_value_string",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_utils_set_connection_config_value_string",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_utils_get_config_value",
+          "argCount": 4,
+          "args": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_get_config_value",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_utils_get_config_value",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_networking_utils_get_config_value_info",
+          "argCount": 4,
+          "args": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_networking_utils_get_config_value_info",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_networking_utils_get_config_value_info",
           "resourceType": "GMExtensionFunction",
           "resourceVersion": "2.0",
           "returnType": 2
@@ -11554,6 +12104,396 @@
           "resourceType": "GMExtensionFunction",
           "resourceVersion": "2.0",
           "returnType": 1
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_remote_play_get_session_count",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_get_session_count",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_play_get_session_count",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_remote_play_get_session_id",
+          "argCount": 1,
+          "args": [
+            2
+          ],
+          "documentation": "@param {Real} index\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_get_session_id",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_play_get_session_id",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_remote_play_get_session_info",
+          "argCount": 3,
+          "args": [
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Real} session_id\n@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_get_session_info",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_remote_play_get_session_info",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_remote_play_get_small_session_avatar",
+          "argCount": 1,
+          "args": [
+            2
+          ],
+          "documentation": "@param {Real} session_id\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_get_small_session_avatar",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_play_get_small_session_avatar",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_remote_play_get_medium_session_avatar",
+          "argCount": 1,
+          "args": [
+            2
+          ],
+          "documentation": "@param {Real} session_id\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_get_medium_session_avatar",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_play_get_medium_session_avatar",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_remote_play_get_large_session_avatar",
+          "argCount": 1,
+          "args": [
+            2
+          ],
+          "documentation": "@param {Real} session_id\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_get_large_session_avatar",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_play_get_large_session_avatar",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_remote_play_set_callback_session_connected",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_set_callback_session_connected",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_remote_play_set_callback_session_connected",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_remote_play_clear_callback_session_connected",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_clear_callback_session_connected",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_play_clear_callback_session_connected",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_remote_play_set_callback_session_disconnected",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_set_callback_session_disconnected",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_remote_play_set_callback_session_disconnected",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_remote_play_clear_callback_session_disconnected",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_clear_callback_session_disconnected",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_play_clear_callback_session_disconnected",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_remote_play_set_callback_session_avatar_loaded",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_set_callback_session_avatar_loaded",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_remote_play_set_callback_session_avatar_loaded",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_remote_play_clear_callback_session_avatar_loaded",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_clear_callback_session_avatar_loaded",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_play_clear_callback_session_avatar_loaded",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_remote_play_show_remote_play_together_ui",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_show_remote_play_together_ui",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_play_show_remote_play_together_ui",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_remote_play_send_remote_play_together_invite",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_send_remote_play_together_invite",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_remote_play_send_remote_play_together_invite",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_remote_play_set_callback_remote_play_together_guest_invite",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_set_callback_remote_play_together_guest_invite",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_remote_play_set_callback_remote_play_together_guest_invite",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_remote_play_clear_callback_remote_play_together_guest_invite",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_clear_callback_remote_play_together_guest_invite",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_play_clear_callback_remote_play_together_guest_invite",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_remote_play_enable_remote_play_together_direct_input",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_enable_remote_play_together_direct_input",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_play_enable_remote_play_together_direct_input",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_remote_play_disable_remote_play_together_direct_input",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_disable_remote_play_together_direct_input",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_play_disable_remote_play_together_direct_input",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_remote_play_get_input",
+          "argCount": 4,
+          "args": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_get_input",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_remote_play_get_input",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_remote_play_set_mouse_visibility",
+          "argCount": 2,
+          "args": [
+            2,
+            2
+          ],
+          "documentation": "@param {Real} session_id\n@param {Real} visible\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_set_mouse_visibility",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_play_set_mouse_visibility",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_remote_play_set_mouse_position",
+          "argCount": 3,
+          "args": [
+            2,
+            2,
+            2
+          ],
+          "documentation": "@param {Real} session_id\n@param {Real} x\n@param {Real} y\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_set_mouse_position",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_play_set_mouse_position",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_remote_play_create_mouse_cursor",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_create_mouse_cursor",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_remote_play_create_mouse_cursor",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_remote_play_set_mouse_cursor",
+          "argCount": 2,
+          "args": [
+            2,
+            2
+          ],
+          "documentation": "@param {Real} session_id\n@param {Real} cursor_id\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_remote_play_set_mouse_cursor",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_remote_play_set_mouse_cursor",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
         },
         {
           "$GMExtensionFunction": "",

@@ -17,6 +17,7 @@
  * ${module.music}
  * ${module.networking}
  * ${module.parties}
+ * ${module.remote_play}
  * ${module.remote_storage}
  * ${module.screenshots}
  * ${module.timeline}

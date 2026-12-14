@@ -1,0 +1,156 @@
+{
+ "version": 1,
+ "seed": 1,
+ "total_frames": 90,
+ "fps": 60,
+ "pacing": "realtime",
+ "stop_on_error": false,
+ "chunks": [
+  {
+   "id": "init",
+   "src": "if (!steam_api_is_initialized()) show_debug_message(\"gametest: Steam not initialised: \" + string(steam_api_last_error()));\nreturn steam_api_is_initialized() ? 1 : 0;"
+  },
+  {
+   "id": "info",
+   "src": "// Extension enums aren't available in a chunk: 24 = TimeoutInitial; data type 1 = Int32; scope 4 = Connection\nvar i = steam_networking_utils_get_config_value_info(24);\nshow_debug_message(\"gametest: info(TimeoutInitial): \" + string(i));\nvar none = steam_networking_utils_get_config_value_info(12345);\nreturn (!is_undefined(i) && i.name != \"\" && i.data_type == 1 && i.scope == 4 && is_undefined(none) && steam_api_last_error() != \"\") ? 1 : 0;"
+  },
+  {
+   "id": "global_int",
+   "src": "var before = steam_networking_utils_get_config_value(24);\nshow_debug_message(\"gametest: TimeoutInitial before: \" + string(before));\nglobal.n3_timeout = before.value;\nif (before.result <= 0 || before.data_type != 1 || before.value <= 0) return 0;\nif (!steam_networking_utils_set_global_config_value_int32(24, 7000)) return 0;\nvar after = steam_networking_utils_get_config_value(24);\nreturn (after.result == 1 && after.value == 7000) ? 1 : 0;"
+  },
+  {
+   "id": "wrong_type",
+   "src": "// TimeoutInitial is Int32, so the float and string setters refuse it\nvar a = steam_networking_utils_set_global_config_value_float(24, 1.5);\nvar ea = steam_api_last_error();\nvar b = steam_networking_utils_set_global_config_value_string(24, \"x\");\nvar eb = steam_api_last_error();\nvar c = steam_networking_utils_set_global_config_value_int32(12345, 1);\nvar ec = steam_api_last_error();\nshow_debug_message(\"gametest: wrong type: \" + ea + \" | \" + eb + \" | \" + ec);\nreturn (!a && ea != \"\" && !b && eb != \"\" && !c && ec != \"\") ? 1 : 0;"
+  },
+  {
+   "id": "reset",
+   "src": "if (!steam_networking_utils_reset_global_config_value(24)) return 0;\nvar v = steam_networking_utils_get_config_value(24);\nshow_debug_message(\"gametest: TimeoutInitial after reset: \" + string(v));\nreturn v.value == global.n3_timeout ? 1 : 0;"
+  },
+  {
+   "id": "global_float",
+   "src": "// 2 = FakePacketLossSend, a Float (3) percentage\nif (!steam_networking_utils_set_global_config_value_float(2, 12.5)) return 0;\nvar v = steam_networking_utils_get_config_value(2);\nvar ok = v.data_type == 3 && v.value == 12.5;\nsteam_networking_utils_reset_global_config_value(2);\nreturn (ok && steam_networking_utils_get_config_value(2).value == 0) ? 1 : 0;"
+  },
+  {
+   "id": "global_string",
+   "src": "// 103 = P2PSTUNServerList, a String (4)\nvar before = steam_networking_utils_get_config_value(103);\nshow_debug_message(\"gametest: STUN list before: \" + string(before));\nif (!steam_networking_utils_set_global_config_value_string(103, \"stun.example.invalid:3478\")) return 0;\nvar v = steam_networking_utils_get_config_value(103);\nsteam_networking_utils_reset_global_config_value(103);\nvar after = steam_networking_utils_get_config_value(103);\nreturn (v.data_type == 4 && v.string_value == \"stun.example.invalid:3478\" && after.string_value == before.string_value) ? 1 : 0;"
+  },
+  {
+   "id": "listen_opts",
+   "src": "var o0 = new SteamNetworkingConfigOption();\no0.config = 24;\no0.value = 4321;\n// A listen socket made with an option has it at ListenSocket scope (3)\nglobal.n3_listen = steam_networking_sockets_create_listen_socket_ip(27123, \"127.0.0.1\", [o0]);\nif (global.n3_listen == 0) { show_debug_message(\"gametest: listen failed: \" + steam_api_last_error()); return 0; }\nvar v = steam_networking_utils_get_config_value(24, 3, global.n3_listen);\nshow_debug_message(\"gametest: listen socket TimeoutInitial: \" + string(v));\nreturn (v.result == 1 && v.value == 4321) ? 1 : 0;"
+  },
+  {
+   "id": "connect_opts",
+   "src": "var o0 = new SteamNetworkingConfigOption();\no0.config = 9;\no0.value = 123456;\n// 9 = SendBufferSize, at Connection scope (4)\nglobal.n3_conn = steam_networking_sockets_connect_by_ip_address(\"127.0.0.1\", 27123, [o0]);\nif (global.n3_conn == 0) { show_debug_message(\"gametest: connect failed: \" + steam_api_last_error()); return 0; }\nvar v = steam_networking_utils_get_config_value(9, 4, global.n3_conn);\nshow_debug_message(\"gametest: connection SendBufferSize: \" + string(v));\nreturn (v.result == 1 && v.value == 123456) ? 1 : 0;"
+  },
+  {
+   "id": "conn_set",
+   "src": "if (!steam_networking_utils_set_connection_config_value_int32(global.n3_conn, 9, 654321)) return 0;\nvar v = steam_networking_utils_get_config_value(9, 4, global.n3_conn);\nvar bad = steam_networking_utils_get_config_value(9, 4, 99999);\nshow_debug_message(\"gametest: bad connection: \" + string(bad));\nreturn (v.value == 654321 && bad.result == -2) ? 1 : 0;"
+  },
+  {
+   "id": "bad_opts",
+   "src": "var o0 = new SteamNetworkingConfigOption();\no0.config = 12345;\no0.value = 1;\nvar o1 = new SteamNetworkingConfigOption();\no1.config = 103;\no1.value = 1;\nvar o2 = new SteamNetworkingConfigOption();\no2.config = 24;\no2.value = 1e12;\n// An option Steam doesn't have, a String one and an Int32 that doesn't fit: no connection, with an error\nvar a = steam_networking_sockets_connect_by_ip_address(\"127.0.0.1\", 27123, [o0]);\nvar ea = steam_api_last_error();\nvar b = steam_networking_sockets_connect_by_ip_address(\"127.0.0.1\", 27123, [o1]);\nvar eb = steam_api_last_error();\nvar c = steam_networking_sockets_create_listen_socket_p2p(5, [o2]);\nvar ec = steam_api_last_error();\nshow_debug_message(\"gametest: bad options: \" + ea + \" | \" + eb + \" | \" + ec);\nreturn (a == 0 && ea != \"\" && b == 0 && eb != \"\" && c == 0 && ec != \"\") ? 1 : 0;"
+  },
+  {
+   "id": "cleanup",
+   "src": "steam_networking_sockets_close_connection(global.n3_conn, 0, \"\", false);\nsteam_networking_sockets_close_listen_socket(global.n3_listen);\nreturn 1;"
+  }
+ ],
+ "timeline": [
+  {
+   "frame": 60,
+   "assert": {
+    "id": "init",
+    "name": "Steam is initialised (tier 3: needs a signed-in Steam client)",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 61,
+   "assert": {
+    "id": "info",
+    "name": "steam_networking_utils_get_config_value_info describes TimeoutInitial, and is undefined for a value Steam doesn't have",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 62,
+   "assert": {
+    "id": "global_int",
+    "name": "a global Int32 config value can be set and read back",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 63,
+   "assert": {
+    "id": "wrong_type",
+    "name": "the setters refuse a value of the wrong type, or one Steam doesn't have, with errors",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 64,
+   "assert": {
+    "id": "reset",
+    "name": "steam_networking_utils_reset_global_config_value puts the default back",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 65,
+   "assert": {
+    "id": "global_float",
+    "name": "a global Float config value can be set, read back and reset",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 66,
+   "assert": {
+    "id": "global_string",
+    "name": "a global String config value can be set, read back and reset",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 67,
+   "assert": {
+    "id": "listen_opts",
+    "name": "steam_networking_sockets_create_listen_socket_ip applies its options to the listen socket",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 68,
+   "assert": {
+    "id": "connect_opts",
+    "name": "steam_networking_sockets_connect_by_ip_address applies its options to the connection",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 69,
+   "assert": {
+    "id": "conn_set",
+    "name": "a connection's config value can be set; a connection that doesn't exist gives BadScopeObj",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 70,
+   "assert": {
+    "id": "bad_opts",
+    "name": "options that can't be used make no socket or connection, with errors",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 71,
+   "assert": {
+    "id": "cleanup",
+    "name": "the test connection and listen socket are closed",
+    "expect": 1
+   }
+  }
+ ]
+}

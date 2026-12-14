@@ -1533,6 +1533,11 @@ function steam_user_get_player_steam_level(): int32;
 [global, bind = typed_gml, type_hint = `uint64`]
 function steam_user_get_steam_id(): gmval;
 
+// GetUserDataFolder (deprecated by Valve in favour of Steam Cloud): the folder Steam keeps for this user and game on
+// this machine, such as <Steam>/userdata/<account>/<app>/local. "" if Steam isn't running or the path can't be read
+[global, bind = typed_gml]
+function steam_user_get_user_data_folder(): string;
+
 [global, bind = typed_gml, type_hint = `SteamId`]
 function steam_user_decode_steam_id([type_hint=`uint64`]steam_id: gmval): gmval;
 
@@ -2030,6 +2035,37 @@ function steam_utils_is_steam_running_on_steam_deck(): bool;
 [global, bind = typed_gml]
 function steam_utils_is_steam_china_launcher(): bool;
 
+// The protocol steam_utils_get_ipv6_connectivity_state asks about (ESteamIPv6ConnectivityProtocol)
+[global, bind = typed_gml]
+enum SteamIPv6ConnectivityProtocol : int32
+{
+    // Web requests, which can go through a proxy and so can differ from the other protocols
+    HTTP = 1,
+    // UDP, on a port Steam needs for other things. If UDP works, TCP probably works too
+    UDP = 2,
+}
+
+// What Steam last found out about this machine's IPv6 connection to the internet (ESteamIPv6ConnectivityState)
+[global, bind = typed_gml]
+enum SteamIPv6ConnectivityState : int32
+{
+    // Steam hasn't tested it yet
+    Unknown = 0,
+    // A request over IPv6 worked recently
+    Good = 1,
+    // A request over IPv6 failed: the machine has no IPv6 address, or no IPv6 route to the internet
+    Bad = 2,
+}
+
+// GetIPv6ConnectivityState: what Steam last found out about IPv6 for a protocol. Steam doesn't test it until
+// something needs it, so Unknown is normal early on
+[global, bind = typed_gml, type_hint=`SteamIPv6ConnectivityState`]
+function steam_utils_get_ipv6_connectivity_state([type_hint=`SteamIPv6ConnectivityProtocol`] protocol: gmval): gmval;
+
+// IsRunningUnderProton: true if the game is running under Proton (the Windows build on Linux or Steam Deck)
+[global, bind = typed_gml]
+function steam_utils_is_running_under_proton(): bool;
+
 [global]
 class `[[SteamUtilsImageSize]]` prototype Object
 {
@@ -2501,12 +2537,29 @@ function steam_ugc_get_item_update_progress(
 function steam_ugc_get_num_subscribed_items(include_locally_disabled: bool): uint32;
 
 
-// GetSubscribedItems
+// GetSubscribedItems: up to max_entries IDs from start_index (default 0) of the subscribed items list. At most 1000
+// per call (the return buffer's limit): call again with a higher start_index for the rest
 [global, bind = typed_gml, type_hint = `uint64[]`]
 function steam_ugc_get_subscribed_items(
     max_entries: uint32,
-    include_locally_disabled: bool
+    include_locally_disabled: bool,
+    [type_hint=`uint32?`] start_index: gmval
 ): gmval;
+
+// GetNumDownloadedItems: how many Workshop items are downloaded on this machine, subscribed or not (for example
+// items fetched with steam_ugc_download_item)
+[global, bind = typed_gml]
+function steam_ugc_get_num_downloaded_items(): uint32;
+
+// GetDownloadedItems: the IDs of the Workshop items downloaded on this machine, from start_index (default 0). At
+// most 1000 per call (the return buffer's limit): call again with a higher start_index for the rest
+[global, bind = typed_gml, type_hint = `uint64[]`]
+function steam_ugc_get_downloaded_items([type_hint=`uint32?`] start_index: gmval): gmval;
+
+// MarkDownloadedItemAsUnused: lets Steam remove a downloaded item that isn't subscribed when it needs the space.
+// Items other users on this machine are subscribed to are kept
+[global, bind = typed_gml]
+function steam_ugc_mark_downloaded_item_as_unused([type_hint=uint64] published_file_id: gmval): bool;
 
 [global]
 class `[[SteamUgcItemDownloadInfo]]` prototype Object
@@ -3089,6 +3142,32 @@ function steam_ugc_set_return_total_only(
 function steam_ugc_set_search_text(
     [type_hint=uint64] query_handle: gmval,
     search_text: string
+): bool;
+
+// SetTimeCreatedDateRange: only items created between start and end (Unix times in seconds, UTC). For
+// steam_ugc_create_query_all_ugc_request queries
+[global, bind = typed_gml]
+function steam_ugc_set_time_created_date_range(
+    [type_hint=uint64] query_handle: gmval,
+    start_time: uint32,
+    end_time: uint32
+): bool;
+
+// SetTimeUpdatedDateRange: only items updated between start and end (Unix times in seconds, UTC). For
+// steam_ugc_create_query_all_ugc_request queries
+[global, bind = typed_gml]
+function steam_ugc_set_time_updated_date_range(
+    [type_hint=uint64] query_handle: gmval,
+    start_time: uint32,
+    end_time: uint32
+): bool;
+
+// SetAdminQuery: an admin query can also return hidden items. Steam checks that the user has the rights to the app;
+// for developer tools
+[global, bind = typed_gml]
+function steam_ugc_set_admin_query(
+    [type_hint=uint64] query_handle: gmval,
+    admin_query: bool
 ): bool;
 
 // SetSubscriptionsLoadOrder
@@ -6050,6 +6129,11 @@ function steam_matchmaking_add_request_lobby_list_distance_filter([type_hint=`St
 [global, bind = typed_gml]
 function steam_matchmaking_add_request_lobby_list_result_count_filter(max_results: int32): unit;
 
+// AddRequestLobbyListCompatibleMembersFilter: Valve's docs mark it unused (it would check player compatibility
+// against lobby_id's members). Added so the whole filter set is available
+[global, bind = typed_gml]
+function steam_matchmaking_add_request_lobby_list_compatible_members_filter([type_hint=uint64] lobby_id: gmval): unit;
+
 [global, bind = typed_gml, type_hint=uint64]
 function steam_matchmaking_get_lobby_by_index(index: int32): gmval;
 
@@ -6397,6 +6481,9 @@ enum SteamNetworkingSendFlags
     AutoRestartBrokenSession = 32,
 }
 
+// A networking configuration value (ESteamNetworkingConfigValue): see steam_networking_utils_set_global_config_value_*,
+// steam_networking_utils_set_connection_config_value_*, steam_networking_utils_get_config_value, and the options of the
+// sockets functions that create listen sockets and connections
 [global, bind = typed_gml]
 enum SteamNetworkingConfigValue
 {
@@ -6413,7 +6500,63 @@ enum SteamNetworkingConfigValue
     SendRateMax = 11,
     NagleTime = 12,
     IPAllowWithoutAuth = 23,
+    IPLocalHostAllowWithoutAuth = 52,
     MTUSize = 32,
+    MTUDataSize = 33,
+    Unencrypted = 34,
+    SymmetricConnect = 37,
+    LocalVirtualPort = 38,
+    DualWifiEnable = 39,
+    EnableDiagnosticsUI = 46,
+    SendTimeSincePreviousPacket = 59,
+    FakePacketLossSend = 2,
+    FakePacketLossRecv = 3,
+    FakePacketLagSend = 4,
+    FakePacketLagRecv = 5,
+    FakePacketJitterSendAvg = 53,
+    FakePacketJitterSendMax = 54,
+    FakePacketJitterSendPct = 55,
+    FakePacketJitterRecvAvg = 56,
+    FakePacketJitterRecvMax = 57,
+    FakePacketJitterRecvPct = 58,
+    FakePacketReorderSend = 6,
+    FakePacketReorderRecv = 7,
+    FakePacketReorderTime = 8,
+    FakePacketDupSend = 26,
+    FakePacketDupRecv = 27,
+    FakePacketDupTimeMax = 28,
+    PacketTraceMaxBytes = 41,
+    FakeRateLimitSendRate = 42,
+    FakeRateLimitSendBurst = 43,
+    FakeRateLimitRecvRate = 44,
+    FakeRateLimitRecvBurst = 45,
+    OutOfOrderCorrectionWindowMicroseconds = 51,
+    P2PSTUNServerList = 103,
+    P2PTransportICEEnable = 104,
+    P2PTransportICEPenalty = 105,
+    P2PTransportSDRPenalty = 106,
+    P2PTURNServerList = 107,
+    P2PTURNUserList = 108,
+    P2PTURNPassList = 109,
+    P2PTransportICEImplementation = 110,
+    SDRClientConsecutitivePingTimeoutsFailInitial = 19,
+    SDRClientConsecutitivePingTimeoutsFail = 20,
+    SDRClientMinPingsBeforePingAccurate = 21,
+    SDRClientSingleSocket = 22,
+    SDRClientForceRelayCluster = 29,
+    SDRClientDevTicket = 30,
+    SDRClientForceProxyAddr = 31,
+    SDRClientFakeClusterPing = 36,
+    SDRClientLimitPingProbesToNearestN = 60,
+    LogLevelAckRTT = 13,
+    LogLevelPacketDecode = 14,
+    LogLevelMessage = 15,
+    LogLevelPacketGaps = 16,
+    LogLevelP2PRendezvous = 17,
+    LogLevelSDRRelayPings = 18,
+    ECN = 999,
+    SDRClientEnableTOSProbes = 998,
+    // Old names for LogLevelAckRTT and LogLevelPacketDecode, kept so games using them still compile
     LogLevelAcknowledged = 13,
     LogLevelAlerts = 14,
 }
@@ -6523,14 +6666,21 @@ function steam_networking_sockets_clear_callback_connection_status_changed(): un
 function steam_networking_sockets_create_listen_socket_ip(
     port: uint32,
     // A local IPv4 or IPv6 address to bind to, without a port. Omitted or "", all local addresses
-    [type_hint=`string?`] address: gmval
+    [type_hint=`string?`] address: gmval,
+    // Config values for the new listen socket and the connections it accepts (SteamNetworkingConfigOption). Omitted, the global values
+    [type_hint=`SteamNetworkingConfigOption[]?`] options: gmval
 ): uint32;
 
 [global, bind = typed_gml]
 function steam_networking_sockets_close_listen_socket(listen_socket: uint32): bool;
 
 [global, bind = typed_gml]
-function steam_networking_sockets_connect_by_ip_address(ip: string, port: uint32): uint32;
+function steam_networking_sockets_connect_by_ip_address(
+    ip: string,
+    port: uint32,
+    // Config values for the new connection (SteamNetworkingConfigOption). Omitted, the global values
+    [type_hint=`SteamNetworkingConfigOption[]?`] options: gmval
+): uint32;
 
 [global, bind = typed_gml, type_hint=`SteamApiResult`]
 function steam_networking_sockets_accept_connection(conn: uint32): gmval;
@@ -6613,12 +6763,18 @@ function steam_networking_sockets_run_callbacks(): unit;
 function steam_networking_sockets_create_socket_pair(use_network_loopback: bool): gmval;
 
 [global, bind = typed_gml]
-function steam_networking_sockets_create_listen_socket_p2p(local_virtual_port: int32): uint32;
+function steam_networking_sockets_create_listen_socket_p2p(
+    local_virtual_port: int32,
+    // Config values for the new listen socket and the connections it accepts (SteamNetworkingConfigOption). Omitted, the global values
+    [type_hint=`SteamNetworkingConfigOption[]?`] options: gmval
+): uint32;
 
 [global, bind = typed_gml]
 function steam_networking_sockets_connect_p2p(
     [type_hint=uint64] steam_id_remote: gmval,
-    remote_virtual_port: int32
+    remote_virtual_port: int32,
+    // Config values for the new connection (SteamNetworkingConfigOption). Omitted, the global values
+    [type_hint=`SteamNetworkingConfigOption[]?`] options: gmval
 ): uint32;
 
 // Get ready for authenticated connections (ISteamNetworkingSockets::InitAuthentication): fetch the certificates
@@ -6658,6 +6814,222 @@ function steam_networking_sockets_receive_messages_on_poll_group(
 ): gmval;
 
 } // end group SteamNetworkingSockets
+
+group{ // SteamNetworkingUtils
+
+// The relay network's status (steam_networking_utils_get_relay_network_status, and the relay network status callback)
+[global]
+class `[[SteamNetworkingRelayNetworkStatus]]` prototype Object
+{
+    // Current once the relay network can be used; anything else means it isn't ready yet, or there's a problem
+    [field, type_hint=`SteamNetworkingAvailability`] property availability : gmval { get; set; }
+    // Whether ping times to the relays are being measured, or are waiting to be
+    [field] property ping_measurement_in_progress : bool { get; set; }
+    // Getting the network configuration, which relay access needs first. A failure here almost always means a
+    // problem with the local internet connection
+    [field, type_hint=`SteamNetworkingAvailability`] property availability_network_config : gmval { get; set; }
+    // Whether any relay could be reached. A failure here usually means a firewall is blocking the relays
+    [field, type_hint=`SteamNetworkingAvailability`] property availability_any_relay : gmval { get; set; }
+    // What Steam is doing or what went wrong, in English. For debugging only
+    [field] property debug_message : string { get; set; }
+}
+
+// Start getting access to the relay network now (ISteamNetworkingUtils::InitRelayNetworkAccess), so that the first
+// P2P connection or message doesn't wait for it. Returns the relay network's availability now; it changes to Current
+// when ready, usually within a few seconds
+[global, bind = typed_gml, type_hint=`SteamNetworkingAvailability`]
+function steam_networking_utils_init_relay_network_access(): gmval;
+
+// The relay network's status (ISteamNetworkingUtils::GetRelayNetworkStatus)
+[global, bind = typed_gml, type_hint=`SteamNetworkingRelayNetworkStatus`]
+function steam_networking_utils_get_relay_network_status(): gmval;
+
+// Call a function with a SteamNetworkingRelayNetworkStatus each time the relay network's status changes
+[global, bind = typed_gml]
+function steam_networking_utils_set_callback_relay_network_status_changed(callback:func): unit;
+
+[global, bind = typed_gml]
+function steam_networking_utils_clear_callback_relay_network_status_changed(): unit;
+
+// The ping estimates return these when they can't give a time (k_nSteamNetworkingPing_Failed and _Unknown)
+[global, bind = typed_gml]
+enum SteamNetworkingPing
+{
+    // A networking problem, for example the relays couldn't be pinged
+    Failed = -1,
+    // No estimate for another reason, for example the ping data isn't ready yet
+    Unknown = -2,
+}
+
+// This machine's place on the relay network (steam_networking_utils_get_local_ping_location)
+[global]
+class `[[SteamNetworkingPingLocation]]` prototype Object
+{
+    // The location as text, to send to other players for steam_networking_utils_estimate_ping_time_from_local_host.
+    // Don't parse it: the format can change
+    [field] property location : string { get; set; }
+    // How old the ping data behind it is, in seconds
+    [field] property age : real { get; set; }
+}
+
+// The ping to a Valve data center (steam_networking_utils_get_ping_to_data_center)
+[global]
+class `[[SteamNetworkingDataCenterPing]]` prototype Object
+{
+    // The ping in milliseconds of the best route, or a SteamNetworkingPing value if there isn't one
+    [field] property ping : int32 { get; set; }
+    // The data center whose relay the best route goes through, "" if there isn't a route
+    [field] property via_relay_pop : string { get; set; }
+}
+
+// GetLocalPingLocation: this machine's ping location; undefined while there's no ping data yet (relay network access
+// must have started: steam_networking_utils_init_relay_network_access)
+[global, bind = typed_gml, type_hint=`SteamNetworkingPingLocation?`]
+function steam_networking_utils_get_local_ping_location(): gmval;
+
+// EstimatePingTimeBetweenTwoLocations: the round-trip time in milliseconds between two ping locations, through the
+// relays; a SteamNetworkingPing value if there's no estimate, or Unknown with an error if a location can't be read
+[global, bind = typed_gml]
+function steam_networking_utils_estimate_ping_time_between_two_locations(location1: string, location2: string): int32;
+
+// EstimatePingTimeFromLocalHost: the round-trip time in milliseconds from this machine to a ping location; a
+// SteamNetworkingPing value if there's no estimate, or Unknown with an error if the location can't be read
+[global, bind = typed_gml]
+function steam_networking_utils_estimate_ping_time_from_local_host(location: string): int32;
+
+// CheckPingDataUpToDate: true if the ping data is at most max_age_seconds old. If it's older, Steam starts measuring
+// again, and the relay network status callback says when it's done. Only for a refresh the player asked for: Steam
+// keeps the data fresh by itself
+[global, bind = typed_gml]
+function steam_networking_utils_check_ping_data_up_to_date(max_age_seconds: real): bool;
+
+// GetPOPCount: how many Valve data centers (points of presence) the network configuration lists
+[global, bind = typed_gml]
+function steam_networking_utils_get_pop_count(): int32;
+
+// GetPOPList: the data centers' codes, for example "fra" or "iad"
+[global, bind = typed_gml, type_hint=`string[]`]
+function steam_networking_utils_get_pop_list(): gmval;
+
+// GetPingToDataCenter: the ping of the best route, through the relays, to a data center by code
+[global, bind = typed_gml, type_hint=`SteamNetworkingDataCenterPing`]
+function steam_networking_utils_get_ping_to_data_center(pop: string): gmval;
+
+// GetDirectPingToPOP: the direct ping in milliseconds to a data center's relays by code, or a SteamNetworkingPing value
+[global, bind = typed_gml]
+function steam_networking_utils_get_direct_ping_to_pop(pop: string): int32;
+
+// Where a config value applies (ESteamNetworkingConfigScope)
+[global, bind = typed_gml]
+enum SteamNetworkingConfigScope
+{
+    Global = 1,
+    SocketsInterface = 2,
+    ListenSocket = 3,
+    Connection = 4,
+}
+
+// The type of a config value (ESteamNetworkingConfigDataType)
+[global, bind = typed_gml]
+enum SteamNetworkingConfigDataType
+{
+    Int32 = 1,
+    Int64 = 2,
+    Float = 3,
+    String = 4,
+    Ptr = 5,
+}
+
+// The outcome of steam_networking_utils_get_config_value (ESteamNetworkingGetConfigValueResult)
+[global, bind = typed_gml]
+enum SteamNetworkingGetConfigValueResult
+{
+    // There's no such config value
+    BadValue = -1,
+    // The listen socket or connection doesn't exist
+    BadScopeObj = -2,
+    BufferTooSmall = -3,
+    OK = 1,
+    // The value isn't set at this scope, so it's the one inherited from the scope above
+    OKInherited = 2,
+}
+
+// A number config value to set on a new listen socket or connection (the options of
+// steam_networking_sockets_create_listen_socket_ip, _connect_by_ip_address, _create_listen_socket_p2p and _connect_p2p).
+// Text config values can't be options: set them with steam_networking_utils_set_global_config_value_string first
+[global]
+class `[[SteamNetworkingConfigOption]]` prototype Object
+{
+    [field, type_hint=`SteamNetworkingConfigValue`] property config : gmval { get; set; }
+    // The value. Rounded to a whole number for an Int32 or Int64 config value
+    [field] property value : real { get; set; }
+}
+
+// A config value read with steam_networking_utils_get_config_value
+[global]
+class `[[SteamNetworkingConfigValueResult]]` prototype Object
+{
+    [field, type_hint=`SteamNetworkingGetConfigValueResult`] property result : gmval { get; set; }
+    [field, type_hint=`SteamNetworkingConfigDataType`] property data_type : gmval { get; set; }
+    // The value, for an Int32, Int64 or Float config value; 0 otherwise
+    [field] property value : real { get; set; }
+    // The value, for a String config value; "" otherwise
+    [field] property string_value : string { get; set; }
+}
+
+// What a config value is (steam_networking_utils_get_config_value_info)
+[global]
+class `[[SteamNetworkingConfigValueInfo]]` prototype Object
+{
+    // The value's name, for example "TimeoutInitial"
+    [field] property name : string { get; set; }
+    [field, type_hint=`SteamNetworkingConfigDataType`] property data_type : gmval { get; set; }
+    // The narrowest scope it can be set at
+    [field, type_hint=`SteamNetworkingConfigScope`] property scope : gmval { get; set; }
+}
+
+// SetGlobalConfigValueInt32: sets a whole-number config value for everything that doesn't set its own
+[global, bind = typed_gml]
+function steam_networking_utils_set_global_config_value_int32([type_hint=`SteamNetworkingConfigValue`] config: gmval, value: int32): bool;
+
+// SetGlobalConfigValueFloat: sets a decimal config value, for example FakePacketLossSend, for everything
+[global, bind = typed_gml]
+function steam_networking_utils_set_global_config_value_float([type_hint=`SteamNetworkingConfigValue`] config: gmval, value: real): bool;
+
+// SetGlobalConfigValueString: sets a text config value for everything that doesn't set its own
+[global, bind = typed_gml]
+function steam_networking_utils_set_global_config_value_string([type_hint=`SteamNetworkingConfigValue`] config: gmval, value: string): bool;
+
+// SetConfigValue with no value: puts a global config value back to Steam's default
+[global, bind = typed_gml]
+function steam_networking_utils_reset_global_config_value([type_hint=`SteamNetworkingConfigValue`] config: gmval): bool;
+
+// SetConnectionConfigValueInt32: sets a whole-number config value on one connection
+[global, bind = typed_gml]
+function steam_networking_utils_set_connection_config_value_int32(conn: uint32, [type_hint=`SteamNetworkingConfigValue`] config: gmval, value: int32): bool;
+
+// SetConnectionConfigValueFloat: sets a decimal config value on one connection
+[global, bind = typed_gml]
+function steam_networking_utils_set_connection_config_value_float(conn: uint32, [type_hint=`SteamNetworkingConfigValue`] config: gmval, value: real): bool;
+
+// SetConnectionConfigValueString: sets a text config value on one connection
+[global, bind = typed_gml]
+function steam_networking_utils_set_connection_config_value_string(conn: uint32, [type_hint=`SteamNetworkingConfigValue`] config: gmval, value: string): bool;
+
+// GetConfigValue: a config value at a scope (default Global); scope_object is the listen socket or connection for
+// those scopes
+[global, bind = typed_gml, type_hint=`SteamNetworkingConfigValueResult`]
+function steam_networking_utils_get_config_value(
+    [type_hint=`SteamNetworkingConfigValue`] config: gmval,
+    [type_hint=`SteamNetworkingConfigScope?`] scope: gmval,
+    [type_hint=`uint32?`] scope_object: gmval
+): gmval;
+
+// GetConfigValueInfo: a config value's name, type and scope; undefined if there's no such value
+[global, bind = typed_gml, type_hint=`SteamNetworkingConfigValueInfo?`]
+function steam_networking_utils_get_config_value_info([type_hint=`SteamNetworkingConfigValue`] config: gmval): gmval;
+
+} // end group SteamNetworkingUtils
 
 group{ // SteamParties
 
@@ -6792,6 +7164,361 @@ enum SteamPartiesBeaconLocationData {
 }
 
 } // SteamParties
+
+group{ // SteamRemotePlay
+
+// The kind of device a Remote Play client is (ESteamDeviceFormFactor)
+[global, bind = typed_gml]
+enum SteamRemotePlayFormFactor
+{
+    Unknown = 0,
+    Phone = 1,
+    Tablet = 2,
+    Computer = 3,
+    TV = 4,
+    VRHeadset = 5,
+}
+
+// A Remote Play session: a player streaming the game to another device (steam_remote_play_get_session_info)
+[global]
+class `[[SteamRemotePlaySessionInfo]]` prototype Object
+{
+    [field] property session_id : uint32 { get; set; }
+    // The Steam ID of the player in the session
+    [field, type_hint=uint64] property steam_id : gmval { get; set; }
+    // The player's guest ID if they joined with a Remote Play Together invite, otherwise 0
+    [field] property guest_id : uint32 { get; set; }
+    // Whether the player joined with a Remote Play Together invitation
+    [field] property remote_play_together : bool { get; set; }
+    // The name of the device the player is on
+    [field] property client_name : string { get; set; }
+    [field, type_hint=`SteamRemotePlayFormFactor`] property client_form_factor : gmval { get; set; }
+    // The device's resolution in pixels; 0 by 0 if Steam doesn't know it
+    [field] property client_resolution_width : int32 { get; set; }
+    [field] property client_resolution_height : int32 { get; set; }
+}
+
+// A Remote Play session connected or disconnected (steam_remote_play_set_callback_session_connected and _disconnected)
+[global]
+class `[[SteamRemotePlaySessionChanged]]` prototype Object
+{
+    [field] property session_id : uint32 { get; set; }
+}
+
+// A session's avatar has loaded (steam_remote_play_set_callback_session_avatar_loaded)
+[global]
+class `[[SteamRemotePlaySessionAvatarLoaded]]` prototype Object
+{
+    [field] property session_id : uint32 { get; set; }
+    // The image handle, for steam_utils_get_image_size and steam_utils_get_image_rgba
+    [field] property image : int32 { get; set; }
+    [field] property width : int32 { get; set; }
+    [field] property height : int32 { get; set; }
+}
+
+// GetSessionCount: the number of Remote Play sessions connected now
+[global, bind = typed_gml]
+function steam_remote_play_get_session_count(): uint32;
+
+// GetSessionID: the ID of the session at an index, from 0 to the session count - 1; 0 if the index is out of range
+[global, bind = typed_gml]
+function steam_remote_play_get_session_id(index: uint32): uint32;
+
+// A session's player and device (BSessionRemotePlayTogether, GetSessionSteamID, GetSessionGuestID,
+// GetSessionClientName, GetSessionClientFormFactor, BGetSessionClientResolution); undefined if there's no such session
+[global, bind = typed_gml, type_hint=`SteamRemotePlaySessionInfo?`]
+function steam_remote_play_get_session_info(session_id: uint32): gmval;
+
+// GetSmallSessionAvatar (32x32): an image handle, 0 if there's no such session, -1 while it loads
+[global, bind = typed_gml]
+function steam_remote_play_get_small_session_avatar(session_id: uint32): int32;
+
+// GetMediumSessionAvatar (64x64): an image handle, 0 if there's no such session, -1 while it loads
+[global, bind = typed_gml]
+function steam_remote_play_get_medium_session_avatar(session_id: uint32): int32;
+
+// GetLargeSessionAvatar (184x184): an image handle, 0 if there's no such session, -1 while it loads
+[global, bind = typed_gml]
+function steam_remote_play_get_large_session_avatar(session_id: uint32): int32;
+
+// SteamRemotePlaySessionConnected_t
+[global, bind = typed_gml]
+function steam_remote_play_set_callback_session_connected(callback:func): unit;
+
+[global, bind = typed_gml]
+function steam_remote_play_clear_callback_session_connected(): unit;
+
+// SteamRemotePlaySessionDisconnected_t
+[global, bind = typed_gml]
+function steam_remote_play_set_callback_session_disconnected(callback:func): unit;
+
+[global, bind = typed_gml]
+function steam_remote_play_clear_callback_session_disconnected(): unit;
+
+// SteamRemotePlaySessionAvatarLoaded_t
+[global, bind = typed_gml]
+function steam_remote_play_set_callback_session_avatar_loaded(callback:func): unit;
+
+[global, bind = typed_gml]
+function steam_remote_play_clear_callback_session_avatar_loaded(): unit;
+
+// The kind of a Remote Play Together input event (ERemotePlayInputType)
+[global, bind = typed_gml]
+enum SteamRemotePlayInputType
+{
+    Unknown = 0,
+    MouseMotion = 1,
+    MouseButtonDown = 2,
+    MouseButtonUp = 3,
+    MouseWheel = 4,
+    KeyDown = 5,
+    KeyUp = 6,
+}
+
+// A mouse button in a Remote Play Together input event (ERemotePlayMouseButton)
+[global, bind = typed_gml]
+enum SteamRemotePlayMouseButton
+{
+    None = 0,
+    Left = 1,
+    Right = 2,
+    Middle = 16,
+    X1 = 32,
+    X2 = 64,
+}
+
+// The direction of a mouse wheel event (ERemotePlayMouseWheelDirection)
+[global, bind = typed_gml]
+enum SteamRemotePlayMouseWheelDirection
+{
+    None = 0,
+    Up = 1,
+    Down = 2,
+    Left = 3,
+    Right = 4,
+}
+
+// The modifier keys held during a key event, as bit flags (ERemotePlayKeyModifier)
+[global, bind = typed_gml]
+enum SteamRemotePlayKeyModifier
+{
+    None = 0,
+    LeftShift = 1,
+    RightShift = 2,
+    LeftControl = 64,
+    RightControl = 128,
+    LeftAlt = 256,
+    RightAlt = 512,
+    LeftGUI = 1024,
+    RightGUI = 2048,
+    NumLock = 4096,
+    CapsLock = 8192,
+}
+
+// The commonest USB keyboard scancodes (ERemotePlayScancode). A key event's scancode can be any USB HID
+// Keyboard/Keypad page (0x07) usage, not only these
+[global, bind = typed_gml]
+enum SteamRemotePlayScancode
+{
+    Unknown = 0,
+    A = 4,
+    B = 5,
+    C = 6,
+    D = 7,
+    E = 8,
+    F = 9,
+    G = 10,
+    H = 11,
+    I = 12,
+    J = 13,
+    K = 14,
+    L = 15,
+    M = 16,
+    N = 17,
+    O = 18,
+    P = 19,
+    Q = 20,
+    R = 21,
+    S = 22,
+    T = 23,
+    U = 24,
+    V = 25,
+    W = 26,
+    X = 27,
+    Y = 28,
+    Z = 29,
+    Num1 = 30,
+    Num2 = 31,
+    Num3 = 32,
+    Num4 = 33,
+    Num5 = 34,
+    Num6 = 35,
+    Num7 = 36,
+    Num8 = 37,
+    Num9 = 38,
+    Num0 = 39,
+    Return = 40,
+    Escape = 41,
+    Backspace = 42,
+    Tab = 43,
+    Space = 44,
+    Minus = 45,
+    Equals = 46,
+    LeftBracket = 47,
+    RightBracket = 48,
+    Backslash = 49,
+    Semicolon = 51,
+    Apostrophe = 52,
+    Grave = 53,
+    Comma = 54,
+    Period = 55,
+    Slash = 56,
+    CapsLock = 57,
+    F1 = 58,
+    F2 = 59,
+    F3 = 60,
+    F4 = 61,
+    F5 = 62,
+    F6 = 63,
+    F7 = 64,
+    F8 = 65,
+    F9 = 66,
+    F10 = 67,
+    F11 = 68,
+    F12 = 69,
+    Insert = 73,
+    Home = 74,
+    PageUp = 75,
+    Delete = 76,
+    End = 77,
+    PageDown = 78,
+    Right = 79,
+    Left = 80,
+    Down = 81,
+    Up = 82,
+    KeypadDivide = 84,
+    KeypadMultiply = 85,
+    KeypadMinus = 86,
+    KeypadPlus = 87,
+    KeypadEnter = 88,
+    Keypad1 = 89,
+    Keypad2 = 90,
+    Keypad3 = 91,
+    Keypad4 = 92,
+    Keypad5 = 93,
+    Keypad6 = 94,
+    Keypad7 = 95,
+    Keypad8 = 96,
+    Keypad9 = 97,
+    Keypad0 = 98,
+    KeypadPeriod = 99,
+    LeftControl = 224,
+    LeftShift = 225,
+    LeftAlt = 226,
+    LeftGUI = 227,
+    RightControl = 228,
+    RightShift = 229,
+    RightAlt = 230,
+    RightGUI = 231,
+}
+
+// One Remote Play Together input event (RemotePlayInput_t, from steam_remote_play_get_input). Only the fields for
+// the event's type are set; the others are 0 or false
+[global]
+class `[[SteamRemotePlayInput]]` prototype Object
+{
+    // The session the input came from
+    [field] property session_id : uint32 { get; set; }
+    [field, type_hint=`SteamRemotePlayInputType`] property type : gmval { get; set; }
+    // MouseMotion: whether mouse_x and mouse_y are set
+    [field] property mouse_absolute : bool { get; set; }
+    // MouseMotion: the position, from 0 to 1 across the game window, if mouse_absolute is true
+    [field] property mouse_x : real { get; set; }
+    [field] property mouse_y : real { get; set; }
+    // MouseMotion: how far the mouse moved
+    [field] property mouse_delta_x : int32 { get; set; }
+    [field] property mouse_delta_y : int32 { get; set; }
+    // MouseButtonDown and MouseButtonUp
+    [field, type_hint=`SteamRemotePlayMouseButton`] property mouse_button : gmval { get; set; }
+    // MouseWheel
+    [field, type_hint=`SteamRemotePlayMouseWheelDirection`] property wheel_direction : gmval { get; set; }
+    // MouseWheel: 1 is one click of the wheel
+    [field] property wheel_amount : real { get; set; }
+    // KeyDown and KeyUp: a USB scancode (SteamRemotePlayScancode has the common ones)
+    [field] property key_scancode : int32 { get; set; }
+    // KeyDown and KeyUp: the SteamRemotePlayKeyModifier flags held
+    [field] property key_modifiers : uint32 { get; set; }
+    // KeyDown and KeyUp: the character the key typed (a Unicode code point), or 0 if it isn't a character key
+    [field] property key_code : uint32 { get; set; }
+}
+
+// A Remote Play Together guest invite was created (steam_remote_play_set_callback_remote_play_together_guest_invite)
+[global]
+class `[[SteamRemotePlayTogetherGuestInvite]]` prototype Object
+{
+    // The link the guest opens to join
+    [field] property connect_url : string { get; set; }
+}
+
+// ShowRemotePlayTogetherUI: opens the Remote Play Together invite UI in the overlay. false if the game isn't set up for
+// Remote Play Together
+[global, bind = typed_gml]
+function steam_remote_play_show_remote_play_together_ui(): bool;
+
+// BSendRemotePlayTogetherInvite: invites a friend to Remote Play Together. With steam_id 0 it creates a guest invite
+// instead, and the guest invite callback gets its link. false if the invite can't be sent or the game isn't set up
+// for Remote Play Together
+[global, bind = typed_gml]
+function steam_remote_play_send_remote_play_together_invite([type_hint=uint64] steam_id: gmval): bool;
+
+// SteamRemotePlayTogetherGuestInvite_t
+[global, bind = typed_gml]
+function steam_remote_play_set_callback_remote_play_together_guest_invite(callback:func): unit;
+
+[global, bind = typed_gml]
+function steam_remote_play_clear_callback_remote_play_together_guest_invite(): unit;
+
+// BEnableRemotePlayTogetherDirectInput: Remote Play Together guests' mouse and keyboard input stops being merged with
+// the local player's, and comes from steam_remote_play_get_input instead. false if Steam can't do it
+[global, bind = typed_gml]
+function steam_remote_play_enable_remote_play_together_direct_input(): bool;
+
+// DisableRemotePlayTogetherDirectInput: guests' mouse and keyboard input is merged with the local player's again
+[global, bind = typed_gml]
+function steam_remote_play_disable_remote_play_together_direct_input(): unit;
+
+// GetInput: the Remote Play Together input events waiting, oldest first, up to max_events (default and most 100; the
+// rest wait for the next call). Empty unless direct input is enabled
+[global, bind = typed_gml, type_hint=`SteamRemotePlayInput[]`]
+function steam_remote_play_get_input([type_hint=`uint32?`] max_events: gmval): gmval;
+
+// SetMouseVisibility: shows or hides a guest's mouse cursor (direct input only)
+[global, bind = typed_gml]
+function steam_remote_play_set_mouse_visibility(session_id: uint32, visible: bool): unit;
+
+// SetMousePosition: moves a guest's mouse cursor, from 0,0 (top left of the game window) to 1,1 (bottom right).
+// Only needed to warp the cursor (direct input only)
+[global, bind = typed_gml]
+function steam_remote_play_set_mouse_position(session_id: uint32, x: real, y: real): unit;
+
+// CreateMouseCursor: makes a cursor for steam_remote_play_set_mouse_cursor from width x height pixels in a buffer,
+// 4 bytes a pixel (red, green, blue, alpha), rows packed, from buffer_offset (default 0). hot_x and hot_y are the
+// cursor's hot spot. Returns the cursor ID, or 0 if it couldn't be made (direct input only)
+[global, bind = typed_gml]
+function steam_remote_play_create_mouse_cursor(
+    width: int32,
+    height: int32,
+    hot_x: int32,
+    hot_y: int32,
+    [type_hint=buffer] pixels: gmval,
+    [type_hint=`uint32?`] buffer_offset: gmval
+): uint32;
+
+// SetMouseCursor: gives a guest a cursor made with steam_remote_play_create_mouse_cursor (direct input only)
+[global, bind = typed_gml]
+function steam_remote_play_set_mouse_cursor(session_id: uint32, cursor_id: uint32): unit;
+
+} // end group SteamRemotePlay
 
 
 

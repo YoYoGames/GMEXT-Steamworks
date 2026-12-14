@@ -579,6 +579,19 @@ namespace gm_enums
         NoSignaturesFoundForThisFile = 4
     };
 
+    enum class SteamIPv6ConnectivityProtocol : std::int32_t
+    {
+        HTTP = 1,
+        UDP = 2
+    };
+
+    enum class SteamIPv6ConnectivityState : std::int32_t
+    {
+        Unknown = 0,
+        Good = 1,
+        Bad = 2
+    };
+
     enum class SteamUtilsApiCallFailure : std::int64_t
     {
         None = -1,
@@ -1641,7 +1654,62 @@ namespace gm_enums
         SendRateMax = 11,
         NagleTime = 12,
         IPAllowWithoutAuth = 23,
+        IPLocalHostAllowWithoutAuth = 52,
         MTUSize = 32,
+        MTUDataSize = 33,
+        Unencrypted = 34,
+        SymmetricConnect = 37,
+        LocalVirtualPort = 38,
+        DualWifiEnable = 39,
+        EnableDiagnosticsUI = 46,
+        SendTimeSincePreviousPacket = 59,
+        FakePacketLossSend = 2,
+        FakePacketLossRecv = 3,
+        FakePacketLagSend = 4,
+        FakePacketLagRecv = 5,
+        FakePacketJitterSendAvg = 53,
+        FakePacketJitterSendMax = 54,
+        FakePacketJitterSendPct = 55,
+        FakePacketJitterRecvAvg = 56,
+        FakePacketJitterRecvMax = 57,
+        FakePacketJitterRecvPct = 58,
+        FakePacketReorderSend = 6,
+        FakePacketReorderRecv = 7,
+        FakePacketReorderTime = 8,
+        FakePacketDupSend = 26,
+        FakePacketDupRecv = 27,
+        FakePacketDupTimeMax = 28,
+        PacketTraceMaxBytes = 41,
+        FakeRateLimitSendRate = 42,
+        FakeRateLimitSendBurst = 43,
+        FakeRateLimitRecvRate = 44,
+        FakeRateLimitRecvBurst = 45,
+        OutOfOrderCorrectionWindowMicroseconds = 51,
+        P2PSTUNServerList = 103,
+        P2PTransportICEEnable = 104,
+        P2PTransportICEPenalty = 105,
+        P2PTransportSDRPenalty = 106,
+        P2PTURNServerList = 107,
+        P2PTURNUserList = 108,
+        P2PTURNPassList = 109,
+        P2PTransportICEImplementation = 110,
+        SDRClientConsecutitivePingTimeoutsFailInitial = 19,
+        SDRClientConsecutitivePingTimeoutsFail = 20,
+        SDRClientMinPingsBeforePingAccurate = 21,
+        SDRClientSingleSocket = 22,
+        SDRClientForceRelayCluster = 29,
+        SDRClientDevTicket = 30,
+        SDRClientForceProxyAddr = 31,
+        SDRClientFakeClusterPing = 36,
+        SDRClientLimitPingProbesToNearestN = 60,
+        LogLevelAckRTT = 13,
+        LogLevelPacketDecode = 14,
+        LogLevelMessage = 15,
+        LogLevelPacketGaps = 16,
+        LogLevelP2PRendezvous = 17,
+        LogLevelSDRRelayPings = 18,
+        ECN = 999,
+        SDRClientEnableTOSProbes = 998,
         LogLevelAcknowledged = 13,
         LogLevelAlerts = 14
     };
@@ -1654,6 +1722,38 @@ namespace gm_enums
         Fast = 8,
         Relayed = 16,
         DualWifi = 32
+    };
+
+    enum class SteamNetworkingPing : std::int64_t
+    {
+        Failed = -1,
+        Unknown = -2
+    };
+
+    enum class SteamNetworkingConfigScope : std::int64_t
+    {
+        Global = 1,
+        SocketsInterface = 2,
+        ListenSocket = 3,
+        Connection = 4
+    };
+
+    enum class SteamNetworkingConfigDataType : std::int64_t
+    {
+        Int32 = 1,
+        Int64 = 2,
+        Float = 3,
+        String = 4,
+        Ptr = 5
+    };
+
+    enum class SteamNetworkingGetConfigValueResult : std::int64_t
+    {
+        BadValue = -1,
+        BadScopeObj = -2,
+        BufferTooSmall = -3,
+        OK = 1,
+        OKInherited = 2
     };
 
     enum class SteamPartiesBeaconLocationType : std::int64_t
@@ -1670,6 +1770,165 @@ namespace gm_enums
         IconURLSmall = 2,
         IconURLMedium = 3,
         IconURLLarge = 4
+    };
+
+    enum class SteamRemotePlayFormFactor : std::int64_t
+    {
+        Unknown = 0,
+        Phone = 1,
+        Tablet = 2,
+        Computer = 3,
+        TV = 4,
+        VRHeadset = 5
+    };
+
+    enum class SteamRemotePlayInputType : std::int64_t
+    {
+        Unknown = 0,
+        MouseMotion = 1,
+        MouseButtonDown = 2,
+        MouseButtonUp = 3,
+        MouseWheel = 4,
+        KeyDown = 5,
+        KeyUp = 6
+    };
+
+    enum class SteamRemotePlayMouseButton : std::int64_t
+    {
+        None = 0,
+        Left = 1,
+        Right = 2,
+        Middle = 16,
+        X1 = 32,
+        X2 = 64
+    };
+
+    enum class SteamRemotePlayMouseWheelDirection : std::int64_t
+    {
+        None = 0,
+        Up = 1,
+        Down = 2,
+        Left = 3,
+        Right = 4
+    };
+
+    enum class SteamRemotePlayKeyModifier : std::int64_t
+    {
+        None = 0,
+        LeftShift = 1,
+        RightShift = 2,
+        LeftControl = 64,
+        RightControl = 128,
+        LeftAlt = 256,
+        RightAlt = 512,
+        LeftGUI = 1024,
+        RightGUI = 2048,
+        NumLock = 4096,
+        CapsLock = 8192
+    };
+
+    enum class SteamRemotePlayScancode : std::int64_t
+    {
+        Unknown = 0,
+        A = 4,
+        B = 5,
+        C = 6,
+        D = 7,
+        E = 8,
+        F = 9,
+        G = 10,
+        H = 11,
+        I = 12,
+        J = 13,
+        K = 14,
+        L = 15,
+        M = 16,
+        N = 17,
+        O = 18,
+        P = 19,
+        Q = 20,
+        R = 21,
+        S = 22,
+        T = 23,
+        U = 24,
+        V = 25,
+        W = 26,
+        X = 27,
+        Y = 28,
+        Z = 29,
+        Num1 = 30,
+        Num2 = 31,
+        Num3 = 32,
+        Num4 = 33,
+        Num5 = 34,
+        Num6 = 35,
+        Num7 = 36,
+        Num8 = 37,
+        Num9 = 38,
+        Num0 = 39,
+        Return = 40,
+        Escape = 41,
+        Backspace = 42,
+        Tab = 43,
+        Space = 44,
+        Minus = 45,
+        Equals = 46,
+        LeftBracket = 47,
+        RightBracket = 48,
+        Backslash = 49,
+        Semicolon = 51,
+        Apostrophe = 52,
+        Grave = 53,
+        Comma = 54,
+        Period = 55,
+        Slash = 56,
+        CapsLock = 57,
+        F1 = 58,
+        F2 = 59,
+        F3 = 60,
+        F4 = 61,
+        F5 = 62,
+        F6 = 63,
+        F7 = 64,
+        F8 = 65,
+        F9 = 66,
+        F10 = 67,
+        F11 = 68,
+        F12 = 69,
+        Insert = 73,
+        Home = 74,
+        PageUp = 75,
+        Delete = 76,
+        End = 77,
+        PageDown = 78,
+        Right = 79,
+        Left = 80,
+        Down = 81,
+        Up = 82,
+        KeypadDivide = 84,
+        KeypadMultiply = 85,
+        KeypadMinus = 86,
+        KeypadPlus = 87,
+        KeypadEnter = 88,
+        Keypad1 = 89,
+        Keypad2 = 90,
+        Keypad3 = 91,
+        Keypad4 = 92,
+        Keypad5 = 93,
+        Keypad6 = 94,
+        Keypad7 = 95,
+        Keypad8 = 96,
+        Keypad9 = 97,
+        Keypad0 = 98,
+        KeypadPeriod = 99,
+        LeftControl = 224,
+        LeftShift = 225,
+        LeftAlt = 226,
+        LeftGUI = 227,
+        RightControl = 228,
+        RightShift = 229,
+        RightAlt = 230,
+        RightGUI = 231
     };
 
 }
@@ -1828,12 +2087,23 @@ namespace gm_structs
     struct SteamNetworkingIdentity;
     struct SteamNetworkingSendResult;
     struct SteamNetworkingRealTimeLaneStatus;
+    struct SteamNetworkingRelayNetworkStatus;
+    struct SteamNetworkingPingLocation;
+    struct SteamNetworkingDataCenterPing;
+    struct SteamNetworkingConfigOption;
+    struct SteamNetworkingConfigValueResult;
+    struct SteamNetworkingConfigValueInfo;
     struct SteamPartiesBeaconLocation;
     struct SteamPartiesCreateBeaconResult;
     struct SteamPartiesJoinPartyResult;
     struct SteamPartiesChangeNumOpenSlotsResult;
     struct SteamPartiesReservationNotification;
     struct SteamPartiesBeaconDetails;
+    struct SteamRemotePlaySessionInfo;
+    struct SteamRemotePlaySessionChanged;
+    struct SteamRemotePlaySessionAvatarLoaded;
+    struct SteamRemotePlayInput;
+    struct SteamRemotePlayTogetherGuestInvite;
     struct SteamInputTriggerEffectCommandData;
     struct SteamNetworkingSocketsStatusChanged;
     struct SteamNetworkingRealTimeStatus;
@@ -2934,6 +3204,48 @@ namespace gm_structs
         std::int64_t queue_time_usec;
     };
 
+    struct SteamNetworkingRelayNetworkStatus
+    {
+        gm_enums::SteamNetworkingAvailability availability;
+        bool ping_measurement_in_progress;
+        gm_enums::SteamNetworkingAvailability availability_network_config;
+        gm_enums::SteamNetworkingAvailability availability_any_relay;
+        std::string debug_message;
+    };
+
+    struct SteamNetworkingPingLocation
+    {
+        std::string location;
+        double age;
+    };
+
+    struct SteamNetworkingDataCenterPing
+    {
+        std::int32_t ping;
+        std::string via_relay_pop;
+    };
+
+    struct SteamNetworkingConfigOption
+    {
+        gm_enums::SteamNetworkingConfigValue config;
+        double value;
+    };
+
+    struct SteamNetworkingConfigValueResult
+    {
+        gm_enums::SteamNetworkingGetConfigValueResult result;
+        gm_enums::SteamNetworkingConfigDataType data_type;
+        double value;
+        std::string string_value;
+    };
+
+    struct SteamNetworkingConfigValueInfo
+    {
+        std::string name;
+        gm_enums::SteamNetworkingConfigDataType data_type;
+        gm_enums::SteamNetworkingConfigScope scope;
+    };
+
     struct SteamPartiesBeaconLocation
     {
         std::uint64_t location_id;
@@ -2971,6 +3283,53 @@ namespace gm_structs
         gm_enums::SteamPartiesBeaconLocationType location_type;
         std::uint64_t location_id;
         std::string metadata;
+    };
+
+    struct SteamRemotePlaySessionInfo
+    {
+        std::uint32_t session_id;
+        std::uint64_t steam_id;
+        std::uint32_t guest_id;
+        bool remote_play_together;
+        std::string client_name;
+        gm_enums::SteamRemotePlayFormFactor client_form_factor;
+        std::int32_t client_resolution_width;
+        std::int32_t client_resolution_height;
+    };
+
+    struct SteamRemotePlaySessionChanged
+    {
+        std::uint32_t session_id;
+    };
+
+    struct SteamRemotePlaySessionAvatarLoaded
+    {
+        std::uint32_t session_id;
+        std::int32_t image;
+        std::int32_t width;
+        std::int32_t height;
+    };
+
+    struct SteamRemotePlayInput
+    {
+        std::uint32_t session_id;
+        gm_enums::SteamRemotePlayInputType type;
+        bool mouse_absolute;
+        double mouse_x;
+        double mouse_y;
+        std::int32_t mouse_delta_x;
+        std::int32_t mouse_delta_y;
+        gm_enums::SteamRemotePlayMouseButton mouse_button;
+        gm_enums::SteamRemotePlayMouseWheelDirection wheel_direction;
+        double wheel_amount;
+        std::int32_t key_scancode;
+        std::uint32_t key_modifiers;
+        std::uint32_t key_code;
+    };
+
+    struct SteamRemotePlayTogetherGuestInvite
+    {
+        std::string connect_url;
     };
 
     struct SteamInputTriggerEffectCommandData
@@ -5817,6 +6176,114 @@ namespace gm::wire::codec
     }
 
     template<>
+    inline void writeValue<gm_structs::SteamNetworkingRelayNetworkStatus>(gm::byteio::IByteWriter& _buf, const gm_structs::SteamNetworkingRelayNetworkStatus& obj)
+    {
+        gm::wire::codec::writeValue(_buf, obj.availability);
+        gm::wire::codec::writeValue(_buf, obj.ping_measurement_in_progress);
+        gm::wire::codec::writeValue(_buf, obj.availability_network_config);
+        gm::wire::codec::writeValue(_buf, obj.availability_any_relay);
+        gm::wire::codec::writeValue(_buf, obj.debug_message);
+    }
+
+    template<>
+    inline gm_structs::SteamNetworkingRelayNetworkStatus readValue<gm_structs::SteamNetworkingRelayNetworkStatus>(gm::byteio::BufferReader& _buf)
+    {
+        gm_structs::SteamNetworkingRelayNetworkStatus obj;
+        obj.availability = gm::wire::codec::readValue<gm_enums::SteamNetworkingAvailability>(_buf);
+        obj.ping_measurement_in_progress = gm::wire::codec::readValue<bool>(_buf);
+        obj.availability_network_config = gm::wire::codec::readValue<gm_enums::SteamNetworkingAvailability>(_buf);
+        obj.availability_any_relay = gm::wire::codec::readValue<gm_enums::SteamNetworkingAvailability>(_buf);
+        obj.debug_message = gm::wire::codec::readValue<std::string>(_buf);
+        return obj;
+    }
+
+    template<>
+    inline void writeValue<gm_structs::SteamNetworkingPingLocation>(gm::byteio::IByteWriter& _buf, const gm_structs::SteamNetworkingPingLocation& obj)
+    {
+        gm::wire::codec::writeValue(_buf, obj.location);
+        gm::wire::codec::writeValue(_buf, obj.age);
+    }
+
+    template<>
+    inline gm_structs::SteamNetworkingPingLocation readValue<gm_structs::SteamNetworkingPingLocation>(gm::byteio::BufferReader& _buf)
+    {
+        gm_structs::SteamNetworkingPingLocation obj;
+        obj.location = gm::wire::codec::readValue<std::string>(_buf);
+        obj.age = gm::wire::codec::readValue<double>(_buf);
+        return obj;
+    }
+
+    template<>
+    inline void writeValue<gm_structs::SteamNetworkingDataCenterPing>(gm::byteio::IByteWriter& _buf, const gm_structs::SteamNetworkingDataCenterPing& obj)
+    {
+        gm::wire::codec::writeValue(_buf, obj.ping);
+        gm::wire::codec::writeValue(_buf, obj.via_relay_pop);
+    }
+
+    template<>
+    inline gm_structs::SteamNetworkingDataCenterPing readValue<gm_structs::SteamNetworkingDataCenterPing>(gm::byteio::BufferReader& _buf)
+    {
+        gm_structs::SteamNetworkingDataCenterPing obj;
+        obj.ping = gm::wire::codec::readValue<std::int32_t>(_buf);
+        obj.via_relay_pop = gm::wire::codec::readValue<std::string>(_buf);
+        return obj;
+    }
+
+    template<>
+    inline void writeValue<gm_structs::SteamNetworkingConfigOption>(gm::byteio::IByteWriter& _buf, const gm_structs::SteamNetworkingConfigOption& obj)
+    {
+        gm::wire::codec::writeValue(_buf, obj.config);
+        gm::wire::codec::writeValue(_buf, obj.value);
+    }
+
+    template<>
+    inline gm_structs::SteamNetworkingConfigOption readValue<gm_structs::SteamNetworkingConfigOption>(gm::byteio::BufferReader& _buf)
+    {
+        gm_structs::SteamNetworkingConfigOption obj;
+        obj.config = gm::wire::codec::readValue<gm_enums::SteamNetworkingConfigValue>(_buf);
+        obj.value = gm::wire::codec::readValue<double>(_buf);
+        return obj;
+    }
+
+    template<>
+    inline void writeValue<gm_structs::SteamNetworkingConfigValueResult>(gm::byteio::IByteWriter& _buf, const gm_structs::SteamNetworkingConfigValueResult& obj)
+    {
+        gm::wire::codec::writeValue(_buf, obj.result);
+        gm::wire::codec::writeValue(_buf, obj.data_type);
+        gm::wire::codec::writeValue(_buf, obj.value);
+        gm::wire::codec::writeValue(_buf, obj.string_value);
+    }
+
+    template<>
+    inline gm_structs::SteamNetworkingConfigValueResult readValue<gm_structs::SteamNetworkingConfigValueResult>(gm::byteio::BufferReader& _buf)
+    {
+        gm_structs::SteamNetworkingConfigValueResult obj;
+        obj.result = gm::wire::codec::readValue<gm_enums::SteamNetworkingGetConfigValueResult>(_buf);
+        obj.data_type = gm::wire::codec::readValue<gm_enums::SteamNetworkingConfigDataType>(_buf);
+        obj.value = gm::wire::codec::readValue<double>(_buf);
+        obj.string_value = gm::wire::codec::readValue<std::string>(_buf);
+        return obj;
+    }
+
+    template<>
+    inline void writeValue<gm_structs::SteamNetworkingConfigValueInfo>(gm::byteio::IByteWriter& _buf, const gm_structs::SteamNetworkingConfigValueInfo& obj)
+    {
+        gm::wire::codec::writeValue(_buf, obj.name);
+        gm::wire::codec::writeValue(_buf, obj.data_type);
+        gm::wire::codec::writeValue(_buf, obj.scope);
+    }
+
+    template<>
+    inline gm_structs::SteamNetworkingConfigValueInfo readValue<gm_structs::SteamNetworkingConfigValueInfo>(gm::byteio::BufferReader& _buf)
+    {
+        gm_structs::SteamNetworkingConfigValueInfo obj;
+        obj.name = gm::wire::codec::readValue<std::string>(_buf);
+        obj.data_type = gm::wire::codec::readValue<gm_enums::SteamNetworkingConfigDataType>(_buf);
+        obj.scope = gm::wire::codec::readValue<gm_enums::SteamNetworkingConfigScope>(_buf);
+        return obj;
+    }
+
+    template<>
     inline void writeValue<gm_structs::SteamPartiesBeaconLocation>(gm::byteio::IByteWriter& _buf, const gm_structs::SteamPartiesBeaconLocation& obj)
     {
         gm::wire::codec::writeValue(_buf, obj.location_id);
@@ -5915,6 +6382,120 @@ namespace gm::wire::codec
         obj.location_type = gm::wire::codec::readValue<gm_enums::SteamPartiesBeaconLocationType>(_buf);
         obj.location_id = gm::wire::codec::readValue<std::uint64_t>(_buf);
         obj.metadata = gm::wire::codec::readValue<std::string>(_buf);
+        return obj;
+    }
+
+    template<>
+    inline void writeValue<gm_structs::SteamRemotePlaySessionInfo>(gm::byteio::IByteWriter& _buf, const gm_structs::SteamRemotePlaySessionInfo& obj)
+    {
+        gm::wire::codec::writeValue(_buf, obj.session_id);
+        gm::wire::codec::writeValue(_buf, obj.steam_id);
+        gm::wire::codec::writeValue(_buf, obj.guest_id);
+        gm::wire::codec::writeValue(_buf, obj.remote_play_together);
+        gm::wire::codec::writeValue(_buf, obj.client_name);
+        gm::wire::codec::writeValue(_buf, obj.client_form_factor);
+        gm::wire::codec::writeValue(_buf, obj.client_resolution_width);
+        gm::wire::codec::writeValue(_buf, obj.client_resolution_height);
+    }
+
+    template<>
+    inline gm_structs::SteamRemotePlaySessionInfo readValue<gm_structs::SteamRemotePlaySessionInfo>(gm::byteio::BufferReader& _buf)
+    {
+        gm_structs::SteamRemotePlaySessionInfo obj;
+        obj.session_id = gm::wire::codec::readValue<std::uint32_t>(_buf);
+        obj.steam_id = gm::wire::codec::readValue<std::uint64_t>(_buf);
+        obj.guest_id = gm::wire::codec::readValue<std::uint32_t>(_buf);
+        obj.remote_play_together = gm::wire::codec::readValue<bool>(_buf);
+        obj.client_name = gm::wire::codec::readValue<std::string>(_buf);
+        obj.client_form_factor = gm::wire::codec::readValue<gm_enums::SteamRemotePlayFormFactor>(_buf);
+        obj.client_resolution_width = gm::wire::codec::readValue<std::int32_t>(_buf);
+        obj.client_resolution_height = gm::wire::codec::readValue<std::int32_t>(_buf);
+        return obj;
+    }
+
+    template<>
+    inline void writeValue<gm_structs::SteamRemotePlaySessionChanged>(gm::byteio::IByteWriter& _buf, const gm_structs::SteamRemotePlaySessionChanged& obj)
+    {
+        gm::wire::codec::writeValue(_buf, obj.session_id);
+    }
+
+    template<>
+    inline gm_structs::SteamRemotePlaySessionChanged readValue<gm_structs::SteamRemotePlaySessionChanged>(gm::byteio::BufferReader& _buf)
+    {
+        gm_structs::SteamRemotePlaySessionChanged obj;
+        obj.session_id = gm::wire::codec::readValue<std::uint32_t>(_buf);
+        return obj;
+    }
+
+    template<>
+    inline void writeValue<gm_structs::SteamRemotePlaySessionAvatarLoaded>(gm::byteio::IByteWriter& _buf, const gm_structs::SteamRemotePlaySessionAvatarLoaded& obj)
+    {
+        gm::wire::codec::writeValue(_buf, obj.session_id);
+        gm::wire::codec::writeValue(_buf, obj.image);
+        gm::wire::codec::writeValue(_buf, obj.width);
+        gm::wire::codec::writeValue(_buf, obj.height);
+    }
+
+    template<>
+    inline gm_structs::SteamRemotePlaySessionAvatarLoaded readValue<gm_structs::SteamRemotePlaySessionAvatarLoaded>(gm::byteio::BufferReader& _buf)
+    {
+        gm_structs::SteamRemotePlaySessionAvatarLoaded obj;
+        obj.session_id = gm::wire::codec::readValue<std::uint32_t>(_buf);
+        obj.image = gm::wire::codec::readValue<std::int32_t>(_buf);
+        obj.width = gm::wire::codec::readValue<std::int32_t>(_buf);
+        obj.height = gm::wire::codec::readValue<std::int32_t>(_buf);
+        return obj;
+    }
+
+    template<>
+    inline void writeValue<gm_structs::SteamRemotePlayInput>(gm::byteio::IByteWriter& _buf, const gm_structs::SteamRemotePlayInput& obj)
+    {
+        gm::wire::codec::writeValue(_buf, obj.session_id);
+        gm::wire::codec::writeValue(_buf, obj.type);
+        gm::wire::codec::writeValue(_buf, obj.mouse_absolute);
+        gm::wire::codec::writeValue(_buf, obj.mouse_x);
+        gm::wire::codec::writeValue(_buf, obj.mouse_y);
+        gm::wire::codec::writeValue(_buf, obj.mouse_delta_x);
+        gm::wire::codec::writeValue(_buf, obj.mouse_delta_y);
+        gm::wire::codec::writeValue(_buf, obj.mouse_button);
+        gm::wire::codec::writeValue(_buf, obj.wheel_direction);
+        gm::wire::codec::writeValue(_buf, obj.wheel_amount);
+        gm::wire::codec::writeValue(_buf, obj.key_scancode);
+        gm::wire::codec::writeValue(_buf, obj.key_modifiers);
+        gm::wire::codec::writeValue(_buf, obj.key_code);
+    }
+
+    template<>
+    inline gm_structs::SteamRemotePlayInput readValue<gm_structs::SteamRemotePlayInput>(gm::byteio::BufferReader& _buf)
+    {
+        gm_structs::SteamRemotePlayInput obj;
+        obj.session_id = gm::wire::codec::readValue<std::uint32_t>(_buf);
+        obj.type = gm::wire::codec::readValue<gm_enums::SteamRemotePlayInputType>(_buf);
+        obj.mouse_absolute = gm::wire::codec::readValue<bool>(_buf);
+        obj.mouse_x = gm::wire::codec::readValue<double>(_buf);
+        obj.mouse_y = gm::wire::codec::readValue<double>(_buf);
+        obj.mouse_delta_x = gm::wire::codec::readValue<std::int32_t>(_buf);
+        obj.mouse_delta_y = gm::wire::codec::readValue<std::int32_t>(_buf);
+        obj.mouse_button = gm::wire::codec::readValue<gm_enums::SteamRemotePlayMouseButton>(_buf);
+        obj.wheel_direction = gm::wire::codec::readValue<gm_enums::SteamRemotePlayMouseWheelDirection>(_buf);
+        obj.wheel_amount = gm::wire::codec::readValue<double>(_buf);
+        obj.key_scancode = gm::wire::codec::readValue<std::int32_t>(_buf);
+        obj.key_modifiers = gm::wire::codec::readValue<std::uint32_t>(_buf);
+        obj.key_code = gm::wire::codec::readValue<std::uint32_t>(_buf);
+        return obj;
+    }
+
+    template<>
+    inline void writeValue<gm_structs::SteamRemotePlayTogetherGuestInvite>(gm::byteio::IByteWriter& _buf, const gm_structs::SteamRemotePlayTogetherGuestInvite& obj)
+    {
+        gm::wire::codec::writeValue(_buf, obj.connect_url);
+    }
+
+    template<>
+    inline gm_structs::SteamRemotePlayTogetherGuestInvite readValue<gm_structs::SteamRemotePlayTogetherGuestInvite>(gm::byteio::BufferReader& _buf)
+    {
+        gm_structs::SteamRemotePlayTogetherGuestInvite obj;
+        obj.connect_url = gm::wire::codec::readValue<std::string>(_buf);
         return obj;
     }
 
@@ -7094,80 +7675,157 @@ namespace gm::wire::details
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamPartiesBeaconLocation>
+    struct gm_struct_traits<gm_structs::SteamNetworkingRelayNetworkStatus>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 151;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamPartiesCreateBeaconResult>
+    struct gm_struct_traits<gm_structs::SteamNetworkingPingLocation>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 152;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamPartiesJoinPartyResult>
+    struct gm_struct_traits<gm_structs::SteamNetworkingDataCenterPing>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 153;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamPartiesChangeNumOpenSlotsResult>
+    struct gm_struct_traits<gm_structs::SteamNetworkingConfigOption>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 154;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamPartiesReservationNotification>
+    struct gm_struct_traits<gm_structs::SteamNetworkingConfigValueResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 155;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamPartiesBeaconDetails>
+    struct gm_struct_traits<gm_structs::SteamNetworkingConfigValueInfo>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 156;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectCommandData>
+    struct gm_struct_traits<gm_structs::SteamPartiesBeaconLocation>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 157;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamNetworkingSocketsStatusChanged>
+    struct gm_struct_traits<gm_structs::SteamPartiesCreateBeaconResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 158;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamNetworkingRealTimeStatus>
+    struct gm_struct_traits<gm_structs::SteamPartiesJoinPartyResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 159;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectCommand>
+    struct gm_struct_traits<gm_structs::SteamPartiesChangeNumOpenSlotsResult>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 160;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectParam>
+    struct gm_struct_traits<gm_structs::SteamPartiesReservationNotification>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 161;
+    };
+
+    template<>
+    struct gm_struct_traits<gm_structs::SteamPartiesBeaconDetails>
+    {
+        static constexpr bool is_gm_struct = true;
+        static constexpr std::uint32_t codec_id = 162;
+    };
+
+    template<>
+    struct gm_struct_traits<gm_structs::SteamRemotePlaySessionInfo>
+    {
+        static constexpr bool is_gm_struct = true;
+        static constexpr std::uint32_t codec_id = 163;
+    };
+
+    template<>
+    struct gm_struct_traits<gm_structs::SteamRemotePlaySessionChanged>
+    {
+        static constexpr bool is_gm_struct = true;
+        static constexpr std::uint32_t codec_id = 164;
+    };
+
+    template<>
+    struct gm_struct_traits<gm_structs::SteamRemotePlaySessionAvatarLoaded>
+    {
+        static constexpr bool is_gm_struct = true;
+        static constexpr std::uint32_t codec_id = 165;
+    };
+
+    template<>
+    struct gm_struct_traits<gm_structs::SteamRemotePlayInput>
+    {
+        static constexpr bool is_gm_struct = true;
+        static constexpr std::uint32_t codec_id = 166;
+    };
+
+    template<>
+    struct gm_struct_traits<gm_structs::SteamRemotePlayTogetherGuestInvite>
+    {
+        static constexpr bool is_gm_struct = true;
+        static constexpr std::uint32_t codec_id = 167;
+    };
+
+    template<>
+    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectCommandData>
+    {
+        static constexpr bool is_gm_struct = true;
+        static constexpr std::uint32_t codec_id = 168;
+    };
+
+    template<>
+    struct gm_struct_traits<gm_structs::SteamNetworkingSocketsStatusChanged>
+    {
+        static constexpr bool is_gm_struct = true;
+        static constexpr std::uint32_t codec_id = 169;
+    };
+
+    template<>
+    struct gm_struct_traits<gm_structs::SteamNetworkingRealTimeStatus>
+    {
+        static constexpr bool is_gm_struct = true;
+        static constexpr std::uint32_t codec_id = 170;
+    };
+
+    template<>
+    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectCommand>
+    {
+        static constexpr bool is_gm_struct = true;
+        static constexpr std::uint32_t codec_id = 171;
+    };
+
+    template<>
+    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectParam>
+    {
+        static constexpr bool is_gm_struct = true;
+        static constexpr std::uint32_t codec_id = 172;
     };
 
 }
@@ -7318,6 +7976,7 @@ gm_structs::SteamUserAuthSessionTicket steam_user_get_auth_session_ticket(gm::wi
 std::int32_t steam_user_get_h_steam_user();
 std::int32_t steam_user_get_player_steam_level();
 std::uint64_t steam_user_get_steam_id();
+std::string steam_user_get_user_data_folder();
 gm_structs::SteamId steam_user_decode_steam_id(std::uint64_t steam_id);
 void steam_user_start_voice_recording();
 void steam_user_stop_voice_recording();
@@ -7382,6 +8041,8 @@ bool steam_utils_is_steam_in_big_picture_mode();
 bool steam_utils_is_steam_running_in_vr();
 bool steam_utils_is_steam_running_on_steam_deck();
 bool steam_utils_is_steam_china_launcher();
+gm_enums::SteamIPv6ConnectivityState steam_utils_get_ipv6_connectivity_state(gm_enums::SteamIPv6ConnectivityProtocol protocol);
+bool steam_utils_is_running_under_proton();
 std::optional<bool> steam_utils_is_api_call_completed(std::uint64_t steam_api_call);
 bool steam_utils_init_filter_text();
 std::optional<gm_structs::SteamUtilsFilterTextResult> steam_utils_filter_text(gm_enums::SteamUtilsTextFilteringContext context, std::uint64_t source_steam_id, std::string_view input_message);
@@ -7424,7 +8085,10 @@ std::optional<gm_structs::SteamUgcItemInstallInfo> steam_ugc_get_item_install_in
 gm_enums::SteamUgcItemState steam_ugc_get_item_state(std::uint64_t published_file_id);
 gm_structs::SteamUgcItemUpdateProgress steam_ugc_get_item_update_progress(std::uint64_t update_handle);
 std::uint32_t steam_ugc_get_num_subscribed_items(bool include_locally_disabled);
-std::vector<std::uint64_t> steam_ugc_get_subscribed_items(std::uint32_t max_entries, bool include_locally_disabled);
+std::vector<std::uint64_t> steam_ugc_get_subscribed_items(std::uint32_t max_entries, bool include_locally_disabled, std::optional<std::uint32_t> start_index);
+std::uint32_t steam_ugc_get_num_downloaded_items();
+std::vector<std::uint64_t> steam_ugc_get_downloaded_items(std::optional<std::uint32_t> start_index);
+bool steam_ugc_mark_downloaded_item_as_unused(std::uint64_t published_file_id);
 std::optional<gm_structs::SteamUgcQueryResult> steam_ugc_get_query_ugc_result(std::uint64_t query_handle, std::uint32_t index);
 std::uint32_t steam_ugc_get_query_ugc_num_tags(std::uint64_t query_handle, std::uint32_t index);
 std::optional<std::string> steam_ugc_get_query_ugc_tag(std::uint64_t query_handle, std::uint32_t index, std::uint32_t tag_index);
@@ -7478,6 +8142,9 @@ bool steam_ugc_set_return_only_ids(std::uint64_t query_handle, bool return_only_
 bool steam_ugc_set_return_playtime_stats(std::uint64_t query_handle, std::uint32_t days);
 bool steam_ugc_set_return_total_only(std::uint64_t query_handle, bool return_total_only);
 bool steam_ugc_set_search_text(std::uint64_t query_handle, std::string_view search_text);
+bool steam_ugc_set_time_created_date_range(std::uint64_t query_handle, std::uint32_t start_time, std::uint32_t end_time);
+bool steam_ugc_set_time_updated_date_range(std::uint64_t query_handle, std::uint32_t start_time, std::uint32_t end_time);
+bool steam_ugc_set_admin_query(std::uint64_t query_handle, bool admin_query);
 bool steam_ugc_set_subscriptions_load_order(const std::vector<std::uint64_t>& published_file_ids);
 void steam_ugc_set_user_item_vote(std::uint64_t published_file_id, bool vote_up, const gm::wire::GMFunction& callback);
 void steam_ugc_get_user_item_vote(std::uint64_t published_file_id, const gm::wire::GMFunction& callback);
@@ -7734,6 +8401,7 @@ void steam_matchmaking_add_request_lobby_list_numerical_filter(std::string_view 
 void steam_matchmaking_add_request_lobby_list_near_value_filter(std::string_view key, std::int32_t value);
 void steam_matchmaking_add_request_lobby_list_distance_filter(gm_enums::SteamMatchmakingLobbyDistanceFilter distance);
 void steam_matchmaking_add_request_lobby_list_result_count_filter(std::int32_t max_results);
+void steam_matchmaking_add_request_lobby_list_compatible_members_filter(std::uint64_t lobby_id);
 std::uint64_t steam_matchmaking_get_lobby_by_index(std::int32_t index);
 void steam_matchmaking_leave_lobby(std::uint64_t lobby_id);
 bool steam_matchmaking_set_lobby_owner(std::uint64_t lobby_id, std::uint64_t new_owner_id);
@@ -7778,9 +8446,9 @@ bool steam_networking_messages_close_session_with_user(std::uint64_t steam_id_re
 bool steam_networking_messages_close_channel_with_user(std::uint64_t steam_id_remote, std::int32_t local_channel);
 void steam_networking_sockets_set_callback_connection_status_changed(const gm::wire::GMFunction& callback);
 void steam_networking_sockets_clear_callback_connection_status_changed();
-std::uint32_t steam_networking_sockets_create_listen_socket_ip(std::uint32_t port, std::optional<std::string_view> address);
+std::uint32_t steam_networking_sockets_create_listen_socket_ip(std::uint32_t port, std::optional<std::string_view> address, const std::optional<std::vector<gm_structs::SteamNetworkingConfigOption>>& options);
 bool steam_networking_sockets_close_listen_socket(std::uint32_t listen_socket);
-std::uint32_t steam_networking_sockets_connect_by_ip_address(std::string_view ip, std::uint32_t port);
+std::uint32_t steam_networking_sockets_connect_by_ip_address(std::string_view ip, std::uint32_t port, const std::optional<std::vector<gm_structs::SteamNetworkingConfigOption>>& options);
 gm_enums::SteamApiResult steam_networking_sockets_accept_connection(std::uint32_t conn);
 bool steam_networking_sockets_close_connection(std::uint32_t conn, gm_enums::SteamNetworkingConnectionEnd reason, std::string_view debug, bool linger);
 bool steam_networking_sockets_set_connection_user_data(std::uint32_t conn, std::uint64_t user_data);
@@ -7797,8 +8465,8 @@ std::optional<gm_structs::SteamNetworkingSocketsConnectionInfo> steam_networking
 std::string steam_networking_sockets_get_detailed_connection_status(std::uint32_t conn);
 void steam_networking_sockets_run_callbacks();
 std::vector<std::uint32_t> steam_networking_sockets_create_socket_pair(bool use_network_loopback);
-std::uint32_t steam_networking_sockets_create_listen_socket_p2p(std::int32_t local_virtual_port);
-std::uint32_t steam_networking_sockets_connect_p2p(std::uint64_t steam_id_remote, std::int32_t remote_virtual_port);
+std::uint32_t steam_networking_sockets_create_listen_socket_p2p(std::int32_t local_virtual_port, const std::optional<std::vector<gm_structs::SteamNetworkingConfigOption>>& options);
+std::uint32_t steam_networking_sockets_connect_p2p(std::uint64_t steam_id_remote, std::int32_t remote_virtual_port, const std::optional<std::vector<gm_structs::SteamNetworkingConfigOption>>& options);
 gm_enums::SteamNetworkingAvailability steam_networking_sockets_init_authentication();
 gm_structs::SteamNetworkingAuthenticationStatus steam_networking_sockets_get_authentication_status();
 std::optional<gm_structs::SteamNetworkingIdentity> steam_networking_sockets_get_identity();
@@ -7807,6 +8475,27 @@ std::uint32_t steam_networking_sockets_create_poll_group();
 bool steam_networking_sockets_destroy_poll_group(std::uint32_t poll_group);
 bool steam_networking_sockets_set_connection_poll_group(std::uint32_t conn, std::uint32_t poll_group);
 std::vector<gm_structs::SteamNetworkingMessage> steam_networking_sockets_receive_messages_on_poll_group(std::uint32_t poll_group, gm::wire::GMBuffer out_data, std::uint32_t count);
+gm_enums::SteamNetworkingAvailability steam_networking_utils_init_relay_network_access();
+gm_structs::SteamNetworkingRelayNetworkStatus steam_networking_utils_get_relay_network_status();
+void steam_networking_utils_set_callback_relay_network_status_changed(const gm::wire::GMFunction& callback);
+void steam_networking_utils_clear_callback_relay_network_status_changed();
+std::optional<gm_structs::SteamNetworkingPingLocation> steam_networking_utils_get_local_ping_location();
+std::int32_t steam_networking_utils_estimate_ping_time_between_two_locations(std::string_view location1, std::string_view location2);
+std::int32_t steam_networking_utils_estimate_ping_time_from_local_host(std::string_view location);
+bool steam_networking_utils_check_ping_data_up_to_date(double max_age_seconds);
+std::int32_t steam_networking_utils_get_pop_count();
+std::vector<std::string> steam_networking_utils_get_pop_list();
+gm_structs::SteamNetworkingDataCenterPing steam_networking_utils_get_ping_to_data_center(std::string_view pop);
+std::int32_t steam_networking_utils_get_direct_ping_to_pop(std::string_view pop);
+bool steam_networking_utils_set_global_config_value_int32(gm_enums::SteamNetworkingConfigValue config, std::int32_t value);
+bool steam_networking_utils_set_global_config_value_float(gm_enums::SteamNetworkingConfigValue config, double value);
+bool steam_networking_utils_set_global_config_value_string(gm_enums::SteamNetworkingConfigValue config, std::string_view value);
+bool steam_networking_utils_reset_global_config_value(gm_enums::SteamNetworkingConfigValue config);
+bool steam_networking_utils_set_connection_config_value_int32(std::uint32_t conn, gm_enums::SteamNetworkingConfigValue config, std::int32_t value);
+bool steam_networking_utils_set_connection_config_value_float(std::uint32_t conn, gm_enums::SteamNetworkingConfigValue config, double value);
+bool steam_networking_utils_set_connection_config_value_string(std::uint32_t conn, gm_enums::SteamNetworkingConfigValue config, std::string_view value);
+gm_structs::SteamNetworkingConfigValueResult steam_networking_utils_get_config_value(gm_enums::SteamNetworkingConfigValue config, std::optional<gm_enums::SteamNetworkingConfigScope> scope, std::optional<std::uint32_t> scope_object);
+std::optional<gm_structs::SteamNetworkingConfigValueInfo> steam_networking_utils_get_config_value_info(gm_enums::SteamNetworkingConfigValue config);
 void steam_parties_set_callback_reservation_notification(const gm::wire::GMFunction& callback);
 void steam_parties_clear_callback_reservation_notification();
 void steam_parties_set_callback_available_beacon_locations_updated(const gm::wire::GMFunction& callback);
@@ -7825,3 +8514,26 @@ std::uint64_t steam_parties_get_beacon_by_index(std::uint32_t index);
 std::optional<gm_structs::SteamPartiesBeaconDetails> steam_parties_get_beacon_details(std::uint64_t beacon_id);
 bool steam_parties_join_party(std::uint64_t beacon_id, const gm::wire::GMFunction& callback);
 std::string steam_parties_get_beacon_location_data(gm_enums::SteamPartiesBeaconLocationType beacon_location_type, std::uint64_t beacon_location_id, gm_enums::SteamPartiesBeaconLocationData data_kind);
+std::uint32_t steam_remote_play_get_session_count();
+std::uint32_t steam_remote_play_get_session_id(std::uint32_t index);
+std::optional<gm_structs::SteamRemotePlaySessionInfo> steam_remote_play_get_session_info(std::uint32_t session_id);
+std::int32_t steam_remote_play_get_small_session_avatar(std::uint32_t session_id);
+std::int32_t steam_remote_play_get_medium_session_avatar(std::uint32_t session_id);
+std::int32_t steam_remote_play_get_large_session_avatar(std::uint32_t session_id);
+void steam_remote_play_set_callback_session_connected(const gm::wire::GMFunction& callback);
+void steam_remote_play_clear_callback_session_connected();
+void steam_remote_play_set_callback_session_disconnected(const gm::wire::GMFunction& callback);
+void steam_remote_play_clear_callback_session_disconnected();
+void steam_remote_play_set_callback_session_avatar_loaded(const gm::wire::GMFunction& callback);
+void steam_remote_play_clear_callback_session_avatar_loaded();
+bool steam_remote_play_show_remote_play_together_ui();
+bool steam_remote_play_send_remote_play_together_invite(std::uint64_t steam_id);
+void steam_remote_play_set_callback_remote_play_together_guest_invite(const gm::wire::GMFunction& callback);
+void steam_remote_play_clear_callback_remote_play_together_guest_invite();
+bool steam_remote_play_enable_remote_play_together_direct_input();
+void steam_remote_play_disable_remote_play_together_direct_input();
+std::vector<gm_structs::SteamRemotePlayInput> steam_remote_play_get_input(std::optional<std::uint32_t> max_events);
+void steam_remote_play_set_mouse_visibility(std::uint32_t session_id, bool visible);
+void steam_remote_play_set_mouse_position(std::uint32_t session_id, double x, double y);
+std::uint32_t steam_remote_play_create_mouse_cursor(std::int32_t width, std::int32_t height, std::int32_t hot_x, std::int32_t hot_y, gm::wire::GMBuffer pixels, std::optional<std::uint32_t> buffer_offset);
+void steam_remote_play_set_mouse_cursor(std::uint32_t session_id, std::uint32_t cursor_id);

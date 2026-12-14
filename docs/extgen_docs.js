@@ -981,6 +981,12 @@
  */
 
 /**
+ * @function_partial steam_user_get_user_data_folder
+ * @returns {String}
+ * @function_end
+ */
+
+/**
  * @function_partial steam_user_decode_steam_id
  * @param {Real} steam_id
  * @returns {Struct.SteamId}
@@ -1379,6 +1385,19 @@
  */
 
 /**
+ * @function_partial steam_utils_get_ipv6_connectivity_state
+ * @param {Enum.SteamIPv6ConnectivityProtocol} protocol
+ * @returns {Enum.SteamIPv6ConnectivityState}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_utils_is_running_under_proton
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
  * @function_partial steam_utils_is_api_call_completed
  * @param {Real} steam_api_call
  * @returns {Bool}
@@ -1694,7 +1713,28 @@
  * @function_partial steam_ugc_get_subscribed_items
  * @param {Real} max_entries
  * @param {Bool} include_locally_disabled
+ * @param {Real} [start_index]
  * @returns {Array[Real]}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_ugc_get_num_downloaded_items
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_ugc_get_downloaded_items
+ * @param {Real} [start_index]
+ * @returns {Array[Real]}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_ugc_mark_downloaded_item_as_unused
+ * @param {Real} published_file_id
+ * @returns {Bool}
  * @function_end
  */
 
@@ -2112,6 +2152,32 @@
  * @function_partial steam_ugc_set_search_text
  * @param {Real} query_handle
  * @param {String} search_text
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_ugc_set_time_created_date_range
+ * @param {Real} query_handle
+ * @param {Real} start_time
+ * @param {Real} end_time
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_ugc_set_time_updated_date_range
+ * @param {Real} query_handle
+ * @param {Real} start_time
+ * @param {Real} end_time
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_ugc_set_admin_query
+ * @param {Real} query_handle
+ * @param {Bool} admin_query
  * @returns {Bool}
  * @function_end
  */
@@ -3917,6 +3983,12 @@
  */
 
 /**
+ * @function_partial steam_matchmaking_add_request_lobby_list_compatible_members_filter
+ * @param {Real} lobby_id
+ * @function_end
+ */
+
+/**
  * @function_partial steam_matchmaking_get_lobby_by_index
  * @param {Real} index
  * @returns {Real}
@@ -4255,6 +4327,7 @@
  * @function_partial steam_networking_sockets_create_listen_socket_ip
  * @param {Real} port
  * @param {String} [address]
+ * @param {Array[Struct.SteamNetworkingConfigOption]} [options]
  * @returns {Real}
  * @function_end
  */
@@ -4270,6 +4343,7 @@
  * @function_partial steam_networking_sockets_connect_by_ip_address
  * @param {String} ip
  * @param {Real} port
+ * @param {Array[Struct.SteamNetworkingConfigOption]} [options]
  * @returns {Real}
  * @function_end
  */
@@ -4405,6 +4479,7 @@
 /**
  * @function_partial steam_networking_sockets_create_listen_socket_p2p
  * @param {Real} local_virtual_port
+ * @param {Array[Struct.SteamNetworkingConfigOption]} [options]
  * @returns {Real}
  * @function_end
  */
@@ -4413,6 +4488,7 @@
  * @function_partial steam_networking_sockets_connect_p2p
  * @param {Real} steam_id_remote
  * @param {Real} remote_virtual_port
+ * @param {Array[Struct.SteamNetworkingConfigOption]} [options]
  * @returns {Real}
  * @function_end
  */
@@ -4469,6 +4545,157 @@
  * @param {Buffer} out_data
  * @param {Real} count
  * @returns {Array[Struct.SteamNetworkingMessage]}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_init_relay_network_access
+ * @returns {Enum.SteamNetworkingAvailability}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_get_relay_network_status
+ * @returns {Struct.SteamNetworkingRelayNetworkStatus}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_set_callback_relay_network_status_changed
+ * @param {Function} callback
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_clear_callback_relay_network_status_changed
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_get_local_ping_location
+ * @returns {Struct.SteamNetworkingPingLocation}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_estimate_ping_time_between_two_locations
+ * @param {String} location1
+ * @param {String} location2
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_estimate_ping_time_from_local_host
+ * @param {String} location
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_check_ping_data_up_to_date
+ * @param {Real} max_age_seconds
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_get_pop_count
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_get_pop_list
+ * @returns {Array[String]}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_get_ping_to_data_center
+ * @param {String} pop
+ * @returns {Struct.SteamNetworkingDataCenterPing}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_get_direct_ping_to_pop
+ * @param {String} pop
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_set_global_config_value_int32
+ * @param {Enum.SteamNetworkingConfigValue} config
+ * @param {Real} value
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_set_global_config_value_float
+ * @param {Enum.SteamNetworkingConfigValue} config
+ * @param {Real} value
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_set_global_config_value_string
+ * @param {Enum.SteamNetworkingConfigValue} config
+ * @param {String} value
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_reset_global_config_value
+ * @param {Enum.SteamNetworkingConfigValue} config
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_set_connection_config_value_int32
+ * @param {Real} conn
+ * @param {Enum.SteamNetworkingConfigValue} config
+ * @param {Real} value
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_set_connection_config_value_float
+ * @param {Real} conn
+ * @param {Enum.SteamNetworkingConfigValue} config
+ * @param {Real} value
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_set_connection_config_value_string
+ * @param {Real} conn
+ * @param {Enum.SteamNetworkingConfigValue} config
+ * @param {String} value
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_get_config_value
+ * @param {Enum.SteamNetworkingConfigValue} config
+ * @param {Enum.SteamNetworkingConfigScope} [scope]
+ * @param {Real} [scope_object]
+ * @returns {Struct.SteamNetworkingConfigValueResult}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_networking_utils_get_config_value_info
+ * @param {Enum.SteamNetworkingConfigValue} config
+ * @returns {Struct.SteamNetworkingConfigValueInfo}
  * @function_end
  */
 
@@ -4595,6 +4822,156 @@
  * @param {Real} beacon_location_id
  * @param {Enum.SteamPartiesBeaconLocationData} data_kind
  * @returns {String}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_get_session_count
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_get_session_id
+ * @param {Real} index
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_get_session_info
+ * @param {Real} session_id
+ * @returns {Struct.SteamRemotePlaySessionInfo}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_get_small_session_avatar
+ * @param {Real} session_id
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_get_medium_session_avatar
+ * @param {Real} session_id
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_get_large_session_avatar
+ * @param {Real} session_id
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_set_callback_session_connected
+ * @param {Function} callback
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_clear_callback_session_connected
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_set_callback_session_disconnected
+ * @param {Function} callback
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_clear_callback_session_disconnected
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_set_callback_session_avatar_loaded
+ * @param {Function} callback
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_clear_callback_session_avatar_loaded
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_show_remote_play_together_ui
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_send_remote_play_together_invite
+ * @param {Real} steam_id
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_set_callback_remote_play_together_guest_invite
+ * @param {Function} callback
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_clear_callback_remote_play_together_guest_invite
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_enable_remote_play_together_direct_input
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_disable_remote_play_together_direct_input
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_get_input
+ * @param {Real} [max_events]
+ * @returns {Array[Struct.SteamRemotePlayInput]}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_set_mouse_visibility
+ * @param {Real} session_id
+ * @param {Bool} visible
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_set_mouse_position
+ * @param {Real} session_id
+ * @param {Real} x
+ * @param {Real} y
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_create_mouse_cursor
+ * @param {Real} width
+ * @param {Real} height
+ * @param {Real} hot_x
+ * @param {Real} hot_y
+ * @param {Buffer} pixels
+ * @param {Real} [buffer_offset]
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_remote_play_set_mouse_cursor
+ * @param {Real} session_id
+ * @param {Real} cursor_id
  * @function_end
  */
 
@@ -5844,6 +6221,54 @@
  */
 
 /**
+ * @struct_partial SteamNetworkingRelayNetworkStatus
+ * @member {Enum.SteamNetworkingAvailability} availability
+ * @member {Bool} ping_measurement_in_progress
+ * @member {Enum.SteamNetworkingAvailability} availability_network_config
+ * @member {Enum.SteamNetworkingAvailability} availability_any_relay
+ * @member {String} debug_message
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamNetworkingPingLocation
+ * @member {String} location
+ * @member {Real} age
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamNetworkingDataCenterPing
+ * @member {Real} ping
+ * @member {String} via_relay_pop
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamNetworkingConfigOption
+ * @member {Enum.SteamNetworkingConfigValue} config
+ * @member {Real} value
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamNetworkingConfigValueResult
+ * @member {Enum.SteamNetworkingGetConfigValueResult} result
+ * @member {Enum.SteamNetworkingConfigDataType} data_type
+ * @member {Real} value
+ * @member {String} string_value
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamNetworkingConfigValueInfo
+ * @member {String} name
+ * @member {Enum.SteamNetworkingConfigDataType} data_type
+ * @member {Enum.SteamNetworkingConfigScope} scope
+ * @struct_end
+ */
+
+/**
  * @struct_partial SteamPartiesBeaconLocation
  * @member {Real} location_id
  * @member {Enum.SteamPartiesBeaconLocationType} location_type
@@ -5885,6 +6310,58 @@
  * @member {Enum.SteamPartiesBeaconLocationType} location_type
  * @member {Real} location_id
  * @member {String} metadata
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamRemotePlaySessionInfo
+ * @member {Real} session_id
+ * @member {Real} steam_id
+ * @member {Real} guest_id
+ * @member {Bool} remote_play_together
+ * @member {String} client_name
+ * @member {Enum.SteamRemotePlayFormFactor} client_form_factor
+ * @member {Real} client_resolution_width
+ * @member {Real} client_resolution_height
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamRemotePlaySessionChanged
+ * @member {Real} session_id
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamRemotePlaySessionAvatarLoaded
+ * @member {Real} session_id
+ * @member {Real} image
+ * @member {Real} width
+ * @member {Real} height
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamRemotePlayInput
+ * @member {Real} session_id
+ * @member {Enum.SteamRemotePlayInputType} type
+ * @member {Bool} mouse_absolute
+ * @member {Real} mouse_x
+ * @member {Real} mouse_y
+ * @member {Real} mouse_delta_x
+ * @member {Real} mouse_delta_y
+ * @member {Enum.SteamRemotePlayMouseButton} mouse_button
+ * @member {Enum.SteamRemotePlayMouseWheelDirection} wheel_direction
+ * @member {Real} wheel_amount
+ * @member {Real} key_scancode
+ * @member {Real} key_modifiers
+ * @member {Real} key_code
+ * @struct_end
+ */
+
+/**
+ * @struct_partial SteamRemotePlayTogetherGuestInvite
+ * @member {String} connect_url
  * @struct_end
  */
 
@@ -6429,6 +6906,21 @@
  * @member FileNotFound
  * @member NoSignaturesFoundForThisApp
  * @member NoSignaturesFoundForThisFile
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamIPv6ConnectivityProtocol
+ * @member HTTP
+ * @member UDP
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamIPv6ConnectivityState
+ * @member Unknown
+ * @member Good
+ * @member Bad
  * @enum_end
  */
 
@@ -7543,7 +8035,62 @@
  * @member SendRateMax
  * @member NagleTime
  * @member IPAllowWithoutAuth
+ * @member IPLocalHostAllowWithoutAuth
  * @member MTUSize
+ * @member MTUDataSize
+ * @member Unencrypted
+ * @member SymmetricConnect
+ * @member LocalVirtualPort
+ * @member DualWifiEnable
+ * @member EnableDiagnosticsUI
+ * @member SendTimeSincePreviousPacket
+ * @member FakePacketLossSend
+ * @member FakePacketLossRecv
+ * @member FakePacketLagSend
+ * @member FakePacketLagRecv
+ * @member FakePacketJitterSendAvg
+ * @member FakePacketJitterSendMax
+ * @member FakePacketJitterSendPct
+ * @member FakePacketJitterRecvAvg
+ * @member FakePacketJitterRecvMax
+ * @member FakePacketJitterRecvPct
+ * @member FakePacketReorderSend
+ * @member FakePacketReorderRecv
+ * @member FakePacketReorderTime
+ * @member FakePacketDupSend
+ * @member FakePacketDupRecv
+ * @member FakePacketDupTimeMax
+ * @member PacketTraceMaxBytes
+ * @member FakeRateLimitSendRate
+ * @member FakeRateLimitSendBurst
+ * @member FakeRateLimitRecvRate
+ * @member FakeRateLimitRecvBurst
+ * @member OutOfOrderCorrectionWindowMicroseconds
+ * @member P2PSTUNServerList
+ * @member P2PTransportICEEnable
+ * @member P2PTransportICEPenalty
+ * @member P2PTransportSDRPenalty
+ * @member P2PTURNServerList
+ * @member P2PTURNUserList
+ * @member P2PTURNPassList
+ * @member P2PTransportICEImplementation
+ * @member SDRClientConsecutitivePingTimeoutsFailInitial
+ * @member SDRClientConsecutitivePingTimeoutsFail
+ * @member SDRClientMinPingsBeforePingAccurate
+ * @member SDRClientSingleSocket
+ * @member SDRClientForceRelayCluster
+ * @member SDRClientDevTicket
+ * @member SDRClientForceProxyAddr
+ * @member SDRClientFakeClusterPing
+ * @member SDRClientLimitPingProbesToNearestN
+ * @member LogLevelAckRTT
+ * @member LogLevelPacketDecode
+ * @member LogLevelMessage
+ * @member LogLevelPacketGaps
+ * @member LogLevelP2PRendezvous
+ * @member LogLevelSDRRelayPings
+ * @member ECN
+ * @member SDRClientEnableTOSProbes
  * @member LogLevelAcknowledged
  * @member LogLevelAlerts
  * @enum_end
@@ -7557,6 +8104,42 @@
  * @member Fast
  * @member Relayed
  * @member DualWifi
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamNetworkingPing
+ * @member Failed
+ * @member Unknown
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamNetworkingConfigScope
+ * @member Global
+ * @member SocketsInterface
+ * @member ListenSocket
+ * @member Connection
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamNetworkingConfigDataType
+ * @member Int32
+ * @member Int64
+ * @member Float
+ * @member String
+ * @member Ptr
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamNetworkingGetConfigValueResult
+ * @member BadValue
+ * @member BadScopeObj
+ * @member BufferTooSmall
+ * @member OK
+ * @member OKInherited
  * @enum_end
  */
 
@@ -7575,6 +8158,171 @@
  * @member IconURLSmall
  * @member IconURLMedium
  * @member IconURLLarge
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamRemotePlayFormFactor
+ * @member Unknown
+ * @member Phone
+ * @member Tablet
+ * @member Computer
+ * @member TV
+ * @member VRHeadset
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamRemotePlayInputType
+ * @member Unknown
+ * @member MouseMotion
+ * @member MouseButtonDown
+ * @member MouseButtonUp
+ * @member MouseWheel
+ * @member KeyDown
+ * @member KeyUp
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamRemotePlayMouseButton
+ * @member None
+ * @member Left
+ * @member Right
+ * @member Middle
+ * @member X1
+ * @member X2
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamRemotePlayMouseWheelDirection
+ * @member None
+ * @member Up
+ * @member Down
+ * @member Left
+ * @member Right
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamRemotePlayKeyModifier
+ * @member None
+ * @member LeftShift
+ * @member RightShift
+ * @member LeftControl
+ * @member RightControl
+ * @member LeftAlt
+ * @member RightAlt
+ * @member LeftGUI
+ * @member RightGUI
+ * @member NumLock
+ * @member CapsLock
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamRemotePlayScancode
+ * @member Unknown
+ * @member A
+ * @member B
+ * @member C
+ * @member D
+ * @member E
+ * @member F
+ * @member G
+ * @member H
+ * @member I
+ * @member J
+ * @member K
+ * @member L
+ * @member M
+ * @member N
+ * @member O
+ * @member P
+ * @member Q
+ * @member R
+ * @member S
+ * @member T
+ * @member U
+ * @member V
+ * @member W
+ * @member X
+ * @member Y
+ * @member Z
+ * @member Num1
+ * @member Num2
+ * @member Num3
+ * @member Num4
+ * @member Num5
+ * @member Num6
+ * @member Num7
+ * @member Num8
+ * @member Num9
+ * @member Num0
+ * @member Return
+ * @member Escape
+ * @member Backspace
+ * @member Tab
+ * @member Space
+ * @member Minus
+ * @member Equals
+ * @member LeftBracket
+ * @member RightBracket
+ * @member Backslash
+ * @member Semicolon
+ * @member Apostrophe
+ * @member Grave
+ * @member Comma
+ * @member Period
+ * @member Slash
+ * @member CapsLock
+ * @member F1
+ * @member F2
+ * @member F3
+ * @member F4
+ * @member F5
+ * @member F6
+ * @member F7
+ * @member F8
+ * @member F9
+ * @member F10
+ * @member F11
+ * @member F12
+ * @member Insert
+ * @member Home
+ * @member PageUp
+ * @member Delete
+ * @member End
+ * @member PageDown
+ * @member Right
+ * @member Left
+ * @member Down
+ * @member Up
+ * @member KeypadDivide
+ * @member KeypadMultiply
+ * @member KeypadMinus
+ * @member KeypadPlus
+ * @member KeypadEnter
+ * @member Keypad1
+ * @member Keypad2
+ * @member Keypad3
+ * @member Keypad4
+ * @member Keypad5
+ * @member Keypad6
+ * @member Keypad7
+ * @member Keypad8
+ * @member Keypad9
+ * @member Keypad0
+ * @member KeypadPeriod
+ * @member LeftControl
+ * @member LeftShift
+ * @member LeftAlt
+ * @member LeftGUI
+ * @member RightControl
+ * @member RightShift
+ * @member RightAlt
+ * @member RightGUI
  * @enum_end
  */
 

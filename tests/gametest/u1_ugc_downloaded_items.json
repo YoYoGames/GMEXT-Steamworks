@@ -1,0 +1,96 @@
+{
+ "version": 1,
+ "seed": 1,
+ "total_frames": 920,
+ "fps": 60,
+ "pacing": "realtime",
+ "stop_on_error": false,
+ "chunks": [
+  {
+   "id": "init",
+   "src": "if (!steam_api_is_initialized()) show_debug_message(\"gametest: Steam not initialised: \" + string(steam_api_last_error()));\nreturn steam_api_is_initialized() ? 1 : 0;"
+  },
+  {
+   "id": "downloaded",
+   "src": "var n = steam_ugc_get_num_downloaded_items();\nvar l = steam_ugc_get_downloaded_items();\nshow_debug_message($\"gametest: {n} downloaded items: {l}\");\nif (!is_array(l) || array_length(l) != min(n, 1000)) return 0;\nfor (var i = 0; i < array_length(l); i++) if (l[i] == 0) return 0;\nreturn (n <= 1000 ? steam_api_last_error() == \"\" : true) ? 1 : 0;"
+  },
+  {
+   "id": "mark_unused",
+   "src": "var r = steam_ugc_mark_downloaded_item_as_unused(0);\nshow_debug_message($\"gametest: mark unused 0: {r}\");\nreturn (r == true || r == false) ? 1 : 0;"
+  },
+  {
+   "id": "bad_handle",
+   "src": "// -1 = STEAM_UGC_QUERY_HANDLE_INVALID (extension macros aren't available in a chunk)\nvar a = steam_ugc_set_time_created_date_range(-1, 0, 1);\nvar b = steam_ugc_set_time_updated_date_range(-1, 0, 1);\nvar c = steam_ugc_set_admin_query(-1, true);\nshow_debug_message($\"gametest: invalid handle: {a} {b} {c}\");\nreturn (a == false && b == false && c == false) ? 1 : 0;"
+  },
+  {
+   "id": "admin_query",
+   "src": "// 1 = SteamUgcQuery.RankedByPublicationDate, 0 = SteamUgcMatchingUgcType.Items\nvar q = steam_ugc_create_query_all_ugc_request(1, 0, 480, 480, 1);\nvar r = steam_ugc_set_admin_query(q, true);\nsteam_ugc_release_query_ugc_request(q);\nshow_debug_message($\"gametest: admin query set: {r}\");\nreturn (r == true) ? 1 : 0;"
+  },
+  {
+   "id": "date_query",
+   "src": "// The last 365 days\nvar now = steam_utils_get_server_real_time();\nvar q = steam_ugc_create_query_all_ugc_request(1, 0, 480, 480, 1);\nvar a = steam_ugc_set_time_created_date_range(q, now - 365 * 86400, now);\nvar b = steam_ugc_set_time_updated_date_range(q, now - 365 * 86400, now);\nsteam_ugc_send_query_ugc_request(q, gametest_async_recorder(\"dated\"));\nglobal.u1_query = q;\nshow_debug_message($\"gametest: date ranges set: {a} {b} (now {now})\");\nreturn (now > 0 && a == true && b == true) ? 1 : 0;"
+  },
+  {
+   "id": "date_result",
+   "src": "// The recorder keeps the callback's result: 1 = OK\nvar r = gametest_async_result(\"dated\");\nsteam_ugc_release_query_ugc_request(global.u1_query);\nshow_debug_message(\"gametest: dated query result: \" + string(r));\nreturn (r == 1) ? 1 : 0;"
+  }
+ ],
+ "timeline": [
+  {
+   "frame": 60,
+   "assert": {
+    "id": "init",
+    "name": "Steam is initialised (tier 3: needs a signed-in Steam client)",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 61,
+   "assert": {
+    "id": "downloaded",
+    "name": "the downloaded items list matches the count",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 62,
+   "assert": {
+    "id": "mark_unused",
+    "name": "marking an item that isn't downloaded as unused returns a bool",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 63,
+   "assert": {
+    "id": "bad_handle",
+    "name": "the new query setters return false for an invalid handle",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 64,
+   "assert": {
+    "id": "admin_query",
+    "name": "an admin query can be set on a real handle (not sent)",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 65,
+   "assert": {
+    "id": "date_query",
+    "name": "a query with created and updated date ranges is sent",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 900,
+   "assert": {
+    "id": "date_result",
+    "name": "the dated query succeeds",
+    "expect": 1
+   }
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "version": 1,
+ "seed": 1,
+ "total_frames": 680,
+ "fps": 60,
+ "pacing": "realtime",
+ "stop_on_error": false,
+ "chunks": [
+  {
+   "id": "init",
+   "src": "if (!steam_api_is_initialized()) show_debug_message(\"gametest: Steam not initialised: \" + string(steam_api_last_error()));\nreturn steam_api_is_initialized() ? 1 : 0;"
+  },
+  {
+   "id": "before",
+   "src": "// Extension enums aren't available in a chunk: the SteamNetworkingAvailability values are [-102, -101, -100, -10, 0, 1, 2, 3, 100]\nvar st = steam_networking_utils_get_relay_network_status();\nshow_debug_message(\"gametest: relay status before init: \" + string(st));\nvar k = [-102, -101, -100, -10, 0, 1, 2, 3, 100];\nreturn (is_struct(st) && array_contains(k, st.availability) && array_contains(k, st.availability_network_config) && array_contains(k, st.availability_any_relay) && is_bool(st.ping_measurement_in_progress) && is_string(st.debug_message)) ? 1 : 0;"
+  },
+  {
+   "id": "set_cb",
+   "src": "// The demo starts relay access as soon as Steam is initialised, so the relay network may already be Current; the\n// callback is only checked if there's a change still to come\nglobal.relay_current_at_set = (steam_networking_utils_get_relay_network_status().availability == 100);\nsteam_networking_utils_set_callback_relay_network_status_changed(gametest_payload_recorder(\"relay\"));\nreturn steam_api_last_error() == \"\" ? 1 : 0;"
+  },
+  {
+   "id": "init_relay",
+   "src": "var a = steam_networking_utils_init_relay_network_access();\nshow_debug_message(\"gametest: steam_networking_utils_init_relay_network_access: \" + string(a));\nreturn array_contains([-102, -101, -100, -10, 1, 2, 3, 100], a) ? 1 : 0;"
+  },
+  {
+   "id": "current",
+   "src": "// 100 = SteamNetworkingAvailability.Current\nvar st = steam_networking_utils_get_relay_network_status();\nshow_debug_message(\"gametest: relay status after init: \" + string(st));\nreturn (st.availability == 100 && st.availability_network_config == 100 && st.availability_any_relay == 100) ? 1 : 0;"
+  },
+  {
+   "id": "callback",
+   "src": "// The callback ran with the status as it changed; the last change leaves it Current\nvar p = gametest_payload(\"relay\");\nshow_debug_message(\"gametest: last relay callback: \" + string(p) + (global.relay_current_at_set ? \" (already Current when the callback was set)\" : \"\"));\nif (global.relay_current_at_set) return 1;\nreturn (is_struct(p) && p.availability == 100 && is_string(p.debug_message)) ? 1 : 0;"
+  },
+  {
+   "id": "again",
+   "src": "// Calling it again once ready is harmless, and reports Current\nreturn steam_networking_utils_init_relay_network_access() == 100 ? 1 : 0;"
+  },
+  {
+   "id": "clear_cb",
+   "src": "steam_networking_utils_clear_callback_relay_network_status_changed();\nreturn steam_api_last_error() == \"\" ? 1 : 0;"
+  }
+ ],
+ "timeline": [
+  {
+   "frame": 60,
+   "assert": {
+    "id": "init",
+    "name": "Steam is initialised (tier 3: needs a signed-in Steam client)",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 61,
+   "assert": {
+    "id": "before",
+    "name": "the relay status is a struct of known availabilities, a bool and a debug message",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 62,
+   "assert": {
+    "id": "set_cb",
+    "name": "steam_networking_utils_set_callback_relay_network_status_changed sets the callback",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 63,
+   "assert": {
+    "id": "init_relay",
+    "name": "steam_networking_utils_init_relay_network_access returns a known availability",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 660,
+   "assert": {
+    "id": "current",
+    "name": "within 10 seconds the relay network, its configuration and a relay are all Current",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 661,
+   "assert": {
+    "id": "callback",
+    "name": "the callback was called, and its last status is Current (unless it was already Current when set)",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 662,
+   "assert": {
+    "id": "again",
+    "name": "steam_networking_utils_init_relay_network_access again returns Current",
+    "expect": 1
+   }
+  },
+  {
+   "frame": 663,
+   "assert": {
+    "id": "clear_cb",
+    "name": "steam_networking_utils_clear_callback_relay_network_status_changed clears it",
+    "expect": 1
+   }
+  }
+ ]
+}
