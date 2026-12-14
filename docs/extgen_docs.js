@@ -1718,6 +1718,25 @@
  */
 
 /**
+ * @function_partial steam_ugc_get_num_downloaded_items
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_ugc_get_downloaded_items
+ * @returns {Array[Real]}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_ugc_mark_downloaded_item_as_unused
+ * @param {Real} published_file_id
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
  * @function_partial steam_ugc_get_query_ugc_result
  * @param {Real} query_handle
  * @param {Real} index
@@ -2131,6 +2150,32 @@
  * @function_partial steam_ugc_set_search_text
  * @param {Real} query_handle
  * @param {String} search_text
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_ugc_set_time_created_date_range
+ * @param {Real} query_handle
+ * @param {Real} start_time
+ * @param {Real} end_time
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_ugc_set_time_updated_date_range
+ * @param {Real} query_handle
+ * @param {Real} start_time
+ * @param {Real} end_time
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_ugc_set_admin_query
+ * @param {Real} query_handle
+ * @param {Bool} admin_query
  * @returns {Bool}
  * @function_end
  */

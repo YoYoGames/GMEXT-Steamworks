@@ -2775,6 +2775,33 @@ GMEXPORT double __EXT_NATIVE__steam_ugc_get_subscribed_items(double max_entries,
     return 0;
 }
 
+GMEXPORT double __EXT_NATIVE__steam_ugc_get_num_downloaded_items()
+{
+    auto&& __result = steam_ugc_get_num_downloaded_items();
+    return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_ugc_get_downloaded_items(char* __ret_buffer, double __ret_buffer_length)
+{
+    auto&& __result = steam_ugc_get_downloaded_items();
+    gm::byteio::BufferWriter __bw{__ret_buffer, static_cast<size_t>(__ret_buffer_length)};
+
+    // return: __result, type: UInt64[]
+    gm::wire::codec::writeValue(__bw, __result);
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_ugc_mark_downloaded_item_as_unused(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: published_file_id, type: UInt64
+    std::uint64_t published_file_id = gm::wire::codec::readValue<std::uint64_t>(__br);
+
+    auto&& __result = steam_ugc_mark_downloaded_item_as_unused(published_file_id);
+    return static_cast<double>(__result);
+}
+
 GMEXPORT double __EXT_NATIVE__steam_ugc_get_query_ugc_result(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length)
 {
     gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
@@ -3562,6 +3589,54 @@ GMEXPORT double __EXT_NATIVE__steam_ugc_set_search_text(char* __arg_buffer, doub
     std::string_view search_text = gm::wire::codec::readValue<std::string_view>(__br);
 
     auto&& __result = steam_ugc_set_search_text(query_handle, search_text);
+    return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_ugc_set_time_created_date_range(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: query_handle, type: UInt64
+    std::uint64_t query_handle = gm::wire::codec::readValue<std::uint64_t>(__br);
+
+    // field: start_time, type: UInt32
+    std::uint32_t start_time = gm::wire::codec::readValue<std::uint32_t>(__br);
+
+    // field: end_time, type: UInt32
+    std::uint32_t end_time = gm::wire::codec::readValue<std::uint32_t>(__br);
+
+    auto&& __result = steam_ugc_set_time_created_date_range(query_handle, start_time, end_time);
+    return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_ugc_set_time_updated_date_range(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: query_handle, type: UInt64
+    std::uint64_t query_handle = gm::wire::codec::readValue<std::uint64_t>(__br);
+
+    // field: start_time, type: UInt32
+    std::uint32_t start_time = gm::wire::codec::readValue<std::uint32_t>(__br);
+
+    // field: end_time, type: UInt32
+    std::uint32_t end_time = gm::wire::codec::readValue<std::uint32_t>(__br);
+
+    auto&& __result = steam_ugc_set_time_updated_date_range(query_handle, start_time, end_time);
+    return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_ugc_set_admin_query(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: query_handle, type: UInt64
+    std::uint64_t query_handle = gm::wire::codec::readValue<std::uint64_t>(__br);
+
+    // field: admin_query, type: Bool
+    bool admin_query = gm::wire::codec::readValue<bool>(__br);
+
+    auto&& __result = steam_ugc_set_admin_query(query_handle, admin_query);
     return static_cast<double>(__result);
 }
 

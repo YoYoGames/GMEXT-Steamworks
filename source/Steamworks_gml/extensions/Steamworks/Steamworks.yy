@@ -4449,6 +4449,57 @@
         },
         {
           "$GMExtensionFunction": "",
+          "%Name": "steam_ugc_get_num_downloaded_items",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_ugc_get_num_downloaded_items",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_ugc_get_num_downloaded_items",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_ugc_get_downloaded_items",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_ugc_get_downloaded_items",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_ugc_get_downloaded_items",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_ugc_mark_downloaded_item_as_unused",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_ugc_mark_downloaded_item_as_unused",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_ugc_mark_downloaded_item_as_unused",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
           "%Name": "__steam_ugc_get_query_ugc_result",
           "argCount": 4,
           "args": [
@@ -5414,6 +5465,60 @@
           "hidden": true,
           "kind": 4,
           "name": "__steam_ugc_set_search_text",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_ugc_set_time_created_date_range",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_ugc_set_time_created_date_range",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_ugc_set_time_created_date_range",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_ugc_set_time_updated_date_range",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_ugc_set_time_updated_date_range",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_ugc_set_time_updated_date_range",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_ugc_set_admin_query",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_ugc_set_admin_query",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_ugc_set_admin_query",
           "resourceType": "GMExtensionFunction",
           "resourceVersion": "2.0",
           "returnType": 2

@@ -403,6 +403,49 @@
  */
 
 /**
+ * @function steam_ugc_get_num_downloaded_items
+ * @description > **Steamworks Function**: [ISteamUGC::GetNumDownloadedItems](https://partner.steamgames.com/doc/api/ISteamUGC#GetNumDownloadedItems)
+ *
+ * This function returns how many Workshop items for the game are downloaded on this machine. That includes items the user isn't subscribed to, such as items fetched with ${function.steam_ugc_download_item}.
+ *
+ * @returns {Real}
+ * @function_end
+ */
+
+/**
+ * @function steam_ugc_get_downloaded_items
+ * @description > **Steamworks Function**: [ISteamUGC::GetDownloadedItems](https://partner.steamgames.com/doc/api/ISteamUGC#GetDownloadedItems)
+ *
+ * This function returns the IDs of the Workshop items for the game that are downloaded on this machine, subscribed or not. Use ${function.steam_ugc_get_item_install_info} to find where an item is installed.
+ *
+ * It returns at most 1000 IDs. If more items than that are downloaded, it returns the first 1000 and ${function.steam_api_last_error} says so.
+ *
+ * @returns {Array[Real]}
+ *
+ * @example
+ * ```gml
+ * var _items = steam_ugc_get_downloaded_items();
+ * for (var i = 0; i < array_length(_items); i++)
+ * {
+ *     var _info = steam_ugc_get_item_install_info(_items[i]);
+ *     if (!is_undefined(_info)) show_debug_message(_info.folder);
+ * }
+ * ```
+ * @function_end
+ */
+
+/**
+ * @function steam_ugc_mark_downloaded_item_as_unused
+ * @description > **Steamworks Function**: [ISteamUGC::MarkDownloadedItemAsUnused](https://partner.steamgames.com/doc/api/ISteamUGC#MarkDownloadedItemAsUnused)
+ *
+ * This function tells Steam that the game no longer needs a downloaded item that the user isn't subscribed to, so Steam can remove it when it needs the space. An item that another user on this machine is subscribed to is kept.
+ *
+ * @param {Real} published_file_id The ID of the downloaded item.
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
  * @function steam_ugc_get_query_ugc_result
  * @description > **Steamworks Function**: [ISteamUGC::GetQueryUGCResult](https://partner.steamgames.com/doc/api/ISteamUGC#GetQueryUGCResult)
  *
@@ -795,7 +838,7 @@
  * 
  * This must be called with a handle obtained from ${function.steam_ugc_create_query_user_ugc_request}, ${function.steam_ugc_create_query_all_ugc_request}, or ${function.steam_ugc_create_query_ugc_details_request} to actually send the request to Steam. Before calling this you should use one more of the following functions to customise your query:
  * 
- * ${function.steam_ugc_add_required_tag}, ${function.steam_ugc_add_excluded_tag}, ${function.steam_ugc_set_return_only_ids}, ${function.steam_ugc_set_return_key_value_tags}, ${function.steam_ugc_set_return_long_description}, ${function.steam_ugc_set_return_metadata}, ${function.steam_ugc_set_return_children}, ${function.steam_ugc_set_return_additional_previews}, ${function.steam_ugc_set_return_total_only}, ${function.steam_ugc_set_language}, ${function.steam_ugc_set_allow_cached_response}, ${function.steam_ugc_set_cloud_file_name_filter}, ${function.steam_ugc_set_match_any_tag}, ${function.steam_ugc_set_search_text}, ${function.steam_ugc_set_ranked_by_trend_days}, ${function.steam_ugc_add_required_key_value_tag}
+ * ${function.steam_ugc_add_required_tag}, ${function.steam_ugc_add_excluded_tag}, ${function.steam_ugc_set_return_only_ids}, ${function.steam_ugc_set_return_key_value_tags}, ${function.steam_ugc_set_return_long_description}, ${function.steam_ugc_set_return_metadata}, ${function.steam_ugc_set_return_children}, ${function.steam_ugc_set_return_additional_previews}, ${function.steam_ugc_set_return_total_only}, ${function.steam_ugc_set_language}, ${function.steam_ugc_set_allow_cached_response}, ${function.steam_ugc_set_cloud_file_name_filter}, ${function.steam_ugc_set_match_any_tag}, ${function.steam_ugc_set_search_text}, ${function.steam_ugc_set_ranked_by_trend_days}, ${function.steam_ugc_add_required_key_value_tag}, ${function.steam_ugc_set_time_created_date_range}, ${function.steam_ugc_set_time_updated_date_range}, ${function.steam_ugc_set_admin_query}
  *
  * @param {Real} query_handle The UGC query request handle to send.
  * @param {Function} callback The function to call upon completion.
@@ -1226,6 +1269,63 @@
  * @param {String} search_text The text that items must match in either their title or description to be returned.
  * @returns {Bool} 
  * @function_end 
+ */
+
+/**
+ * @function steam_ugc_set_time_created_date_range
+ * @description > **Steamworks Function**: [ISteamUGC::SetTimeCreatedDateRange](https://partner.steamgames.com/doc/api/ISteamUGC#SetTimeCreatedDateRange)
+ *
+ * This function limits a pending UGC Query to items created between two times.
+ * 
+ * [[Note: This can only be used with ${function.steam_ugc_create_query_all_ugc_request}.]]
+ * 
+ * [[Note: This must be set before you send a UGC Query handle using ${function.steam_ugc_send_query_ugc_request}.]]
+ *
+ * @param {Real} query_handle The UGC query handle to customise, as returned by ${function.steam_ugc_create_query_all_ugc_request}.
+ * @param {Real} start_time The earliest creation time, as a Unix time in seconds (UTC).
+ * @param {Real} end_time The latest creation time, as a Unix time in seconds (UTC).
+ * @returns {Bool}
+ *
+ * @example
+ * ```gml
+ * // Items created in the last 7 days
+ * var _now = steam_utils_get_server_real_time();
+ * var _query = steam_ugc_create_query_all_ugc_request(SteamUgcQuery.RankedByPublicationDate, SteamUgcMatchingUgcType.Items, steam_utils_get_app_id(), steam_utils_get_app_id(), 1);
+ * steam_ugc_set_time_created_date_range(_query, _now - 7 * 24 * 60 * 60, _now);
+ * steam_ugc_send_query_ugc_request(_query, function(_payload) { show_debug_message(_payload); });
+ * ```
+ * @function_end
+ */
+
+/**
+ * @function steam_ugc_set_time_updated_date_range
+ * @description > **Steamworks Function**: [ISteamUGC::SetTimeUpdatedDateRange](https://partner.steamgames.com/doc/api/ISteamUGC#SetTimeUpdatedDateRange)
+ *
+ * This function limits a pending UGC Query to items last updated between two times.
+ * 
+ * [[Note: This can only be used with ${function.steam_ugc_create_query_all_ugc_request}.]]
+ * 
+ * [[Note: This must be set before you send a UGC Query handle using ${function.steam_ugc_send_query_ugc_request}.]]
+ *
+ * @param {Real} query_handle The UGC query handle to customise, as returned by ${function.steam_ugc_create_query_all_ugc_request}.
+ * @param {Real} start_time The earliest update time, as a Unix time in seconds (UTC).
+ * @param {Real} end_time The latest update time, as a Unix time in seconds (UTC).
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function steam_ugc_set_admin_query
+ * @description > **Steamworks Function**: [ISteamUGC::SetAdminQuery](https://partner.steamgames.com/doc/api/ISteamUGC#SetAdminQuery)
+ *
+ * This function makes a pending UGC Query an admin query, which also returns items that aren't public. Steam checks that the user has the rights to the app, so it's for developer tools rather than for players.
+ *
+ * [[Note: This must be set before you send a UGC Query handle using ${function.steam_ugc_send_query_ugc_request}.]]
+ *
+ * @param {Real} query_handle The UGC query handle to customise.
+ * @param {Bool} admin_query Whether the query is an admin query.
+ * @returns {Bool}
+ * @function_end
  */
 
 /**
