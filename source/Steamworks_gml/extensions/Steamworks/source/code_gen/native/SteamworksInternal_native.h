@@ -1682,6 +1682,155 @@ namespace gm_enums
         VRHeadset = 5
     };
 
+    enum class SteamRemotePlayInputType : std::int64_t
+    {
+        Unknown = 0,
+        MouseMotion = 1,
+        MouseButtonDown = 2,
+        MouseButtonUp = 3,
+        MouseWheel = 4,
+        KeyDown = 5,
+        KeyUp = 6
+    };
+
+    enum class SteamRemotePlayMouseButton : std::int64_t
+    {
+        None = 0,
+        Left = 1,
+        Right = 2,
+        Middle = 16,
+        X1 = 32,
+        X2 = 64
+    };
+
+    enum class SteamRemotePlayMouseWheelDirection : std::int64_t
+    {
+        None = 0,
+        Up = 1,
+        Down = 2,
+        Left = 3,
+        Right = 4
+    };
+
+    enum class SteamRemotePlayKeyModifier : std::int64_t
+    {
+        None = 0,
+        LeftShift = 1,
+        RightShift = 2,
+        LeftControl = 64,
+        RightControl = 128,
+        LeftAlt = 256,
+        RightAlt = 512,
+        LeftGUI = 1024,
+        RightGUI = 2048,
+        NumLock = 4096,
+        CapsLock = 8192
+    };
+
+    enum class SteamRemotePlayScancode : std::int64_t
+    {
+        Unknown = 0,
+        A = 4,
+        B = 5,
+        C = 6,
+        D = 7,
+        E = 8,
+        F = 9,
+        G = 10,
+        H = 11,
+        I = 12,
+        J = 13,
+        K = 14,
+        L = 15,
+        M = 16,
+        N = 17,
+        O = 18,
+        P = 19,
+        Q = 20,
+        R = 21,
+        S = 22,
+        T = 23,
+        U = 24,
+        V = 25,
+        W = 26,
+        X = 27,
+        Y = 28,
+        Z = 29,
+        Num1 = 30,
+        Num2 = 31,
+        Num3 = 32,
+        Num4 = 33,
+        Num5 = 34,
+        Num6 = 35,
+        Num7 = 36,
+        Num8 = 37,
+        Num9 = 38,
+        Num0 = 39,
+        Return = 40,
+        Escape = 41,
+        Backspace = 42,
+        Tab = 43,
+        Space = 44,
+        Minus = 45,
+        Equals = 46,
+        LeftBracket = 47,
+        RightBracket = 48,
+        Backslash = 49,
+        Semicolon = 51,
+        Apostrophe = 52,
+        Grave = 53,
+        Comma = 54,
+        Period = 55,
+        Slash = 56,
+        CapsLock = 57,
+        F1 = 58,
+        F2 = 59,
+        F3 = 60,
+        F4 = 61,
+        F5 = 62,
+        F6 = 63,
+        F7 = 64,
+        F8 = 65,
+        F9 = 66,
+        F10 = 67,
+        F11 = 68,
+        F12 = 69,
+        Insert = 73,
+        Home = 74,
+        PageUp = 75,
+        Delete = 76,
+        End = 77,
+        PageDown = 78,
+        Right = 79,
+        Left = 80,
+        Down = 81,
+        Up = 82,
+        KeypadDivide = 84,
+        KeypadMultiply = 85,
+        KeypadMinus = 86,
+        KeypadPlus = 87,
+        KeypadEnter = 88,
+        Keypad1 = 89,
+        Keypad2 = 90,
+        Keypad3 = 91,
+        Keypad4 = 92,
+        Keypad5 = 93,
+        Keypad6 = 94,
+        Keypad7 = 95,
+        Keypad8 = 96,
+        Keypad9 = 97,
+        Keypad0 = 98,
+        KeypadPeriod = 99,
+        LeftControl = 224,
+        LeftShift = 225,
+        LeftAlt = 226,
+        LeftGUI = 227,
+        RightControl = 228,
+        RightShift = 229,
+        RightAlt = 230,
+        RightGUI = 231
+    };
+
 }
 
 
@@ -1848,6 +1997,8 @@ namespace gm_structs
     struct SteamRemotePlaySessionInfo;
     struct SteamRemotePlaySessionChanged;
     struct SteamRemotePlaySessionAvatarLoaded;
+    struct SteamRemotePlayInput;
+    struct SteamRemotePlayTogetherGuestInvite;
     struct SteamInputTriggerEffectCommandData;
     struct SteamNetworkingSocketsStatusChanged;
     struct SteamNetworkingRealTimeStatus;
@@ -3019,6 +3170,28 @@ namespace gm_structs
         std::int32_t image;
         std::int32_t width;
         std::int32_t height;
+    };
+
+    struct SteamRemotePlayInput
+    {
+        std::uint32_t session_id;
+        gm_enums::SteamRemotePlayInputType type;
+        bool mouse_absolute;
+        double mouse_x;
+        double mouse_y;
+        std::int32_t mouse_delta_x;
+        std::int32_t mouse_delta_y;
+        gm_enums::SteamRemotePlayMouseButton mouse_button;
+        gm_enums::SteamRemotePlayMouseWheelDirection wheel_direction;
+        double wheel_amount;
+        std::int32_t key_scancode;
+        std::uint32_t key_modifiers;
+        std::uint32_t key_code;
+    };
+
+    struct SteamRemotePlayTogetherGuestInvite
+    {
+        std::string connect_url;
     };
 
     struct SteamInputTriggerEffectCommandData
@@ -6051,6 +6224,58 @@ namespace gm::wire::codec
     }
 
     template<>
+    inline void writeValue<gm_structs::SteamRemotePlayInput>(gm::byteio::IByteWriter& _buf, const gm_structs::SteamRemotePlayInput& obj)
+    {
+        gm::wire::codec::writeValue(_buf, obj.session_id);
+        gm::wire::codec::writeValue(_buf, obj.type);
+        gm::wire::codec::writeValue(_buf, obj.mouse_absolute);
+        gm::wire::codec::writeValue(_buf, obj.mouse_x);
+        gm::wire::codec::writeValue(_buf, obj.mouse_y);
+        gm::wire::codec::writeValue(_buf, obj.mouse_delta_x);
+        gm::wire::codec::writeValue(_buf, obj.mouse_delta_y);
+        gm::wire::codec::writeValue(_buf, obj.mouse_button);
+        gm::wire::codec::writeValue(_buf, obj.wheel_direction);
+        gm::wire::codec::writeValue(_buf, obj.wheel_amount);
+        gm::wire::codec::writeValue(_buf, obj.key_scancode);
+        gm::wire::codec::writeValue(_buf, obj.key_modifiers);
+        gm::wire::codec::writeValue(_buf, obj.key_code);
+    }
+
+    template<>
+    inline gm_structs::SteamRemotePlayInput readValue<gm_structs::SteamRemotePlayInput>(gm::byteio::BufferReader& _buf)
+    {
+        gm_structs::SteamRemotePlayInput obj;
+        obj.session_id = gm::wire::codec::readValue<std::uint32_t>(_buf);
+        obj.type = gm::wire::codec::readValue<gm_enums::SteamRemotePlayInputType>(_buf);
+        obj.mouse_absolute = gm::wire::codec::readValue<bool>(_buf);
+        obj.mouse_x = gm::wire::codec::readValue<double>(_buf);
+        obj.mouse_y = gm::wire::codec::readValue<double>(_buf);
+        obj.mouse_delta_x = gm::wire::codec::readValue<std::int32_t>(_buf);
+        obj.mouse_delta_y = gm::wire::codec::readValue<std::int32_t>(_buf);
+        obj.mouse_button = gm::wire::codec::readValue<gm_enums::SteamRemotePlayMouseButton>(_buf);
+        obj.wheel_direction = gm::wire::codec::readValue<gm_enums::SteamRemotePlayMouseWheelDirection>(_buf);
+        obj.wheel_amount = gm::wire::codec::readValue<double>(_buf);
+        obj.key_scancode = gm::wire::codec::readValue<std::int32_t>(_buf);
+        obj.key_modifiers = gm::wire::codec::readValue<std::uint32_t>(_buf);
+        obj.key_code = gm::wire::codec::readValue<std::uint32_t>(_buf);
+        return obj;
+    }
+
+    template<>
+    inline void writeValue<gm_structs::SteamRemotePlayTogetherGuestInvite>(gm::byteio::IByteWriter& _buf, const gm_structs::SteamRemotePlayTogetherGuestInvite& obj)
+    {
+        gm::wire::codec::writeValue(_buf, obj.connect_url);
+    }
+
+    template<>
+    inline gm_structs::SteamRemotePlayTogetherGuestInvite readValue<gm_structs::SteamRemotePlayTogetherGuestInvite>(gm::byteio::BufferReader& _buf)
+    {
+        gm_structs::SteamRemotePlayTogetherGuestInvite obj;
+        obj.connect_url = gm::wire::codec::readValue<std::string>(_buf);
+        return obj;
+    }
+
+    template<>
     inline void writeValue<gm_structs::SteamInputTriggerEffectCommandData>(gm::byteio::IByteWriter& _buf, const gm_structs::SteamInputTriggerEffectCommandData& obj)
     {
         gm::wire::codec::writeValue(_buf, obj.feedback_param);
@@ -7296,38 +7521,52 @@ namespace gm::wire::details
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectCommandData>
+    struct gm_struct_traits<gm_structs::SteamRemotePlayInput>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 161;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamNetworkingSocketsStatusChanged>
+    struct gm_struct_traits<gm_structs::SteamRemotePlayTogetherGuestInvite>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 162;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamNetworkingRealTimeStatus>
+    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectCommandData>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 163;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectCommand>
+    struct gm_struct_traits<gm_structs::SteamNetworkingSocketsStatusChanged>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 164;
     };
 
     template<>
-    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectParam>
+    struct gm_struct_traits<gm_structs::SteamNetworkingRealTimeStatus>
     {
         static constexpr bool is_gm_struct = true;
         static constexpr std::uint32_t codec_id = 165;
+    };
+
+    template<>
+    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectCommand>
+    {
+        static constexpr bool is_gm_struct = true;
+        static constexpr std::uint32_t codec_id = 166;
+    };
+
+    template<>
+    struct gm_struct_traits<gm_structs::SteamInputTriggerEffectParam>
+    {
+        static constexpr bool is_gm_struct = true;
+        static constexpr std::uint32_t codec_id = 167;
     };
 
 }
@@ -8001,3 +8240,14 @@ void steam_remote_play_set_callback_session_disconnected(const gm::wire::GMFunct
 void steam_remote_play_clear_callback_session_disconnected();
 void steam_remote_play_set_callback_session_avatar_loaded(const gm::wire::GMFunction& callback);
 void steam_remote_play_clear_callback_session_avatar_loaded();
+bool steam_remote_play_show_remote_play_together_ui();
+bool steam_remote_play_send_remote_play_together_invite(std::uint64_t steam_id);
+void steam_remote_play_set_callback_remote_play_together_guest_invite(const gm::wire::GMFunction& callback);
+void steam_remote_play_clear_callback_remote_play_together_guest_invite();
+bool steam_remote_play_enable_remote_play_together_direct_input();
+void steam_remote_play_disable_remote_play_together_direct_input();
+std::vector<gm_structs::SteamRemotePlayInput> steam_remote_play_get_input(std::optional<std::uint32_t> max_events);
+void steam_remote_play_set_mouse_visibility(std::uint32_t session_id, bool visible);
+void steam_remote_play_set_mouse_position(std::uint32_t session_id, double x, double y);
+std::uint32_t steam_remote_play_create_mouse_cursor(std::int32_t width, std::int32_t height, std::int32_t hot_x, std::int32_t hot_y, gm::wire::GMBuffer pixels, std::optional<std::uint32_t> buffer_offset);
+void steam_remote_play_set_mouse_cursor(std::uint32_t session_id, std::uint32_t cursor_id);
