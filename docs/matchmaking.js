@@ -259,6 +259,18 @@
  */
 
 /**
+ * @function steam_matchmaking_add_request_lobby_list_compatible_members_filter
+ * @description > **Steamworks Function**: [ISteamMatchmaking::AddRequestLobbyListCompatibleMembersFilter](https://partner.steamgames.com/doc/api/ISteamMatchmaking#AddRequestLobbyListCompatibleMembersFilter)
+ *
+ * This function adds a filter to the next ${function.steam_matchmaking_request_lobby_list} that checks player compatibility against the members of a lobby.
+ *
+ * [[Note: Valve's documentation marks this filter as unused, so it may have no effect on the results. It's included so that every lobby list filter is available.]]
+ *
+ * @param {Real} lobby_id The Steam ID of the lobby whose members to check against.
+ * @function_end
+ */
+
+/**
  * @function steam_matchmaking_get_lobby_by_index
  * @description > **Steamworks Function**: [ISteamMatchmaking::GetLobbyByIndex](https://partner.steamgames.com/doc/api/ISteamMatchmaking#GetLobbyByIndex)
  *

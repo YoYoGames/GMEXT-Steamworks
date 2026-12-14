@@ -1533,6 +1533,11 @@ function steam_user_get_player_steam_level(): int32;
 [global, bind = typed_gml, type_hint = `uint64`]
 function steam_user_get_steam_id(): gmval;
 
+// GetUserDataFolder (deprecated by Valve in favour of Steam Cloud): the folder Steam keeps for this user and game on
+// this machine, such as <Steam>/userdata/<account>/<app>/local. "" if Steam isn't running or the path can't be read
+[global, bind = typed_gml]
+function steam_user_get_user_data_folder(): string;
+
 [global, bind = typed_gml, type_hint = `SteamId`]
 function steam_user_decode_steam_id([type_hint=`uint64`]steam_id: gmval): gmval;
 
@@ -2029,6 +2034,37 @@ function steam_utils_is_steam_running_on_steam_deck(): bool;
 // IsSteamChinaLauncher
 [global, bind = typed_gml]
 function steam_utils_is_steam_china_launcher(): bool;
+
+// The protocol steam_utils_get_ipv6_connectivity_state asks about (ESteamIPv6ConnectivityProtocol)
+[global, bind = typed_gml]
+enum SteamIPv6ConnectivityProtocol : int32
+{
+    // Web requests, which can go through a proxy and so can differ from the other protocols
+    HTTP = 1,
+    // UDP, on a port Steam needs for other things. If UDP works, TCP probably works too
+    UDP = 2,
+}
+
+// What Steam last found out about this machine's IPv6 connection to the internet (ESteamIPv6ConnectivityState)
+[global, bind = typed_gml]
+enum SteamIPv6ConnectivityState : int32
+{
+    // Steam hasn't tested it yet
+    Unknown = 0,
+    // A request over IPv6 worked recently
+    Good = 1,
+    // A request over IPv6 failed: the machine has no IPv6 address, or no IPv6 route to the internet
+    Bad = 2,
+}
+
+// GetIPv6ConnectivityState: what Steam last found out about IPv6 for a protocol. Steam doesn't test it until
+// something needs it, so Unknown is normal early on
+[global, bind = typed_gml, type_hint=`SteamIPv6ConnectivityState`]
+function steam_utils_get_ipv6_connectivity_state([type_hint=`SteamIPv6ConnectivityProtocol`] protocol: gmval): gmval;
+
+// IsRunningUnderProton: true if the game is running under Proton (the Windows build on Linux or Steam Deck)
+[global, bind = typed_gml]
+function steam_utils_is_running_under_proton(): bool;
 
 [global]
 class `[[SteamUtilsImageSize]]` prototype Object
@@ -6049,6 +6085,11 @@ function steam_matchmaking_add_request_lobby_list_distance_filter([type_hint=`St
 
 [global, bind = typed_gml]
 function steam_matchmaking_add_request_lobby_list_result_count_filter(max_results: int32): unit;
+
+// AddRequestLobbyListCompatibleMembersFilter: Valve's docs mark it unused (it would check player compatibility
+// against lobby_id's members). Added so the whole filter set is available
+[global, bind = typed_gml]
+function steam_matchmaking_add_request_lobby_list_compatible_members_filter([type_hint=uint64] lobby_id: gmval): unit;
 
 [global, bind = typed_gml, type_hint=uint64]
 function steam_matchmaking_get_lobby_by_index(index: int32): gmval;

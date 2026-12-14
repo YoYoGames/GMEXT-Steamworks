@@ -11,6 +11,7 @@
 
 #include <climits>
 #include <cstdint>
+#include <cstring>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -535,6 +536,21 @@ std::uint64_t steam_user_get_steam_id()
     if (!u) return {};
 
     return u->GetSteamID().ConvertToUint64();
+}
+
+std::string steam_user_get_user_data_folder()
+{
+    STEAM_GUARD_RET("");
+
+    ISteamUser* u = steam_user_iface();
+    if (!u) return "";
+
+    char path[4096] = {};
+    if (!u->GetUserDataFolder(path, (int)sizeof(path))) {
+        steam_set_last_error("steam_user_get_user_data_folder: Steam couldn't give the folder.");
+        return "";
+    }
+    return std::string(path, strnlen(path, sizeof(path)));
 }
 
 gm_structs::SteamId steam_user_decode_steam_id(std::uint64_t steam_id)

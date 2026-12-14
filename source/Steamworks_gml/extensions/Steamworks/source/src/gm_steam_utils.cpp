@@ -819,3 +819,28 @@ void steam_utils_clear_callback_steam_shutdown()
     g_cb_steam_shutdown = nullptr;
 }
 
+
+gm_enums::SteamIPv6ConnectivityState steam_utils_get_ipv6_connectivity_state(gm_enums::SteamIPv6ConnectivityProtocol protocol)
+{
+    STEAM_GUARD_RET(gm_enums::SteamIPv6ConnectivityState::Unknown);
+    ISteamUtils* u = steam_utils_iface();
+    if (!u)
+        return gm_enums::SteamIPv6ConnectivityState::Unknown;
+
+    const auto p = static_cast<ESteamIPv6ConnectivityProtocol>((int)protocol);
+    if (p != k_ESteamIPv6ConnectivityProtocol_HTTP && p != k_ESteamIPv6ConnectivityProtocol_UDP) {
+        steam_set_last_error("steam_utils_get_ipv6_connectivity_state: protocol isn't a SteamIPv6ConnectivityProtocol.");
+        return gm_enums::SteamIPv6ConnectivityState::Unknown;
+    }
+    return static_cast<gm_enums::SteamIPv6ConnectivityState>((int)u->GetIPv6ConnectivityState(p));
+}
+
+bool steam_utils_is_running_under_proton()
+{
+    STEAM_GUARD_RET(false);
+    ISteamUtils* u = steam_utils_iface();
+    if (!u)
+        return false;
+
+    return u->IsRunningUnderProton();
+}
