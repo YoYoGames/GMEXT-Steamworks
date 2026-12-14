@@ -65,6 +65,12 @@ void steam_networking_sockets_release_held_messages();
 void steam_networking_sockets_register_status_callback();
 // Internal: an ESteamNetworkingAvailability as the extension's enum (unknown values become Unknown).
 gm_enums::SteamNetworkingAvailability steam_networking_availability(int availability);
+
+// The options of the sockets functions that create listen sockets and connections, as the SDK takes them. Each option's
+// type comes from GetConfigValueInfo. Returns false, with the last error set (naming `where`), if one can't be used
+struct SteamNetworkingConfigValue_t;
+bool steam_networking_config_options(const std::optional<std::vector<gm_structs::SteamNetworkingConfigOption>>& options,
+    std::vector<SteamNetworkingConfigValue_t>& out, const char* where);
 // Internal: allow the folders of installed Workshop items in the runner's file whitelist (after init).
 void steam_ugc_allow_installed_items();
 

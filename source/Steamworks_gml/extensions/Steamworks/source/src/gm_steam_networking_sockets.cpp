@@ -163,7 +163,8 @@ void steam_networking_sockets_clear_callback_connection_status_changed()
     if (u) u->SetGlobalCallback_SteamNetConnectionStatusChanged(nullptr);
 }
 
-std::uint32_t steam_networking_sockets_create_listen_socket_ip(std::uint32_t port, std::optional<std::string_view> address)
+std::uint32_t steam_networking_sockets_create_listen_socket_ip(std::uint32_t port, std::optional<std::string_view> address,
+    const std::optional<std::vector<gm_structs::SteamNetworkingConfigOption>>& options)
 {
     STEAM_GUARD_RET(0);
 
@@ -194,7 +195,10 @@ std::uint32_t steam_networking_sockets_create_listen_socket_ip(std::uint32_t por
     }
     addr.m_port = (uint16)port;
 
-    HSteamListenSocket h = s->CreateListenSocketIP(addr, 0, nullptr);
+    std::vector<SteamNetworkingConfigValue_t> opts;
+    if (!steam_networking_config_options(options, opts, "steam_networking_sockets_create_listen_socket_ip")) return 0;
+
+    HSteamListenSocket h = s->CreateListenSocketIP(addr, (int)opts.size(), opts.empty() ? nullptr : opts.data());
     if (h == k_HSteamListenSocket_Invalid)
         steam_set_last_error("steam_networking_sockets_create_listen_socket_ip: CreateListenSocketIP failed.");
     return (std::uint32_t)h;
@@ -218,7 +222,8 @@ bool steam_networking_sockets_close_listen_socket(std::uint32_t listen_socket)
     return s->CloseListenSocket((HSteamListenSocket)listen_socket);
 }
 
-std::uint32_t steam_networking_sockets_connect_by_ip_address(std::string_view ip, std::uint32_t port)
+std::uint32_t steam_networking_sockets_connect_by_ip_address(std::string_view ip, std::uint32_t port,
+    const std::optional<std::vector<gm_structs::SteamNetworkingConfigOption>>& options)
 {
     STEAM_GUARD_RET(0);
 
@@ -240,7 +245,10 @@ std::uint32_t steam_networking_sockets_connect_by_ip_address(std::string_view ip
         return 0;
     }
 
-    HSteamNetConnection c = s->ConnectByIPAddress(addr, 0, nullptr);
+    std::vector<SteamNetworkingConfigValue_t> opts;
+    if (!steam_networking_config_options(options, opts, "steam_networking_sockets_connect_by_ip_address")) return 0;
+
+    HSteamNetConnection c = s->ConnectByIPAddress(addr, (int)opts.size(), opts.empty() ? nullptr : opts.data());
     if (c == k_HSteamNetConnection_Invalid)
         steam_set_last_error("steam_networking_sockets_connect_by_ip_address: ConnectByIPAddress failed.");
     return (std::uint32_t)c;
@@ -640,20 +648,25 @@ std::vector<std::uint32_t> steam_networking_sockets_create_socket_pair(bool use_
     return out;
 }
 
-std::uint32_t steam_networking_sockets_create_listen_socket_p2p(std::int32_t local_virtual_port)
+std::uint32_t steam_networking_sockets_create_listen_socket_p2p(std::int32_t local_virtual_port,
+    const std::optional<std::vector<gm_structs::SteamNetworkingConfigOption>>& options)
 {
     STEAM_GUARD_RET(0);
 
     ISteamNetworkingSockets* s = steam_networking_sockets_iface();
     if (!s) return 0;
 
-    HSteamListenSocket h = s->CreateListenSocketP2P((int)local_virtual_port, 0, nullptr);
+    std::vector<SteamNetworkingConfigValue_t> opts;
+    if (!steam_networking_config_options(options, opts, "steam_networking_sockets_create_listen_socket_p2p")) return 0;
+
+    HSteamListenSocket h = s->CreateListenSocketP2P((int)local_virtual_port, (int)opts.size(), opts.empty() ? nullptr : opts.data());
     if (h == k_HSteamListenSocket_Invalid)
         steam_set_last_error("steam_networking_sockets_create_listen_socket_p2p: CreateListenSocketP2P failed.");
     return (std::uint32_t)h;
 }
 
-std::uint32_t steam_networking_sockets_connect_p2p(std::uint64_t steam_id_remote, std::int32_t remote_virtual_port)
+std::uint32_t steam_networking_sockets_connect_p2p(std::uint64_t steam_id_remote, std::int32_t remote_virtual_port,
+    const std::optional<std::vector<gm_structs::SteamNetworkingConfigOption>>& options)
 {
     STEAM_GUARD_RET(0);
 
@@ -664,7 +677,10 @@ std::uint32_t steam_networking_sockets_connect_p2p(std::uint64_t steam_id_remote
     ident.Clear();
     ident.SetSteamID64((uint64)steam_id_remote);
 
-    HSteamNetConnection c = s->ConnectP2P(ident, (int)remote_virtual_port, 0, nullptr);
+    std::vector<SteamNetworkingConfigValue_t> opts;
+    if (!steam_networking_config_options(options, opts, "steam_networking_sockets_connect_p2p")) return 0;
+
+    HSteamNetConnection c = s->ConnectP2P(ident, (int)remote_virtual_port, (int)opts.size(), opts.empty() ? nullptr : opts.data());
     if (c == k_HSteamNetConnection_Invalid)
         steam_set_last_error("steam_networking_sockets_connect_p2p: ConnectP2P failed.");
     return (std::uint32_t)c;
