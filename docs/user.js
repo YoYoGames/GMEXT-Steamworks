@@ -219,6 +219,18 @@
  */
 
 /**
+ * @function steam_user_get_user_data_folder
+ * @description > **Steamworks Function**: [ISteamUser::GetUserDataFolder](https://partner.steamgames.com/doc/api/ISteamUser#GetUserDataFolder)
+ *
+ * This function returns the folder Steam keeps on this machine for the current user and this game, usually `<Steam>/userdata/<account ID>/<app ID>/local`. It returns an empty string if Steam isn't running or can't give the folder.
+ *
+ * [[Warning: Valve has deprecated this function. Files in this folder aren't synced by Steam Cloud: use the ${module.remote_storage} functions to keep save games in the cloud.]]
+ *
+ * @returns {String}
+ * @function_end
+ */
+
+/**
  * @function steam_user_decode_steam_id
  * @description > **Steamworks Function**: N / A
  *

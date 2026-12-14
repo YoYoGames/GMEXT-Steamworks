@@ -401,6 +401,60 @@
  */
 
 /**
+ * @function steam_utils_get_ipv6_connectivity_state
+ * @description > **Steamworks Function**: [ISteamUtils::GetIPv6ConnectivityState](https://partner.steamgames.com/doc/api/ISteamUtils#GetIPv6ConnectivityState)
+ *
+ * This function returns what Steam last found out about this machine's IPv6 connection to the internet, for one protocol. It doesn't say whether the Steam client itself is connected over IPv6.
+ *
+ * Steam only tests IPv6 when something needs it, so ${constant.SteamIPv6ConnectivityState.Unknown} is a normal answer early on.
+ *
+ * @param {Enum.SteamIPv6ConnectivityProtocol} protocol The protocol to ask about.
+ * @returns {Enum.SteamIPv6ConnectivityState}
+ *
+ * @example
+ * ```gml
+ * if (steam_utils_get_ipv6_connectivity_state(SteamIPv6ConnectivityProtocol.UDP) == SteamIPv6ConnectivityState.Good)
+ * {
+ *     show_debug_message("IPv6 UDP works");
+ * }
+ * ```
+ * @function_end
+ */
+
+/**
+ * @function steam_utils_is_running_under_proton
+ * @description > **Steamworks Function**: [ISteamUtils::IsRunningUnderProton](https://partner.steamgames.com/doc/api/ISteamUtils#IsRunningUnderProton)
+ *
+ * This function returns whether the game is running under Proton, the compatibility layer that runs a Windows build on Linux and Steam Deck.
+ *
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @enum SteamIPv6ConnectivityProtocol
+ * @description > **Steamworks Enum**: [ESteamIPv6ConnectivityProtocol](https://partner.steamgames.com/doc/api/steam_api#ESteamIPv6ConnectivityProtocol)
+ *
+ * This enum is the protocol ${function.steam_utils_get_ipv6_connectivity_state} asks about.
+ *
+ * @member HTTP Web requests. A proxy can make these behave differently from the other protocols.
+ * @member UDP UDP, on a port Steam needs for other things. If UDP works, TCP probably works too.
+ * @enum_end
+ */
+
+/**
+ * @enum SteamIPv6ConnectivityState
+ * @description > **Steamworks Enum**: [ESteamIPv6ConnectivityState](https://partner.steamgames.com/doc/api/steam_api#ESteamIPv6ConnectivityState)
+ *
+ * This enum is what ${function.steam_utils_get_ipv6_connectivity_state} returns.
+ *
+ * @member Unknown Steam hasn't tested it yet.
+ * @member Good A request over IPv6 worked recently.
+ * @member Bad A request over IPv6 failed: the machine has no IPv6 address, or no IPv6 route to the internet.
+ * @enum_end
+ */
+
+/**
  * @function steam_utils_is_api_call_completed
  * @description > **Steamworks Function**: [ISteamUtils::IsAPICallCompleted](https://partner.steamgames.com/doc/api/ISteamUtils#IsAPICallCompleted)
  *
@@ -816,6 +870,7 @@
  * @section_const Constants
  * @desc These are the constants and enums of the Utils module:
  * @ref SteamUtils*
+ * @ref SteamIPv6Connectivity*
  * @section_end
  * 
  * @section_struct Structs

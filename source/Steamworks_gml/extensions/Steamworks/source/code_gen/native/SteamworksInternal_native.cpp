@@ -1557,6 +1557,13 @@ GMEXPORT double __EXT_NATIVE__steam_user_get_steam_id(char* __ret_buffer, double
     return 0;
 }
 
+GMEXPORT char* __EXT_NATIVE__steam_user_get_user_data_folder()
+{
+    static std::string __result;
+    __result = steam_user_get_user_data_folder();
+    return (char*)__result.c_str();
+}
+
 GMEXPORT double __EXT_NATIVE__steam_user_decode_steam_id(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length)
 {
     gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
@@ -2178,6 +2185,27 @@ GMEXPORT double __EXT_NATIVE__steam_utils_is_steam_running_on_steam_deck()
 GMEXPORT double __EXT_NATIVE__steam_utils_is_steam_china_launcher()
 {
     auto&& __result = steam_utils_is_steam_china_launcher();
+    return static_cast<double>(__result);
+}
+
+GMEXPORT double __EXT_NATIVE__steam_utils_get_ipv6_connectivity_state(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: protocol, type: enum SteamIPv6ConnectivityProtocol
+    gm_enums::SteamIPv6ConnectivityProtocol protocol = gm::wire::codec::readValue<gm_enums::SteamIPv6ConnectivityProtocol>(__br);
+
+    auto&& __result = steam_utils_get_ipv6_connectivity_state(protocol);
+    gm::byteio::BufferWriter __bw{__ret_buffer, static_cast<size_t>(__ret_buffer_length)};
+
+    // return: __result, type: enum SteamIPv6ConnectivityState
+    gm::wire::codec::writeValue(__bw, __result);
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_utils_is_running_under_proton()
+{
+    auto&& __result = steam_utils_is_running_under_proton();
     return static_cast<double>(__result);
 }
 
@@ -6551,6 +6579,17 @@ GMEXPORT double __EXT_NATIVE__steam_matchmaking_add_request_lobby_list_distance_
 GMEXPORT double __EXT_NATIVE__steam_matchmaking_add_request_lobby_list_result_count_filter(double max_results)
 {
     steam_matchmaking_add_request_lobby_list_result_count_filter(static_cast<std::int32_t>(max_results));
+    return 0;
+}
+
+GMEXPORT double __EXT_NATIVE__steam_matchmaking_add_request_lobby_list_compatible_members_filter(char* __arg_buffer, double __arg_buffer_length)
+{
+    gm::byteio::BufferReader __br{__arg_buffer, static_cast<size_t>(__arg_buffer_length)};
+
+    // field: lobby_id, type: UInt64
+    std::uint64_t lobby_id = gm::wire::codec::readValue<std::uint64_t>(__br);
+
+    steam_matchmaking_add_request_lobby_list_compatible_members_filter(lobby_id);
     return 0;
 }
 

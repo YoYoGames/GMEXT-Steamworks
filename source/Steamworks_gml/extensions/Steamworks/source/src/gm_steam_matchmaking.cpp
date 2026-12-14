@@ -282,6 +282,14 @@ void steam_matchmaking_add_request_lobby_list_result_count_filter(std::int32_t m
     mm->AddRequestLobbyListResultCountFilter((int)max_results);
 }
 
+void steam_matchmaking_add_request_lobby_list_compatible_members_filter(std::uint64_t lobby_id)
+{
+    STEAM_GUARD();
+    ISteamMatchmaking* mm = steam_matchmaking_iface();
+    if (!mm) return;
+    mm->AddRequestLobbyListCompatibleMembersFilter(CSteamID((uint64)lobby_id));
+}
+
 std::uint64_t steam_matchmaking_get_lobby_by_index(std::int32_t index)
 {
     STEAM_GUARD_RET(0);

@@ -579,6 +579,19 @@ namespace gm_enums
         NoSignaturesFoundForThisFile = 4
     };
 
+    enum class SteamIPv6ConnectivityProtocol : std::int32_t
+    {
+        HTTP = 1,
+        UDP = 2
+    };
+
+    enum class SteamIPv6ConnectivityState : std::int32_t
+    {
+        Unknown = 0,
+        Good = 1,
+        Bad = 2
+    };
+
     enum class SteamUtilsApiCallFailure : std::int64_t
     {
         None = -1,
@@ -7963,6 +7976,7 @@ gm_structs::SteamUserAuthSessionTicket steam_user_get_auth_session_ticket(gm::wi
 std::int32_t steam_user_get_h_steam_user();
 std::int32_t steam_user_get_player_steam_level();
 std::uint64_t steam_user_get_steam_id();
+std::string steam_user_get_user_data_folder();
 gm_structs::SteamId steam_user_decode_steam_id(std::uint64_t steam_id);
 void steam_user_start_voice_recording();
 void steam_user_stop_voice_recording();
@@ -8027,6 +8041,8 @@ bool steam_utils_is_steam_in_big_picture_mode();
 bool steam_utils_is_steam_running_in_vr();
 bool steam_utils_is_steam_running_on_steam_deck();
 bool steam_utils_is_steam_china_launcher();
+gm_enums::SteamIPv6ConnectivityState steam_utils_get_ipv6_connectivity_state(gm_enums::SteamIPv6ConnectivityProtocol protocol);
+bool steam_utils_is_running_under_proton();
 std::optional<bool> steam_utils_is_api_call_completed(std::uint64_t steam_api_call);
 bool steam_utils_init_filter_text();
 std::optional<gm_structs::SteamUtilsFilterTextResult> steam_utils_filter_text(gm_enums::SteamUtilsTextFilteringContext context, std::uint64_t source_steam_id, std::string_view input_message);
@@ -8379,6 +8395,7 @@ void steam_matchmaking_add_request_lobby_list_numerical_filter(std::string_view 
 void steam_matchmaking_add_request_lobby_list_near_value_filter(std::string_view key, std::int32_t value);
 void steam_matchmaking_add_request_lobby_list_distance_filter(gm_enums::SteamMatchmakingLobbyDistanceFilter distance);
 void steam_matchmaking_add_request_lobby_list_result_count_filter(std::int32_t max_results);
+void steam_matchmaking_add_request_lobby_list_compatible_members_filter(std::uint64_t lobby_id);
 std::uint64_t steam_matchmaking_get_lobby_by_index(std::int32_t index);
 void steam_matchmaking_leave_lobby(std::uint64_t lobby_id);
 bool steam_matchmaking_set_lobby_owner(std::uint64_t lobby_id, std::uint64_t new_owner_id);

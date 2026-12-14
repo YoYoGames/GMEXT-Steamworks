@@ -2560,6 +2560,21 @@
         },
         {
           "$GMExtensionFunction": "",
+          "%Name": "steam_user_get_user_data_folder",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {String}",
+          "externalName": "__EXT_NATIVE__steam_user_get_user_data_folder",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_user_get_user_data_folder",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 1
+        },
+        {
+          "$GMExtensionFunction": "",
           "%Name": "__steam_user_decode_steam_id",
           "argCount": 4,
           "args": [
@@ -3626,6 +3641,41 @@
           "hidden": false,
           "kind": 4,
           "name": "steam_utils_is_steam_china_launcher",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_utils_get_ipv6_connectivity_state",
+          "argCount": 4,
+          "args": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@param {Pointer} _ret_buffer\n@param {Real} _ret_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_utils_get_ipv6_connectivity_state",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_utils_get_ipv6_connectivity_state",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "steam_utils_is_running_under_proton",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_utils_is_running_under_proton",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "steam_utils_is_running_under_proton",
           "resourceType": "GMExtensionFunction",
           "resourceVersion": "2.0",
           "returnType": 2
@@ -9913,6 +9963,24 @@
           "hidden": false,
           "kind": 4,
           "name": "steam_matchmaking_add_request_lobby_list_result_count_filter",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__steam_matchmaking_add_request_lobby_list_compatible_members_filter",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE__steam_matchmaking_add_request_lobby_list_compatible_members_filter",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__steam_matchmaking_add_request_lobby_list_compatible_members_filter",
           "resourceType": "GMExtensionFunction",
           "resourceVersion": "2.0",
           "returnType": 2

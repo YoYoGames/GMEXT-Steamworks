@@ -981,6 +981,12 @@
  */
 
 /**
+ * @function_partial steam_user_get_user_data_folder
+ * @returns {String}
+ * @function_end
+ */
+
+/**
  * @function_partial steam_user_decode_steam_id
  * @param {Real} steam_id
  * @returns {Struct.SteamId}
@@ -1374,6 +1380,19 @@
 
 /**
  * @function_partial steam_utils_is_steam_china_launcher
+ * @returns {Bool}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_utils_get_ipv6_connectivity_state
+ * @param {Enum.SteamIPv6ConnectivityProtocol} protocol
+ * @returns {Enum.SteamIPv6ConnectivityState}
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_utils_is_running_under_proton
  * @returns {Bool}
  * @function_end
  */
@@ -3913,6 +3932,12 @@
 /**
  * @function_partial steam_matchmaking_add_request_lobby_list_result_count_filter
  * @param {Real} max_results
+ * @function_end
+ */
+
+/**
+ * @function_partial steam_matchmaking_add_request_lobby_list_compatible_members_filter
+ * @param {Real} lobby_id
  * @function_end
  */
 
@@ -6834,6 +6859,21 @@
  * @member FileNotFound
  * @member NoSignaturesFoundForThisApp
  * @member NoSignaturesFoundForThisFile
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamIPv6ConnectivityProtocol
+ * @member HTTP
+ * @member UDP
+ * @enum_end
+ */
+
+/**
+ * @enum_partial SteamIPv6ConnectivityState
+ * @member Unknown
+ * @member Good
+ * @member Bad
  * @enum_end
  */
 

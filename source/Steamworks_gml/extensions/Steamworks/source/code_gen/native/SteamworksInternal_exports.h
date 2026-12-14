@@ -158,6 +158,7 @@ GMEXPORT double __EXT_NATIVE__steam_user_get_auth_session_ticket(char* __arg_buf
 GMEXPORT double __EXT_NATIVE__steam_user_get_h_steam_user();
 GMEXPORT double __EXT_NATIVE__steam_user_get_player_steam_level();
 GMEXPORT double __EXT_NATIVE__steam_user_get_steam_id(char* __ret_buffer, double __ret_buffer_length);
+GMEXPORT char* __EXT_NATIVE__steam_user_get_user_data_folder();
 GMEXPORT double __EXT_NATIVE__steam_user_decode_steam_id(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_user_start_voice_recording();
 GMEXPORT double __EXT_NATIVE__steam_user_stop_voice_recording();
@@ -222,6 +223,8 @@ GMEXPORT double __EXT_NATIVE__steam_utils_is_steam_in_big_picture_mode();
 GMEXPORT double __EXT_NATIVE__steam_utils_is_steam_running_in_vr();
 GMEXPORT double __EXT_NATIVE__steam_utils_is_steam_running_on_steam_deck();
 GMEXPORT double __EXT_NATIVE__steam_utils_is_steam_china_launcher();
+GMEXPORT double __EXT_NATIVE__steam_utils_get_ipv6_connectivity_state(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
+GMEXPORT double __EXT_NATIVE__steam_utils_is_running_under_proton();
 GMEXPORT double __EXT_NATIVE__steam_utils_is_api_call_completed(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_utils_init_filter_text();
 GMEXPORT double __EXT_NATIVE__steam_utils_filter_text(char* __arg_buffer, double __arg_buffer_length, char* __ret_buffer, double __ret_buffer_length);
@@ -574,6 +577,7 @@ GMEXPORT double __EXT_NATIVE__steam_matchmaking_add_request_lobby_list_numerical
 GMEXPORT double __EXT_NATIVE__steam_matchmaking_add_request_lobby_list_near_value_filter(char* key, double value);
 GMEXPORT double __EXT_NATIVE__steam_matchmaking_add_request_lobby_list_distance_filter(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_matchmaking_add_request_lobby_list_result_count_filter(double max_results);
+GMEXPORT double __EXT_NATIVE__steam_matchmaking_add_request_lobby_list_compatible_members_filter(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_matchmaking_get_lobby_by_index(double index, char* __ret_buffer, double __ret_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_matchmaking_leave_lobby(char* __arg_buffer, double __arg_buffer_length);
 GMEXPORT double __EXT_NATIVE__steam_matchmaking_set_lobby_owner(char* __arg_buffer, double __arg_buffer_length);
