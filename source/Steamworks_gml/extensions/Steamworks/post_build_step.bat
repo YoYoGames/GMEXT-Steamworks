@@ -92,26 +92,26 @@ exit /b 0
     echo "Copying macOS (64 bit) dependencies"
 
     if "%YYTARGET_runtime%" == "VM" (
-        :: VM is only supported when building from a macOS host (post_build_step.sh's setupmacOS), which
-        :: is the only place 'codesign' exists - the VM path stages both dylibs into the game zip and has
-        :: to sign them. From a Windows host there is no way to sign, so VM stays rejected here.
+        REM VM is only supported when building from a macOS host - post_build_step.sh's setupmacOS, which
+        REM is the only place 'codesign' exists - the VM path stages both dylibs into the game zip and has
+        REM to sign them. From a Windows host there is no way to sign, so VM stays rejected here.
         call %Utils% logError "Extension is not compatible with the macOS VM export from a Windows host, please use YYC."
     ) else (
         setlocal enabledelayedexpansion
 
-        :: When running from CI the 'YYprojectName' will not be set use 'YYprojectPath' instead.
+        REM When running from CI the 'YYprojectName' will not be set use 'YYprojectPath' instead.
         if "%YYprojectName%"=="" (
             for %%A in ("%YYprojectPath%") do set "YYprojectName=%%~nA"
         )
-        :: Replace spaces with underscores (this matches the assetcompiler output)
+        REM Replace spaces with underscores - this matches the assetcompiler output
         set YYfixedProjectName=!YYprojectName: =_!
 
-        :: This is used for YYC compilation
+        REM This is used for YYC compilation
         call %Utils% itemCopyTo %SDK_SOURCE% "!YYfixedProjectName!\!YYfixedProjectName!\Supporting Files\libsteam_api.dylib"
 
-        :: Give the app the entitlements Steam needs under the Hardened Runtime (see
-        :: :entitlementsAddSteamKeys). xcodebuild signs the app on the Mac after this step, so this is
-        :: the last point the entitlements can still be changed.
+        REM Give the app the entitlements Steam needs under the Hardened Runtime - see
+        REM :entitlementsAddSteamKeys. xcodebuild signs the app on the Mac after this step, so this is
+        REM the last point the entitlements can still be changed.
         call :entitlementsAddSteamKeys "!YYfixedProjectName!\!YYfixedProjectName!\Supporting Files"
         endlocal
     )
